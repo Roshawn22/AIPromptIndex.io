@@ -7,6 +7,7 @@ import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import NewsletterSignup from '../../components/common/NewsletterSignup.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import { getPromptsForBestOf, isFeaturedBestOfFilter } from '../../lib/bestof';
+import { TOOL_DISPLAY_NAMES as toolDisplayNames } from '../../lib/constants';
 
 const allPrompts = await getCollection('prompts');
 
@@ -18,11 +19,36 @@ const roundupsWithCounts = bestofPages.map((r: any) => {
 const byTool = roundupsWithCounts.filter((r: any) => r.filter.tool && !r.filter.category);
 const byCategory = roundupsWithCounts.filter((r: any) => r.filter.category && !r.filter.tool);
 const featuredCollections = roundupsWithCounts.filter((r: any) => isFeaturedBestOfFilter(r.filter));
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+// Same order the page renders: featured collections, then by tool, then by category.
+const listedRoundups = [...new Map(
+  [...featuredCollections, ...byTool, ...byCategory].map((r: any) => [r.slug, r]),
+).values()];
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Best AI Prompt Collections',
+  numberOfItems: listedRoundups.length,
+  itemListElement: listedRoundups.map((r: any, i: number) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: r.title,
+    url: `${siteUrl}/best/${r.slug}/`,
+  })),
+};
+
+// Full tool libraries behind the "By Tool" collections.
+const toolLibraryLinks = [...new Set(byTool.map((r: any) => r.filter.tool as string))]
+  .map((tool) => ({ tool, name: toolDisplayNames[tool] || tool }));
 ---
 
 <BaseLayout
   title="Best AI Prompts by Tool & Category"
   description="Curated collections of the best AI prompts organized by tool and category. Copy and paste ready prompts for ChatGPT, Claude, Midjourney, and more."
+  jsonLd={itemListJsonLd}
 >
   <Header slot="header" />
 
@@ -86,6 +112,15 @@ const featuredCollections = roundupsWithCounts.filter((r: any) => isFeaturedBest
           </a>
         ))}
       </div>
+      <p class="mt-6 text-sm text-[var(--color-text-secondary)]">
+        Full libraries:{' '}
+        {toolLibraryLinks.map((t, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={`/tools/${t.tool}/`} class="font-medium text-[var(--color-accent)] hover:underline">{t.name} prompts</a>
+          </>
+        ))}
+      </p>
     </div>
 
     <!-- By Category -->

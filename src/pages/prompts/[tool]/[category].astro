@@ -9,6 +9,8 @@ import NewsletterSignup from '../../../components/common/NewsletterSignup.astro'
 import EditorialBody from '../../../components/seo/EditorialBody.astro';
 import { TOOL_DISPLAY_NAMES as toolDisplayNames, CATEGORY_DISPLAY_NAMES as categoryDisplayNames } from '../../../lib/constants';
 import toolCategoryPages from '../../../data/seo/tool-category-pages.json';
+import { buildListingArticle } from '../../../lib/listingSchema';
+import pageDates from '../../../data/seo/page-dates.json';
 
 export async function getStaticPaths() {
   const allPrompts = await getCollection('prompts');
@@ -90,15 +92,18 @@ if (page.faqs && page.faqs.length > 0) {
   });
 }
 
-if (page.lastReviewed) {
-  allJsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: page.title,
-    dateModified: page.lastReviewed,
-    url: `${siteUrl}/prompts/${tool}/${category}/`,
-  });
-}
+const pageUrl = `${siteUrl}/prompts/${tool}/${category}/`;
+const { publishedTime, modifiedTime, articleJsonLd } = buildListingArticle({
+  siteUrl,
+  url: pageUrl,
+  headline: page.title,
+  description: seoDescription,
+  datePublished: (pageDates as Record<string, string>)[`/prompts/${tool}/${category}/`],
+  lastReviewed: page.lastReviewed,
+  prompts,
+});
+
+if (articleJsonLd) allJsonLd.unshift(articleJsonLd);
 
 // Related pages: same tool or same category, excluding current
 const relatedPages = allPages
@@ -129,6 +134,8 @@ const editorialRelatedLinks = Array.isArray(page.relatedLinks) ? page.relatedLin
   title={seoTitle}
   description={seoDescription}
   jsonLd={allJsonLd}
+  publishedTime={publishedTime}
+  articleModifiedTime={modifiedTime}
 >
   <Header slot="header" />
 
@@ -151,6 +158,10 @@ const editorialRelatedLinks = Array.isArray(page.relatedLinks) ? page.relatedLin
       {page.intro && (
         <p class="mt-4 max-w-3xl text-[var(--color-text-secondary)]">{page.intro}</p>
       )}
+      <p class="mt-4 text-sm text-[var(--color-text-secondary)]">
+        Browse all <a href={`/tools/${tool}/`} class="font-medium text-[var(--color-accent)] hover:underline">{toolName} prompts</a>
+        {' '}or all <a href={`/categories/${category}/`} class="font-medium text-[var(--color-accent)] hover:underline">{categoryName} prompts</a>.
+      </p>
     </div>
 
     {prompts.length > 0 ? (

@@ -49,7 +49,13 @@ function clampMetaText(value: string, maxLength: number) {
 }
 
 const siteName = 'AIPromptIndex';
-const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+// Search engines cut titles off at roughly 70 characters, so the brand suffix
+// is only added when the full title still fits.
+const MAX_TITLE_LENGTH = 70;
+const brandedTitle = `${title} | ${siteName}`;
+const fullTitle = title.includes(siteName) || brandedTitle.length > MAX_TITLE_LENGTH
+  ? title
+  : brandedTitle;
 const metaDescription = clampMetaText(description, 155);
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 const siteOrigin = new URL(siteUrl).origin;
@@ -80,13 +86,31 @@ const organizationJsonLd = {
   '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
   name: 'AIPromptIndex',
+  alternateName: 'AI Prompt Index',
   url: siteUrl,
+  description:
+    'A free, curated library of copy-ready AI prompts for ChatGPT, Claude, Gemini, Midjourney, and other AI tools.',
   logo: {
     '@type': 'ImageObject',
     url: `${siteUrl}/favicon.svg`,
     width: 32,
     height: 32,
   },
+  image: `${siteUrl}/og-default.png`,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    url: `${siteUrl}/contact/`,
+  },
+};
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: 'AIPromptIndex',
+  alternateName: 'AI Prompt Index',
+  url: siteUrl,
+  publisher: { '@id': `${siteUrl}/#organization` },
 };
 const pageJsonLd = {
   '@context': 'https://schema.org',
@@ -96,6 +120,7 @@ const pageJsonLd = {
   description: metaDescription,
   url: canonical,
   inLanguage: locale,
+  isPartOf: { '@id': `${siteUrl}/#website` },
   publisher: { '@id': `${siteUrl}/#organization` },
   primaryImageOfPage: {
     '@type': 'ImageObject',
@@ -105,7 +130,7 @@ const pageJsonLd = {
   dateModified: articleModifiedTime || publishedTime || undefined,
 };
 const pageJsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const allJsonLd = [organizationJsonLd, pageJsonLd, ...pageJsonLdEntries];
+const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdEntries];
 ---
 
 <!doctype html>

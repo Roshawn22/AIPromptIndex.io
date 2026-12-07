@@ -10,6 +10,8 @@ import NewsletterSignup from '../../components/common/NewsletterSignup.astro';
 import EditorialBody from '../../components/seo/EditorialBody.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
+import { buildListingArticle } from '../../lib/listingSchema';
+import pageDates from '../../data/seo/page-dates.json';
 
 export async function getStaticPaths() {
   return bestofPages.map((r: any) => ({
@@ -90,15 +92,18 @@ if (roundup.faqs && roundup.faqs.length > 0) {
   });
 }
 
-if (roundup.lastReviewed) {
-  allJsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: roundup.title,
-    dateModified: roundup.lastReviewed,
-    url: `${siteUrl}/best/${roundup.slug}/`,
-  });
-}
+const pageUrl = `${siteUrl}/best/${roundup.slug}/`;
+const { publishedTime, modifiedTime, articleJsonLd } = buildListingArticle({
+  siteUrl,
+  url: pageUrl,
+  headline: roundup.title,
+  description: seoDescription,
+  datePublished: (pageDates as Record<string, string>)[`/best/${roundup.slug}/`],
+  lastReviewed: roundup.lastReviewed,
+  prompts,
+});
+
+if (articleJsonLd) allJsonLd.unshift(articleJsonLd);
 
 const firstBatch = prompts.slice(0, 5);
 const secondBatch = prompts.slice(5);
@@ -123,6 +128,8 @@ const editorialRelatedLinks = Array.isArray(roundup.relatedLinks) ? roundup.rela
   title={seoTitle}
   description={seoDescription}
   jsonLd={allJsonLd}
+  publishedTime={publishedTime}
+  articleModifiedTime={modifiedTime}
 >
   <Header slot="header" />
 
