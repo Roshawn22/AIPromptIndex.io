@@ -84,6 +84,16 @@ test('every tool-category page matches enough prompts to be worth a page', () =>
   }
 });
 
+// A locale goes public only once every one of its pilot pages is approved
+// (isLocaleApproved in src/lib/localization.ts); its roundups are listing pages from then on.
+const publicLocalizedRoundupPaths = () => fs.readdirSync(path.join(repoRoot, 'src/data/i18n'))
+  .filter((name) => name !== 'en' && fs.existsSync(path.join(repoRoot, 'src/data/i18n', name, 'pilot-pages.json')))
+  .flatMap((locale) => {
+    const pages = Object.entries(readJson(`src/data/i18n/${locale}/pilot-pages.json`).pages);
+    if (pages.length === 0 || !pages.every(([, page]) => page.reviewStatus === 'approved')) return [];
+    return pages.filter(([, page]) => page.type === 'roundup').map(([sourcePath]) => `/${locale}${sourcePath}`);
+  });
+
 // The listing templates only emit Article schema and published/modified dates for a page
 // that has a first-published date here, so a new page without one ships undated.
 test('every listing page has a first-published date', () => {
@@ -91,6 +101,7 @@ test('every listing page has a first-published date', () => {
   const listingPaths = [
     ...readJson('src/data/seo/bestof-pages.json').map((page) => `/best/${page.slug}/`),
     ...readJson('src/data/seo/tool-category-pages.json').map((page) => `/prompts/${page.tool}/${page.category}/`),
+    ...publicLocalizedRoundupPaths(),
   ];
   const today = new Date().toISOString().slice(0, 10);
   for (const pagePath of listingPaths) {
@@ -100,7 +111,7 @@ test('every listing page has a first-published date', () => {
   }
   const known = new Set(listingPaths);
   const orphans = Object.keys(pageDates).filter((pagePath) => !known.has(pagePath));
-  assert.deepEqual(orphans, [], 'page-dates.json lists pages that no longer exist');
+  assert.deepEqual(orphans, [], 'page-dates.json lists pages that are not public listing pages');
 });
 
 test('every localized pilot page translates a source that exists', () => {

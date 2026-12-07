@@ -10,7 +10,9 @@ import CopyButton from '../../components/ui/CopyButton.tsx';
 import SaveButton from '../../components/prompt/SaveButton.tsx';
 import Badge from '../../components/ui/Badge.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
+import pageDates from '../../data/seo/page-dates.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
+import { buildListingArticle } from '../../lib/listingSchema';
 import { TOOL_DISPLAY_NAMES as toolDisplayNames, CATEGORY_DISPLAY_NAMES as categoryDisplayNames } from '../../lib/constants';
 import {
   getCommon,
@@ -75,6 +77,40 @@ const difficultyLabel = (difficulty: string) => common.content.difficulty?.[diff
 const formatDate = (value?: string) => value
   ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value))
   : '';
+
+// Localized roundups carry the same Article and ItemList schema as the English ones.
+// datePublished is the day this localized URL launched (page-dates.json), not the
+// English source's; the FAQ stays off because its answers are only in English.
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+const roundupArticle = sourceRoundup
+  ? buildListingArticle({
+      siteUrl,
+      url: `${siteUrl}${canonicalUrl}`,
+      headline: page.title,
+      description,
+      datePublished: (pageDates as Record<string, string>)[canonicalUrl],
+      lastReviewed: sourceRoundup.lastReviewed,
+      prompts: roundupPrompts,
+    })
+  : undefined;
+const roundupJsonLd = sourceRoundup
+  ? [
+      ...(roundupArticle?.articleJsonLd ? [roundupArticle.articleJsonLd] : []),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: page.title,
+        description: page.description,
+        numberOfItems: roundupPrompts.length,
+        itemListElement: roundupPrompts.map((prompt, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: prompt.data.title,
+          url: `${siteUrl}/prompts/${prompt.data.slug}/`,
+        })),
+      },
+    ]
+  : undefined;
 ---
 
 <BaseLayout
@@ -84,8 +120,9 @@ const formatDate = (value?: string) => value
   noindex={!indexable}
   loadMonoFont={page.type === 'prompt'}
   locale={locale}
-  publishedTime={sourcePrompt?.data.dateAdded}
-  articleModifiedTime={sourcePrompt?.data.lastUpdated || sourcePrompt?.data.dateAdded}
+  jsonLd={roundupJsonLd}
+  publishedTime={sourcePrompt?.data.dateAdded ?? roundupArticle?.publishedTime}
+  articleModifiedTime={sourcePrompt ? sourcePrompt.data.lastUpdated || sourcePrompt.data.dateAdded : roundupArticle?.modifiedTime}
 >
   <Header slot="header" locale={locale} />
   {sourcePrompt && (
