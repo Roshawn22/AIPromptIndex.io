@@ -84,6 +84,25 @@ test('every tool-category page matches enough prompts to be worth a page', () =>
   }
 });
 
+// The listing templates only emit Article schema and published/modified dates for a page
+// that has a first-published date here, so a new page without one ships undated.
+test('every listing page has a first-published date', () => {
+  const pageDates = readJson('src/data/seo/page-dates.json');
+  const listingPaths = [
+    ...readJson('src/data/seo/bestof-pages.json').map((page) => `/best/${page.slug}/`),
+    ...readJson('src/data/seo/tool-category-pages.json').map((page) => `/prompts/${page.tool}/${page.category}/`),
+  ];
+  const today = new Date().toISOString().slice(0, 10);
+  for (const pagePath of listingPaths) {
+    const date = pageDates[pagePath];
+    assert.match(date ?? '', /^\d{4}-\d{2}-\d{2}$/, `${pagePath} needs a YYYY-MM-DD date in src/data/seo/page-dates.json`);
+    assert.ok(date <= today, `${pagePath} has a first-published date in the future: ${date}`);
+  }
+  const known = new Set(listingPaths);
+  const orphans = Object.keys(pageDates).filter((pagePath) => !known.has(pagePath));
+  assert.deepEqual(orphans, [], 'page-dates.json lists pages that no longer exist');
+});
+
 test('every localized pilot page translates a source that exists', () => {
   const roundups = new Set(readJson('src/data/seo/bestof-pages.json').map((page) => page.slug));
   const locales = fs.readdirSync(path.join(repoRoot, 'src/data/i18n'))

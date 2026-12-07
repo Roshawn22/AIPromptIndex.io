@@ -23,6 +23,28 @@ const prompts = allPrompts.map((p) => ({
   dateAdded: p.data.dateAdded,
 }));
 
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+// Same default order as the PromptFilter island: featured first, then newest.
+const listedPrompts = [...prompts].sort((a, b) => {
+  if (a.isFeatured && !b.isFeatured) return -1;
+  if (!a.isFeatured && b.isFeatured) return 1;
+  return new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime();
+});
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'AI Prompt Library',
+  numberOfItems: listedPrompts.length,
+  itemListElement: listedPrompts.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.title,
+    url: `${siteUrl}/prompts/${p.slug}/`,
+  })),
+};
+
 const tools = toolsJson.map((t: any) => ({ id: t.id, name: t.name, slug: t.slug }));
 const categories = categoriesJson.map((c: any) => ({ id: c.id, name: c.name, slug: c.slug }));
 
@@ -53,6 +75,7 @@ const discoveryLinks = [
 <BaseLayout
   title="AI Prompt Library — Browse Free Prompt Templates"
   description="Explore a curated AI prompt catalog for ChatGPT, Claude, Midjourney, and more. Filter free prompt templates by tool, category, and difficulty level."
+  jsonLd={itemListJsonLd}
 >
   <Header slot="header" />
 
