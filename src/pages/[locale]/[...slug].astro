@@ -11,6 +11,7 @@ import SaveButton from '../../components/prompt/SaveButton.tsx';
 import Badge from '../../components/ui/Badge.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import pageDates from '../../data/seo/page-dates.json';
+import localizedTextEdits from '../../data/seo/localized-text-edits.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
 import { buildListingArticle, resolvePageDates } from '../../lib/listingSchema';
 import { TOOL_DISPLAY_NAMES as toolDisplayNames, CATEGORY_DISPLAY_NAMES as categoryDisplayNames } from '../../lib/constants';
@@ -79,10 +80,12 @@ const formatDate = (value?: string) => value
   : '';
 
 // A localized page is dated from the day its own URL launched (page-dates.json), not
-// from the English source, which can be months older. A later English change still
-// counts as a modification: it marks the translation stale, and a stale page goes
-// noindex until it is refreshed.
+// from the English source, which can be months older. It counts as modified when its
+// translated text is edited (localized-text-edits.json) and when the English source
+// changes: that marks the translation stale, and a stale page goes noindex until it is
+// refreshed.
 const launchDate = (pageDates as Record<string, string>)[canonicalUrl];
+const textEdited = (localizedTextEdits as Record<string, { lastEdited: string }>)[canonicalUrl]?.lastEdited;
 
 // Localized roundups carry the same Article and ItemList schema as the English ones;
 // the FAQ stays off because its answers are only in English.
@@ -95,12 +98,13 @@ const roundupArticle = sourceRoundup
       description,
       datePublished: launchDate,
       lastReviewed: sourceRoundup.lastReviewed,
+      lastEdited: textEdited,
       prompts: roundupPrompts,
     })
   : undefined;
 // A prompt page without a launch date (a locale still in review) shows no dates.
 const promptDates = sourcePrompt && launchDate
-  ? resolvePageDates(launchDate, [sourcePrompt.data.lastUpdated])
+  ? resolvePageDates(launchDate, [sourcePrompt.data.lastUpdated, textEdited])
   : undefined;
 const roundupJsonLd = sourceRoundup
   ? [
