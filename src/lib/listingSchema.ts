@@ -22,13 +22,26 @@ function toIsoDay(value: unknown): string | undefined {
 }
 
 /**
+ * First-published and last-modified days for a page. The modified day is the latest of
+ * the published day and the given change dates, and never reaches past today, so a
+ * mistyped future date in content cannot leak into the markup.
+ */
+export function resolvePageDates(datePublished: unknown, changeDates: unknown[] = []) {
+  const today = new Date().toISOString().slice(0, 10);
+  const published = toIsoDay(datePublished);
+  const candidates = [published, ...changeDates.map(toIsoDay)]
+    .filter((day): day is string => Boolean(day) && day! <= today);
+  const modified = candidates.length ? candidates.sort().at(-1) : published;
+  return { published, modified };
+}
+
+/**
  * Dates and Article JSON-LD for a curated listing page (best-of roundups,
  * tool x category pages).
  *
  * datePublished is the day the page first shipped. dateModified is the latest
  * day the page's content actually changed: an editorial review, or a prompt
- * in the list being added or revised. It never reaches past today, so a
- * mistyped future date in content cannot leak into the markup.
+ * in the list being added or revised.
  */
 export function buildListingArticle({
   siteUrl,
@@ -39,16 +52,10 @@ export function buildListingArticle({
   lastReviewed,
   prompts,
 }: ListingArticleInput) {
-  const today = new Date().toISOString().slice(0, 10);
-  const published = toIsoDay(datePublished);
-
-  const candidates = [
-    published,
-    toIsoDay(lastReviewed),
-    ...prompts.flatMap((p) => [toIsoDay(p.data.dateAdded), toIsoDay(p.data.lastUpdated)]),
-  ].filter((day): day is string => Boolean(day) && day! <= today);
-
-  const modified = candidates.length ? candidates.sort().at(-1) : published;
+  const { published, modified } = resolvePageDates(datePublished, [
+    lastReviewed,
+    ...prompts.flatMap((p) => [p.data.dateAdded, p.data.lastUpdated]),
+  ]);
 
   if (!published) {
     return { publishedTime: undefined, modifiedTime: modified, articleJsonLd: undefined };

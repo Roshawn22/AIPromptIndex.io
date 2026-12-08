@@ -85,33 +85,36 @@ test('every tool-category page matches enough prompts to be worth a page', () =>
 });
 
 // A locale goes public only once every one of its pilot pages is approved
-// (isLocaleApproved in src/lib/localization.ts); its roundups are listing pages from then on.
-const publicLocalizedRoundupPaths = () => fs.readdirSync(path.join(repoRoot, 'src/data/i18n'))
+// (isLocaleApproved in src/lib/localization.ts); from then on its roundup and prompt pages
+// are dated from their own launch rather than from the English source.
+const DATED_LOCALIZED_TYPES = new Set(['roundup', 'prompt']);
+const publicLocalizedPaths = () => fs.readdirSync(path.join(repoRoot, 'src/data/i18n'))
   .filter((name) => name !== 'en' && fs.existsSync(path.join(repoRoot, 'src/data/i18n', name, 'pilot-pages.json')))
   .flatMap((locale) => {
     const pages = Object.entries(readJson(`src/data/i18n/${locale}/pilot-pages.json`).pages);
     if (pages.length === 0 || !pages.every(([, page]) => page.reviewStatus === 'approved')) return [];
-    return pages.filter(([, page]) => page.type === 'roundup').map(([sourcePath]) => `/${locale}${sourcePath}`);
+    return pages.filter(([, page]) => DATED_LOCALIZED_TYPES.has(page.type)).map(([sourcePath]) => `/${locale}${sourcePath}`);
   });
 
-// The listing templates only emit Article schema and published/modified dates for a page
-// that has a first-published date here, so a new page without one ships undated.
-test('every listing page has a first-published date', () => {
+// Listing pages and localized pages only get published/modified dates (and, for listings,
+// Article schema) when they have a first-published date here, so a new page without one
+// ships undated.
+test('every listing page and public localized page has a first-published date', () => {
   const pageDates = readJson('src/data/seo/page-dates.json');
-  const listingPaths = [
+  const datedPaths = [
     ...readJson('src/data/seo/bestof-pages.json').map((page) => `/best/${page.slug}/`),
     ...readJson('src/data/seo/tool-category-pages.json').map((page) => `/prompts/${page.tool}/${page.category}/`),
-    ...publicLocalizedRoundupPaths(),
+    ...publicLocalizedPaths(),
   ];
   const today = new Date().toISOString().slice(0, 10);
-  for (const pagePath of listingPaths) {
+  for (const pagePath of datedPaths) {
     const date = pageDates[pagePath];
     assert.match(date ?? '', /^\d{4}-\d{2}-\d{2}$/, `${pagePath} needs a YYYY-MM-DD date in src/data/seo/page-dates.json`);
     assert.ok(date <= today, `${pagePath} has a first-published date in the future: ${date}`);
   }
-  const known = new Set(listingPaths);
+  const known = new Set(datedPaths);
   const orphans = Object.keys(pageDates).filter((pagePath) => !known.has(pagePath));
-  assert.deepEqual(orphans, [], 'page-dates.json lists pages that are not public listing pages');
+  assert.deepEqual(orphans, [], 'page-dates.json lists pages that are not public listing or localized pages');
 });
 
 test('every localized pilot page translates a source that exists', () => {

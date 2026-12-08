@@ -12,7 +12,7 @@ import Badge from '../../components/ui/Badge.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import pageDates from '../../data/seo/page-dates.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
-import { buildListingArticle } from '../../lib/listingSchema';
+import { buildListingArticle, resolvePageDates } from '../../lib/listingSchema';
 import { TOOL_DISPLAY_NAMES as toolDisplayNames, CATEGORY_DISPLAY_NAMES as categoryDisplayNames } from '../../lib/constants';
 import {
   getCommon,
@@ -78,9 +78,14 @@ const formatDate = (value?: string) => value
   ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value))
   : '';
 
-// Localized roundups carry the same Article and ItemList schema as the English ones.
-// datePublished is the day this localized URL launched (page-dates.json), not the
-// English source's; the FAQ stays off because its answers are only in English.
+// A localized page is dated from the day its own URL launched (page-dates.json), not
+// from the English source, which can be months older. A later English change still
+// counts as a modification: it marks the translation stale, and a stale page goes
+// noindex until it is refreshed.
+const launchDate = (pageDates as Record<string, string>)[canonicalUrl];
+
+// Localized roundups carry the same Article and ItemList schema as the English ones;
+// the FAQ stays off because its answers are only in English.
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 const roundupArticle = sourceRoundup
   ? buildListingArticle({
@@ -88,10 +93,14 @@ const roundupArticle = sourceRoundup
       url: `${siteUrl}${canonicalUrl}`,
       headline: page.title,
       description,
-      datePublished: (pageDates as Record<string, string>)[canonicalUrl],
+      datePublished: launchDate,
       lastReviewed: sourceRoundup.lastReviewed,
       prompts: roundupPrompts,
     })
+  : undefined;
+// A prompt page without a launch date (a locale still in review) shows no dates.
+const promptDates = sourcePrompt && launchDate
+  ? resolvePageDates(launchDate, [sourcePrompt.data.lastUpdated])
   : undefined;
 const roundupJsonLd = sourceRoundup
   ? [
@@ -121,8 +130,8 @@ const roundupJsonLd = sourceRoundup
   loadMonoFont={page.type === 'prompt'}
   locale={locale}
   jsonLd={roundupJsonLd}
-  publishedTime={sourcePrompt?.data.dateAdded ?? roundupArticle?.publishedTime}
-  articleModifiedTime={sourcePrompt ? sourcePrompt.data.lastUpdated || sourcePrompt.data.dateAdded : roundupArticle?.modifiedTime}
+  publishedTime={promptDates?.published ?? roundupArticle?.publishedTime}
+  articleModifiedTime={promptDates?.modified ?? roundupArticle?.modifiedTime}
 >
   <Header slot="header" locale={locale} />
   {sourcePrompt && (
@@ -237,10 +246,14 @@ const roundupJsonLd = sourceRoundup
             <Badge variant="neutral" size="md">{difficultyLabel(sourcePrompt.data.difficulty)}</Badge>
           </div>
           <h1>{page.title}</h1>
-          <p class="mb-6 mt-3 text-sm text-[var(--color-text-muted)]">
-            {common.content.added} {formatDate(sourcePrompt.data.dateAdded)}
-            {sourcePrompt.data.lastUpdated && ` · ${common.content.updated} ${formatDate(sourcePrompt.data.lastUpdated)}`}
-          </p>
+          {promptDates ? (
+            <p class="mb-6 mt-3 text-sm text-[var(--color-text-muted)]">
+              {common.content.added} {formatDate(promptDates.published)}
+              {promptDates.modified && promptDates.modified !== promptDates.published && ` · ${common.content.updated} ${formatDate(promptDates.modified)}`}
+            </p>
+          ) : (
+            <div class="mb-6" />
+          )}
 
           <PromptCodeBlock
             client:load
