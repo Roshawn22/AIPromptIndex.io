@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -88,13 +89,26 @@ test('every tool-category page matches enough prompts to be worth a page', () =>
 // (isLocaleApproved in src/lib/localization.ts); from then on its roundup and prompt pages
 // are dated from their own launch rather than from the English source.
 const DATED_LOCALIZED_TYPES = new Set(['roundup', 'prompt']);
-const publicLocalizedPaths = () => fs.readdirSync(path.join(repoRoot, 'src/data/i18n'))
+const publicLocalizedPages = () => fs.readdirSync(path.join(repoRoot, 'src/data/i18n'))
   .filter((name) => name !== 'en' && fs.existsSync(path.join(repoRoot, 'src/data/i18n', name, 'pilot-pages.json')))
   .flatMap((locale) => {
     const pages = Object.entries(readJson(`src/data/i18n/${locale}/pilot-pages.json`).pages);
     if (pages.length === 0 || !pages.every(([, page]) => page.reviewStatus === 'approved')) return [];
-    return pages.filter(([, page]) => DATED_LOCALIZED_TYPES.has(page.type)).map(([sourcePath]) => `/${locale}${sourcePath}`);
+    return pages
+      .filter(([, page]) => DATED_LOCALIZED_TYPES.has(page.type))
+      .map(([sourcePath, page]) => ({ pagePath: `/${locale}${sourcePath}`, page }));
   });
+const publicLocalizedPaths = () => publicLocalizedPages().map(({ pagePath }) => pagePath);
+
+// A pilot page's translated text is everything but its bookkeeping, which changes (a
+// fingerprint refresh, a review status) without a reader seeing anything different.
+const NON_TEXT_FIELDS = new Set(['type', 'reviewStatus', 'sourceFingerprint', 'sourcePath', 'sourceSlug']);
+const translatedTextFingerprint = (page) => crypto.createHash('sha256')
+  .update(JSON.stringify(Object.entries(page)
+    .filter(([key]) => !NON_TEXT_FIELDS.has(key))
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))))
+  .digest('hex')
+  .slice(0, 12);
 
 // Listing pages and localized pages only get published/modified dates (and, for listings,
 // Article schema) when they have a first-published date here, so a new page without one
@@ -115,6 +129,33 @@ test('every listing page and public localized page has a first-published date', 
   const known = new Set(datedPaths);
   const orphans = Object.keys(pageDates).filter((pagePath) => !known.has(pagePath));
   assert.deepEqual(orphans, [], 'page-dates.json lists pages that are not public listing or localized pages');
+});
+
+// A localized page counts as modified on the last day its translated text changed. The
+// fingerprint ties that date to the text, so an edit to a public translation fails here
+// until lastEdited moves to the day of the edit.
+test('every public localized page records when its translated text last changed', () => {
+  const edits = readJson('src/data/seo/localized-text-edits.json');
+  const pageDates = readJson('src/data/seo/page-dates.json');
+  const editsFile = 'src/data/seo/localized-text-edits.json';
+  const today = new Date().toISOString().slice(0, 10);
+  const pages = publicLocalizedPages();
+  for (const { pagePath, page } of pages) {
+    const fingerprint = translatedTextFingerprint(page);
+    const entry = edits[pagePath];
+    assert.ok(entry, `${pagePath} needs an entry in ${editsFile}: { "lastEdited": "${pageDates[pagePath] ?? 'YYYY-MM-DD'}", "textFingerprint": "${fingerprint}" }`);
+    assert.match(entry.lastEdited ?? '', /^\d{4}-\d{2}-\d{2}$/, `${pagePath}: lastEdited must be a YYYY-MM-DD date`);
+    assert.ok(entry.lastEdited >= pageDates[pagePath], `${pagePath}: lastEdited ${entry.lastEdited} is before the page launched on ${pageDates[pagePath]}`);
+    assert.ok(entry.lastEdited <= today, `${pagePath}: lastEdited ${entry.lastEdited} is in the future`);
+    assert.equal(
+      entry.textFingerprint,
+      fingerprint,
+      `${pagePath}: its translated text changed. In ${editsFile}, set lastEdited to the day of the edit and textFingerprint to "${fingerprint}"`,
+    );
+  }
+  const known = new Set(pages.map(({ pagePath }) => pagePath));
+  const orphans = Object.keys(edits).filter((pagePath) => !known.has(pagePath));
+  assert.deepEqual(orphans, [], `${editsFile} lists pages that are not public localized pages`);
 });
 
 test('every localized pilot page translates a source that exists', () => {

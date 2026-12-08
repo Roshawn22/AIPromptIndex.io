@@ -12,6 +12,8 @@ interface ListingArticleInput {
   description: string;
   datePublished?: string;
   lastReviewed?: string;
+  /** The last day the page's own text changed, when nothing else records it (translations). */
+  lastEdited?: string;
   prompts: DatedPrompt[];
 }
 
@@ -40,8 +42,8 @@ export function resolvePageDates(datePublished: unknown, changeDates: unknown[] 
  * tool x category pages).
  *
  * datePublished is the day the page first shipped. dateModified is the latest
- * day the page's content actually changed: an editorial review, or a prompt
- * in the list being added or revised.
+ * day the page's content actually changed: an editorial review, an edit to the
+ * page's own text, or a prompt in the list being added or revised.
  */
 export function buildListingArticle({
   siteUrl,
@@ -50,10 +52,12 @@ export function buildListingArticle({
   description,
   datePublished,
   lastReviewed,
+  lastEdited,
   prompts,
 }: ListingArticleInput) {
   const { published, modified } = resolvePageDates(datePublished, [
     lastReviewed,
+    lastEdited,
     ...prompts.flatMap((p) => [p.data.dateAdded, p.data.lastUpdated]),
   ]);
 
