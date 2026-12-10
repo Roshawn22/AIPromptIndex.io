@@ -1,4 +1,7 @@
 # Bugbot review settings. Low effort keeps review cost down (Roshawn, Dec 10 2026).
 version: 1
+# Limit Bugbot to one review per PR to cut cost.
+triggers:
+  frequency: oncePerPr
 review:
   effort: low
