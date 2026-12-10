@@ -1,0 +1,4 @@
+# Bugbot review settings. Low effort keeps review cost down (Roshawn, Dec 10 2026).
+version: 1
+review:
+  effort: low
