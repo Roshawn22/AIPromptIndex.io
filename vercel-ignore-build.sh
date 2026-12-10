@@ -5,14 +5,21 @@
 #   production env or branch main        -> build
 #   dependabot/* branches                -> skip
 #   preview with no open PR              -> skip (VERCEL_GIT_PULL_REQUEST_ID empty)
-#   preview PR whose commit only touches docs, tests or markdown -> skip
+#   preview PR whose changes vs main only touch docs, tests or markdown -> skip
 #   anything else                        -> build
 [ "$VERCEL_ENV" = production ]||[ "$VERCEL_GIT_COMMIT_REF" = main ]&&exit 1
 case "$VERCEL_GIT_COMMIT_REF" in dependabot/*)exit 0;;esac
 [ -z "$VERCEL_GIT_PULL_REQUEST_ID" ]&&exit 0
 # RELEVANT: pathspecs for the files whose change should trigger a preview build.
 RELEVANT=":/ :(top,exclude,glob)**/*.md :(top,exclude,glob)**/*.mdx :(top,exclude,glob)**/docs/** :(top,exclude,glob)**/tests/** :(top,exclude,glob)**/e2e/** :(top,exclude,glob)**/__tests__/** :(top,exclude,glob)**/*.test.* :(top,exclude,glob)**/*.spec.*"
-git rev-parse -q --verify 'HEAD^' >/dev/null 2>&1 || exit 1
+# Compare the whole PR (merge-base with main..HEAD), not just the last commit, so a code
+# commit pushed before the PR existed still gets a preview. Any failure -> build.
+git fetch -q --depth=50 origin main 2>/dev/null || exit 1
+BASE=$(git merge-base FETCH_HEAD HEAD 2>/dev/null) || {
+  git fetch -q --deepen=200 origin 2>/dev/null; git fetch -q --depth=250 origin main 2>/dev/null || exit 1
+  BASE=$(git merge-base FETCH_HEAD HEAD 2>/dev/null) || exit 1
+}
+[ -n "$BASE" ] || exit 1
 # shellcheck disable=SC2086
-git diff --quiet HEAD^ HEAD -- $RELEVANT 2>/dev/null || exit 1
+git diff --quiet "$BASE" HEAD -- $RELEVANT 2>/dev/null || exit 1
 exit 0
