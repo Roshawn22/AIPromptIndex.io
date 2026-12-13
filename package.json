@@ -104,6 +104,9 @@
     },
     "yaml-language-server": {
       "yaml": "2.9.1"
+    },
+    "gt": {
+      "esbuild": "0.28.2"
     }
   }
 }
