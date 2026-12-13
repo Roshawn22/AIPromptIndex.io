@@ -62,7 +62,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.6",
     "@astrojs/react": "^7.1.10",
-    "@astrojs/rss": "^4.0.15",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.0",
     "@clerk/clerk-react": "^5.61.12",
     "@fontsource/dm-sans": "^5.2.8",
@@ -95,5 +95,15 @@
     "@tailwindcss/typography": "^0.5.20",
     "astro-compress": "^2.3.9",
     "gt": "^2.22.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "glob": "14.0.9",
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "yaml-language-server": {
+      "yaml": "2.9.1"
+    }
   }
 }
