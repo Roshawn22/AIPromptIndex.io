@@ -278,12 +278,14 @@ export default defineConfig({
       },
       build: {
         target: 'es2019',
-        rollupOptions: {
+        rolldownOptions: {
           output: {
-            manualChunks: {
-              fuse: ['fuse.js'],
-              convex: ['convex/browser'],
-              radix: ['@radix-ui/react-dialog', '@radix-ui/react-select', '@radix-ui/react-tabs'],
+            codeSplitting: {
+              groups: [
+                { name: 'fuse', test: /\/node_modules\/fuse\.js\// },
+                { name: 'convex', test: /\/node_modules\/convex\// },
+                { name: 'radix', test: /\/node_modules\/@radix-ui\/react-(dialog|select|tabs)\// },
+              ],
             },
           },
         },
