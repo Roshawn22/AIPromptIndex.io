@@ -2,7 +2,7 @@
   "title": "Cursor API Client Generator",
   "slug": "cursor-api-client-generator",
   "promptText": "You are a senior backend engineer specializing in API integrations. Generate a fully typed [LANGUAGE] API client for the [API_NAME] API. The client should interact with these endpoints: [ENDPOINTS]. Build the client with these requirements: a base client class with configurable base URL, authentication handling for [AUTH_TYPE], automatic request/response serialization, comprehensive error handling with custom error classes for different HTTP status codes (400, 401, 403, 404, 429, 500), automatic retry logic with exponential backoff for transient failures, request timeout configuration, response type interfaces for every endpoint, request parameter validation before sending, rate limit awareness with automatic throttling, logging hooks for debugging, and a clean public API that abstracts away HTTP details. Include full TypeScript types or type annotations, JSDoc/docstring documentation for every public method, and usage examples for each endpoint. Structure the code for easy testing with dependency injection for the HTTP layer.",
-  "description": "This prompt generates production-ready API client libraries that handle all the complexity of external API integration. Instead of making raw HTTP calls scattered throughout your codebase, you get a clean, typed, well-documented client with built-in error handling, retry logic, rate limiting, and authentication. The generated client follows best practices for API consumption including proper error classification, exponential backoff, and dependency injection for testability. This saves developers hours of boilerplate work and prevents common integration bugs like missing error handling, retry storms, and untyped responses.",
+  "description": "Turn a short endpoint list into a draft client with request types and predictable error handling. Provide example responses for a success, an empty collection and a failed request. Use placeholders for credentials.",
   "tool": "cursor",
   "category": "coding",
   "tags": ["api-integration", "typescript", "http-client", "backend", "software-architecture"],
@@ -15,8 +15,19 @@
     { "name": "AUTH_TYPE", "description": "Authentication method used by the API", "example": "Bearer token in Authorization header" }
   ],
   "tips": ["Provide the actual API documentation URL for the most accurate endpoint typing", "Include rate limit specifications if known to generate accurate throttling logic", "Use the generated client as a foundation and add endpoint-specific validation as needed"],
-  "exampleOutput": "// stripe-client.ts\n\nexport interface PaymentIntent {\n  id: string;\n  amount: number;\n  currency: string;\n  status: 'requires_payment_method' | 'requires_confirmation' | 'succeeded' | 'canceled';\n  created: number;\n}\n\nexport class StripeApiError extends Error {\n  constructor(public statusCode: number, public code: string, message: string) {\n    super(message);\n    this.name = 'StripeApiError';\n  }\n}\n\nexport class StripeClient {\n  private readonly baseUrl = 'https://api.stripe.com/v1';\n  private readonly maxRetries = 3;\n\n  constructor(private readonly apiKey: string, private readonly httpClient: HttpClient = new FetchHttpClient()) {}\n\n  async createPaymentIntent(params: CreatePaymentIntentParams): Promise<PaymentIntent> {\n    ...\n  }\n}",
+  "exampleOutput": "TypeScript excerpt for a client with an injected HTTP adapter\n\ntype Payment = { id: string; amount: number; currency: string };\ntype GetPayment = (path: string) => Promise<Payment>;\n\nexport function paymentClient(getPayment: GetPayment) {\n  return {\n    retrieve(id: string) {\n      return getPayment('/v1/payment_intents/' + encodeURIComponent(id));\n    }\n  };\n}\n\nTest with an adapter that records the path and returns a fixed payment. Keep credentials, response validation and request timeouts in the adapter.",
+  "faqs": [
+    {
+      "q": "How do I check pagination without making live requests?",
+      "a": "Stub two pages with different record IDs and a continuation token on the first page. Assert that the client sends the token once, returns both IDs and stops at the final page."
+    },
+    {
+      "q": "When is a retry unsafe for a create request?",
+      "a": "A timeout can happen after the server has already created the record. Use the service’s documented duplicate protection where available, or surface the uncertain outcome for reconciliation before retrying."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-02",
   "metaTitle": "API Client Generator Prompt for Cursor",
   "metaDescription": "Generate typed, production-ready API clients with Cursor. Get error handling, retries, rate limiting, and full documentation built in."

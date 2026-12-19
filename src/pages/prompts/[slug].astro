@@ -116,25 +116,19 @@ const howToJsonLd = {
   tool: { '@type': 'HowToTool', name: toolName },
 };
 
-const faqEntries: { q: string; a: string }[] = [];
-if (data.tips?.length) {
-  faqEntries.push({
+function defaultFaqs() {
+  const entries: { q: string; a: string }[] = [];
+  if (data.tips?.length) entries.push({
     q: `How do I use the "${data.title}" prompt?`,
-    a: `${data.description.slice(0, 200)} Tip: ${data.tips[0]}`,
+    a: data.tips[0],
   });
-}
-if (data.variables?.length) {
-  faqEntries.push({
+  if (data.variables?.length) entries.push({
     q: 'What variables need to be customized?',
     a: data.variables.map((v: any) => `${v.name}: ${v.description}`).join('. ') + '.',
   });
+  return entries;
 }
-if (data.exampleOutput) {
-  faqEntries.push({
-    q: 'What kind of output does this prompt produce?',
-    a: data.exampleOutput.slice(0, 300),
-  });
-}
+const faqEntries = data.faqs ?? defaultFaqs();
 
 const faqJsonLd =
   faqEntries.length > 0

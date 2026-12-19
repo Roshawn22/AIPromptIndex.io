@@ -1,8 +1,8 @@
 ---
 title: "AI Slop: The 19 Writing Patterns That Scream ChatGPT (and How to Fix Them)"
-description: "Learn to spot and remove the specific patterns that make writing read as AI-generated — banned words, binary contrasts, dramatic colon reveals, fake-profound endings — with before/after examples and two free prompts that do the editing for you."
+description: "Read examples of AI slop in emails, articles and product updates. Learn how to edit 19 common writing patterns while keeping your voice and the facts intact."
 metaTitle: "AI Slop: 19 ChatGPT Writing Patterns to Fix"
-metaDescription: "Spot and fix AI slop in your writing: 19 checkable patterns with before/after examples and free copy-ready prompts to humanize ChatGPT drafts."
+metaDescription: "See AI slop examples before and after editing. Learn to fix 19 common ChatGPT writing patterns, keep your voice and check each change against the facts."
 author: "Roshawn Franklin"
 pubDate: 2026-07-23
 updatedDate: 2026-12-19
@@ -14,39 +14,61 @@ tags:
   - content-writing
 draft: false
 faqs:
-  - q: "What is AI slop in writing?"
-    a: "AI slop refers to repeatable vocabulary, structural, and rhythm habits that reveal unedited AI prose — such as overused words like delve and tapestry, binary contrasts ('It is not X. It is Y.'), throat-clearing openers, trailing -ing clauses, and fake-profound endings."
-  - q: "How do I remove AI slop from ChatGPT text without losing my voice?"
-    a: "Use a minimum effective edit: keep your real opinions and spoken rhythm, cut word-level tells and filler phrases, replace binary contrasts and colon reveals with plain statements, and delete summary-recap endings. You can automate this with the free AI Slop Remover prompt on AIPromptIndex."
-  - q: "What is the best free prompt to humanize AI writing?"
-    a: "The AI Slop Remover prompt (/prompts/ai-slop-remover/) edits any draft against all 19 AI writing patterns while preserving your voice and listing every change made. If you only want a diagnostic audit without rewrites, use the AI Slop Detector prompt (/prompts/ai-slop-detector/)."
+  - q: "What is an example of AI slop in writing?"
+    a: "A release note that says a tool “empowers teams to work smarter” leaves readers guessing what changed. If the update added shared drafts, write “Two editors can now work on the same draft.”"
+  - q: "Can these patterns prove someone used ChatGPT?"
+    a: "No. People also use stock phrases, repeated sentence structures and vague claims. The checklist helps you identify passages to edit. It cannot establish who wrote them."
+  - q: "How do I remove AI slop without losing my voice?"
+    a: "Keep the details you can verify, the phrasing you would say aloud and any deliberate jokes. Cut a filler phrase, read the line again and stop when the meaning is clear."
 ---
 
-You can usually tell within two sentences when something was written by AI and published without a real edit. You might not be able to name what gives it away, but you feel it — the piece is grammatically perfect, weirdly confident, and somehow says nothing.
+**AI slop** is a common name for low-effort AI content. In writing, it often sounds polished while leaving out the fact you came to find. A useful editing test is to ask what the reader knows after a sentence that they didn’t know before it.
 
-That feeling has a name now: **AI slop**. And the good news is that slop isn't a vibe, it's a checklist. The tells are specific, repeatable patterns you can learn to spot in your own drafts and cut in a single editing pass.
+## AI slop text examples before and after editing
 
-This guide walks through 19 of them with before/after examples. The pattern list is adapted from [no-ai-slop](https://github.com/petergyang/no-ai-slop), an open-source editing skill by Peter Yang (MIT licensed) that I liked enough to build into this site. If you'd rather have AI do the editing pass for you, I turned it into two free prompts: the [AI Slop Remover](/prompts/ai-slop-remover/) edits your draft while keeping your voice, and the [AI Slop Detector](/prompts/ai-slop-detector/) flags every pattern with the quoted line so you can fix things yourself.
+Imagine a product team has confirmed just two facts. You can now save a draft offline, and it syncs when you reconnect. Here are three ways a draft can bury those facts.
 
-One note before we start: using AI to draft is fine. I do it constantly. The problem is publishing the first draft, because every model has default habits — and once you know them, you see them everywhere.
+**A product update**
+
+> “Our latest innovation empowers creators to unlock seamless productivity wherever inspiration strikes.”
+
+**Edit** — “You can now save a draft offline. It syncs when you reconnect.”
+
+The original leaves a reader on a train guessing whether they can work without Wi-Fi. The edit names the action and explains when the draft reaches the server.
+
+**A support email**
+
+> “Rest assured, our robust solution ensures that you’ll never lose a single word again.”
+
+**Edit** — “Save your draft before you close the app. When you’re online again, check that it has synced.”
+
+The draft promised a guarantee the team never made. The rewrite gives the customer something they can check.
+
+**An article opening**
+
+> “In today’s fast-paced digital landscape, staying connected is more important than ever.”
+
+**Edit** — “My train loses Wi-Fi halfway through the tunnel. That’s usually when I finish the first draft.”
+
+Use that last version only if it happened to you. Otherwise, start with the reader’s question, “Can I save a draft without Wi-Fi?”
+
+For help with your own text, use the [AI Slop Detector](/prompts/ai-slop-detector/) to highlight lines or the [AI Slop Remover](/prompts/ai-slop-remover/) to suggest edits. The 19 patterns below are adapted from [Peter Yang’s no-ai-slop](https://github.com/petergyang/no-ai-slop). They can help you revise a draft regardless of who wrote it.
 
 ## Why AI writing sounds like AI
 
-Language models are trained to produce text that *sounds* authoritative and polished on average. That average is the problem. Punchy contrast structures, dramatic reveals, and importance-signaling phrases show up constantly in the training data's most engagement-optimized writing, so models reach for them by default — whether or not your content earns them.
-
-Your job as an editor is to notice where the structure is doing fake work: making a plain fact sound like a revelation, or an unsupported claim sound like consensus. Cut the fake work and what's left is your actual point, stated plainly. That's the whole method.
+Try swapping the subject of a sentence. If the same line could advertise a bank, a bakery and a calendar app, look for a missing detail. Name the person doing something, the action they take and what changes as a result. Keep an unusual turn of phrase if it adds something you want the reader to hear.
 
 ## The word-level tells
 
-### 1. The banned words
+### 1. Overused words and phrases
 
-Some words are so overrepresented in AI output that they function as watermarks. The famous one is *delve*, but the full list is longer: *foster, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, game changer, tapestry, realm, beacon, multifaceted, meticulous, paramount, transformative, elevate, embark, harness, ever-evolving*.
+Words to check include *delve, foster, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, game changer, tapestry, realm, beacon, multifaceted, meticulous, paramount, transformative, elevate, embark, harness, ever-evolving*.
 
-None of these words are wrong. They're just markers, because real people rarely say them.
+A word like *robust* can have a precise technical meaning. When it’s vague praise, replace it with a detail you can verify.
 
 > **Before:** "This robust framework empowers teams to streamline their workflow."
 >
-> **After:** "This framework cuts the steps in your workflow from nine to four."
+> **After:** "The new form fills in your shipping address from your last order."
 
 ### 2. Empty filler phrases
 
@@ -62,7 +84,7 @@ These are harder to spot than banned words because they hide in the shape of the
 
 ### 4. Binary contrasts
 
-The single most common AI structure: "It's not X. It's Y." Also appears as "The question isn't X, it's Y" and "It's not just X, but Y."
+Look for a repeated structure such as "It's not X. It's Y." Also appears as "The question isn't X, it's Y" and "It's not just X, but Y."
 
 > **Before:** "This isn't about writing faster. It's about writing better."
 >
@@ -146,7 +168,7 @@ The final line that turns your point into a cute metaphor: "In the end, the best
 
 Emoji in headings, bold sprinkled mid-sentence for fake emphasis, bullet lists where two sentences of prose would flow better, and a header for every two-sentence section. Formatting should follow the content. When the formatting is doing the emphasis, the words aren't.
 
-Em dashes belong in this bucket too. One or two in a long piece is fine when they beat commas. AI uses them as a default rhythm crutch — if your draft has five in a paragraph, that's the model talking, not you.
+Em dashes belong in this bucket too. One or two in a long piece is fine when they beat commas. AI uses them as a default rhythm crutch — if your draft has five in a paragraph, try reading the passage aloud to hear where the interruptions get in the way.
 
 ## How to run the edit without losing your voice
 
@@ -155,7 +177,7 @@ Knowing the patterns is half the job. The other half is not overcorrecting, beca
 The approach that works, borrowed straight from Peter Yang's skill, is the **minimum effective edit**:
 
 1. **Read the full draft first.** Note your actual point and the three or four things that sound like *you* — a blunt opinion, a joke, a digression, a spoken rhythm. Those survive the edit untouched.
-2. **Cut the word-level tells.** Banned words, filler phrases, empty adverbs. This pass is mechanical and takes five minutes.
+2. **Cut the word-level tells.** Check overused words, filler phrases and empty adverbs. This pass is mechanical and takes five minutes.
 3. **Fix the structures.** Binary contrasts, colon reveals, puffery, weasel claims. For each one, ask what the sentence is actually saying and say that instead.
 4. **Rewrite the ending.** Delete the kicker or recap, end on your last concrete point.
 5. **Read it out loud.** Anything you wouldn't say to a sharp colleague, change. Anything that sounds like you, keep — even if it's imperfect. Especially if it's imperfect.

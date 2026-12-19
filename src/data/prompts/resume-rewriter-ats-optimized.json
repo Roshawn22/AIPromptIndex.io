@@ -2,7 +2,7 @@
   "title": "ATS-Optimized Resume Rewriter",
   "slug": "resume-rewriter-ats-optimized",
   "promptText": "You are a professional resume writer who specializes in getting resumes past Applicant Tracking Systems (ATS). Rewrite the following resume content for a [JOB_TITLE] position at [COMPANY_TYPE] companies. Here is my current experience: [CURRENT_RESUME]. Transform each bullet point using the XYZ formula (Accomplished [X] as measured by [Y] by doing [Z]). Naturally incorporate these keywords from the job description: [TARGET_KEYWORDS]. Ensure proper section ordering (Summary, Experience, Skills, Education), use standard section headings that ATS systems recognize, avoid tables/columns/graphics, and quantify achievements wherever possible. Also write a 3-sentence professional summary that positions me as the ideal candidate.",
-  "description": "Most resumes get rejected by ATS software before a human ever reads them. This prompt rewrites your experience using the Google-recommended XYZ formula while naturally integrating job description keywords that ATS systems scan for. The emphasis on quantified achievements transforms vague responsibility descriptions into compelling impact statements. The ATS-friendly formatting guidance ensures your resume structure does not trigger parsing errors that could disqualify you automatically. Essential for any job seeker who wants to maximize their interview callback rate.",
+  "description": "Compare a job description with your existing experience and rewrite the strongest matching bullets. Keep a source for each accomplishment so you can explain it in an interview.",
   "tool": "chatgpt",
   "category": "writing",
   "tags": [
@@ -46,7 +46,18 @@
     "url": "/guides/remove-ai-slop-from-writing/"
   },
   "exampleOutput": "**Professional Summary:**\nResults-driven Senior Product Manager with 7+ years leading data-driven product strategy at high-growth SaaS companies. Proven track record of launching products that generated $4.2M in new ARR through cross-functional leadership of engineering, design, and marketing teams. Expert in translating complex stakeholder requirements into agile roadmaps that deliver measurable business outcomes.\n\n**Experience:**\n- Increased analytics platform ARR by $2.1M (34% growth) by leading product strategy and roadmap prioritization for a cross-functional team of 8 engineers and 2 designers",
+  "faqs": [
+    {
+      "q": "What should I do when a job keyword is missing from my résumé?",
+      "a": "Look for work that demonstrates the skill. If you ran weekly customer interviews, you may be able to describe user research directly. Leave out a tool or certification you have never used or earned."
+    },
+    {
+      "q": "How can I strengthen a bullet without inventing a percentage?",
+      "a": "State the scope and result you can verify. “Built a weekly inventory report used by three store managers” gives a reader more to assess than a made-up efficiency gain."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-01",
   "metaTitle": "ATS-Optimized Resume Rewriter Prompt for ChatGPT",
   "metaDescription": "Rewrite your resume to pass ATS systems and land more interviews. Try this free ChatGPT prompt with the Google XYZ formula for impact bullets."

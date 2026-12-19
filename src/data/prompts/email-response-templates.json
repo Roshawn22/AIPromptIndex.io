@@ -2,7 +2,7 @@
   "title": "Professional Email Response Templates",
   "slug": "email-response-templates",
   "promptText": "Create a professional email response for the following scenario: I need to reply to a [EMAIL_TYPE] email in a [TONE] tone. The context is: [SITUATION_CONTEXT]. The key points I need to address are: [KEY_POINTS]. Please write a complete email response that opens with an appropriate greeting, addresses each point clearly and concisely, maintains professionalism throughout, and closes with a clear next step or call to action. Keep the response between 150-250 words. Use proper email formatting with paragraphs, and avoid jargon unless the context requires it. If the situation involves a difficult or sensitive topic, acknowledge the other party's perspective before presenting my position. Include a subject line suggestion if this is a new thread.",
-  "description": "This prompt generates polished, ready-to-send email responses for common professional scenarios including client follow-ups, meeting requests, complaint handling, project updates, and more. Instead of staring at a blank compose window trying to strike the right tone, you get a well-structured response that addresses all key points while maintaining professionalism. The prompt adapts to different tones from formal to friendly, making it useful across industries and relationship types. Particularly valuable for non-native English speakers, people managing high email volumes, or anyone who wants to communicate more effectively without spending twenty minutes on a single reply.",
+  "description": "Draft a reply around the question the sender actually asked. Include what you can confirm, what remains open and when you will follow up. Remove private details from the quoted thread.",
   "tool": "chatgpt",
   "category": "writing",
   "tags": [
@@ -47,7 +47,18 @@
     "url": "/guides/remove-ai-slop-from-writing/"
   },
   "exampleOutput": "Subject: Update on Project Timeline — Back on Track\n\nHi Sarah,\n\nThank you for your patience regarding the Meridian project deliverables. I want to address the two-day delay directly — our primary vendor experienced an unexpected supply chain disruption that impacted our production schedule.\n\nHere's where we stand now:\n- All pending items are back in production as of Monday\n- The revised delivery date is March 15th\n- We've added a buffer day to ensure no further slips\n\nTo make up for the inconvenience, we'd like to include the additional analytics dashboard at no extra charge with this phase.\n\nPlease let me know if you'd like to schedule a quick call to walk through the updated timeline together.\n\nBest regards,\nAlex",
+  "faqs": [
+    {
+      "q": "What can I say if I cannot promise a delivery date?",
+      "a": "Give a checkpoint you control. For example, “I’m waiting for the revised proof. I’ll send the confirmed print date or an update by Thursday at noon.” Include the time zone when needed."
+    },
+    {
+      "q": "How do I keep a polite reply from agreeing to extra work?",
+      "a": "Separate acknowledgment from approval. Thank the sender for the request, identify the extra deliverable and say who will confirm the timeline before work begins."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-02",
   "metaTitle": "Professional Email Replies for ChatGPT",
   "metaDescription": "Generate professional email responses for any business scenario with ChatGPT. Save time and communicate clearly."

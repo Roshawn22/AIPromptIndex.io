@@ -2,7 +2,7 @@
   "title": "SD Texture Pattern Generator",
   "slug": "sd-texture-pattern-generator",
   "promptText": "Seamless tileable texture pattern, [MATERIAL_TYPE] material, [PATTERN_STYLE] pattern design, [COLOR_SCHEME] color scheme, high resolution texture map, physically based rendering ready, uniform lighting with no directional shadows, perfectly seamless edges for tiling, [SURFACE_QUALITY] surface quality, 2048x2048 resolution, top-down orthographic view, no perspective distortion, suitable for 3D modeling and game assets, detailed surface variation, natural imperfections for realism, PBR material reference, photorealistic quality",
-  "description": "This prompt generates seamless, tileable texture patterns that are ready for use in 3D modeling, game development, and graphic design projects. The textures are designed to tile perfectly without visible seams, feature uniform lighting to avoid baking in directional shadows, and include natural surface variations for realism. Whether you need wood grain, stone, fabric, metal, or any other material, this prompt produces textures that can be used directly as diffuse maps or as reference for creating full PBR material sets. It saves hours compared to photographing and editing textures manually.",
+  "description": "Specify the surface, repeat pattern and lighting for a texture tile. Generate a flat reference and inspect repeated copies before using it on a larger surface.",
   "tool": "stable-diffusion",
   "category": "image-generation",
   "tags": ["texture", "3d-modeling", "game-dev", "seamless-pattern", "material-design"],
@@ -16,7 +16,18 @@
   ],
   "tips": ["Use the 'tiling' option in your Stable Diffusion interface for better seamless results", "Generate at the highest resolution possible for textures used in close-up renders", "Use the output as a base and refine with texture editing tools for production use"],
   "exampleOutput": "A perfectly seamless tileable texture of weathered red brick in a herringbone layout pattern, warm terracotta and dusty brown tones, rough worn surface with moss growing in crevices, uniform top-down lighting, no perspective distortion, photorealistic quality suitable for PBR rendering.",
+  "faqs": [
+    {
+      "q": "How do I check whether a texture really tiles?",
+      "a": "Arrange nine identical copies in a three-by-three grid with no gaps. Look for broken grout lines, changes in brightness and abrupt shifts in grain where the edges meet."
+    },
+    {
+      "q": "What if the edges match but the repeat is still obvious?",
+      "a": "Zoom out until you can see the full grid. A dark knot or one chipped brick can draw a regular diagonal through every copy. Request more even contrast or edit that feature and retest."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-02",
   "metaTitle": "Texture Generator for Stable Diffusion",
   "metaDescription": "Generate seamless tileable textures with Stable Diffusion. Create PBR-ready materials for 3D modeling, games, and design projects."

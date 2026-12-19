@@ -2,7 +2,7 @@
   "title": "Freelance Proposal Writer",
   "slug": "freelance-proposal-writer",
   "promptText": "You are a successful freelancer who has won hundreds of projects through compelling proposals. Write a winning project proposal for the following opportunity:\n\nProject Title: [PROJECT_TITLE]\nClient Industry: [CLIENT_INDUSTRY]\nProject Description from Client: [PROJECT_DESCRIPTION]\nMy Relevant Skills: [MY_SKILLS]\nMy Relevant Experience: [MY_EXPERIENCE]\nProposed Timeline: [TIMELINE]\nProposed Budget: [BUDGET]\nPlatform: [PLATFORM]\n\nThe proposal should include:\n\n1. Personalized Opening (2-3 sentences): Show you read and understand their specific project — reference a detail from their description. Do not start with 'Hi, I am a...' or 'I would love to help you with...'\n\n2. Problem Restatement: Demonstrate understanding by restating their challenge in your own words, showing insight they may not have articulated themselves.\n\n3. Proposed Approach: A clear, phased approach to the project (3-5 steps) that shows expertise without giving away the full solution.\n\n4. Relevant Proof: 2-3 brief examples of similar work you have completed with specific results. Use the STAR format (Situation, Task, Action, Result) in 1-2 sentences each.\n\n5. What Makes This Proposal Different: One specific value-add or insight that other freelancers will not offer.\n\n6. Timeline and Investment: Clear deliverables, milestones, and pricing with brief justification of value.\n\n7. Risk-Free Next Step: A low-commitment call to action (quick call, free sample, strategy outline) that makes saying yes easy.\n\nKeep the total proposal to 250-350 words. Tone should be confident but not arrogant, professional but conversational.",
-  "description": "This prompt creates personalized freelance project proposals that stand out from the hundreds of generic copy-paste responses clients receive on platforms like Upwork, Fiverr, and Toptal. It follows a proven proposal structure that leads with client understanding rather than self-promotion, demonstrates expertise through specific examples, and closes with a low-risk next step that makes hiring you an easy decision. The output avoids every common proposal mistake — generic openings, feature-dumping, vague timelines, and missing proof points. It is ideal for freelancers who want to increase their win rate, consultants responding to RFPs, and agency owners who need to systematize their business development process.",
+  "description": "Build a proposal around one problem in the client’s brief. Pair a relevant work sample with a concrete first milestone and a question that would change the estimate.",
   "tool": "chatgpt",
   "category": "writing",
   "tags": [
@@ -65,8 +65,19 @@
     "title": "ChatGPT for Business: 20 Prompts That Save Hours Every Week",
     "url": "/guides/chatgpt-for-business/"
   },
-  "exampleOutput": "A 1.2% conversion rate on Shopify with a premium brand positioning tells me your current design is likely creating friction between what customers expect from your brand and what the shopping experience delivers — that gap is where you are losing sales.\n\nI have redesigned 12 Shopify stores for DTC brands in the past year, and the pattern I see most often matches your situation: strong products and brand identity undermined by a template-based design that does not convert on mobile...\n\nProposed Approach:\nPhase 1 (Week 1): Conversion audit of your current store — heatmaps, funnel analysis, and mobile UX review\nPhase 2 (Weeks 2-3): Custom design with mobile-first approach, optimized product pages, and streamlined checkout...",
+  "exampleOutput": "I’d start your Shopify redesign by walking through one mobile purchase, from finding a pet product to confirming the order. In week one I’ll share the points where a shopper could get stuck and a clickable product-page prototype.\n\nThe proposed $6,500 covers the agreed redesign and two review rounds over four to five weeks. Before I finalize the schedule, which subscription and review apps need to survive the theme change?",
+  "faqs": [
+    {
+      "q": "How should I open a proposal without knowing the cause of a problem?",
+      "a": "If the brief mentions checkout abandonment, propose reviewing the checkout steps and device breakdown first. Keep explanations such as slow loading as hypotheses until you have evidence."
+    },
+    {
+      "q": "What if my portfolio has no example from the same industry?",
+      "a": "Choose a project with the same constraint, such as migrating a catalog without breaking product links. Describe your own role, the checks you ran and one outcome you can substantiate."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-02",
   "metaTitle": "Freelance Proposal Writer Prompt for ChatGPT",
   "metaDescription": "Write winning freelance proposals that stand out on Upwork and Fiverr. Try this free ChatGPT prompt to boost your project win rate."

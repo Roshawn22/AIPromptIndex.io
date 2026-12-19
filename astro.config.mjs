@@ -140,6 +140,8 @@ const guides = listFiles(guidesDirPath, '.md').map((fileName) => {
 });
 
 const staticSitemapExcludedPaths = new Set(['/404', '/compare', '/prompt-of-the-day']);
+const bestofPages = /** @type {any[]} */ (loadJsonFile(bestofPagesPath, []));
+const seoDir = path.join(repoRoot, 'src/data/seo');
 
 function buildRouteLastmodMap() {
   /** @type {Map<string, string>} */
@@ -172,6 +174,19 @@ function buildRouteLastmodMap() {
   for (const guide of guides) {
     addRouteDate(`/guides/${guide.slug}`, guide.lastUpdatedDate);
   }
+  // Use recorded editorial changes. Rebuilding the site is not a content edit.
+  for (const page of bestofPages) {
+    addRouteDate(`/best/${page.slug}`, parseDate(page.lastReviewed));
+  }
+  for (const page of loadJsonFile(path.join(seoDir, 'audience-pages.json'), [])) {
+    addRouteDate(`/prompts/for/${page.slug}`, parseDate(page.lastReviewed));
+  }
+  for (const page of loadJsonFile(path.join(seoDir, 'tool-category-pages.json'), [])) {
+    addRouteDate(`/prompts/${page.tool}/${page.category}`, parseDate(page.lastReviewed));
+  }
+  for (const [route, edit] of Object.entries(loadJsonFile(path.join(seoDir, 'localized-text-edits.json'), {}))) {
+    addRouteDate(route, parseDate(edit.lastEdited));
+  }
 
   return routeDates;
 }
@@ -180,7 +195,6 @@ const routeLastmodMap = buildRouteLastmodMap();
 
 const astroMode = process.env.NODE_ENV === 'production' ? 'production' : 'development';
 const publicEnv = loadEnv(astroMode, repoRoot, 'PUBLIC_');
-const bestofPages = /** @type {any[]} */ (loadJsonFile(bestofPagesPath, []));
 // Every folder under src/data/i18n with a pilot-pages.json is a localized locale (en holds sources).
 const localizedLocales = fs.existsSync(i18nDirPath)
   ? fs.readdirSync(i18nDirPath)
@@ -243,8 +257,7 @@ export default defineConfig({
         },
         serialize: (item) => {
           const pathname = normalizePathname(new URL(item.url, 'https://aipromptindex.io').pathname);
-          const englishPathname = (localePrefixPattern ? pathname.replace(localePrefixPattern, '') : pathname) || '/';
-          const lastmod = routeLastmodMap.get(englishPathname);
+          const lastmod = routeLastmodMap.get(pathname);
           return lastmod ? { ...item, lastmod } : item;
         },
       }),

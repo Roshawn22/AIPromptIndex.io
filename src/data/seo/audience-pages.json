@@ -62,7 +62,7 @@
     "metaTitle": "AI Prompts for Real Estate Agents (2026)",
     "metaDescription": "Curated AI prompts for real estate agents to write listings, generate leads, create market reports, and automate client communication.",
     "keyword": "ai prompts for real estate",
-    "intro": "AI is giving real estate professionals a competitive edge by automating property descriptions, generating targeted marketing content, and streamlining client communication. The right prompts can help you write compelling MLS listings in seconds, create neighborhood guides that attract buyers, and build email sequences that nurture leads through the sales funnel. These curated AI prompts for real estate cover listing descriptions, social media marketing, market analysis, and client relationship management. Close more deals while spending less time on repetitive tasks.",
+    "intro": "Prepare a listing, collect questions during a showing and follow up with verified details. Use a property fact sheet and remove visitor contact information before drafting.",
     "tips": [
       "Include specific property details like square footage, unique features, and neighborhood highlights in listing prompts for authentic descriptions.",
       "Ask AI to write listing descriptions in multiple tones — luxury, first-time buyer, investor — to match your target audience.",
@@ -81,6 +81,26 @@
         "q": "How do I use AI for real estate lead generation?",
         "a": "Use AI to create neighborhood guides, market update newsletters, and social media content that attracts potential clients. Ask it to write lead magnet content like home valuation guides or first-time buyer checklists."
       }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "real-estate-listing-writer",
+      "open-house-follow-up-email",
+      "real-estate-market-analyzer"
+    ],
+    "sections": [
+      {
+        "heading": "Keep a source beside each property detail",
+        "body": "Separate measured dimensions, seller-provided information and details awaiting confirmation. Ask the listing writer to leave a blank for any feature that has no source, then check the draft against the fact sheet."
+      },
+      {
+        "heading": "Answer the question from the showing",
+        "body": "If a visitor asks whether a desk will fit in an alcove, follow up with the verified dimensions or a time when you can measure it. Avoid guessing from a wide-angle photograph."
+      },
+      {
+        "heading": "Explain the comparison period",
+        "body": "For a market summary, supply the area, property type, sale dates and number of comparable transactions. Ask for a note about missing observations and check that asking prices are kept separate from completed sales."
+      }
     ]
   },
   {
@@ -90,8 +110,8 @@
     "metaTitle": "Best AI Prompts for Small Business (2026)",
     "metaDescription": "Curated AI prompts for small business owners to streamline operations, marketing, customer service, and financial planning.",
     "keyword": "ai prompts for small business",
-    "intro": "These prompts are for owners who do marketing, books, hiring, and customer replies in the same afternoon. They are reusable workflows, not 'write a business plan' filler: a 90-day marketing plan, a budget, testimonials, and customer copy you can run in ChatGPT, Gemini, or Claude without a dedicated ops hire.",
-    "lastReviewed": "2026-09-02",
+    "intro": "Plan one promotion for a small business, set a spending limit and collect useful feedback. Start with your offer, weekly capacity and the time you can spare away from customers.",
+    "lastReviewed": "2026-12-19",
     "exampleSlugs": [
       "small-business-marketing-plan",
       "small-business-budget-planner",
@@ -99,16 +119,16 @@
     ],
     "sections": [
       {
-        "heading": "A weekly operator stack, not a prompt dump",
-        "body": "Run three prompts on a cadence: marketing plan on Monday, customer replies and testimonials as they come in, budget review before you pay ads. Paste the same business one-liner (offer, customer, price, city) at the top of every prompt so the model does not invent a different company each time. Save the good outputs as SOPs instead of re-prompting from scratch."
+        "heading": "Choose an offer the team can fulfill",
+        "body": "A bakery with room for twelve extra Friday orders can test a preorder offer. Give the marketing prompt that limit, the pickup window and the ordering cutoff so the draft includes a way to close orders."
       },
       {
-        "heading": "Which model for which owner task",
-        "body": "Use Gemini when the numbers already live in a Sheet or the research has to be current. Use Claude when you are pasting a long contract, lease, or bank export. Use ChatGPT when you want a reusable custom GPT for brand voice. The prompts on this page are model-agnostic on purpose; swap the tool, keep the business facts."
+        "heading": "Check the cost of one more order",
+        "body": "Use the budget prompt to list packaging, ingredients and extra staff hours separately from the cost of advertising. Run the figures for six orders as well as twelve to see which costs stay fixed."
       },
       {
-        "heading": "What this page is not",
-        "body": "It is not the generic business-prompt roundup and it is not the ChatGPT-for-business guide. Stay here for owner workflows. Jump to Best Business Prompts for a broader library, or the ChatGPT for business guide if you want the how-to around the prompts."
+        "heading": "Ask for a specific customer observation",
+        "body": "After pickup, ask which part of ordering was easiest and what was unclear. Use the testimonial prompt only with feedback the customer has agreed to share. Check the final wording with them before publication."
       }
     ],
     "relatedLinks": [
@@ -159,7 +179,7 @@
     "metaTitle": "Best AI Prompts for Content Creators (2026)",
     "metaDescription": "Curated AI prompts for content creators to write scripts, generate hooks, plan content calendars, and grow your audience.",
     "keyword": "ai prompts for content creators",
-    "intro": "Content creation demands a constant flow of fresh ideas, and AI tools are the ultimate creative accelerator for YouTubers, podcasters, bloggers, and social media creators. The right prompts help you brainstorm video concepts, write engaging scripts, craft scroll-stopping hooks, and plan content calendars weeks in advance. These curated AI prompts for content creators cover ideation, scripting, repurposing, and audience growth strategies. Each prompt is battle-tested by real creators and designed to maintain your unique voice while scaling your output.",
+    "intro": "Use a single recording brief to plan a video, choose shots and write a caption. Keep the audience question, the demonstration and the promised result consistent across all three.",
     "tips": [
       "Feed AI your top-performing content and ask it to identify patterns in hooks, topics, and formats that resonate with your audience.",
       "Use AI to repurpose one piece of content into multiple formats — turn a video script into a blog post, tweet thread, and newsletter.",
@@ -177,6 +197,26 @@
       {
         "q": "How do I use AI without losing my authentic voice?",
         "a": "Paste examples of your best content and ask AI to match your style. Use AI for structure, research, and first drafts, but always edit the output to add your personal anecdotes, opinions, and unique perspective."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "youtube-video-script-writer",
+      "dalle-storyboard-artist",
+      "instagram-caption-writer"
+    ],
+    "sections": [
+      {
+        "heading": "Start with a moment worth filming",
+        "body": "For a tutorial on repairing a loose drawer, give the script prompt the symptom, the tools and the final test. Ask for the first line to explain what the viewer will be able to check at home."
+      },
+      {
+        "heading": "Turn the script into a shot list",
+        "body": "Use the storyboard to identify where the viewer needs a close-up. Keep the drawer facing the same direction between shots. Record a wide view of the final test so the outcome is easy to judge."
+      },
+      {
+        "heading": "Give the caption a separate job",
+        "body": "Use the caption to add a detail the camera missed, such as the tool size or an alternative part. Invite viewers to describe their own sticking point and save repeated questions for the next recording."
       }
     ]
   },
@@ -243,7 +283,7 @@
     "metaTitle": "Best AI Prompts for Freelancers (2026)",
     "metaDescription": "Curated AI prompts for freelancers to write proposals, manage clients, create deliverables, and grow your business.",
     "keyword": "ai prompts for freelancers",
-    "intro": "Freelancers who master AI tools can deliver better work in less time, win more clients, and scale their business without hiring. AI handles the tasks that eat into your billable hours — writing proposals, drafting contracts, creating invoices, and managing client communication. These curated AI prompts for freelancers cover every stage of the freelance workflow from pitching and onboarding to delivery and follow-up. Each prompt is designed to help you look professional, deliver consistently, and focus your energy on the high-value creative work that clients pay a premium for.",
+    "intro": "Work out how much time a brief will take, draft a proposal and agree on a handoff. Use the same deliverable list in each prompt so the estimate follows the work you actually plan to do.",
     "tips": [
       "Create a master client brief template with AI and fill it in for each new project to ensure consistent scoping and pricing.",
       "Use AI to draft scope-of-work documents and contracts that protect your time and set clear deliverable expectations.",
@@ -262,6 +302,26 @@
         "q": "How do freelancers use AI without clients knowing?",
         "a": "Most clients care about results, not tools. Use AI for research, first drafts, and administrative tasks. Apply your expertise to refine outputs and add the strategic insight that makes your work valuable. Disclose AI use if your contract requires it."
       }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "freelance-rate-calculator",
+      "freelance-proposal-writer",
+      "client-scope-document"
+    ],
+    "sections": [
+      {
+        "heading": "Estimate the hours clients rarely see",
+        "body": "For a five-page site, count discovery, collecting copy, revising layouts and checking the final build. Keep sales and general admin separate from time already included in this project estimate."
+      },
+      {
+        "heading": "Quote one concrete milestone",
+        "body": "Use the proposal prompt to describe a homepage prototype the client can review before work begins on the other pages. Ask which person will consolidate feedback and when they can respond."
+      },
+      {
+        "heading": "Define the end of a revision round",
+        "body": "Give the scope prompt a sample request, such as replacing a testimonial or adding a new booking feature. Ask it to show how the two requests affect the deliverables and which decisions still need client approval."
+      }
     ]
   },
   {
@@ -271,7 +331,7 @@
     "metaTitle": "Best AI Prompts for Marketers (2026)",
     "metaDescription": "Curated AI prompts for digital marketers covering campaign strategy, ad copy, email marketing, social media, and analytics.",
     "keyword": "ai prompts for marketers",
-    "intro": "AI has become the marketer's most powerful productivity tool, enabling teams to produce more content, test more variations, and analyze more data than ever before. The right prompts turn AI into a strategic marketing partner that can draft campaign briefs, write ad copy, build email sequences, and interpret analytics data. These curated AI prompts for marketers cover the full marketing stack — from brand strategy and content creation to paid media optimization and performance analysis. Each prompt is designed for real marketing workflows and tested across campaigns.",
+    "intro": "Follow a customer promise from the first campaign message to the first product experience. These prompts help a marketing team check the evidence behind a claim and plan what happens after a click.",
     "tips": [
       "Build a brand context document (voice, audience, competitors, goals) that you paste into every AI marketing session for consistent output.",
       "Use AI to generate 10+ variations of ad headlines and email subject lines, then test the best performers.",
@@ -289,6 +349,26 @@
       {
         "q": "How do marketers use AI for analytics?",
         "a": "Upload your campaign data and ask AI to identify trends, calculate key metrics, and recommend optimizations. AI is especially useful for interpreting large datasets and generating plain-language performance summaries for stakeholders."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "brand-messaging-framework",
+      "product-launch-campaign",
+      "customer-onboarding-email-sequence"
+    ],
+    "sections": [
+      {
+        "heading": "Pick a claim the product can demonstrate",
+        "body": "If the ad promises a faster weekly report, identify the step that changed. A saved filter or scheduled export can be shown in a screenshot. A time-saving claim needs a measured comparison."
+      },
+      {
+        "heading": "Build a launch around the proof",
+        "body": "Give the launch planner the approved claim, the screenshot and the page where visitors can try it. Ask for the person responsible for each asset and one way to check that the link works before launch."
+      },
+      {
+        "heading": "Close the gap after signup",
+        "body": "Use the onboarding sequence to help a new customer save their first filter. Track that action alongside clicks and opens so you can tell whether the message led to the promised experience."
       }
     ]
   },
@@ -355,7 +435,7 @@
     "metaTitle": "Best AI Prompts for Data Analysts (2026)",
     "metaDescription": "Curated AI prompts for data analysts covering SQL queries, Python analysis, data visualization, and reporting.",
     "keyword": "ai prompts for data analysts",
-    "intro": "AI tools are transforming data analysis workflows by generating SQL queries, writing Python scripts, and creating visualizations from natural language descriptions. Data analysts who master AI prompting can explore datasets faster, automate repetitive analysis, and communicate insights more effectively. These curated AI prompts for data analysts cover SQL generation, Python data manipulation, statistical analysis, dashboard design, and stakeholder reporting. Each prompt is designed for real analyst workflows and produces code and insights you can use immediately.",
+    "intro": "Work from a questionable extract to a report someone else can reproduce. These analyst prompts help you check row counts, isolate a bad join and decide what the report should show.",
     "tips": [
       "Provide your database schema or table structure when asking AI to generate SQL — this avoids incorrect column names and joins.",
       "Ask AI to write pandas code with comments explaining each transformation step so you can learn and modify the analysis.",
@@ -373,6 +453,26 @@
       {
         "q": "How do I use AI for data visualization?",
         "a": "Describe your data and the story you want to tell. AI can generate matplotlib, seaborn, plotly, or Tableau calculation code. Specify chart type, color scheme, and labeling preferences for presentation-ready visuals."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "data-cleaning-script-generator",
+      "sql-query-debugger",
+      "data-dashboard-layout-planner"
+    ],
+    "sections": [
+      {
+        "heading": "Record the grain of the extract",
+        "body": "Write down what one row represents and which fields identify it. An order with three items can legitimately appear three times. Keep a small test file that also includes a true duplicate."
+      },
+      {
+        "heading": "Reproduce a discrepancy before fixing it",
+        "body": "If revenue doubles after a join, ask for counts before and after each join key. Include one order with two payments and two items. Check whether the query accidentally creates four combinations."
+      },
+      {
+        "heading": "Hand off a report with a control total",
+        "body": "Place the reporting period, refresh time and reconciliation total near the headline metric. Ask a colleague to recreate one figure from the test extract before distributing the dashboard."
       }
     ]
   },
@@ -411,7 +511,7 @@
     "metaTitle": "Best AI Prompts for HR (2026)",
     "metaDescription": "Curated AI prompts for HR professionals covering job descriptions, interview questions, policies, onboarding, and employee engagement.",
     "keyword": "ai prompts for hr",
-    "intro": "HR professionals manage a constant stream of documentation — job descriptions, interview guides, policy updates, and employee communications. AI tools can draft all of these in a fraction of the time while maintaining compliance and consistency. These curated AI prompts for HR cover the full employee lifecycle from recruiting and onboarding to performance management and offboarding. Each prompt is designed to produce professional HR documents that you can customize for your organization's culture, policies, and legal requirements.",
+    "intro": "Turn a role brief into a job description, a consistent set of interview questions and a first-week plan. Use fictional examples while drafting and keep individual personnel records out of the prompt.",
     "tips": [
       "Always review AI-generated HR content for legal compliance with your jurisdiction's employment laws and company policies.",
       "Provide your company values, culture description, and DEI goals when generating job descriptions and interview materials.",
@@ -430,6 +530,26 @@
         "q": "How do I use AI for employee onboarding?",
         "a": "Ask AI to create onboarding checklists, welcome email sequences, 30-60-90 day plans, and training schedules. Provide your company's tools, team structure, and key milestones for role-specific onboarding materials."
       }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "job-description-writer",
+      "structured-interview-kit",
+      "employee-onboarding-plan"
+    ],
+    "sections": [
+      {
+        "heading": "Describe an observable task",
+        "body": "For a support role, replace “excellent communicator” with a task like explaining a delayed delivery to a customer. Use the job description prompt to separate essential work from skills the team can teach."
+      },
+      {
+        "heading": "Use the same practice scenario",
+        "body": "Give the interview kit a short fictional ticket and ask for one question and a follow-up. Have the hiring team review whether the exercise measures the task described in the role brief."
+      },
+      {
+        "heading": "Carry the task into onboarding",
+        "body": "Build a practice queue for the first week. Name the teammate who reviews sample replies, where the escalation guide lives and which questions a new colleague should bring to the first check-in."
+      }
     ]
   },
   {
@@ -439,7 +559,7 @@
     "metaTitle": "Best AI Prompts for Sales (2026)",
     "metaDescription": "Curated AI prompts for sales professionals covering cold outreach, discovery calls, proposals, objection handling, and deal closing.",
     "keyword": "ai prompts for sales",
-    "intro": "AI tools are giving top-performing sales professionals an unfair advantage by automating research, personalizing outreach at scale, and preparing them for every conversation. The right prompts help you write cold emails that get replies, prepare for discovery calls with deep prospect research, and craft proposals that close deals faster. These curated AI prompts for sales cover every stage of the pipeline — from prospecting and outreach to objection handling and closing. Each prompt is designed to sound human, not robotic, and produce outputs that build genuine relationships.",
+    "intro": "Prepare for a discovery call, write a recap and check the forecast against the buyer’s commitments. Keep one set of anonymized account notes so the handoff between prompts is easy to audit.",
     "tips": [
       "Provide specific prospect details (company, role, industry, pain points) for personalized outreach that avoids the generic AI feel.",
       "Ask AI to generate objection response scripts for the most common pushbacks in your industry and price range.",
@@ -457,6 +577,26 @@
       {
         "q": "How do I use AI for sales proposals?",
         "a": "Share the prospect's needs, your solution, pricing, and timeline. AI can draft professional proposals with executive summaries, solution overviews, case study references, and clear next steps. Customize with your branding and specific client details."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "discovery-call-prep",
+      "sales-call-follow-up",
+      "deal-risk-review"
+    ],
+    "sections": [
+      {
+        "heading": "Turn a hunch into a discovery question",
+        "body": "A prospect says reporting takes too long. Ask who assembles the report, which step causes the delay and when the team needs it. Let the buyer describe the impact before estimating a benefit."
+      },
+      {
+        "heading": "Send a recap the buyer can correct",
+        "body": "Draft a short message with the agreed problem, one open question and the next action. If the buyer offered to send a sample file, ask when it will be available before assigning a deadline."
+      },
+      {
+        "heading": "Check the close date against the evidence",
+        "body": "Run the risk review with dated notes. If procurement still needs an introduction, record that dependency beside the forecast. Ask who owns the introduction and when the account team should check back."
       }
     ]
   }

@@ -20,6 +20,10 @@ const prompts = defineCollection({
       example: z.string(),
     })).default([]),
     tips: z.array(z.string()).default([]),
+    faqs: z.array(z.object({
+      q: z.string().trim().min(1),
+      a: z.string().trim().min(1),
+    })).min(1).optional(),
     relatedGuide: z.object({
       title: z.string(),
       url: z.string(),

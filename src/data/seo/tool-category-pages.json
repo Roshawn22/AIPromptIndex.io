@@ -34,7 +34,7 @@
     "metaTitle": "Best ChatGPT Writing Prompts (2026)",
     "metaDescription": "Curated ChatGPT writing prompts for blog posts, essays, emails, and creative fiction. Ready to copy and paste.",
     "keyword": "chatgpt prompts for writing",
-    "intro": "ChatGPT is one of the most versatile AI writing assistants available, capable of producing everything from polished blog posts to compelling fiction. The key to getting high-quality output lies in how you prompt it. These curated ChatGPT writing prompts cover a range of formats including articles, emails, social media captions, and long-form content. Each prompt is designed to give ChatGPT the context it needs — tone, audience, structure — so you spend less time editing and more time publishing.",
+    "intro": "Turn one set of notes into an article, a newsletter and a final edit in ChatGPT. Keep your original notes beside each draft so dates, names and qualifications survive the change in format.",
     "tips": [
       "Specify your target audience, desired tone, and word count in every writing prompt for more consistent results.",
       "Ask ChatGPT to produce an outline first, then expand each section individually for better long-form content.",
@@ -52,6 +52,26 @@
       {
         "q": "How do I make ChatGPT match my writing style?",
         "a": "Paste a sample of your writing and ask ChatGPT to analyze the tone, sentence structure, and vocabulary. Then instruct it to write new content matching that style profile."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "blog-post-outline-generator",
+      "email-newsletter-writer",
+      "ai-slop-remover"
+    ],
+    "sections": [
+      {
+        "heading": "Outline a reader’s next action",
+        "body": "For a post about moving a newsletter, list the steps you actually took and the mistake that cost the most time. Ask the outline prompt to put the export check before any step that closes the old account."
+      },
+      {
+        "heading": "Adapt the post for email",
+        "body": "Give the newsletter prompt the opening problem and one practical check. A reader should learn how to compare subscriber counts from the email alone, with a link to the full migration steps."
+      },
+      {
+        "heading": "Check the edit against the source",
+        "body": "Ask the editing prompt to flag generic claims and keep quoted speech intact. Read the revised verbs carefully. A tool that “may reduce errors” should never become one that “prevents errors” during a style pass."
       }
     ]
   },
@@ -551,7 +571,7 @@
     "metaTitle": "Best Gemini Data Analysis Prompts (2026)",
     "metaDescription": "Curated Gemini prompts for data analysis, Google Sheets, visualization, and business intelligence. Ready to copy and paste.",
     "keyword": "gemini prompts for data analysis",
-    "intro": "Gemini offers seamless data analysis capabilities, especially for teams that store their data in Google Sheets and BigQuery. Its native integration with Google Workspace means you can analyze spreadsheets, generate charts, and create reports without leaving your existing workflow. These curated Gemini data analysis prompts cover spreadsheet analysis, trend identification, dashboard creation, and statistical summaries. Each prompt is optimized for Gemini's strengths in connected, real-time data analysis across Google tools.",
+    "intro": "Give Gemini a small table with column definitions and a decision to support. Work through the metric, chart choice and interpretation separately so you can check each result against the source.",
     "tips": [
       "Reference your Google Sheets data directly in prompts for seamless analysis without manual data uploads.",
       "Ask Gemini to create formulas and Apps Script code that you can paste directly into your spreadsheets.",
@@ -569,6 +589,26 @@
       {
         "q": "How does Gemini handle large datasets?",
         "a": "For large datasets, ask Gemini to focus on specific columns or date ranges. It can write Google Sheets formulas, Apps Script, or BigQuery SQL to process data that exceeds conversational limits."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "kpi-dashboard-designer",
+      "chart-type-recommender",
+      "data-visualization-recommender"
+    ],
+    "sections": [
+      {
+        "heading": "Define the unit before choosing a chart",
+        "body": "A spreadsheet shows 50 orders on 80 item rows. Ask Gemini to define order count and item count, then check that the order metric counts distinct order IDs. Provide a few rows that include a repeated ID."
+      },
+      {
+        "heading": "Test the chart against a small example",
+        "body": "For a comparison of return rates, give the chart prompt two regions with different sales volumes. One return in ten orders and five in a hundred should display as 10% and 5%. Keep the counts available beside the rates."
+      },
+      {
+        "heading": "Write a caption with a limit",
+        "body": "Ask for a one-sentence summary and one reason to be cautious. The first region has the higher observed rate, but a single additional return changes it by ten percentage points. Include the period and sample sizes."
       }
     ]
   },
@@ -635,7 +675,7 @@
     "metaTitle": "Best ChatGPT Business Prompts (2026)",
     "metaDescription": "Curated ChatGPT prompts for business plans, emails, strategy, and operations. Ready to copy and paste.",
     "keyword": "chatgpt prompts for business",
-    "intro": "ChatGPT is a practical business tool that helps professionals draft communications, develop strategies, and streamline daily operations. From writing professional emails and meeting agendas to creating business plans and analyzing market opportunities, ChatGPT handles a wide range of business tasks effectively. These curated ChatGPT business prompts cover professional communication, strategic planning, process optimization, and decision-making frameworks. Each prompt is structured to produce business-ready outputs that save you time and improve the quality of your work.",
+    "intro": "Use ChatGPT to work through a business decision with a written record of the evidence. Start with an option, the deadline and one fact that would change your mind.",
     "tips": [
       "Provide your company context, industry, and role when asking business questions for more relevant and actionable advice.",
       "Ask ChatGPT to structure outputs as frameworks, templates, or checklists that your team can reuse across projects.",
@@ -653,6 +693,26 @@
       {
         "q": "How do I use ChatGPT for professional emails?",
         "a": "Specify the recipient, context, desired tone (formal, friendly, urgent), and the key message. ChatGPT can draft emails for any business scenario including follow-ups, proposals, apologies, and introductions."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "swot-analysis-generator",
+      "startup-pitch-deck-script",
+      "deal-risk-review"
+    ],
+    "sections": [
+      {
+        "heading": "Compare two routes to a new customer",
+        "body": "Suppose a software team can hire a reseller or sell directly. Ask for a SWOT analysis of each route using the same assumptions about support time and contract length. Mark each unsupported assumption for a follow-up call."
+      },
+      {
+        "heading": "Build a short decision presentation",
+        "body": "Use the pitch script to give each option one slide. Put the decision in the heading and reserve the notes for assumptions, evidence and the strongest objection. Remove any numbers with no source."
+      },
+      {
+        "heading": "Revisit the decision after a sales call",
+        "body": "Paste anonymized notes into the deal review. Ask ChatGPT to quote the sentence behind each forecast change. If neither route has a confirmed buyer, describe the next experiment and its deadline."
       }
     ]
   },

@@ -2,7 +2,7 @@
   "title": "SQL Query Debugger",
   "slug": "sql-query-debugger",
   "promptText": "You are a senior database engineer specializing in SQL performance and correctness. I have a SQL query that is either producing incorrect results or running too slowly. Here is my query:\n\n[SQL_QUERY]\n\nThe database system is [DATABASE_SYSTEM]. The expected behavior is [EXPECTED_BEHAVIOR], but instead it [ACTUAL_BEHAVIOR].\n\nPlease analyze this query step by step:\n1. Identify any logical errors, including incorrect JOINs, missing WHERE conditions, or faulty GROUP BY clauses\n2. Check for common pitfalls like NULL handling issues, implicit type conversions, or off-by-one errors in date ranges\n3. Evaluate performance concerns such as missing indexes, unnecessary subqueries, or full table scans\n4. Rewrite the corrected and optimized version of the query with inline comments explaining each change\n5. Suggest an execution plan analysis approach to verify the improvements\n6. Recommend any schema-level changes that would further boost performance",
-  "description": "This prompt transforms ChatGPT into a SQL debugging assistant that systematically diagnoses and fixes problematic database queries. Whether your query returns wrong results, times out on large datasets, or produces unexpected NULLs, this prompt walks through a structured analysis covering logical errors, performance bottlenecks, and optimization opportunities. It is particularly valuable for developers who work with complex multi-table joins, aggregation queries, or legacy SQL that has grown unwieldy over time. The output includes a corrected query with explanatory comments, making it both a fix and a learning tool for improving your SQL skills going forward.",
+  "description": "Reproduce a wrong SQL result with a small set of rows and a precise expected answer. Include the database engine, the original query and a case where a missing match changes the count.",
   "tool": "chatgpt",
   "category": "coding",
   "tags": ["sql", "debugging", "database", "optimization", "performance"],
@@ -15,8 +15,19 @@
     { "name": "ACTUAL_BEHAVIOR", "description": "What the query actually does wrong", "example": "users with zero orders are excluded from the results" }
   ],
   "tips": ["Include the table schema or at least column types when dealing with type conversion issues", "Mention the approximate row counts for each table so the optimizer suggestions are realistic", "If you have an EXPLAIN output already, paste it alongside the query for deeper analysis"],
-  "exampleOutput": "**Issue Identified:** Your LEFT JOIN is being converted to an INNER JOIN because the WHERE clause filters on `o.status = 'completed'`. When a user has no orders, `o.status` is NULL, which fails the equality check.\n\n**Corrected Query:**\n```sql\nSELECT u.name, COUNT(o.id)\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id AND o.status = 'completed'\nGROUP BY u.name;\n```\n\nThe fix moves the filter condition into the JOIN clause so users without matching orders still appear with a count of 0.",
+  "exampleOutput": "The WHERE condition removes users whose joined order is missing. Move the condition into the join and group by user ID as well as name.\n\nSELECT u.id, u.name, COUNT(o.id) AS completed_orders\nFROM users AS u\nLEFT JOIN orders AS o\n  ON o.user_id = u.id AND o.status = 'completed'\nGROUP BY u.id, u.name\nORDER BY u.id;\n\nTest with two users named Alex. Give the first one completed order and one canceled order. Give the second no orders. The expected counts are 1 and 0 on separate rows.",
+  "faqs": [
+    {
+      "q": "Why did my LEFT JOIN lose users with zero completed orders?",
+      "a": "A WHERE condition on the order status discards the unmatched rows. Put the status condition in the join and count a non-null order key. Test a user with no orders and one with only canceled orders."
+    },
+    {
+      "q": "Why are two customers with the same name merged?",
+      "a": "Grouping only by display name combines their rows. Group by the user ID and name together, then verify that two users named Alex produce separate counts."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-02",
   "metaTitle": "SQL Query Debugger Prompt for ChatGPT",
   "metaDescription": "Debug and optimize SQL queries with this free ChatGPT prompt. Identify logical errors, fix performance issues, and get corrected queries with explanations."

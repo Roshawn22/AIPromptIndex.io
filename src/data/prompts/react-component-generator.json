@@ -2,7 +2,7 @@
   "title": "React Component Generator with TypeScript",
   "slug": "react-component-generator",
   "promptText": "Generate a production-ready React component called [COMPONENT_NAME] using TypeScript and [STYLING_APPROACH]. The component should [COMPONENT_PURPOSE]. Include proper TypeScript interfaces for all props with JSDoc comments. Implement error boundaries and loading states. Add accessibility attributes (ARIA labels, keyboard navigation, screen reader support). Include unit tests using React Testing Library that cover rendering, user interactions, and edge cases. Follow React best practices: use functional components with hooks, implement proper memoization where beneficial, and handle cleanup in useEffect. Export the component as both a named and default export.",
-  "description": "This prompt generates complete, production-quality React components that follow modern best practices from day one. Instead of scaffolding a basic component and gradually adding TypeScript types, accessibility, and tests, you get everything in a single output. The emphasis on ARIA attributes and keyboard navigation ensures your components are accessible by default. The included test suite covers the most important scenarios so you can ship with confidence. Ideal for teams establishing component patterns or developers who want to maintain high standards without slowing down.",
+  "description": "Describe a React component through the actions a user can take. Include the TypeScript props, loading and empty states, and your styling conventions. Ask for tests that exercise the component through its visible controls.",
   "tool": "cursor",
   "category": "coding",
   "tags": ["react", "typescript", "component", "accessibility", "testing"],
@@ -15,7 +15,18 @@
   ],
   "tips": ["Specify your project's React version to get compatible hook patterns", "Mention your state management library if the component needs global state", "Ask for Storybook stories as a follow-up to get a visual testing setup"],
   "exampleOutput": "```tsx\nimport React, { useState, useMemo, useCallback } from 'react';\n\n/** Props for the DataTable component */\ninterface DataTableProps<T extends Record<string, unknown>> {\n  /** Array of data objects to display */\n  data: T[];\n  /** Column configuration */\n  columns: ColumnDef<T>[];\n  /** Enable row selection */\n  selectable?: boolean;\n  /** Callback when selection changes */\n  onSelectionChange?: (selected: T[]) => void;\n}\n```",
+  "faqs": [
+    {
+      "q": "How should I test a sortable data table?",
+      "a": "Start with rows in a known order, activate a column heading twice and assert both sort directions. Include equal values and check that selection stays attached to the same row ID after sorting."
+    },
+    {
+      "q": "Which state is easy to miss when adding pagination?",
+      "a": "Filter a multi-page table while viewing the last page. If the filtered result fits on one page, the component should move to a valid page and show the matching rows."
+    }
+  ],
   "isFeatured": true,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-01",
   "metaTitle": "React Component Generator Prompt for Cursor",
   "metaDescription": "Generate production-ready React TypeScript components with tests and accessibility. Try this Cursor prompt to speed up frontend development."

@@ -2,7 +2,7 @@
   "title": "B2B Sales Outreach Email Sequence",
   "slug": "sales-outreach-email-sequence",
   "promptText": "You are a B2B sales development expert who has built outreach sequences with 40%+ open rates. Create a 5-email outreach sequence for selling [PRODUCT_SERVICE] to [TARGET_PERSONA] at [COMPANY_TYPE] companies. The prospect's likely pain point is [PAIN_POINT]. For each email in the sequence, provide: the send timing (days after previous email), subject line (under 50 characters), personalization placeholders for the first line, body copy under 100 words, a soft CTA (no aggressive selling in early emails), and the strategic purpose of that email in the sequence. Email 1 should be value-first (share an insight, not a pitch). Email 2 should reference a relevant case study. Email 3 should ask a question that reveals need. Email 4 should add urgency. Email 5 should be a polite breakup email. Include A/B test suggestions for subject lines.",
-  "description": "Cold outreach is still the most direct path to B2B pipeline generation, but most sequences fail because they lead with product features instead of prospect value. This prompt creates a psychologically sequenced email series that builds trust before asking for anything. The value-first approach in Email 1 establishes credibility, the case study in Email 2 provides social proof, and the question in Email 3 creates engagement. The breakup email in Email 5 leverages loss aversion psychology to reactivate non-responders. Each email has a specific strategic purpose that builds on the previous one. Essential for SDRs, founders doing outbound sales, and sales leaders building team playbooks.",
+  "description": "Write a series of short messages for one buyer role and one operational problem. Give each follow-up a new reason to reply and specify when the sequence should stop.",
   "tool": "claude",
   "category": "marketing",
   "tags": [
@@ -46,7 +46,18 @@
     "url": "/guides/remove-ai-slop-from-writing/"
   },
   "exampleOutput": "## Email 1: The Value-First Insight\n**Send:** Day 0 | **Purpose:** Establish credibility, not sell\n**Subject:** 3 CVEs your team might be missing\n**Subject B:** security blind spot in Node.js apps\n\nHi [FIRST_NAME],\n\n[PERSONALIZATION: Reference a recent blog post, conference talk, or open-source contribution by the prospect]\n\nI analyzed 200 production security incidents at SaaS companies your size last quarter. Three patterns kept showing up that traditional code review misses:\n\n1. Transitive dependency vulnerabilities (43% of incidents)\n2. Auth bypass through parameter pollution (28%)\n3. SSRF in internal API calls (19%)\n\nWe compiled the patterns into a free checklist. Want me to send it over?\n\n[NAME]\n\n**Strategic note:** No mention of our product. Pure value delivery builds trust and gets the 'yes' habit started with a low-commitment ask.",
+  "faqs": [
+    {
+      "q": "How do I open a cold email without pretending I know the buyer’s problem?",
+      "a": "Use a verifiable detail and ask a question. For a team hiring across time zones, ask how they hand off interview notes. Avoid claiming their current process is broken."
+    },
+    {
+      "q": "What should the second message add?",
+      "a": "Offer a small resource connected to the question, such as a sample handoff checklist. Stop the automated sequence when the recipient replies or asks to be removed."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-01",
   "metaTitle": "B2B Sales Outreach Email Sequence for Claude",
   "metaDescription": "Create high-converting B2B sales email sequences with psychological triggers. Try this Claude prompt for outbound prospecting and pipeline generation."

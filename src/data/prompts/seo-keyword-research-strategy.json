@@ -1,8 +1,8 @@
 {
   "title": "SEO Keyword Research Strategy",
   "slug": "seo-keyword-research-strategy",
-  "promptText": "You are an SEO specialist with deep expertise in keyword research and search intent analysis. Develop a comprehensive keyword strategy for [WEBSITE_URL], a [BUSINESS_TYPE] targeting [TARGET_AUDIENCE]. Identify 30 keyword opportunities organized into three tiers: 10 high-volume head terms (informational and commercial intent), 10 mid-volume body keywords (transactional intent), and 10 long-tail keywords (high conversion intent). For each keyword, provide: estimated search volume range, keyword difficulty assessment, search intent classification, recommended content type, and a brief content angle suggestion. Also identify 5 question-based keywords for featured snippet opportunities and 3 emerging trend keywords in the niche.",
-  "description": "Keyword research is the foundation of any SEO strategy, but most people either target impossibly competitive terms or miss high-value long-tail opportunities. This prompt generates a structured keyword strategy with a balanced mix of difficulty levels and search intents. The three-tier approach ensures you have content targets for every stage of your SEO maturity, from quick wins with long-tail terms to aspirational head terms for long-term authority building. The featured snippet opportunities and trend keywords add an extra strategic layer that most keyword research tools miss.",
+  "promptText": "Plan keyword research for [WEBSITE_URL], a [BUSINESS_TYPE] serving [TARGET_AUDIENCE]. Suggest candidate searches grouped by the task a visitor wants to complete. For each group, give one primary query, closely related variants, the intent, a proposed destination and a reason to combine or split the pages. Label unverified page suggestions as proposals. Only report search volume, difficulty and trends when supplied with a source, date and market. Leave missing measurements blank. End with three questions to validate against actual search data and a table with a separate column for each field.",
+  "description": "Build a list of candidate searches and map each to a reader task and an existing page. Use your own search data to prioritize ideas. Keep volume and difficulty blank where you lack measurements.",
   "tool": "claude",
   "category": "marketing",
   "tags": [
@@ -39,8 +39,19 @@
     "title": "AI Slop: The 19 Writing Patterns That Scream ChatGPT",
     "url": "/guides/remove-ai-slop-from-writing/"
   },
-  "exampleOutput": "## Tier 1: Head Terms (High Volume)\n1. 'homebrewing for beginners' | Volume: 8,100-12,000/mo | Difficulty: High | Intent: Informational | Content: Ultimate guide (3,000+ words) | Angle: Step-by-step first brew guide with equipment checklist\n2. 'best homebrew kit' | Volume: 6,500-9,000/mo | Difficulty: High | Intent: Commercial | Content: Comparison review | Angle: Budget-tiered recommendations with hands-on testing\n\n## Tier 2: Body Keywords...",
+  "exampleOutput": "Candidate group 1 — First brew\nPrimary search: homebrewing for beginners\nRelated search: equipment for a first brew\nProposed page: beginner guide with an equipment checklist and first-batch steps\n\nCandidate group 2 — Choosing a kit\nPrimary search: best homebrew starter kit\nRelated search: starter kit price comparison\nProposed page: kit comparison with included equipment and dated prices\n\nValidation: Check which existing pages appear for each group and whether the search results favor instructions or comparisons. No volume or difficulty measurements were supplied.",
+  "faqs": [
+    {
+      "q": "Which searches should share one page?",
+      "a": "“First homebrew checklist” and “equipment for a first brew” may both fit a beginner equipment guide. A query comparing starter kit prices needs a different answer. Inspect the results before splitting closely related topics."
+    },
+    {
+      "q": "How should I export ideas to a rank tracker?",
+      "a": "Place one search phrase in each keyword cell. Keep volume, intent and destination URL in separate columns. Preview a few imported phrases to catch a tracker reading entire spreadsheet rows as queries."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-01",
   "metaTitle": "SEO Keyword Research Strategy Prompt for Claude",
   "metaDescription": "Generate a complete SEO keyword strategy with search intent and content recommendations. Try this Claude prompt for smarter keyword research."

@@ -61,16 +61,83 @@
   {
     "slug": "business-prompts",
     "title": "Best AI Business Prompts",
-    "description": "Essential AI business prompts for strategy, proposals, market analysis, operations, business planning, and professional communication.",
-    "filter": { "category": "business" },
+    "description": "Choose a business prompt for discovery calls, project scoping, budgets or sales reviews. Follow a booking site project from the first call to a quote.",
+    "filter": {
+      "category": "business",
+      "promptSlugs": [
+        "discovery-call-prep",
+        "deal-risk-review",
+        "client-scope-document",
+        "meeting-notes-summarizer",
+        "scope-creep-response",
+        "mvp-feature-prioritizer",
+        "small-business-budget-planner",
+        "startup-pitch-one-pager"
+      ]
+    },
     "metaTitle": "Best AI Business Prompts (2026)",
-    "metaDescription": "Browse AI business prompts for strategy, proposals, market analysis, operations, business planning, and polished professional communication."
+    "metaDescription": "Choose a business prompt for discovery calls, project scoping, budgets or sales reviews. Follow a booking site project from the first call to a quote.",
+    "intro": "Choose a business prompt by the decision in front of you. These templates take a project from the first customer conversation through a proposal, a delivery plan and a review of the risks.",
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "discovery-call-prep",
+      "deal-risk-review",
+      "client-scope-document"
+    ],
+    "sections": [
+      {
+        "heading": "What to ask before quoting a project",
+        "body": "A prospect asks for a new booking site by June. Use the discovery prompt to identify who approves the design, how existing bookings will move and what must work on opening day. Each answer changes the quote."
+      },
+      {
+        "heading": "Turn the answers into a delivery boundary",
+        "body": "Feed the agreed booking flow into the scope document. Include one test for a successful booking and one for a cancellation. List migration as an open decision if nobody has checked the old export."
+      },
+      {
+        "heading": "Check the forecast against the notes",
+        "body": "Use the deal review before reserving delivery time. If the prospect mentioned a deadline but never identified a budget owner, ask who can approve the work and when they meet."
+      }
+    ]
   },
   {
     "slug": "image-generation-prompts",
     "title": "Best AI Image Prompts",
-    "description": "Creative image generation prompts for Midjourney, DALL-E, Stable Diffusion, and other visual AI tools.",
-    "filter": { "category": "image-generation" }
+    "description": "Try image prompts for logos, storyboards, product photos and textures. Check small sizes, shot continuity and tile seams with practical examples.",
+    "filter": {
+      "category": "image-generation",
+      "promptSlugs": [
+        "logo-concept-generator",
+        "dalle-storyboard-artist",
+        "sd-texture-pattern-generator",
+        "product-photography-prompt",
+        "social-media-graphic-prompt",
+        "flat-lay-product-composition",
+        "cinematic-portrait-generator",
+        "watercolor-illustration-prompt"
+      ]
+    },
+    "intro": "Start with the format you need to deliver. A mark has to survive shrinking, a storyboard has to preserve continuity and a pattern has to repeat cleanly. Each calls for a different test.",
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "logo-concept-generator",
+      "dalle-storyboard-artist",
+      "sd-texture-pattern-generator"
+    ],
+    "sections": [
+      {
+        "heading": "A mark for a small surface",
+        "body": "Give the logo prompt one recognizable shape and a one-color constraint. For a tea tin, try a folded leaf with an open center. Reduce the result to a tiny square and see whether the opening survives."
+      },
+      {
+        "heading": "A six-shot sequence for a demo",
+        "body": "Specify a wide shot, a hand reaching in, a close-up of the action and a final product view. Fill the two remaining frames with transitions. Keep the prop color and camera direction consistent across cuts."
+      },
+      {
+        "heading": "A surface that repeats without seams",
+        "body": "Request a flat view with even light and no cast shadows. Duplicate the result in both directions. A visible line at the join or a repeated bright patch is a reason to revise the texture before using it."
+      }
+    ],
+    "metaDescription": "Try image prompts for logos, storyboards, product photos and textures. Check small sizes, shot continuity and tile seams with practical examples."
   },
   {
     "slug": "prompt-templates",
@@ -104,12 +171,24 @@
   {
     "slug": "chatgpt-prompt-examples",
     "title": "ChatGPT Prompt Examples",
-    "description": "Real-world ChatGPT prompt examples with outputs showing exactly what to type and what you will get back.",
-    "filter": { "tool": "chatgpt" },
+    "description": "Try ChatGPT prompt examples for writing, code and data analysis. Compare a sample reply, a dashboard request and a JavaScript fix with your own results.",
+    "filter": {
+      "tool": "chatgpt",
+      "promptSlugs": [
+        "email-response-templates",
+        "data-dashboard-layout-planner",
+        "code-explainer",
+        "blog-post-outline-generator",
+        "freelance-proposal-writer",
+        "lesson-plan-creator",
+        "csv-data-analysis-report",
+        "deal-risk-review"
+      ]
+    },
     "metaTitle": "ChatGPT Prompt Examples (2026)",
-    "metaDescription": "See real ChatGPT prompt examples with actual outputs. Learn what to type for writing, coding, marketing, and business tasks.",
+    "metaDescription": "Try ChatGPT prompt examples for writing, code and data analysis. Compare a sample reply, a dashboard request and a JavaScript fix with your own results.",
     "keyword": "chatgpt prompt examples",
-    "intro": "Seeing real prompt examples with actual outputs is the fastest way to learn effective ChatGPT prompting. Abstract tips only get you so far — you need to see exactly what to type and what ChatGPT produces in response. These ChatGPT prompt examples span writing, coding, marketing, business, and creative tasks, each showing the complete prompt and a representative output. Study the patterns in these examples to understand why certain prompts work better than others, then adapt them for your own use cases.",
+    "intro": "Try these ChatGPT examples with a small input first. Each walkthrough below pairs a request with an illustrative answer and a detail you can change to see how the response moves.",
     "tips": [
       "Study what makes each example prompt effective — notice how they specify format, audience, tone, and constraints.",
       "Modify the example prompts incrementally rather than rewriting from scratch to maintain their proven structure.",
@@ -117,16 +196,32 @@
     ],
     "faqs": [
       {
-        "q": "Where can I find good ChatGPT prompt examples?",
-        "a": "AI Prompt Index curates tested ChatGPT prompt examples across every category. Each example includes the complete prompt text so you can copy it directly into ChatGPT and see similar results immediately."
+        "q": "Why did I get a different reply from the example?",
+        "a": "The examples illustrate one possible answer. Check whether the reply follows the facts, length and constraints in your request. Wording can vary between runs."
       },
       {
-        "q": "Why do some ChatGPT prompts work better than others?",
-        "a": "Effective prompts provide clear context (who the output is for), specific format requirements (word count, structure), constraints (tone, style), and examples of desired quality. Vague prompts produce vague results."
+        "q": "How can I compare two prompts fairly?",
+        "a": "Start each in a fresh conversation with the same source material. Change one instruction, then check the same output requirements each time."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "exampleSlugs": [
+      "email-response-templates",
+      "data-dashboard-layout-planner",
+      "code-explainer"
+    ],
+    "sections": [
+      {
+        "heading": "A two-sentence reply to a late delivery",
+        "body": "Try “A proof is due Friday. I can confirm the date on Wednesday. Reply in two sentences.” A useful draft reads, “We’re aiming for Friday. I’ll confirm the delivery date on Wednesday.” Check that the draft keeps Friday tentative."
       },
       {
-        "q": "Can I use these ChatGPT examples for GPT-4o?",
-        "a": "Yes. These examples work across all ChatGPT models including GPT-4o. More capable models may produce richer outputs, but the prompt structures remain effective regardless of the model version."
+        "heading": "A dashboard for one decision",
+        "body": "Ask “Our support lead needs to assign a spare agent. We track waiting time and queue size by region. What should appear first?” Look for a regional comparison that shows both columns, with a timestamp for the last refresh."
+      },
+      {
+        "heading": "A code explanation you can run",
+        "body": "Ask “Explain why [2, 10].sort() in JavaScript puts 10 first. Show the smallest change for numeric order.” The answer should mention string comparison and give [2, 10].sort((a, b) => a - b). Try it with a negative number too."
       }
     ]
   },

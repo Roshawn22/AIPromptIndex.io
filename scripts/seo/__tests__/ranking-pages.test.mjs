@@ -49,3 +49,48 @@ test('near-page-one ranking pages have unique editorial sections and related lin
   assert.ok(smallBusiness.relatedLinks.some((link) => link.href === '/best/business-prompts/'));
   assert.ok(smallBusiness.relatedLinks.some((link) => link.href === '/guides/chatgpt-for-business/'));
 });
+
+test('reviewed collections include working examples and distinct editorial copy', () => {
+  const headings = new Set();
+  const membership = readJson('src/data/seo/audience-membership.json').pages;
+  const sources = ['bestof', 'audience', 'tool-category'];
+  for (const source of sources) {
+    for (const page of readJson(`src/data/seo/${source}-pages.json`)) {
+      if (!page.exampleSlugs?.length) continue;
+      assert.match(page.lastReviewed, /^\d{4}-\d{2}-\d{2}$/, page.title);
+      assert.equal(new Set(page.exampleSlugs).size, page.exampleSlugs.length, page.title);
+      for (const slug of page.exampleSlugs) {
+        const prompt = readJson(`src/data/prompts/${slug}.json`);
+        assert.equal(prompt.slug, slug);
+        if (source === 'audience') assert.ok(slug in membership[page.slug], `${page.slug} · ${slug}`);
+        if (source === 'tool-category') {
+          assert.equal(prompt.tool, page.tool, slug);
+          assert.equal(prompt.category, page.category, slug);
+        }
+        if (page.filter?.promptSlugs) assert.ok(page.filter.promptSlugs.includes(slug), slug);
+      }
+      for (const section of page.sections) {
+        assert.ok(!headings.has(section.heading), section.heading);
+        headings.add(section.heading);
+      }
+    }
+  }
+});
+
+test('authored prompt answers are complete and specific to a single page', () => {
+  const answers = new Set();
+  const folder = new URL('src/data/prompts/', repoUrl);
+  for (const file of fs.readdirSync(folder).filter((name) => name.endsWith('.json'))) {
+    const data = readJson('src/data/prompts/' + file);
+    if (!data.faqs) continue;
+    assert.ok(data.lastUpdated >= data.dateAdded, file);
+    assert.equal(new Set(data.faqs.map(({ q }) => q)).size, data.faqs.length, file);
+    for (const { q, a } of data.faqs) {
+      assert.match(q, /\?$/, file);
+      assert.doesNotMatch(a, /(\.\.\.|…)$/, file);
+      assert.ok(!answers.has(a), file);
+      answers.add(a);
+    }
+  }
+  assert.ok(answers.size > 0);
+});

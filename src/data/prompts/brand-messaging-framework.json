@@ -2,7 +2,7 @@
   "title": "Complete Brand Messaging Framework",
   "slug": "brand-messaging-framework",
   "promptText": "Create a comprehensive brand messaging framework for [BRAND_NAME], a [BUSINESS_DESCRIPTION] serving [TARGET_MARKET]. Our key differentiators are: [DIFFERENTIATORS]. Build the following framework components: 1) Brand positioning statement (one sentence following the format: For [target], [brand] is the [category] that [key benefit] because [reason to believe]), 2) Mission statement (under 25 words), 3) Vision statement (aspirational, under 20 words), 4) Brand promise (what customers can always expect), 5) Value propositions — three tiers: primary (the #1 reason to choose us), secondary (supporting benefits), tertiary (nice-to-haves), 6) Messaging pillars — 3-4 core themes with a headline, supporting copy (2-3 sentences), and proof points for each, 7) Tone of voice guidelines with 4 descriptive words and examples of do's and don'ts, 8) Elevator pitches in three lengths: 10-second, 30-second, and 60-second, 9) Tagline options — provide 5 candidates ranging from straightforward to creative. Ensure all messaging is consistent across components and could be used by any team member from sales to marketing to customer success without contradicting each other.",
-  "description": "This prompt builds a complete brand messaging framework that serves as the single source of truth for how your company communicates. Rather than having scattered brand language across pitch decks, websites, and sales scripts, you get a unified system where every element reinforces the others. The tiered value propositions ensure different teams emphasize the right benefits for their context, while the tone of voice guidelines with specific do's and don'ts prevent brand drift as your team grows. The multiple elevator pitch lengths give everyone from the CEO to new hires the right words for any situation. Essential for startups defining their voice, companies going through a rebrand, or any team that needs messaging alignment.",
+  "description": "Give Claude a buyer, a recurring problem and evidence from a real customer conversation. Use the resulting positioning statement to decide which claim belongs on your homepage and which needs more support.",
   "tool": "claude",
   "category": "marketing",
   "tags": [
@@ -46,8 +46,19 @@
     "title": "AI Slop: The 19 Writing Patterns That Scream ChatGPT",
     "url": "/guides/remove-ai-slop-from-writing/"
   },
-  "exampleOutput": "# Luminary Brand Messaging Framework\n\n## Brand Positioning Statement\nFor mid-market HR teams drowning in onboarding complexity, Luminary is the onboarding automation platform that gets new hires productive in days instead of weeks, because our no-code workflows deploy in 48 hours — not 6 weeks.\n\n## Mission\nMake the first week at any company the best week.\n\n## Vision\nA world where every employee feels prepared and valued from Day 1.\n\n## Brand Promise\nOnboarding that works before your new hire's start date.\n\n## Messaging Pillars\n\n### Pillar 1: Speed to Value\n**Headline:** Live in 48 hours. Not 48 days.\n**Supporting copy:** While other platforms require months of implementation and dedicated IT resources, Luminary's no-code builder lets HR teams design and launch onboarding workflows in a single sprint...\n**Proof points:** Average deployment: 1.8 days. Zero IT tickets required. 340+ pre-built workflow templates.",
+  "exampleOutput": "Luminary · Messaging for an HR lead\n\nPromise — Give each new hire a clear list of tasks before the first morning.\nDemonstration — Set up a sample hire and show which teammate owns each task.\nEvidence to collect — Record the start and finish of the next rollout before using a 48-hour setup claim in public copy.\nQuestion for the buyer — Which handoff currently sends you back to email?",
+  "faqs": [
+    {
+      "q": "How can I turn a vague advantage into a message?",
+      "a": "Take “easier approvals.” If managers can approve a request directly from an email, show that action in the headline. Save time estimates for a measured comparison."
+    },
+    {
+      "q": "What if buyers and end users value different things?",
+      "a": "Write two versions of the same claim. For an HR lead, explain how the approval record is kept. For a manager, describe the single action that clears the request. Check that both describe the same feature."
+    }
+  ],
   "isFeatured": false,
+  "lastUpdated": "2026-12-19",
   "dateAdded": "2026-04-02",
   "metaTitle": "Brand Messaging Framework for Claude",
   "metaDescription": "Build a unified brand messaging framework with Claude. Positioning, pillars, tone guidelines, and elevator pitches."

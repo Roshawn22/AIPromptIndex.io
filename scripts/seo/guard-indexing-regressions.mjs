@@ -117,6 +117,59 @@ function findSitemapQueryUrls() {
   return issues;
 }
 
+// A source edit can look fine in JSON while a loader silently drops the new fields.
+// Verify the generated documents and sitemap together, including links inside details.
+function findEditorialIssues() {
+  const issues = [];
+  const dates = new Map();
+  for (const file of distFiles.filter((f) => /sitemap.*\.xml$/.test(path.basename(f)))) {
+    for (const [, entry] of fs.readFileSync(file, 'utf8').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+      if (loc) dates.set(new URL(loc).pathname, entry.match(/<lastmod>([^<]+)/)?.[1]?.slice(0, 10));
+    }
+  }
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(repoRoot, 'src/data', file), 'utf8'));
+  const pages = [
+    ...read('seo/bestof-pages.json').map((page) => [`/best/${page.slug}/`, page]),
+    ...read('seo/audience-pages.json').map((page) => [`/prompts/for/${page.slug}/`, page]),
+    ...read('seo/tool-category-pages.json').map((page) => [`/prompts/${page.tool}/${page.category}/`, page]),
+  ].filter(([, page]) => page.lastReviewed);
+  for (const file of fs.readdirSync(path.join(repoRoot, 'src/data/prompts'))) {
+    if (!file.endsWith('.json')) continue;
+    const prompt = read('prompts/' + file);
+    if (prompt.faqs) pages.push([`/prompts/${prompt.slug}/`, prompt]);
+  }
+  for (const [route, page] of pages) {
+    const file = path.join(distRoot, route, 'index.html');
+    const report = (label, text) => issues.push({ label, file: relative(file), line: 1, text });
+    const edited = page.lastReviewed || page.lastUpdated || page.dateAdded;
+    if (!dates.get(route) || dates.get(route) < edited) report('missing or stale sitemap date', route);
+    if (!fs.existsSync(file)) {
+      report('missing editorial page', route);
+      continue;
+    }
+    const html = fs.readFileSync(file, 'utf8');
+    const visible = decodeHTML(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+    for (const slug of page.exampleSlugs ?? []) {
+      const href = `/prompts/${slug}/`;
+      if (!html.includes(`href="${href}"`) || !dates.has(href)) report('missing example link or target', href);
+    }
+    for (const section of page.sections ?? []) {
+      if (!visible.includes(section.heading)) report('missing editorial section', section.heading);
+    }
+    if (!page.faqs?.length) continue;
+    const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json)).find((item) => item['@type'] === 'FAQPage');
+    for (const { q, a } of page.faqs) {
+      if (!visible.includes(q) || !visible.includes(a) ||
+          !schema?.mainEntity?.some((entry) => entry.name === q && entry.acceptedAnswer?.text === a)) {
+        report('FAQ missing from HTML or schema', q);
+      }
+    }
+  }
+  return issues;
+}
+
 const sourceFiles = sourceRoots.flatMap(walkFiles);
 const distFiles = walkFiles(distRoot);
 const htmlFiles = distFiles.filter((filePath) => path.extname(filePath) === '.html');
@@ -126,6 +179,7 @@ const issues = [
   ...findPatternIssues(htmlFiles, blockedSourcePatterns, 'built prompt query link'),
   ...findSitemapQueryUrls(),
   ...findTitleIssues(htmlFiles),
+  ...findEditorialIssues(),
 ];
 
 if (issues.length > 0) {
