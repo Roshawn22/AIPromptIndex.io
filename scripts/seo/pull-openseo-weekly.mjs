@@ -120,14 +120,13 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
   let referringDomains = [];
 
   const backlinksSummaryTool = findMatchingTool(tools, [
+    /^get_backlinks_overview$/i,
     /backlink.*(summary|overview|stats)/i,
-    /^(get_)?backlinks_overview$/i,
-    /^(get_)?backlinks_summary$/i,
   ]);
   const backlinksListTool = findMatchingTool(tools, [
+    /^get_backlinks_profile$/i,
     /^(get_)?backlinks$/i,
     /backlink.*list/i,
-    /backlink/i,
   ]);
   const refDomainsTool = findMatchingTool(tools, [
     /referring_domains/i,
@@ -149,7 +148,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     try {
       const payload = await callOpenSeoMcp(
         backlinksListTool.name,
-        buildToolArgs(backlinksListTool, { ...baseValues, limit: 50 }),
+        buildToolArgs(backlinksListTool, { ...baseValues, page: 1, pageSize: 50, hideSpam: false }),
       );
       backlinkRows = extractRows(payload, ['backlinks', 'links']);
       if (!backlinksSummary && payload && typeof payload === 'object') {
