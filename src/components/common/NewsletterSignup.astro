@@ -26,7 +26,7 @@ signup.searchParams.set('utm_content', placement);
   </div>
   <div class="signup" data-indexed-signup>
     <form hidden method="post" aria-label={copy.heading}
-      data-existing={copy.existing} data-success={copy.success} data-pending={copy.pending} data-limited={copy.limited} data-unavailable={copy.unavailable}>
+      data-review={copy.review} data-existing={copy.existing} data-success={copy.success} data-pending={copy.pending} data-limited={copy.limited} data-unavailable={copy.unavailable}>
       <input type="email" required autocomplete="email" maxlength="254" placeholder={copy.email} aria-label={copy.email} />
       <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit" class="btn" data-joining={copy.joining}>{copy.subscribe}</button>
@@ -86,7 +86,8 @@ signup.searchParams.set('utm_content', placement);
           trackEvent('newsletter_signup_existing', analytics);
           return;
         }
-        const pending = ['pending', 'validating'].includes(result?.status);
+        const review = ['needs_approval', 'needs_attention'].includes(result?.status);
+        const pending = review || ['pending', 'validating'].includes(result?.status);
         if (!response.ok || result?.ok !== true || (!pending && !['active', 'subscribed'].includes(result.status))) {
           throw new Error(response.status === 429 ? 'limited' : 'unavailable');
         }
@@ -94,7 +95,7 @@ signup.searchParams.set('utm_content', placement);
         form.hidden = true;
         link.hidden = true;
         status.dataset.state = 'ok';
-        status.textContent = (pending ? form.dataset.pending : form.dataset.success)!;
+        status.textContent = (review ? form.dataset.review : pending ? form.dataset.pending : form.dataset.success)!;
         const eventType = result.existing ? 'newsletter_signup_existing'
           : pending ? 'newsletter_signup_pending' : 'newsletter_signup_success';
         trackEvent(eventType, analytics);

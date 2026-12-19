@@ -80,6 +80,7 @@
     "joining": "Envoi en cours…",
     "success": "Votre abonnement à Indexed est actif.",
     "pending": "Consultez vos e-mails pour confirmer votre abonnement à Indexed.",
+    "review": "Indexed a reçu votre demande. Votre inscription est en attente de validation.",
     "existing": "Votre adresse figure déjà sur la liste Indexed. Vérifiez vos préférences ou le statut de votre inscription.",
     "limited": "Veuillez réessayer dans une minute.",
     "unavailable": "Impossible de confirmer votre inscription. Réessayez ou utilisez la page d’inscription.",

@@ -37,7 +37,7 @@ test('Indexed inline form, retry, pending confirmation and accessible hosted fal
     if (outcome === 'offline') return route.abort();
     if (outcome === 'existing') return route.fulfill({ status: 409, headers: cors, json: { error: 'manage_subscription' } });
     if (outcome === 'limited') return route.fulfill({ status: 429, headers: cors, json: {} });
-    return route.fulfill({ headers: cors, json: { ok: true, status: outcome } });
+    return route.fulfill({ status: outcome === 'needs_approval' ? 202 : 200, headers: cors, json: { ok: true, status: outcome } });
   });
   await page.addInitScript(() => {
     window.testEvents = [];
@@ -79,9 +79,9 @@ test('Indexed inline form, retry, pending confirmation and accessible hosted fal
     await join.click();
     await status.getByText(/subscription settings/).waitFor();
     assert.ok(await box.getByRole('link').isVisible());
-    outcome = path === '/' ? 'active' : 'pending';
+    outcome = path === '/' ? 'active' : path === '/guides/' ? 'needs_approval' : 'pending';
     await email.press('Enter');
-    await status.getByText(outcome === 'active' ? /subscribed/ : /confirm your Indexed/).waitFor();
+    await status.getByText(outcome === 'active' ? /subscribed/ : outcome === 'needs_approval' ? /awaiting review/ : /confirm your Indexed/).waitFor();
     assert.equal(await email.isVisible(), false);
     assert.equal(posts.length, count + 5);
     assert.equal(posts.at(-1).utm_content, path === '/' ? 'standard' : 'compact');

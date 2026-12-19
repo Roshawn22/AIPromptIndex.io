@@ -34,6 +34,7 @@
     "joining": "Joining…",
     "success": "You’re subscribed to Indexed.",
     "pending": "Check your inbox to confirm your Indexed subscription.",
+    "review": "Indexed received your request. Your subscription is awaiting review.",
     "existing": "You’re already on the Indexed list. Check your subscription settings or approval status before trying again.",
     "limited": "Please wait a minute before trying again.",
     "unavailable": "We couldn’t confirm your signup. Try again or use the signup page.",
