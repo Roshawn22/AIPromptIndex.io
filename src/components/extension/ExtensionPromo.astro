@@ -1,4 +1,5 @@
 ---
+import StoreAvailability from './StoreAvailability.astro';
 import Icon from '../ui/Icon';
 import PromptSample from './PromptSample.astro';
 import { extensionStoreUrl } from '../../lib/extension';
@@ -11,6 +12,7 @@ const example = prompt.promptText
   .replace('[AUDIENCE]', 'first-time gardeners');
 ---
 
+<StoreAvailability />
 <section class="band extension-promo" aria-labelledby="extension-heading">
   <div class="demo">
     <div class="browser-bar cap" aria-hidden="true">
@@ -34,20 +36,19 @@ const example = prompt.promptText
     <h2 id="extension-heading">From outline to final review, right beside your chat</h2>
     <p>Fill in your topic and audience once. AI Prompt Index carries them through three prompts you can use in the same conversation.</p>
     <div class="install inline">
-      {store ? (
-        <>
+      {store && (
+        <template data-store-live>
           <a class="btn" href={store} target="_blank" rel="noopener noreferrer" data-extension-placement="extension-promo">
             Add to Chrome <Icon name="arrow" />
           </a>
           <a class="sm link" href="/extension/" data-extension-placement="home-setup">How to use the extension</a>
-        </>
-      ) : (
-        <a class="btn" href="/extension/" data-extension-placement="home-setup">
-          Preview the extension <Icon name="arrow" />
-        </a>
+        </template>
       )}
+      <a data-store-preview class="btn" href="/extension/" data-extension-placement="home-setup">
+        Preview the extension <Icon name="arrow" />
+      </a>
     </div>
-    <p class="sm">{store ? 'Free for desktop Chrome' : 'Preview for desktop Chrome'} · No account needed</p>
+    <p class="sm"><span data-store-preview>Preview for desktop Chrome</span><template data-store-live>Free for desktop Chrome</template> · No account needed</p>
     <a class="sm link" href="/pro/">Compare Free and Pro</a>
   </div>
 </section>

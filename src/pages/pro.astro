@@ -1,4 +1,5 @@
 ---
+import StoreAvailability from '../components/extension/StoreAvailability.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
@@ -12,6 +13,7 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
   title="AI Prompt Index Pro for Chrome"
   description="Build custom workflows, reuse client profiles and sync private prompts with version history across your connected Chrome devices."
 >
+  <StoreAvailability />
   <Header slot="header" accountInPage={enabled} />
   <div class="overview">
     <h1 class="display">AI Prompt Index Pro</h1>
@@ -24,7 +26,7 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
       <p>Stars stay in your Chrome profile until you choose to import them.</p>
       <div class="actions">
         <a class="btn secondary" href="/extension/">Try a workflow</a>
-        {store && <a class="link" data-extension-placement="pro" href={store}>Add to Chrome</a>}
+        {store && <template data-store-live><a class="link" data-extension-placement="pro" href={store}>Add to Chrome</a></template>}
       </div>
     </section>
     <section class="paid">
@@ -37,7 +39,8 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
       </ul>
       {enabled ? (
         <>
-          <p class="sm">Renews monthly until canceled. Manage your plan here after signing in.</p>
+          <p data-store-preview>New subscriptions will be available when the extension is listed in the Chrome Web Store.</p>
+          <template data-store-live><p class="sm">Renews monthly until canceled. Manage your plan here after signing in.</p></template>
           <ProAccount client:only="react"><p slot="fallback">Loading your account…</p></ProAccount>
         </>
       ) : (

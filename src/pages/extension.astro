@@ -1,4 +1,5 @@
 ---
+import StoreAvailability from '../components/extension/StoreAvailability.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
@@ -45,6 +46,7 @@ const faq = {
   description="Preview AI Prompt Index for Chrome. Find a template, fill in your details, and follow guided prompts for writing, meetings, and studying."
   jsonLd={faq}
 >
+  <StoreAvailability />
   <Header slot="header" />
   <div class="overview">
     <h1 class="display">AI Prompt Index for Chrome</h1>
@@ -60,19 +62,20 @@ const faq = {
       </ol>
       <p>In the extension, you enter those details once. It fills them in across all three steps.</p>
       <div class="actions">
-        {store ? (
-          <a class="btn" href={store} data-extension-placement="extension-page">
-            Add to Chrome <Icon name="arrow" />
-          </a>
-        ) : (
-          <a class="btn" href="/prompt-builder/?prompt=blog-post-outline-generator">
-            Open Prompt Builder <Icon name="arrow" />
-          </a>
+        {store && (
+          <template data-store-live>
+            <a class="btn" href={store} data-extension-placement="extension-page">
+              Add to Chrome <Icon name="arrow" />
+            </a>
+          </template>
         )}
+        <a data-store-preview class="btn" href="/prompt-builder/?prompt=blog-post-outline-generator">
+          Open Prompt Builder <Icon name="arrow" />
+        </a>
         <a class="sm link" href="/pro/">Explore Pro</a>
         <a class="sm link" href="#help">Get help</a>
       </div>
-      <span class="sm muted">{store ? 'Free for desktop Chrome · No sign-in required' : 'Web preview only. This extension is not yet available in the Chrome Web Store.'}</span>
+      <span class="sm muted"><span data-store-preview>Web preview · The Chrome Web Store link is currently unavailable.</span><template data-store-live>Free for desktop Chrome · No sign-in required</template></span>
     </section>
     <section>
       <h2 class="heading">Write a blog post</h2>

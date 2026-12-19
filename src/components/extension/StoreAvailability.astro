@@ -1,0 +1,13 @@
+<script>
+  import { storeAvailable } from '../../lib/extension';
+
+  void storeAvailable().then(available => {
+    if (!available) return;
+    document.querySelectorAll('template[data-store-live]').forEach(template => {
+      if (template instanceof HTMLTemplateElement) {
+        template.replaceWith(template.content.cloneNode(true));
+      }
+    });
+    document.querySelectorAll('[data-store-preview]').forEach(element => element.remove());
+  });
+</script>

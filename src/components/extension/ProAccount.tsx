@@ -4,11 +4,12 @@ import { CheckoutButton, SubscriptionDetailsButton } from '@clerk/clerk-react/ex
 import { ConvexHttpClient } from 'convex/browser';
 import { getClerkPublishableKey, isClerkSupportedOnThisOrigin } from '../../lib/clerkEnv';
 import { getConvexUrl } from '../../lib/convex';
+import { storeAvailable } from '../../lib/extension';
 import { api } from '../../lib/convexApi';
 
 type Membership = { active: boolean; plan: string };
 
-function Account({ url }: { url: string }) {
+function Account({ url, available }: { url: string; available: boolean }) {
   const { getToken } = useAuth();
   const [membership, setMembership] = useState<Membership>();
   const [busy, setBusy] = useState(true);
@@ -86,7 +87,7 @@ function Account({ url }: { url: string }) {
             {code ? 'Replace code' : 'Get connection code'}
           </button>
         </>
-      ) : membership && !purchased ? (
+      ) : membership && available && !purchased ? (
         <CheckoutButton planId={membership.plan} planPeriod="month" for="user"
           onSubscriptionComplete={() => { setPurchased(true); void refresh(); }}>
           <button className="btn">Upgrade to Pro</button>
@@ -94,7 +95,7 @@ function Account({ url }: { url: string }) {
       ) : purchased ? <p>Checkout completed. Refresh your plan once the subscription is active.</p> : null}
       {!busy && (
         <>
-          {membership && (
+          {membership && (available || membership.active) && (
             <SubscriptionDetailsButton for="user" onSubscriptionCancel={() => void refresh()}>
               <button className="link">Manage subscription</button>
             </SubscriptionDetailsButton>
@@ -109,16 +110,18 @@ function Account({ url }: { url: string }) {
 }
 
 function Session({ url }: { url: string }) {
+  const [available, setAvailable] = useState(false);
+  useEffect(() => { void storeAvailable().then(setAvailable); }, []);
   const { userId, isLoaded } = useAuth();
   if (!isLoaded) return <p>Loading sign-in…</p>;
   return (
     <>
       <SignedOut>
-        <SignInButton mode="modal"><button className="btn">Sign in to get Pro</button></SignInButton>
+        <SignInButton mode="modal"><button className="btn">{available ? 'Sign in to get Pro' : 'Sign in to manage your account'}</button></SignInButton>
       </SignedOut>
       <SignedIn>
         <div className="actions"><UserButton /> Your account</div>
-        <Account key={userId} url={url} />
+        <Account key={userId} url={url} available={available} />
       </SignedIn>
     </>
   );

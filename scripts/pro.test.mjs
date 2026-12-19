@@ -10,6 +10,37 @@ import schema from '../convex/schema.ts';
 import { api } from '../convex/_generated/api.js';
 import { extensionStoreUrl } from '../src/lib/extension.ts';
 
+import extensionStatus from '../api/extension-status.js';
+
+const listing = 'fllepjkecegcojnodiinfckancijblmp';
+test('Install and checkout require a public AI Prompt Index listing, not an empty HTTP 200 page', async t => {
+  const url = 'https://chromewebstore.google.com/detail/ai-prompt-index/' + listing;
+  const title = '<title>AI Prompt Index - Chrome Web Store</title>';
+  const success = { ok: true, url, text: async () => title };
+  const previous = process.env.PUBLIC_PROMPT_EXTENSION_ID;
+  t.after(() => {
+    if (previous === undefined) delete process.env.PUBLIC_PROMPT_EXTENSION_ID;
+    else process.env.PUBLIC_PROMPT_EXTENSION_ID = previous;
+  });
+  process.env.PUBLIC_PROMPT_EXTENSION_ID = listing;
+  const fetch = t.mock.method(globalThis, 'fetch');
+  const check = async (result, expected) => {
+    fetch.mock.mockImplementation(async () => result);
+    let body;
+    await extensionStatus({}, {
+      setHeader() {}, status(code) { assert.equal(code, 200); return this; }, json(data) { body = data; },
+    });
+    assert.deepEqual(body, { id: expected });
+  };
+  await check({ ...success, url: url.replace('ai-prompt-index', 'empty-title') }, null);
+  await check({ ...success, text: async () => '<title>Chrome Web Store</title>' }, null);
+  await check({ ...success, url: url + 'a' }, null);
+  await check({ ...success, ok: false }, null);
+  await check(success, listing);
+  process.env.PUBLIC_PROMPT_EXTENSION_ID = 'ibdoedfejahgdchlhfhglhddenoomcno';
+  await check(success, null);
+});
+
 const modules = {
   '/convex/_generated/api.js': () => import('../convex/_generated/api.js'),
   '/convex/http.ts': () => import('../convex/http.ts'),
@@ -125,6 +156,7 @@ async function checkout(t, alice, billing, errors) {
     env: {
       ...process.env,
       PUBLIC_PROMPT_PRO_ENABLED: 'true',
+      PUBLIC_PROMPT_EXTENSION_ID: listing,
       PUBLIC_CONVEX_URL: 'https://pro-test.convex.cloud',
       PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_' + Buffer.from('test-pro.clerk.accounts.dev$').toString('base64'),
     },
@@ -163,10 +195,14 @@ async function checkout(t, alice, billing, errors) {
       __internal_openSubscriptionDetails() { window.managed = true; },
     };
   });
+  let listed = false;
   const origin = 'http://127.0.0.1:4321';
   await page.route('**/*', async route => {
     const req = route.request();
     const url = new URL(req.url());
+    if (url.origin === origin && url.pathname === '/api/extension-status/') {
+      return route.fulfill({ json: { id: listed ? listing : null } });
+    }
     if (url.host === 'pro-test.convex.cloud') {
       assert.equal(req.headers().authorization, 'Bearer mock-token');
       const { path } = req.postDataJSON();
@@ -179,6 +215,18 @@ async function checkout(t, alice, billing, errors) {
     return route.fulfill({ path: site + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   await page.goto(origin + '/pro/');
+  await page.getByText('Sign in to manage your account').click();
+  await page.getByText('Refresh plan').waitFor();
+  assert.equal(await page.getByText('Upgrade to Pro').count(), 0);
+  assert.equal(await page.getByText('Add to Chrome').count(), 0);
+  listed = true;
+  for (const path of ['/', '/extension/', '/pro/']) {
+    await page.goto(origin + path);
+    const link = page.getByText('Add to Chrome', { exact: true });
+    await link.waitFor();
+    assert.equal(await link.getAttribute('href'), extensionStoreUrl(listing));
+    assert.equal(await page.locator('[data-store-preview]').count(), 0);
+  }
   await page.getByText('Sign in to get Pro').click();
   await page.getByText('Upgrade to Pro').click();
   assert.deepEqual(await page.evaluate(() => window.checkout), [plan, 'month', 'user']);
