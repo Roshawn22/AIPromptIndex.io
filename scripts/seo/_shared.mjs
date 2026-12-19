@@ -426,6 +426,35 @@ export async function callOpenSeoMcp(toolName, args = {}) {
   return payload?.result?.structuredContent || payload?.result || {};
 }
 
+export async function listOpenSeoMcpTools() {
+  const key = getOpenSeoMcpKey();
+  if (!key) {
+    throw new Error('Missing OPENSEO_API_KEY (OpenSEO MCP bearer key).');
+  }
+
+  const payload = await fetchJson('https://app.openseo.so/mcp', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${key}`,
+      Accept: 'application/json, text/event-stream',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: Date.now(),
+      method: 'tools/list',
+      params: {},
+    }),
+  });
+
+  if (payload?.error) {
+    const message = payload.error.message || JSON.stringify(payload.error);
+    throw new Error(`OpenSEO MCP tools/list failed: ${message}`);
+  }
+
+  return Array.isArray(payload?.result?.tools) ? payload.result.tools : [];
+}
+
 export async function probeOpenSeoAccount() {
   if (getOpenSeoMcpKey()) {
     try {

@@ -2,10 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import {
+  callOpenSeoMcp,
   fetchDataForSeoLive,
   getDataForSeoAuthHeader,
   getOpenSeoMcpKey,
   getSeoOutputDir,
+  listOpenSeoMcpTools,
   numberValue,
   optionalEnv,
   readJson,
@@ -40,19 +42,269 @@ async function safeLive(name, endpointPath, task, warnings) {
   }
 }
 
+async function resolveOpenSeoProjectId() {
+  const explicit = optionalEnv('OPENSEO_PROJECT_ID');
+  if (explicit) return explicit;
+
+  const listed = await callOpenSeoMcp('list_projects', {});
+  const projects = Array.isArray(listed.projects) ? listed.projects : [];
+  const match = projects.find((project) => {
+    const domain = String(project.domain || '').replace(/^www\./, '');
+    return domain === target || project.name === 'AIPromptIndex';
+  });
+  return match?.id || match?._id || null;
+}
+
+function buildToolArgs(tool, values) {
+  const props = tool?.inputSchema?.properties || {};
+  const args = {};
+  for (const key of Object.keys(props)) {
+    if (values[key] !== undefined && values[key] !== null) {
+      args[key] = values[key];
+    }
+  }
+  return args;
+}
+
+function findMatchingTool(tools, patterns) {
+  for (const pattern of patterns) {
+    const match = tools.find((tool) => pattern.test(tool.name));
+    if (match) return match;
+  }
+  return null;
+}
+
+function extractRows(payload, candidateKeys) {
+  if (!payload || typeof payload !== 'object') return [];
+  for (const key of candidateKeys) {
+    if (Array.isArray(payload[key])) return payload[key];
+  }
+  if (Array.isArray(payload.items)) return payload.items;
+  if (Array.isArray(payload.rows)) return payload.rows;
+  if (Array.isArray(payload.data)) return payload.data;
+  return [];
+}
+
+async function pullViaOpenSeoMcp(generatedAt, warnings) {
+  const tools = await listOpenSeoMcpTools();
+  const projectId = await resolveOpenSeoProjectId();
+
+  writeJson(path.join(outputDir, 'openseo-mcp-tools.json'), {
+    source: 'openseo-mcp',
+    generatedAt,
+    projectId,
+    tools: tools.map((tool) => ({
+      name: tool.name,
+      description: tool.description || '',
+      required: tool.inputSchema?.required || [],
+      properties: Object.keys(tool.inputSchema?.properties || {}),
+    })),
+  });
+
+  const baseValues = {
+    projectId,
+    target,
+    domain: target,
+    scope: 'domain',
+    locationCode,
+    location_code: locationCode,
+    languageCode,
+    language_code: languageCode,
+    includeSubdomains: true,
+    include_subdomains: true,
+    limit: suggestionLimit,
+  };
+
+  let backlinksSummary = null;
+  let backlinkRows = [];
+  let referringDomains = [];
+
+  const backlinksSummaryTool = findMatchingTool(tools, [
+    /backlink.*(summary|overview|stats)/i,
+    /^(get_)?backlinks_overview$/i,
+    /^(get_)?backlinks_summary$/i,
+  ]);
+  const backlinksListTool = findMatchingTool(tools, [
+    /^(get_)?backlinks$/i,
+    /backlink.*list/i,
+    /backlink/i,
+  ]);
+  const refDomainsTool = findMatchingTool(tools, [
+    /referring_domains/i,
+    /refdomains/i,
+  ]);
+
+  if (backlinksSummaryTool) {
+    try {
+      backlinksSummary = await callOpenSeoMcp(
+        backlinksSummaryTool.name,
+        buildToolArgs(backlinksSummaryTool, baseValues),
+      );
+    } catch (error) {
+      warnings.push(`${backlinksSummaryTool.name} failed: ${error instanceof Error ? error.message : error}`);
+    }
+  }
+
+  if (backlinksListTool && backlinksListTool.name !== backlinksSummaryTool?.name) {
+    try {
+      const payload = await callOpenSeoMcp(
+        backlinksListTool.name,
+        buildToolArgs(backlinksListTool, { ...baseValues, limit: 50 }),
+      );
+      backlinkRows = extractRows(payload, ['backlinks', 'links']);
+      if (!backlinksSummary && payload && typeof payload === 'object') {
+        backlinksSummary = payload.summary || payload.overview || payload.metrics || payload;
+      }
+    } catch (error) {
+      warnings.push(`${backlinksListTool.name} failed: ${error instanceof Error ? error.message : error}`);
+    }
+  }
+
+  if (refDomainsTool) {
+    try {
+      const payload = await callOpenSeoMcp(
+        refDomainsTool.name,
+        buildToolArgs(refDomainsTool, { ...baseValues, limit: 50 }),
+      );
+      referringDomains = extractRows(payload, ['referringDomains', 'referring_domains', 'domains']);
+    } catch (error) {
+      warnings.push(`${refDomainsTool.name} failed: ${error instanceof Error ? error.message : error}`);
+    }
+  }
+
+  if (!backlinksSummaryTool && !backlinksListTool && !refDomainsTool) {
+    warnings.push(
+      `No backlink tool advertised by OpenSEO MCP tools/list (${tools.map((t) => t.name).join(', ') || 'none'}).`,
+    );
+  }
+
+  const seeds = loadSeedKeywords();
+  const keywordIdeasTool = findMatchingTool(tools, [
+    /keyword_ideas/i,
+    /keyword_suggestions/i,
+    /related_keywords/i,
+    /research_keyword/i,
+    /keyword_overview/i,
+  ]);
+
+  const suggestions = [];
+  if (keywordIdeasTool) {
+    for (const seed of seeds) {
+      try {
+        const payload = await callOpenSeoMcp(
+          keywordIdeasTool.name,
+          buildToolArgs(keywordIdeasTool, {
+            ...baseValues,
+            keyword: seed,
+            keywords: [seed],
+            seedKeyword: seed,
+            query: seed,
+          }),
+        );
+        const rows = extractRows(payload, ['keywords', 'suggestions', 'ideas']);
+        for (const item of rows) {
+          const keyword = item.keyword || item.keyword_data?.keyword || '';
+          if (!keyword) continue;
+          suggestions.push({
+            seed,
+            keyword,
+            volume: numberValue(item.searchVolume ?? item.search_volume ?? item.volume ?? item.keyword_info?.search_volume),
+            competition: numberValue(item.competition ?? item.keywordDifficulty ?? item.keyword_info?.competition),
+            cpc: numberValue(item.cpc ?? item.keyword_info?.cpc),
+          });
+        }
+      } catch (error) {
+        warnings.push(`${keywordIdeasTool.name}(${seed}) failed: ${error instanceof Error ? error.message : error}`);
+      }
+    }
+  } else {
+    warnings.push('No keyword ideas tool advertised by OpenSEO MCP tools/list.');
+  }
+
+  const competitorsTool = findMatchingTool(tools, [
+    /competitors/i,
+    /domain_competitors/i,
+  ]);
+  let competitorRows = [];
+  if (competitorsTool) {
+    try {
+      const payload = await callOpenSeoMcp(
+        competitorsTool.name,
+        buildToolArgs(competitorsTool, { ...baseValues, limit: competitorCap }),
+      );
+      competitorRows = extractRows(payload, ['competitors', 'domains']);
+      if (competitorRows.length > 0) {
+        writeJson(path.join(outputDir, 'openseo-competitors.json'), {
+          source: 'openseo-mcp',
+          target,
+          generatedAt,
+          warnings,
+          rows: competitorRows,
+        });
+      }
+    } catch (error) {
+      warnings.push(`${competitorsTool.name} failed: ${error instanceof Error ? error.message : error}`);
+    }
+  }
+
+  writeJson(path.join(outputDir, 'openseo-backlinks.json'), {
+    source: 'openseo-mcp',
+    target,
+    projectId,
+    generatedAt,
+    warnings,
+    toolsUsed: [backlinksSummaryTool?.name, backlinksListTool?.name, refDomainsTool?.name].filter(Boolean),
+    summary: backlinksSummary,
+    backlinks: backlinkRows,
+    referringDomains,
+  });
+  writeJson(path.join(outputDir, 'openseo-keyword-ideas.json'), {
+    source: 'openseo-mcp',
+    generatedAt,
+    warnings,
+    toolUsed: keywordIdeasTool?.name || null,
+    seeds,
+    rows: uniqueBy(suggestions.filter((row) => row.keyword), (row) => `${row.seed}::${row.keyword}`),
+  });
+  writeJson(path.join(outputDir, 'openseo-competitor-keywords.json'), {
+    source: 'openseo-mcp',
+    generatedAt,
+    warnings,
+    competitorCount: competitorRows.length,
+    rows: [],
+  });
+
+  console.log(JSON.stringify({
+    ok: true,
+    provider: 'openseo-mcp',
+    outputDir,
+    projectId,
+    discoveredToolCount: tools.length,
+    discoveredTools: tools.map((t) => t.name),
+    backlinkRowCount: backlinkRows.length,
+    referringDomainCount: referringDomains.length,
+    suggestionCount: suggestions.length,
+    competitorCount: competitorRows.length,
+    warnings,
+  }, null, 2));
+}
+
 async function main() {
   const generatedAt = new Date().toISOString();
   const warnings = [];
   const costs = [];
+
+  if (getOpenSeoMcpKey()) {
+    await pullViaOpenSeoMcp(generatedAt, warnings);
+    return;
+  }
 
   if (!getDataForSeoAuthHeader()) {
     console.log(JSON.stringify({
       ok: true,
       skipped: true,
       outputDir,
-      warning: getOpenSeoMcpKey()
-        ? 'Weekly DataForSEO Labs endpoints need DATAFORSEO_API_KEY. Daily OpenSEO MCP pull still runs.'
-        : 'DATAFORSEO_API_KEY is not set',
+      warning: 'OPENSEO_API_KEY or DATAFORSEO_API_KEY is not set',
     }, null, 2));
     return;
   }
