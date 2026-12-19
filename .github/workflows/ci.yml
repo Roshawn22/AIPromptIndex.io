@@ -36,3 +36,10 @@ jobs:
 
       - name: Typecheck, build, and guards
         run: npm run ci
+
+      - name: Test the Chrome package and Pro workflows
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/build-extension.mjs
+          node --test scripts/extension.test.mjs
+          npm run test:pro

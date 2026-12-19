@@ -367,6 +367,7 @@ const allJsonLd = [
     <ScrollReveal />
     <script>
       import {
+        trackEvent,
         trackNewsletterCtaClick,
         trackOutboundToolClick,
       } from '../lib/analytics';
@@ -386,6 +387,14 @@ const allJsonLd = [
           (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
+
+            const extension = target.closest<HTMLAnchorElement>('a[data-extension-placement]');
+            if (extension) {
+              trackEvent('extension_cta_click', {
+                placement: extension.dataset.extensionPlacement,
+                destination_type: extension.origin === location.origin ? 'extension-landing' : 'chrome-web-store',
+              });
+            }
 
             const newsletterCta = target.closest<HTMLElement>('[data-newsletter-cta]');
             if (newsletterCta) {

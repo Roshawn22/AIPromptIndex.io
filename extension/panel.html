@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Prompt Index</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="32.png" width="28" height="28" alt="">AI Prompt Index</h1>
+    <button id="pro-button" aria-controls="pro" aria-expanded="false">Pro</button>
+    <button id="help" aria-controls="instructions" aria-expanded="false">Help</button>
+  </header>
+  <main>
+    <section id="instructions" hidden aria-label="How to use AI Prompt Index">
+      <strong>Keep your chat open</strong>
+      <p>Choose a prompt, fill in the fields, and copy it into your chat. For a workflow, wait for the reply before copying the next step into the same conversation.</p>
+      <p>Stars save templates locally on Free and to your account while connected to Pro. Returning to the library clears your answers. Clicking the toolbar icon checks the site name for a matching tool. Your chats stay private.</p>
+      <a href="https://aipromptindex.io/contact/" target="_blank" rel="noopener noreferrer">Contact support ↗</a>
+    </section>
+    <section id="pro" aria-label="AI Prompt Index Pro" hidden>
+      <div class="toolbar">
+        <h2>My workspace</h2>
+        <a href="https://aipromptindex.io/pro/" target="_blank" rel="noopener noreferrer">Account ↗</a>
+      </div>
+      <div id="pair">
+        <p>Use profiles, private prompts, and your own workflows across devices.</p>
+        <a class="primary" href="https://aipromptindex.io/pro/" target="_blank" rel="noopener noreferrer">Get Pro or connect a device ↗</a>
+        <p>Sign in on AI Prompt Index, then paste your one-time connection code below.</p>
+        <form id="pair-form">
+          <label>Connection code<input type="password" id="pair-code" autocomplete="off" maxlength="64" required></label>
+          <button class="primary">Connect this device</button>
+        </form>
+      </div>
+      <div id="connected" hidden>
+        <div class="toolbar">
+          <button id="refresh">Sync now</button>
+          <button id="disconnect">Disconnect</button>
+        </div>
+        <p class="hint">Only saved items sync. Details entered when using a template stay in this panel.</p>
+        <button id="import" hidden>Import local favorites</button>
+        <div class="new-items">
+          <button data-create="prompt">+ Prompt</button>
+          <button data-create="workflow">+ Workflow</button>
+          <button data-create="profile">+ Profile</button>
+        </div>
+        <input type="search" id="private-search" placeholder="Search your workspace" aria-label="Search your workspace">
+        <div id="items"></div>
+      </div>
+      <form id="compose" hidden>
+        <div class="toolbar"><h3 id="kind"></h3><button type="button" id="cancel">Cancel</button></div>
+        <label>Name<input id="name" maxlength="100" required></label>
+        <p class="hint" id="format"></p>
+        <div id="rows"></div>
+        <button type="button" id="add-row"></button>
+        <button class="primary">Save to my account</button>
+        <div id="version-actions" class="toolbar">
+          <button type="button" id="history">Version history</button>
+          <button type="button" id="delete">Delete</button>
+        </div>
+        <div id="versions"></div>
+      </form>
+      <p id="notice" role="status"></p>
+    </section>
+    <section id="library" aria-label="Prompt library">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search prompts" aria-label="Search prompts">
+        <div class="filters">
+          <select id="tool" aria-label="AI tool"><option value="">All tools</option></select>
+          <select id="category" aria-label="Category"><option value="">All categories</option></select>
+        </div>
+        <button id="suggestion" hidden></button>
+        <div class="views" aria-label="Show prompts" role="group">
+          <button aria-pressed="true" data-view="all">Discover</button>
+          <button aria-pressed="false" data-view="flows">Workflows</button>
+          <button aria-pressed="false" data-view="saved">Saved</button>
+        </div>
+      </div>
+      <div class="summary">
+        <span id="count" role="status">Loading prompts…</span>
+        <button id="clear" hidden>Clear filters</button>
+      </div>
+      <div id="results"></div>
+    </section>
+    <section id="editor" hidden aria-labelledby="title">
+      <div class="toolbar"><button id="back">← Library</button><button id="save" aria-pressed="false">Save</button></div>
+      <div id="meta"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <div id="steps" hidden><p id="guide"></p><div id="stages" role="group" aria-label="Workflow step"></div></div>
+      <div id="profiles" hidden>
+        <label>Use a profile<select id="profile"></select></label>
+        <p class="hint" id="matches"></p>
+        <button id="apply" hidden>Fill empty fields</button>
+      </div>
+      <div id="fields"></div>
+      <div class="toolbar"><h3 id="progress">Preview</h3><button id="reset">Reset fields</button></div>
+      <div id="preview" tabindex="0" role="region" aria-label="Prompt preview"></div>
+      <p id="tip"></p>
+      <a id="source" target="_blank" rel="noopener noreferrer">View full prompt and tips ↗</a>
+      <div class="copy-bar">
+        <span id="status" role="status"></span>
+        <div class="copy-actions">
+          <button id="copy">Copy prompt</button>
+          <button id="next" hidden></button>
+        </div>
+      </div>
+    </section>
+    <p role="alert" id="error"></p>
+  </main>
+</body>
+</html>

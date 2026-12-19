@@ -59,7 +59,10 @@
     "typesafe:related": "node scripts/typesafe/build-related.mjs",
     "typesafe:keywords": "node scripts/typesafe/classify-keywords.mjs",
     "typesafe:localization": "node scripts/typesafe/verify-localization.mjs",
-    "typesafe:audience": "node scripts/typesafe/audience-fit.mjs"
+    "typesafe:audience": "node scripts/typesafe/audience-fit.mjs",
+    "build:extension": "npm run build && node scripts/build-extension.mjs",
+    "test:extension": "npm run build:extension && node --test scripts/extension.test.mjs && npm run test:pro",
+    "test:pro": "node --import tsx --test scripts/pro.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
@@ -97,8 +100,13 @@
     "@tailwindcss/typography": "^0.5.20",
     "age-encryption": "0.3.1",
     "astro-compress": "^2.3.9",
+    "convex-test": "^0.0.76",
     "entities": "^4.5.0",
+    "fflate": "0.8.3",
     "gt": "^2.22.3",
+    "playwright": "1.61.1",
+    "sharp": "0.35.6",
+    "tsx": "^4.23.16",
     "yaml": "^2.9.1"
   },
   "overrides": {

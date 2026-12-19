@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import PromptSample from '../components/extension/PromptSample.astro';
+import Icon from '../components/ui/Icon';
+import { extensionStoreUrl } from '../lib/extension';
+
+const store = extensionStoreUrl(import.meta.env.PUBLIC_PROMPT_EXTENSION_ID);
+const questions = [
+  {
+    question: 'How do I open the side panel?',
+    answer: 'After installation, select AI Prompt Index from the Extensions menu beside the Chrome address bar. Pin it to keep the icon in your toolbar.',
+  },
+  {
+    question: 'Does the extension read my chats?',
+    answer: 'No. When you click the toolbar icon, AI Prompt Index checks the site name on your device to suggest a matching tool filter. You choose what to copy, paste, and send.',
+  },
+  {
+    question: 'Where are my saved prompts and answers?',
+    answer: 'Free favorites stay in this Chrome profile. Connected Pro devices sync stars with your website account. Import local stars separately. Field entries last only while you edit a prompt. Going back to the library clears them. Your AI conversation stays in your chat app.',
+  },
+  {
+    question: 'Can I use the side panel on my phone?',
+    answer: 'The extension is for desktop Chrome. On your phone, you can still customize and copy prompts in the website’s Prompt Builder.',
+  },
+  {
+    question: 'Do I need a paid plan?',
+    answer: 'The public library and starter workflows are free. Pro adds private prompts, profiles, custom workflows, sync, and version history. Your chat app may have its own plan or usage limits.',
+  },
+];
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="AI Prompt Index for Chrome"
+  description="Preview AI Prompt Index for Chrome. Find a template, fill in your details, and follow guided prompts for writing, meetings, and studying."
+  jsonLd={faq}
+>
+  <Header slot="header" />
+  <div class="overview">
+    <h1 class="display">AI Prompt Index for Chrome</h1>
+    <p>Search, customize, and save prompts in a side panel beside ChatGPT, Claude, or Gemini.</p>
+  </div>
+  <div class="band setup">
+    <section>
+      <h2 class="heading">Try a writing workflow</h2>
+      <ol>
+        <li>Copy the <strong>Outline</strong> template into your chat. Replace the bracketed fields with your word count, topic, and audience.</li>
+        <li>After the reply, choose <strong>Draft</strong> and paste that prompt in the same chat. Use the same details.</li>
+        <li>Choose <strong>Review</strong> to check the draft against your brief and flag claims to verify.</li>
+      </ol>
+      <p>In the extension, you enter those details once. It fills them in across all three steps.</p>
+      <div class="actions">
+        {store ? (
+          <a class="btn" href={store} data-extension-placement="extension-page">
+            Add to Chrome <Icon name="arrow" />
+          </a>
+        ) : (
+          <a class="btn" href="/prompt-builder/?prompt=blog-post-outline-generator">
+            Open Prompt Builder <Icon name="arrow" />
+          </a>
+        )}
+        <a class="sm link" href="/pro/">Explore Pro</a>
+        <a class="sm link" href="#help">Get help</a>
+      </div>
+      <span class="sm muted">{store ? 'Free for desktop Chrome · No sign-in required' : 'Web preview only. This extension is not yet available in the Chrome Web Store.'}</span>
+    </section>
+    <section>
+      <h2 class="heading">Write a blog post</h2>
+      <div class="sample-panel"><PromptSample /></div>
+      <p class="sm">Use the steps in order. You decide what to paste and send.</p>
+    </section>
+  </div>
+  <section class="band setup" id="help">
+    <div>
+      <h2 class="heading">Extension help</h2>
+      <p>Still stuck? <a class="link" href="/contact/">Contact us</a></p>
+      <p>Or <a class="link" href="/prompts/">browse prompts on the web</a>.</p>
+    </div>
+    <div>
+      {questions.map(({ question, answer }) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .setup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8%;
+    line-height: 1.55;
+  }
+  .setup ol {
+    list-style: decimal;
+  }
+  .setup li::marker {
+    font-weight: 700;
+  }
+  .sample-panel {
+    border-radius: var(--panel);
+    overflow: hidden;
+  }
+  #help a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #help details:first-child {
+    padding-top: 0;
+  }
+  @container page (width < 800px) {
+    .setup {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s8);
+    }
+  }
+</style>

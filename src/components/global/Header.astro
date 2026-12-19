@@ -16,6 +16,7 @@ import {
 
 interface Props {
   locale?: SiteLocale;
+  accountInPage?: boolean;
 }
 
 const currentPath = Astro.url.pathname;
@@ -77,6 +78,18 @@ const isHome = currentPath === homeHref;
             {label}
           </a>
         ))}
+        {locale === DEFAULT_LOCALE && (
+          <a
+            class="inline extension-nav"
+            href="/extension/"
+            aria-label="Chrome Extension"
+            aria-current={currentPath === '/extension/' ? 'page' : undefined}
+            data-extension-placement="header"
+          >
+            <Icon name="panel" />
+            <span><span class="chrome-label">Chrome </span>Extension</span>
+          </a>
+        )}
       </nav>
       <div class="inline account">
         {switcherTargets.length > 0 && (
@@ -100,7 +113,9 @@ const isHome = currentPath === homeHref;
         )}
         <ThemeToggle label={themeToggleLabel} />
         <span class="auth">
-          <AuthButtons client:load signInLabel={headerCopy?.signIn || 'Sign In'} />
+          {!Astro.props.accountInPage && (
+            <AuthButtons client:load signInLabel={headerCopy?.signIn || 'Sign In'} />
+          )}
         </span>
         <a href="/submit/" class="btn">
           <Icon name="add" />

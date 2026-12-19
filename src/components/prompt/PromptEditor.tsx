@@ -130,6 +130,14 @@ export default function PromptEditor({
         <More href={builder ? '/prompts/' + p.slug + '/' : '/prompt-builder/?prompt=' + p.slug}>
           {builder ? 'View full prompt page' : 'Prompt Builder'}
         </More>
+        <a
+          className="inline sm link"
+          href="/extension/"
+          data-extension-placement={builder ? 'prompt-builder' : 'prompt-detail'}
+        >
+          <Icon name="panel" />
+          AI Prompt Index for Chrome
+        </a>
         {toolUrl && (
           <a
             className="inline sm link"

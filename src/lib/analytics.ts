@@ -1,4 +1,5 @@
 type EventType =
+  | 'extension_cta_click'
   | 'newsletter_cta_clicked'
   | 'outbound_tool_clicked'
   | 'prompt_copied'

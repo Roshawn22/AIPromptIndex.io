@@ -1,5 +1,6 @@
 ---
 import PromptFilter from '../components/prompt/PromptFilter';
+import ExtensionPromo from '../components/extension/ExtensionPromo.astro';
 import Icon from '../components/ui/Icon';
 import Cards from '../components/directory/Cards.astro';
 import { libraryEntry, homepageOrder } from '../lib/library';
@@ -164,6 +165,7 @@ const editorialResources = [
     </div>
     <Cards items={startHereResources} />
   </section>
+  <ExtensionPromo />
   <section class="band">
     <div class="between">
       <h2 class="heading">Learn Prompting Faster</h2>

@@ -17,6 +17,19 @@
 .index-ui .mast .nav .btn {
   color: var(--on);
 }
+@container page (width >= 1180px) {
+  .index-ui .extension-nav .chrome-label {
+    display: none;
+  }
+  .index-ui .mast .nav:has(.extension-nav) {
+    gap: clamp(12px, 6cqw - 60px, 24px);
+  }
+}
+@container page (width < 1180px) {
+  .index-ui .mast .extension-nav svg {
+    display: none;
+  }
+}
 .pages .article .toc a {
   display: flex;
   align-items: center;
@@ -384,6 +397,9 @@ html:has(.index-ui dialog[open]) {
   }
 }
 @container page (1180px <= width < 1320px) {
+  .index-ui .mast:has(.extension-nav) {
+    width: calc(100% - 2 * var(--s8));
+  }
   .index-ui .mast:has([data-language-switcher]) :is(.account, .nav) {
     gap: var(--s3);
   }

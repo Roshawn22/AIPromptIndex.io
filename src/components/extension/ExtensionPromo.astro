@@ -1,0 +1,170 @@
+---
+import Icon from '../ui/Icon';
+import PromptSample from './PromptSample.astro';
+import { extensionStoreUrl } from '../../lib/extension';
+import prompt from '../../data/prompts/blog-post-outline-generator.json';
+
+const store = extensionStoreUrl(import.meta.env.PUBLIC_PROMPT_EXTENSION_ID);
+const example = prompt.promptText
+  .replace('[WORD_COUNT]', '800')
+  .replace('[TOPIC]', 'balcony gardening')
+  .replace('[AUDIENCE]', 'first-time gardeners');
+---
+
+<section class="band extension-promo" aria-labelledby="extension-heading">
+  <div class="demo">
+    <div class="browser-bar cap" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <div>chatgpt.com</div>
+      <Icon name="panel" />
+    </div>
+    <div class="browser-content">
+      <div class="chat" aria-hidden="true">
+        <strong>ChatGPT</strong>
+        <div class="draft sm">
+          <span data-demo-text>{example}</span>
+          <span class="send"><Icon name="arrow" /></span>
+        </div>
+      </div>
+      <PromptSample />
+    </div>
+  </div>
+  <div class="pitch">
+    <span class="cap inline muted"><Icon name="panel" />Chrome extension</span>
+    <h2 id="extension-heading">From outline to final review, right beside your chat</h2>
+    <p>Fill in your topic and audience once. AI Prompt Index carries them through three prompts you can use in the same conversation.</p>
+    <div class="install inline">
+      {store ? (
+        <>
+          <a class="btn" href={store} target="_blank" rel="noopener noreferrer" data-extension-placement="extension-promo">
+            Add to Chrome <Icon name="arrow" />
+          </a>
+          <a class="sm link" href="/extension/" data-extension-placement="home-setup">How to use the extension</a>
+        </>
+      ) : (
+        <a class="btn" href="/extension/" data-extension-placement="home-setup">
+          Preview the extension <Icon name="arrow" />
+        </a>
+      )}
+    </div>
+    <p class="sm">{store ? 'Free for desktop Chrome' : 'Preview for desktop Chrome'} · No account needed</p>
+    <a class="sm link" href="/pro/">Compare Free and Pro</a>
+  </div>
+</section>
+
+<script>
+  const draft = document.querySelector<HTMLElement>('[data-demo-text]');
+  document.querySelector('.extension-promo .prompt-sample')?.addEventListener('workflow-step', event => {
+    if (!draft) return;
+    draft.textContent = (event as CustomEvent<string>).detail
+      .replaceAll('[WORD_COUNT]', '800')
+      .replaceAll('[TOPIC]', 'balcony gardening')
+      .replaceAll('[AUDIENCE]', 'first-time gardeners');
+    draft.scrollTop = 0;
+  });
+</script>
+
+<style>
+  .extension-promo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5%;
+  }
+  .pitch h2 {
+    font: 600 clamp(24px, 2.3cqw, 34px)/1.2 var(--display);
+    letter-spacing: -0.04em;
+    margin-block: var(--s3);
+    text-wrap: balance;
+  }
+  .pitch p {
+    line-height: 1.55;
+    max-width: 48ch;
+  }
+  .install {
+    margin-top: var(--s6);
+    flex-wrap: wrap;
+    gap: var(--s4);
+  }
+  .demo {
+    border: 1px solid var(--line);
+    border-radius: var(--panel);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(7, 23, 19, 0.06);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px var(--s4);
+    border-bottom: 1px solid var(--line);
+    color: var(--soft);
+  }
+  .browser-bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .browser-bar div {
+    flex: 1;
+    padding: 5px var(--s3);
+    border-radius: var(--radius);
+    background: var(--wash);
+    margin-inline: var(--s2);
+  }
+  .browser-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .chat {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: var(--s5);
+    border-right: 1px solid var(--line);
+  }
+  .chat strong {
+    margin: auto;
+    font: 600 20px/1.4 var(--display);
+  }
+  .draft {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: var(--s4);
+    display: grid;
+  }
+  [data-demo-text] {
+    max-height: 180px;
+    overflow: hidden;
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+  .send {
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    height: 28px;
+    width: 28px;
+    margin-top: var(--s3);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    transform: rotate(-90deg);
+  }
+  @container page (width < 1000px) {
+    .extension-promo {
+      grid-template-columns: 1fr;
+      gap: var(--s6);
+    }
+    .pitch {
+      order: -1;
+    }
+  }
+  @container page (width < 620px) {
+    .browser-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chat {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import ProAccount from '../components/extension/ProAccount';
+import { extensionStoreUrl } from '../lib/extension';
+
+const store = extensionStoreUrl(import.meta.env.PUBLIC_PROMPT_EXTENSION_ID);
+const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
+---
+<BaseLayout
+  title="AI Prompt Index Pro for Chrome"
+  description="Build custom workflows, reuse client profiles and sync private prompts with version history across your connected Chrome devices."
+>
+  <Header slot="header" accountInPage={enabled} />
+  <div class="overview">
+    <h1 class="display">AI Prompt Index Pro</h1>
+    <p>Save the prompts, steps, and client details you use every week.</p>
+  </div>
+  <div class="band pro-plans">
+    <section>
+      <h2 class="heading">Free</h2>
+      <p>Search the public library, fill in templates, and use three guided workflows without signing in.</p>
+      <p>Stars stay in your Chrome profile until you choose to import them.</p>
+      <div class="actions">
+        <a class="btn secondary" href="/extension/">Try a workflow</a>
+        {store && <a class="link" data-extension-placement="pro" href={store}>Add to Chrome</a>}
+      </div>
+    </section>
+    <section class="paid">
+      <h2 class="heading">Pro · $4.99 USD per month</h2>
+      <ul>
+        <li>Preview and apply reusable business profiles.</li>
+        <li>Build private prompts and workflows with up to 12 steps.</li>
+        <li>Sync favorites and up to 100 workspace items across devices.</li>
+        <li>Review and restore up to 20 earlier versions per item.</li>
+      </ul>
+      {enabled ? (
+        <>
+          <p class="sm">Renews monthly until canceled. Manage your plan here after signing in.</p>
+          <ProAccount client:only="react"><p slot="fallback">Loading your account…</p></ProAccount>
+        </>
+      ) : (
+        <p>Pro checkout is not available yet. You can still try the free workflow.</p>
+      )}
+    </section>
+  </div>
+  <section class="band">
+    <h2 class="heading">How device sync works</h2>
+    <p>With Pro, sign in here, get a connection code, and paste it into Pro in your Chrome side panel.
+      Connections last 30 days. Use Sync now to see changes from another device.</p>
+    <div class="actions">
+      <a class="link" href="/privacy/#chrome-extension">How your data is stored</a>
+      <a class="link" href="/contact/">Contact support</a>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>
+<style>
+  .pro-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--s6);
+    align-items: start;
+  }
+  .pro-plans section {
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--panel);
+  }
+  .pro-plans .paid { background: var(--wash); }
+  .pro-plans ul { list-style: disc; margin-bottom: var(--s5); }
+  .pro-plans :global(.stack) { margin-top: var(--s4); min-width: 0; }
+  .pro-plans :global(input) {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--control);
+    background: var(--paper);
+    padding: 10px;
+    border-radius: var(--radius);
+  }
+</style>

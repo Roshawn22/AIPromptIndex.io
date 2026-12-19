@@ -94,6 +94,12 @@ export default function PromptBuilder({
           <div className="blank stack">
             <h2 className="heading">Select a prompt above to get started</h2>
             <p>Choose a template, customize the variables, and copy your personalized prompt</p>
+            <div>
+              <a className="inline sm link" href="/extension/" data-extension-placement="prompt-builder">
+                <Icon name="panel" />
+                AI Prompt Index for Chrome
+              </a>
+            </div>
           </div>
         )}
       </div>

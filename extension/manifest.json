@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Index",
+  "version": "1.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Search, customize, save and copy AI prompt templates in Chrome’s side panel.",
+  "homepage_url": "https://aipromptindex.io/extension/",
+  "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" },
+  "action": { "default_title": "Open AI Prompt Index" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "host_permissions": ["https://quick-wolf-789.convex.site/*"],
+  "permissions": ["sidePanel", "storage", "activeTab"]
+}

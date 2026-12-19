@@ -1,0 +1,117 @@
+---
+import Icon from '../ui/Icon';
+import prompt from '../../data/prompts/blog-post-outline-generator.json';
+import { workflows } from '../../../extension/workflows.js';
+
+const flow = workflows['blog-post-outline-generator'];
+const prompts = [prompt.promptText, ...flow.prompts];
+---
+
+<div class="prompt-sample">
+  <div class="sample-brand inline">
+    <img src="/favicon.svg" width="26" height="26" alt="" />
+    AI Prompt Index
+  </div>
+  <div class="sample-body">
+    <span class="cap muted">ChatGPT · Writing</span>
+    <strong>{flow.title}</strong>
+    <div class="stages" role="group" aria-label="Workflow step" hidden>
+      {flow.steps.map((step, i) => (
+        <button type="button" class="cap" aria-pressed={i === 0 ? 'true' : 'false'}>{step}</button>
+      ))}
+    </div>
+    {prompts.map((text, i) => (
+      <p class="sm" data-prompt hidden={i !== 0} tabindex="0">{text.split(/(\[\w+\])/).map(part =>
+        part.startsWith('[') ? <span>{part}</span> : part
+      )}</p>
+    ))}
+    <div class="sample-actions inline">
+      <button type="button" class="btn secondary" hidden><Icon name="copy" />Copy template</button>
+      <span class="sm" role="status"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const sample of document.querySelectorAll('.prompt-sample')) {
+    const prompts = sample.querySelectorAll<HTMLElement>('[data-prompt]');
+    const stages = sample.querySelector<HTMLElement>('.stages')!;
+    const buttons = stages.querySelectorAll('button');
+    const copy = sample.querySelector<HTMLButtonElement>('.sample-actions button')!;
+    const status = sample.querySelector('[role="status"]')!;
+    let step = 0;
+    let timer = 0;
+    stages.hidden = copy.hidden = false;
+    buttons.forEach((button, index) => {
+      button.onclick = () => {
+        buttons[step].setAttribute('aria-pressed', 'false');
+        prompts[step].hidden = true;
+        step = index;
+        button.setAttribute('aria-pressed', 'true');
+        prompts[step].hidden = false;
+        status.textContent = '';
+        sample.dispatchEvent(new CustomEvent('workflow-step', { detail: prompts[step].textContent }));
+      };
+    });
+    copy.addEventListener('click', async () => {
+      const prompt = prompts[step];
+      window.clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(prompt.textContent!);
+        status.textContent = 'Copied';
+        timer = window.setTimeout(() => { status.textContent = ''; }, 2500);
+      } catch {
+        prompt.focus();
+        window.getSelection()?.selectAllChildren(prompt);
+        status.textContent = 'Copy the selected text manually.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .prompt-sample {
+    padding: var(--s4);
+    min-width: 0;
+    background: var(--wash);
+  }
+  .sample-brand {
+    font: 600 16px/22px var(--display);
+    margin-bottom: var(--s4);
+  }
+  .sample-body {
+    padding: var(--s4);
+    border: 1px solid var(--line);
+    border-radius: var(--panel);
+    background: var(--paper);
+  }
+  strong {
+    display: block;
+    margin-block: var(--s1) var(--s2);
+  }
+  .stages {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .stages button {
+    flex: 1;
+    border-radius: var(--radius);
+    padding: 10px 5px;
+    background: var(--wash);
+  }
+  .stages [aria-pressed="true"] {
+    color: var(--on);
+    background: var(--teal);
+  }
+  [data-prompt] {
+    user-select: text;
+    overflow-wrap: anywhere;
+    max-height: 160px;
+    overflow-y: auto;
+    margin-top: 12px;
+  }
+  [data-prompt] span { color: var(--teal); }
+  .sample-actions { flex-wrap: wrap; margin-top: var(--s4); }
+  .sample-actions:has(button[hidden]) { display: none; }
+</style>

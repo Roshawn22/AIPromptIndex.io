@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { content, device } from "./lib/pro";
 
 const moderationStatus = v.union(
   v.literal("pending"),
@@ -24,6 +25,22 @@ export const moderationResult = v.object({
 });
 
 export default defineSchema({
+  proDevices: defineTable(device)
+    .index("by_digest", ["digest"])
+    .index("by_owner", ["owner"]),
+  proItems: defineTable({
+    owner: v.string(),
+    content,
+    revision: v.number(),
+    updated: v.number(),
+  }).index("by_owner", ["owner"]),
+  proVersions: defineTable({
+    item: v.id("proItems"),
+    revision: v.number(),
+    updated: v.number(),
+    content,
+  }).index("by_item", ["item", "revision"]),
+
   // Votes — fingerprint-based dedup, no auth required
   promptVotes: defineTable({
     promptSlug: v.string(),

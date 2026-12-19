@@ -52,6 +52,7 @@ const directoryLinks =
       ];
 
 const englishResourceLinks = [
+  { href: '/extension/', label: 'Chrome Extension' },
   { href: '/guides/', label: 'Guides' },
   { href: '/blog/', label: 'Blog' },
   { href: '/submit/', label: 'Submit a Prompt' },
@@ -140,6 +141,7 @@ const columns = [
           {c.links.map((link) => (
             <a
               href={link.href}
+              data-extension-placement={link.href === '/extension/' ? 'footer' : undefined}
               target={link.href.startsWith('https:') ? '_blank' : undefined}
               rel={link.href.startsWith('https:') ? 'noopener noreferrer' : undefined}
             >
