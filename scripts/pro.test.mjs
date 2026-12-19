@@ -182,14 +182,15 @@ async function checkout(t, alice, billing, errors) {
       addListener(fn) { listeners.push(fn); fn(this); return () => {}; },
       on(event, fn, options) { if (event === 'status' && options?.notify) fn('ready'); },
       off() {}, mountUserButton() {}, unmountUserButton() {},
-      openSignIn() {
+      openSignIn(options) {
+        window.loginReturn = [options.forceRedirectUrl, options.signUpForceRedirectUrl];
         this.session = session;
         this.user = user;
         this.client.sessions = [session];
         listeners.forEach(fn => fn(this));
       },
       __internal_openCheckout(options) {
-        window.checkout = [options.planId, options.planPeriod, options.for];
+        window.checkout = [options.planId, options.planPeriod, options.for, options.newSubscriptionRedirectUrl];
         options.onSubscriptionComplete();
       },
       __internal_openSubscriptionDetails() { window.managed = true; },
@@ -229,7 +230,8 @@ async function checkout(t, alice, billing, errors) {
   }
   await page.getByText('Sign in to get Pro').click();
   await page.getByText('Upgrade to Pro').click();
-  assert.deepEqual(await page.evaluate(() => window.checkout), [plan, 'month', 'user']);
+  assert.deepEqual(await page.evaluate(() => window.loginReturn), ['/pro/', '/pro/']);
+  assert.deepEqual(await page.evaluate(() => window.checkout), [plan, 'month', 'user', '/pro/']);
   // Client-side checkout completion alone must never grant access.
   await page.getByText(/Checkout completed/).waitFor();
   assert.equal(await page.getByText('Get connection code').count(), 0);

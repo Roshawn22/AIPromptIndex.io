@@ -88,7 +88,7 @@ function Account({ url, available }: { url: string; available: boolean }) {
           </button>
         </>
       ) : membership && available && !purchased ? (
-        <CheckoutButton planId={membership.plan} planPeriod="month" for="user"
+        <CheckoutButton planId={membership.plan} planPeriod="month" for="user" newSubscriptionRedirectUrl="/pro/"
           onSubscriptionComplete={() => { setPurchased(true); void refresh(); }}>
           <button className="btn">Upgrade to Pro</button>
         </CheckoutButton>
@@ -96,7 +96,7 @@ function Account({ url, available }: { url: string; available: boolean }) {
       {!busy && (
         <>
           {membership && (available || membership.active) && (
-            <SubscriptionDetailsButton for="user" onSubscriptionCancel={() => void refresh()}>
+            <SubscriptionDetailsButton for="user" onSubscriptionCancel={() => window.location.reload()}>
               <button className="link">Manage subscription</button>
             </SubscriptionDetailsButton>
           )}
@@ -117,7 +117,9 @@ function Session({ url }: { url: string }) {
   return (
     <>
       <SignedOut>
-        <SignInButton mode="modal"><button className="btn">{available ? 'Sign in to get Pro' : 'Sign in to manage your account'}</button></SignInButton>
+        <SignInButton mode="modal" forceRedirectUrl="/pro/" signUpForceRedirectUrl="/pro/">
+          <button className="btn">{available ? 'Sign in to get Pro' : 'Sign in to manage your account'}</button>
+        </SignInButton>
       </SignedOut>
       <SignedIn>
         <div className="actions"><UserButton /> Your account</div>
