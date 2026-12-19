@@ -198,6 +198,35 @@ async function fetchLocaleDemandWindow(propertyId, window, dimensionFilter) {
   };
 }
 
+const referralSources = /^(.*\.)?(bing(\.com)?|chatgpt(\.com)?|openai\.com|gemini(\.google\.com)?|bard\.google\.com|perplexity(\.ai)?|claude\.ai|copilot\.microsoft\.com|aitoolindex\.io|smartbiztools\.io|curatahub\.com|nosignuptools\.com|findaitools\.app|duososo\.com)$/i;
+
+async function fetchReferrals(propertyId, window) {
+  const response = await runReport(propertyId, {
+    dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
+    dimensions: ['sessionSource', 'sessionMedium', 'landingPage'].map(name => ({ name })),
+    metrics: ['sessions', 'engagedSessions'].map(name => ({ name })),
+    dimensionFilter: {
+      filter: {
+        fieldName: 'sessionSource',
+        stringFilter: { matchType: 'FULL_REGEXP', value: referralSources.source, caseSensitive: false },
+      },
+    },
+    limit: '10000',
+  });
+  const rows = (response.rows || []).map(({ dimensionValues, metricValues }) => ({
+    source: dimensionValues[0].value,
+    medium: dimensionValues[1].value,
+    landingPage: dimensionValues[2].value,
+    sessions: Number(metricValues[0].value),
+    engagedSessions: Number(metricValues[1].value),
+  }));
+  return {
+    ...window, rows,
+    truncated: response.rowCount > rows.length,
+    subjectToThresholding: response.metadata?.subjectToThresholding ?? false,
+  };
+}
+
 async function main() {
   const propertyId = requireEnv('GOOGLE_ANALYTICS_PROPERTY_ID');
   const generatedAt = new Date().toISOString();
@@ -231,6 +260,19 @@ async function main() {
       organicSearch: 'Sessions where sessionDefaultChannelGroup is Organic Search.',
     },
     ranges: localeDemandRanges,
+  });
+
+  const referrals = {};
+  const warnings = [];
+  for (const window of windows.filter(({ label }) => ['last28', 'previous28'].includes(label))) {
+    try {
+      referrals[window.label] = await fetchReferrals(propertyId, window);
+    } catch {
+      warnings.push(`Referral breakdown unavailable for ${window.label}`);
+    }
+  }
+  writeJson(path.join(outputDir, 'ga4-referrals.json'), {
+    source: 'ga4-data-api', generatedAt, ranges: referrals, warnings,
   });
 
   console.log(JSON.stringify({

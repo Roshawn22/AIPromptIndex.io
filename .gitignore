@@ -37,3 +37,8 @@ output/
 
 # secrets — never commit
 scripts/config/google-service-account.json
+
+# Local analytics identities and encrypted archives
+*.agekey
+*.tar.gz.age
+*.zip.age

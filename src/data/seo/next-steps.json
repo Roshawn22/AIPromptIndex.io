@@ -1,0 +1,302 @@
+{
+  "ab-test-design-analyzer": {
+    "href": "/prompts/data-dashboard-layout-planner/",
+    "lead": "To show the primary metric alongside guardrails, try the",
+    "label": "dashboard layout planner"
+  },
+  "architectural-visualization-prompt": {
+    "href": "/prompts/open-house-follow-up-email/",
+    "lead": "After a tour, share a labeled rendering of the proposed changes in an",
+    "label": "open house follow-up email"
+  },
+  "book-cover-designer": {
+    "href": "/best/image-generation-prompts/",
+    "lead": "To compare treatments for the same cover brief, browse these",
+    "label": "image generation prompts"
+  },
+  "childrens-story-creator": {
+    "href": "/prompts/watercolor-illustration-prompt/",
+    "lead": "Turn a favorite scene into a picture book spread with this",
+    "label": "watercolor illustration prompt"
+  },
+  "classroom-discussion-facilitator": {
+    "href": "/best/chatgpt-prompt-examples/",
+    "lead": "For other ways to adjust questions to a group’s experience, compare these",
+    "label": "ChatGPT prompt examples"
+  },
+  "cohort-analysis-interpreter": {
+    "href": "/prompts/data-cleaning-script-generator/",
+    "lead": "Before comparing retention rates, normalize missing dates and duplicate IDs with the",
+    "label": "data cleaning script generator"
+  },
+  "competitive-landscape-mapper": {
+    "href": "/prompts/product-launch-campaign/",
+    "lead": "Use the gap in competing offers to shape your",
+    "label": "product launch campaign planner"
+  },
+  "concept-explainer-for-kids": {
+    "href": "/best/chatgpt-prompt-examples/",
+    "lead": "For other ways to set the reader’s age and the answer format, compare these",
+    "label": "ChatGPT prompt examples"
+  },
+  "content-calendar-generator": {
+    "href": "/prompts/seo-keyword-research-strategy/",
+    "lead": "Check search intent before assigning the next batch of topics with a",
+    "label": "keyword research plan"
+  },
+  "copilot-error-handler-generator": {
+    "href": "/prompts/cursor-api-client-generator/",
+    "lead": "Carry the retry rules into a typed HTTP client with the",
+    "label": "Cursor API client generator"
+  },
+  "course-curriculum-designer": {
+    "href": "/prompts/freelance-proposal-writer/",
+    "lead": "If a client commissioned the course, turn the modules and deadlines into a",
+    "label": "freelance proposal"
+  },
+  "cursor-migration-helper": {
+    "href": "/prompts/technical-documentation-writer/",
+    "lead": "Record the setup changes and rollback steps with the",
+    "label": "technical documentation writer"
+  },
+  "cursor-test-writer": {
+    "href": "/prompts/cicd-pipeline-generator/",
+    "lead": "Run the new test suite on every pull request with a",
+    "label": "CI/CD pipeline"
+  },
+  "customer-persona-builder": {
+    "href": "/prompts/customer-onboarding-email-sequence/",
+    "lead": "Use the main obstacle in this persona to plan a",
+    "label": "customer onboarding email sequence"
+  },
+  "customer-survey-analyzer": {
+    "href": "/prompts/small-business-marketing-plan/",
+    "lead": "Use the most common customer need to shape a",
+    "label": "small business marketing plan"
+  },
+  "customer-testimonial-writer": {
+    "href": "/prompts/brand-messaging-framework/",
+    "lead": "Use the words customers repeat to refine your",
+    "label": "brand messaging framework"
+  },
+  "dalle-brand-mascot-creator": {
+    "href": "/prompts/logo-concept-generator/",
+    "lead": "To test a simpler mark that works beside the mascot, use the",
+    "label": "logo concept generator"
+  },
+  "dalle-event-poster-designer": {
+    "href": "/prompts/for/real-estate/",
+    "lead": "If the event is an open house, plan the listing and follow-up with these",
+    "label": "real estate prompts"
+  },
+  "dashboard-design-prompt": {
+    "href": "/prompts/investor-update-email/",
+    "lead": "Summarize the largest change in your startup’s dashboard in an",
+    "label": "investor update email"
+  },
+  "database-schema-designer": {
+    "href": "/prompts/for/data-analysts/",
+    "lead": "Plan the reports your tables need to support with these",
+    "label": "data analysis prompts"
+  },
+  "debug-error-detective": {
+    "href": "/prompts/regex-pattern-builder/",
+    "lead": "If a validation pattern caused the error, bring a failing input to the",
+    "label": "regex pattern builder"
+  },
+  "dialogue-script-writer": {
+    "href": "/prompts/for/marketers/",
+    "lead": "To turn the dialogue into an ad for a specific audience, explore these",
+    "label": "marketing prompts"
+  },
+  "discovery-call-prep": {
+    "href": "/prompts/client-scope-document/",
+    "lead": "After the call, turn agreed deliverables and exclusions into a",
+    "label": "client scope document"
+  },
+  "essay-outline-builder": {
+    "href": "/prompts/chatgpt/writing/",
+    "lead": "For help turning topic sentences into a first draft, try these",
+    "label": "ChatGPT writing prompts"
+  },
+  "exit-interview-analyzer": {
+    "href": "/prompts/swot-analysis-generator/",
+    "lead": "Classify recurring risks and opportunities from anonymized feedback with a",
+    "label": "SWOT analysis"
+  },
+  "fashion-design-concept": {
+    "href": "/prompts/for/freelancers/",
+    "lead": "For help quoting a design commission and setting revision limits, see these",
+    "label": "freelance client prompts"
+  },
+  "financial-model-assumptions": {
+    "href": "/prompts/freelance-rate-calculator/",
+    "lead": "For a solo practice, test how billable hours affect your assumptions with the",
+    "label": "freelance rate calculator"
+  },
+  "git-commit-message-writer": {
+    "href": "/prompts/github-actions-workflow-builder/",
+    "lead": "To automate checks before the next merge, try the",
+    "label": "GitHub Actions workflow builder"
+  },
+  "job-description-writer": {
+    "href": "/prompts/resume-rewriter-ats-optimized/",
+    "lead": "To tailor an application to the published requirements, try the",
+    "label": "ATS résumé rewriter"
+  },
+  "landing-page-copy-generator": {
+    "href": "/prompts/for/sales-professionals/",
+    "lead": "Plan the follow-up after a visitor requests a demo with these",
+    "label": "sales prompts"
+  },
+  "lecture-notes-organizer": {
+    "href": "/prompts/for/content-creators/",
+    "lead": "To adapt a lesson into a post or short video, try these",
+    "label": "content creator prompts"
+  },
+  "linkedin-post-generator": {
+    "href": "/prompts/sales-outreach-email-sequence/",
+    "lead": "Turn a prospect’s response to the post into a personalized",
+    "label": "sales outreach email sequence"
+  },
+  "market-opportunity-analyzer": {
+    "href": "/best/business-prompts/",
+    "lead": "To turn market estimates into pricing and sales decisions, try these",
+    "label": "business planning prompts"
+  },
+  "meeting-agenda-facilitator": {
+    "href": "/prompts/chatgpt/business/",
+    "lead": "For decisions that need a proposal or follow-up, use these",
+    "label": "ChatGPT business prompts"
+  },
+  "meeting-notes-summarizer": {
+    "href": "/prompts/deal-risk-review/",
+    "lead": "For a prospect meeting, use open questions from the notes in a",
+    "label": "deal risk review"
+  },
+  "mj-album-cover-designer": {
+    "href": "/prompts/songwriting-assistant/",
+    "lead": "Turn a recurring image from the cover into a lyric with the",
+    "label": "songwriting assistant"
+  },
+  "mj-architecture-visualizer": {
+    "href": "/prompts/open-house-follow-up-email/",
+    "lead": "If a buyer asked about renovations, include the clearly labeled concept in an",
+    "label": "open house follow-up email"
+  },
+  "newsletter-content-creator": {
+    "href": "/prompts/social-media-content-calendar/",
+    "lead": "Schedule shorter posts from each newsletter issue with a",
+    "label": "social media content calendar"
+  },
+  "nextjs-route-handler": {
+    "href": "/prompts/docker-compose-generator/",
+    "lead": "To run the app and its database together locally, use the",
+    "label": "Docker Compose generator"
+  },
+  "okr-framework-generator": {
+    "href": "/prompts/kpi-dashboard-designer/",
+    "lead": "Choose one measure per key result and track it with the",
+    "label": "KPI dashboard designer"
+  },
+  "podcast-episode-planner": {
+    "href": "/prompts/social-media-graphic-prompt/",
+    "lead": "Turn the episode’s central question into a teaser with the",
+    "label": "social media graphic prompt"
+  },
+  "podcast-show-notes-writer": {
+    "href": "/prompts/email-newsletter-writer/",
+    "lead": "Turn this episode’s highlights into a subscriber update with the",
+    "label": "email newsletter writer"
+  },
+  "pricing-strategy-advisor": {
+    "href": "/prompts/startup-pitch-deck-script/",
+    "lead": "Practice explaining the pricing model to potential backers with the",
+    "label": "startup pitch deck script"
+  },
+  "prisma-schema-generator": {
+    "href": "/prompts/sql-query-optimizer/",
+    "lead": "After migration, check a slow database read with the",
+    "label": "SQL query optimizer"
+  },
+  "product-description-writer": {
+    "href": "/prompts/product-photography-prompt/",
+    "lead": "Turn the product’s most useful feature into a shot list with this",
+    "label": "product photography prompt"
+  },
+  "python-data-pipeline": {
+    "href": "/prompts/sql-query-debugger/",
+    "lead": "When an extraction step returns too many rows, check the joins in the",
+    "label": "SQL query debugger"
+  },
+  "rate-increase-letter": {
+    "href": "/prompts/for/small-business/",
+    "lead": "For help planning your next pricing or cash flow decision, explore these",
+    "label": "small business prompts"
+  },
+  "research-paper-summarizer": {
+    "href": "/prompts/seo-blog-post-optimizer/",
+    "lead": "If you turn the findings into a public article, review its headings with the",
+    "label": "SEO blog post optimizer"
+  },
+  "resume-cover-letter-writer": {
+    "href": "/prompts/for/hr-professionals/",
+    "lead": "To see how hiring teams evaluate an application, browse these",
+    "label": "HR prompts"
+  },
+  "sd-character-design-sheet": {
+    "href": "/prompts/worldbuilding-culture-creator/",
+    "lead": "Build the traditions behind the character’s clothing and symbols with the",
+    "label": "worldbuilding culture creator"
+  },
+  "sd-food-photography-style": {
+    "href": "/prompts/instagram-caption-writer/",
+    "lead": "Pair the finished food photo with a short description from the",
+    "label": "Instagram caption writer"
+  },
+  "sd-interior-design-concept": {
+    "href": "/prompts/sd-texture-pattern-generator/",
+    "lead": "Isolate a fabric or wall finish from the room with the",
+    "label": "Stable Diffusion texture prompt"
+  },
+  "startup-pitch-one-pager": {
+    "href": "/prompts/investor-update-email/",
+    "lead": "After the pitch, turn progress against these milestones into an",
+    "label": "investor update email"
+  },
+  "survey-results-analyzer": {
+    "href": "/prompts/gemini/data-analysis/",
+    "lead": "To compare survey segments in a spreadsheet, use these",
+    "label": "Gemini data analysis prompts"
+  },
+  "tiktok-video-script-creator": {
+    "href": "/prompts/instagram-caption-writer/",
+    "lead": "Repurpose the opening hook for a photo post with the",
+    "label": "Instagram caption writer"
+  },
+  "typescript-type-generator": {
+    "href": "/prompts/react-component-generator/",
+    "lead": "Pass the finished prop types into the",
+    "label": "React component generator"
+  },
+  "unit-test-generator": {
+    "href": "/prompts/cursor-refactor-assistant/",
+    "lead": "With regression tests in place, simplify the implementation using the",
+    "label": "Cursor refactoring assistant"
+  },
+  "user-story-writer": {
+    "href": "/prompts/copilot-interface-generator/",
+    "lead": "Translate the story’s required data fields into a typed contract with the",
+    "label": "Copilot interface generator"
+  },
+  "workplace-policy-drafter": {
+    "href": "/prompts/email-response-templates/",
+    "lead": "For recurring questions about the policy, prepare a few",
+    "label": "email response templates"
+  },
+  "youtube-video-script-writer": {
+    "href": "/prompts/dalle-storyboard-artist/",
+    "lead": "Map the script’s key beats to shots with the",
+    "label": "DALL·E storyboard prompt"
+  }
+}

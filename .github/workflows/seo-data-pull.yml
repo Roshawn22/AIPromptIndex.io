@@ -78,6 +78,7 @@ jobs:
           PUBLIC_AHREFS_SITE_VERIFICATION: ${{ secrets.PUBLIC_AHREFS_SITE_VERIFICATION }}
           PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.PUBLIC_GA_MEASUREMENT_ID }}
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:verify:setup
 
       - name: Resolve workflow gates from setup verification
@@ -109,6 +110,7 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SEARCH_CONSOLE_PROPERTY: ${{ secrets.GOOGLE_SEARCH_CONSOLE_PROPERTY }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:gsc
 
       - name: Pull GA4 data
@@ -116,6 +118,7 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_ANALYTICS_PROPERTY_ID: ${{ secrets.GOOGLE_ANALYTICS_PROPERTY_ID }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:ga4
         continue-on-error: true
 
@@ -124,6 +127,7 @@ jobs:
         if: steps.gate.outputs.run_pull == 'true'
         env:
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:bing
         continue-on-error: true
 
@@ -133,6 +137,7 @@ jobs:
         env:
           DATAFORSEO_API_KEY: ${{ secrets.DATAFORSEO_API_KEY }}
           OPENSEO_API_KEY: ${{ secrets.OPENSEO_API_KEY }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:openseo
         continue-on-error: true
 
@@ -141,6 +146,7 @@ jobs:
         env:
           SEO_ENABLE_AHREFS: "true"
           AHREFS_API_TOKEN: ${{ secrets.AHREFS_API_TOKEN }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: |
           npm run seo:pull:ahrefs
           npm run seo:pull:brand-radar
@@ -148,34 +154,48 @@ jobs:
 
       - name: Generate content briefs
         if: steps.gate.outputs.run_pull == 'true' && steps.pull_gsc.outcome == 'success'
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:content-briefs
         continue-on-error: true
 
       - name: Analyze AI visibility
         if: steps.gate.outputs.run_pull == 'true'
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:ai-visibility
         continue-on-error: true
 
       - name: Keyword gap analysis
         if: steps.gate.outputs.run_pull == 'true'
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:keyword-gaps
         continue-on-error: true
 
       - name: Suggest rank tracker keywords
         if: steps.gate.outputs.run_pull == 'true'
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:rank-suggestions
         continue-on-error: true
 
       - name: Generate SEO brief
         if: steps.gate.outputs.run_pull == 'true' && steps.pull_gsc.outcome == 'success'
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:brief
 
-      - name: Upload SEO output
+      - name: Encrypt SEO reports
+        id: encrypt
         if: always() && steps.gate.outputs.run_pull == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -C output/seo -czf - . | node scripts/seo/protect-archive.mjs seal "$RUNNER_TEMP/reports.tar.gz.age"
+
+      - name: Upload SEO output
+        if: always() && steps.encrypt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: seo-data-pull-${{ github.run_id }}
-          path: output/seo/
+          path: ${{ runner.temp }}/reports.tar.gz.age
+          retention-days: 30
           if-no-files-found: error
 
       - name: Open or update blocked SEO endpoint issue

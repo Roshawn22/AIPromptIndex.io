@@ -94,3 +94,21 @@ test('authored prompt answers are complete and specific to a single page', () =>
   }
   assert.ok(answers.size > 0);
 });
+
+test('prompt next steps point to existing, distinct public pages', () => {
+  const steps = readJson('src/data/seo/next-steps.json');
+  const targets = new Set([
+    ...readJson('src/data/seo/bestof-pages.json').map(p => `/best/${p.slug}/`),
+    ...readJson('src/data/seo/audience-pages.json').map(p => `/prompts/for/${p.slug}/`),
+    ...readJson('src/data/seo/tool-category-pages.json').map(p => `/prompts/${p.tool}/${p.category}/`),
+    ...fs.readdirSync(new URL('src/data/prompts/', repoUrl)).filter(f => f.endsWith('.json'))
+      .map(f => `/prompts/${f.slice(0, -5)}/`),
+  ]);
+  for (const [slug, step] of Object.entries(steps)) {
+    assert.ok(targets.has(`/prompts/${slug}/`), slug);
+    assert.ok(targets.has(step.href), step.href);
+    assert.notEqual(step.href, `/prompts/${slug}/`);
+    assert.ok(step.label.trim() && step.lead.trim(), slug);
+  }
+  assert.ok(new Set(Object.values(steps).map(step => step.href)).size >= 56);
+});

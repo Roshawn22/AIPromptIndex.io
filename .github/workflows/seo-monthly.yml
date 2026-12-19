@@ -73,6 +73,7 @@ jobs:
           PUBLIC_AHREFS_SITE_VERIFICATION: ${{ secrets.PUBLIC_AHREFS_SITE_VERIFICATION }}
           PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.PUBLIC_GA_MEASUREMENT_ID }}
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:verify:setup
 
       - name: Resolve workflow gates from setup verification
@@ -102,6 +103,7 @@ jobs:
         env:
           DATAFORSEO_API_KEY: ${{ secrets.DATAFORSEO_API_KEY }}
           OPENSEO_API_KEY: ${{ secrets.OPENSEO_API_KEY }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:openseo
 
       - name: Pull Ahrefs Batch Analysis (opt-in)
@@ -109,6 +111,7 @@ jobs:
         env:
           AHREFS_API_TOKEN: ${{ secrets.AHREFS_API_TOKEN }}
           SEO_ENABLE_AHREFS: "true"
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:ahrefs-batch-analysis
         continue-on-error: true
 
@@ -125,13 +128,22 @@ jobs:
             echo "Archived $today_dir to $archive_dir"
           fi
 
-      - name: Upload SEO output
+      - name: Encrypt SEO reports
+        id: encrypt
         if: always() && steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -C output/seo -czf - . | node scripts/seo/protect-archive.mjs seal "$RUNNER_TEMP/reports.tar.gz.age"
+
+      - name: Upload SEO output
+        if: always() && steps.encrypt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: seo-monthly-${{ github.run_id }}
-          path: output/seo/
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/reports.tar.gz.age
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Open or update blocked SEO endpoint issue
         if: always() && steps.gate.outputs.run == 'true' && steps.preflight.outputs.blocked_endpoints != ''

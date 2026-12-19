@@ -73,7 +73,26 @@ const audienceMatches = audiencePages
 const currentYear = new Date().getFullYear();
 const topCategorySummary = topCategories.slice(0, 3).map((category) => category.name).join(', ');
 const seoTitle = `${prompts.length} Best Free ${tool.data.name} Prompts (${currentYear})`;
-const seoDescription = `Copy ${prompts.length} free ${tool.data.name} prompts for ${topCategorySummary || 'everyday workflows'}. Fill-in-the-blank templates with tips and examples — no signup needed.`;
+const starters: Record<string, { description: string; intro: string }> = {
+  chatgpt: {
+    description: 'Copy free ChatGPT prompts for writing, planning and email. Fill in the blanks, then compare your draft with a worked example. No signup required.',
+    intro: 'Try this free ChatGPT prompt with a few meeting notes. “Write a follow-up email in 100 words. List each decision, owner and due date. Mark missing details as unknown. Notes: [paste notes].” Check the names and dates before sending.',
+  },
+  gemini: {
+    description: 'Try Gemini prompts for quizzes, spreadsheet analysis and summaries. Copy a template and use your own notes or data to check the answer.',
+    intro: 'For a quiz based on your own notes, ask Gemini to “Write five questions from [notes]. Put the answers at the end and quote the sentence that supports each one.” Remove any question you cannot verify against the notes.',
+  },
+  'stable-diffusion': {
+    description: 'Copy Stable Diffusion prompts for characters, interiors and textures. Try a lighting example and learn which setting to hold steady when comparing images.',
+    intro: 'Start with “a reading chair by a tall window, linen upholstery, soft morning light, wide interior photograph.” Keep the seed, model and settings fixed, then swap “soft morning light” for “late afternoon sun” to compare the shadows.',
+  },
+  'dall-e': {
+    description: 'Copy DALL-E prompts for storyboards, posters and brand mascots. Use a sample poster brief to control framing, color and space for text.',
+    intro: 'Try a poster brief for DALL-E. “Vertical screen print of a red bicycle against a cream wall. Place the bicycle in the bottom third. Leave the top half blank. No lettering.” Add the event details after you choose the image.',
+  },
+};
+const starter = starters[tool.data.slug];
+const seoDescription = starter?.description ?? `Copy ${prompts.length} free ${tool.data.name} prompts for ${topCategorySummary || 'everyday workflows'}. Fill-in-the-blank templates with tips and examples — no signup needed.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 
@@ -174,7 +193,7 @@ const editorialResources = (editorialResourceMap[tool.data.slug] || [])
   <Header slot="header" />
   <Listing
     title={`Best ${tool.data.name} Prompts`}
-    intro={tool.data.description}
+    intro={starter?.intro ?? tool.data.description}
     prompts={prompts}
     tool={tool.data}
     parent={['/tools/', 'Prompts by AI Tool']}

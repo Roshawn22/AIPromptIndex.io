@@ -44,11 +44,35 @@
   },
   {
     "slug": "writing-prompts",
-    "title": "Best AI Writing Prompts",
-    "description": "Top AI writing prompts for blog posts, essays, emails, copywriting, storytelling, editing, and long-form content creation workflows.",
-    "filter": { "category": "writing" },
-    "metaTitle": "Best AI Writing Prompts (2026)",
-    "metaDescription": "Find copy-ready AI writing prompts for blog posts, essays, emails, copywriting, editing, storytelling, and long-form content creation."
+    "title": "AI Writing Prompts for Drafting and Editing",
+    "description": "Follow three writing workflows for a reader newsletter, a client email and a job application. Each pairs a drafting prompt with a revision check.",
+    "filter": {
+      "category": "writing",
+      "promptSlugs": [
+        "blog-post-outline-generator", "email-newsletter-writer", "ai-slop-remover",
+        "freelance-proposal-writer", "email-response-templates", "project-wrap-up-email",
+        "resume-achievement-rewriter", "resume-rewriter-ats-optimized", "cover-letter-customizer"
+      ]
+    },
+    "metaTitle": "AI Writing Prompts for Drafting and Editing",
+    "metaDescription": "Try three AI writing workflows for newsletters, client emails and job applications. Start with a draft, then check facts, tone and details before sending.",
+    "lastReviewed": "2026-12-19",
+    "intro": "Pick a writing task and bring a source document. These nine prompts take you from a rough outline to a newsletter, from project notes to a client reply, or from a list of achievements to a tailored application.",
+    "exampleSlugs": ["email-newsletter-writer", "email-response-templates", "resume-achievement-rewriter"],
+    "sections": [
+      {
+        "heading": "Turn an outline into a newsletter",
+        "body": "Give the outline prompt a question from a reader. Pass the strongest answer and one example to the newsletter writer. In the editing pass, replace a line like “We have exciting updates” with the change a reader can use today."
+      },
+      {
+        "heading": "Reply to a client without changing the scope",
+        "body": "Compare the request with the accepted proposal. If the client asks for a fourth illustration and the quote covers three, ask the email prompt to acknowledge the request and ask for approval of a revised estimate. Check the final reply for accidental promises."
+      },
+      {
+        "heading": "Support a job application with evidence",
+        "body": "Start with a task you actually completed and a result you can document. Use the résumé prompt to match the terms in the job listing. Expand one achievement in the cover letter and remove any number or qualification that came only from the generated draft."
+      }
+    ]
   },
   {
     "slug": "marketing-prompts",
@@ -651,7 +675,22 @@
     "metaDescription": "Copy free GitHub Copilot prompts and Chat templates for code generation, refactoring, unit tests, and debugging. Ready to paste into VS Code.",
     "lastReviewed": "2026-12-19",
     "keyword": "github copilot prompts",
-    "intro": "GitHub Copilot's inline suggestions are only as good as the context you provide. The most productive Copilot users have mastered the art of writing comments and code structures that guide Copilot toward accurate, useful completions. These curated GitHub Copilot prompts cover comment patterns for code generation, Copilot Chat prompts for debugging and explanations, and techniques for getting better autocomplete suggestions. Each prompt is tested across popular languages and frameworks to help you write code faster without sacrificing quality.",
+    "intro": "Give GitHub Copilot one behavior to implement and a way to check it. Try this comment above an empty function in your editor. “Write a TypeScript function that sums an array of integer cents. Return 0 for an empty array and throw on a fractional value.” Then ask for tests covering [125, 75], [], and [0.5].",
+    "exampleSlugs": ["copilot-interface-generator", "unit-test-generator", "github-actions-workflow-builder"],
+    "sections": [
+      {
+        "heading": "Define the input before generating code",
+        "body": "Paste a small sample object and mark which fields can be absent. Ask for a TypeScript interface, then compare every optional field against a second example from the same API."
+      },
+      {
+        "heading": "Check the edge case independently",
+        "body": "For the cents example, the three expected results are 200, 0 and an error. Run the tests locally. Temporarily remove the fractional value check and confirm the last test fails before restoring it."
+      },
+      {
+        "heading": "Run the same check on pull requests",
+        "body": "Give the workflow prompt your package manager, runtime version and exact local test command. Inspect the resulting permissions and verify the check runs when a pull request changes the function."
+      }
+    ],
     "tips": [
       "Write a descriptive function comment with parameter types, return values, and example usage before letting Copilot generate the implementation.",
       "Use Copilot Chat (/explain, /fix, /tests) for interactive coding assistance beyond inline completions.",

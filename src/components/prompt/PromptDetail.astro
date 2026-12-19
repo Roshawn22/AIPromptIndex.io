@@ -8,6 +8,7 @@ import VoteButtons from './VoteButtons';
 import ShareButtons from '../common/ShareButtons.astro';
 import Links from '../directory/Links.astro';
 import { CATEGORY_DISPLAY_NAMES as categories } from '../../lib/constants';
+import nextSteps from '../../data/seo/next-steps.json';
 import tools from '../../data/tools/tools.json';
 import { template } from '../../lib/library';
 interface Props {
@@ -20,6 +21,9 @@ interface Props {
 }
 const { data, pageUrl, daily, relatedPrompts = [], collections = [], faq = [] } = Astro.props;
 const p = template(data);
+const nextStep = !daily && Astro.url.pathname === `/prompts/${p.slug}/`
+  ? nextSteps[p.slug as keyof typeof nextSteps]
+  : undefined;
 const tool = tools.find((t) => t.slug === p.tool);
 ---
 
@@ -53,6 +57,7 @@ const tool = tools.find((t) => t.slug === p.tool);
     <section class="band">
       <h2 class="heading">About This Prompt</h2>
       <p>{data.description}</p>
+      {nextStep && <p>{nextStep.lead} <a class="link" href={nextStep.href}>{nextStep.label}</a>.</p>}
     </section>
     {data.tips.length > 0 && (
       <section class="band">

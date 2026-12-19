@@ -86,7 +86,7 @@ async function pullCitedPages(dataSource) {
     prompts: 'custom',
     report_id: reportId,
     data_source: dataSource,
-    select: 'cited_url,responses,volume',
+    select: 'url,cited_responses,responses,volume',
     limit: 25,
   });
 }
@@ -160,7 +160,12 @@ async function main() {
       if (mentionsResult.ok) mentions[source] = mentionsResult.data;
       if (sovResult.ok) sov[source] = sovResult.data;
       if (responsesResult.ok) aiResponses[source] = responsesResult.data;
-      if (citedResult.ok) citedPages[source] = citedResult.data;
+      if (citedResult.ok && Array.isArray(citedResult.data?.pages)) {
+        citedPages[source] = citedResult.data;
+      } else {
+        warnings.push(`${source}: cited pages unavailable`);
+      }
+      if (!responsesResult.ok) warnings.push(`${source}: AI responses unavailable`);
 
       const [impressionsHistoryResult, mentionsHistoryResult] = await Promise.all([
         safePull(`impressions-history-${source}`, () => pullImpressionsHistory(source)),
@@ -193,7 +198,12 @@ async function main() {
       if (mentionsResult.ok) mentions[source] = mentionsResult.data;
       if (sovResult.ok) sov[source] = sovResult.data;
       if (responsesResult.ok) aiResponses[source] = responsesResult.data;
-      if (citedResult.ok) citedPages[source] = citedResult.data;
+      if (citedResult.ok && Array.isArray(citedResult.data?.pages)) {
+        citedPages[source] = citedResult.data;
+      } else {
+        warnings.push(`${source}: cited pages unavailable`);
+      }
+      if (!responsesResult.ok) warnings.push(`${source}: AI responses unavailable`);
 
       const [impressionsHistoryResult, mentionsHistoryResult] = await Promise.all([
         safePull(`impressions-history-${source}`, () => pullImpressionsHistory(source)),

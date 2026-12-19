@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import {
   addDays,
+  defaultHost,
   getSeoOutputDir,
   normalizePathname,
   numberValue,
@@ -84,10 +85,14 @@ function buildTopQuestions(aiResponses) {
 function buildCitedPages(citedPages) {
   const pageMap = new Map();
   for (const [source, data] of Object.entries(citedPages || {})) {
-    const pages = safeArray(data?.cited_pages || data?.rows || data);
+    const pages = safeArray(data?.pages || data?.cited_pages || data?.rows || data);
     for (const page of pages) {
-      const url = page.cited_url || '';
-      const pathname = normalizePathname(url);
+      const url = page.url || page.cited_url;
+      if (!URL.canParse(url) || !(numberValue(page.cited_responses) > 0)) continue;
+      const parsed = new URL(url);
+      if (!['http:', 'https:'].includes(parsed.protocol) ||
+          ![defaultHost, 'www.' + defaultHost].includes(parsed.hostname)) continue;
+      const pathname = normalizePathname(parsed.pathname);
       const existing = pageMap.get(pathname) || {
         url,
         pathname,
@@ -95,7 +100,7 @@ function buildCitedPages(citedPages) {
         totalVolume: 0,
         platforms: [],
       };
-      existing.totalResponses += numberValue(page.responses);
+      existing.totalResponses += numberValue(page.cited_responses);
       existing.totalVolume += numberValue(page.volume);
       if (!existing.platforms.includes(source)) {
         existing.platforms.push(source);
@@ -105,6 +110,21 @@ function buildCitedPages(citedPages) {
   }
   return [...pageMap.values()]
     .sort((a, b) => b.totalResponses - a.totalResponses);
+}
+
+function citationCoverage(report) {
+  const platforms = new Set([
+    ...(report.activeSources || []),
+    ...Object.keys(report.citedPages || {}),
+    ...Object.keys(report.aiResponses || {}),
+  ]);
+  return [...platforms].sort().map(platform => {
+    const pages = report.citedPages?.[platform]?.pages;
+    const answers = report.aiResponses?.[platform]?.ai_responses;
+    const status = !Array.isArray(pages) ? 'unavailable'
+      : pages.length || answers?.length ? 'sampled' : 'no-sample';
+    return { platform, status, pageRows: pages?.length ?? null, answerRows: answers?.length ?? null };
+  });
 }
 
 function compareTrends(currentData, previousData) {
@@ -137,11 +157,16 @@ function compareTrends(currentData, previousData) {
   // Compare cited pages count
   const currentCited = buildCitedPages(currentData.citedPages);
   const previousCited = buildCitedPages(previousData.citedPages);
-  trends.citedPagesChange = {
+  const coverage = citationCoverage(currentData);
+  const previousCoverage = citationCoverage(previousData);
+  const comparable = coverage.length > 0 && coverage.length === previousCoverage.length &&
+    coverage.every(({ platform, status }, i) => status === 'sampled' &&
+      previousCoverage[i].status === 'sampled' && previousCoverage[i].platform === platform);
+  trends.citedPagesChange = comparable ? {
     current: currentCited.length,
     previous: previousCited.length,
     delta: currentCited.length - previousCited.length,
-  };
+  } : null;
 
   return trends;
 }
@@ -174,7 +199,7 @@ function generateRecommendations(platformMentions, citedPages, topQuestions, sov
     recommendations.push({
       type: 'content-gap',
       priority: 'high',
-      message: `${highVolQuestions.length} high-volume AI questions found, but no pages are being cited. Create authoritative FAQ-style content targeting these questions.`,
+      message: `${highVolQuestions.length} high-volume AI questions found, with no confirmed site citations in the available sample. Check coverage before choosing new content.`,
       questions: highVolQuestions.slice(0, 5).map((q) => q.question),
     });
   }
@@ -192,7 +217,7 @@ function generateRecommendations(platformMentions, citedPages, topQuestions, sov
 
   // Share of voice improvements
   for (const [platform, brands] of Object.entries(sov)) {
-    const ownBrand = brands.find((b) => b.brand?.toLowerCase().includes('aipromptindex'));
+    const ownBrand = brands.find((b) => b.brand?.toLowerCase().replace(/\s/g, '') === 'aipromptindex');
     const topBrand = brands.sort((a, b) => b.shareOfVoice - a.shareOfVoice)[0];
     if (ownBrand && topBrand && topBrand.brand !== ownBrand.brand && topBrand.shareOfVoice > ownBrand.shareOfVoice * 2) {
       recommendations.push({
@@ -207,7 +232,7 @@ function generateRecommendations(platformMentions, citedPages, topQuestions, sov
   return recommendations
     .sort((a, b) => {
       const priorityOrder = { high: 0, medium: 1, low: 2 };
-      return (priorityOrder[a.priority] || 2) - (priorityOrder[b.priority] || 2);
+      return (priorityOrder[a.priority] ?? 2) - (priorityOrder[b.priority] ?? 2);
     });
 }
 
@@ -245,6 +270,12 @@ async function main() {
   const topQuestions = buildTopQuestions(brandRadar.aiResponses);
   const citedPages = buildCitedPages(brandRadar.citedPages);
 
+  const coverage = citationCoverage(brandRadar);
+  warnings.push(...safeArray(brandRadar.warnings));
+  for (const row of coverage) {
+    if (row.status !== 'sampled') warnings.push(`${row.platform}: citation coverage ${row.status}`);
+  }
+
   // Attempt to load previous day's data for trend comparison
   const yesterday = toIsoDate(addDays(new Date(), -1));
   const previousOutputDir = path.join(seoOutputRoot, yesterday);
@@ -262,7 +293,8 @@ async function main() {
 
   const summary = {
     activePlatforms: brandRadar.activeSources || [],
-    totalPlatformsMeasured: platformMentions.length,
+    totalPlatformsMeasured: platformMentions.filter(p => p.totalImpressions > 0 || p.totalMentions > 0).length,
+    citationCoverage: coverage,
     totalBrandImpressions: platformMentions.reduce((sum, p) => sum + p.brandImpressions, 0),
     totalBrandMentions: platformMentions.reduce((sum, p) => sum + p.brandMentions, 0),
     citedPagesCount: citedPages.length,

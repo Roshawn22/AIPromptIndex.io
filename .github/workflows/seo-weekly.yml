@@ -76,6 +76,7 @@ jobs:
           PUBLIC_AHREFS_SITE_VERIFICATION: ${{ secrets.PUBLIC_AHREFS_SITE_VERIFICATION }}
           PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.PUBLIC_GA_MEASUREMENT_ID }}
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:verify:setup
 
       - name: Resolve workflow gates from setup verification
@@ -107,6 +108,7 @@ jobs:
         env:
           DATAFORSEO_API_KEY: ${{ secrets.DATAFORSEO_API_KEY }}
           OPENSEO_API_KEY: ${{ secrets.OPENSEO_API_KEY }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:openseo
 
       - name: Pull OpenSEO weekly research
@@ -114,6 +116,7 @@ jobs:
         env:
           DATAFORSEO_API_KEY: ${{ secrets.DATAFORSEO_API_KEY }}
           OPENSEO_API_KEY: ${{ secrets.OPENSEO_API_KEY }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:openseo:weekly
         continue-on-error: true
 
@@ -122,6 +125,7 @@ jobs:
         env:
           SEO_ENABLE_AHREFS: "true"
           AHREFS_API_TOKEN: ${{ secrets.AHREFS_API_TOKEN }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: |
           npm run seo:pull:ahrefs
           npm run seo:pull:ahrefs-backlinks-deep
@@ -134,6 +138,7 @@ jobs:
           SEO_ENABLE_AHREFS: "true"
           AHREFS_API_TOKEN: ${{ secrets.AHREFS_API_TOKEN }}
           AHREFS_SITE_AUDIT_PROJECT_ID: ${{ secrets.AHREFS_SITE_AUDIT_PROJECT_ID }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:ahrefs-site-audit -- --mode=overview
         continue-on-error: true
 
@@ -143,21 +148,32 @@ jobs:
           SEO_ENABLE_AHREFS: "true"
           AHREFS_API_TOKEN: ${{ secrets.AHREFS_API_TOKEN }}
           AHREFS_RANK_TRACKER_PROJECT_ID: ${{ secrets.AHREFS_RANK_TRACKER_PROJECT_ID }}
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:ahrefs-rank-tracker
         continue-on-error: true
 
       - name: Keyword gap analysis
         if: steps.gate.outputs.run == 'true'
+        shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:keyword-gaps
         continue-on-error: true
 
-      - name: Upload SEO output
+      - name: Encrypt SEO reports
+        id: encrypt
         if: always() && steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -C output/seo -czf - . | node scripts/seo/protect-archive.mjs seal "$RUNNER_TEMP/reports.tar.gz.age"
+
+      - name: Upload SEO output
+        if: always() && steps.encrypt.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: seo-weekly-${{ github.run_id }}
-          path: output/seo/
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/reports.tar.gz.age
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Open or update blocked SEO endpoint issue
         if: always() && steps.gate.outputs.run == 'true' && steps.preflight.outputs.blocked_endpoints != ''

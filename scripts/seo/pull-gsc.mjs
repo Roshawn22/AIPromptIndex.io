@@ -60,6 +60,7 @@ async function main() {
   const queryRanges = {};
   const countryRanges = {};
   const queryCountryRanges = {};
+  const pageQueryRanges = {};
 
   for (const window of windows) {
     pageRanges[window.label] = {
@@ -103,6 +104,15 @@ async function main() {
     siteProperty,
     generatedAt,
     ranges: queryCountryRanges,
+  });
+
+  // Separate page and query totals cannot identify competing URLs.
+  for (const window of windows.filter(({ label }) => ['last28', 'previous28'].includes(label))) {
+    const rows = await runSearchAnalyticsQuery(window, ['page', 'query']);
+    pageQueryRanges[window.label] = { ...window, rows, atRowLimit: rows.length === 25000 };
+  }
+  writeJson(path.join(outputDir, 'gsc-page-queries.json'), {
+    source: 'google-search-console', siteProperty, generatedAt, ranges: pageQueryRanges,
   });
 
   console.log(JSON.stringify({

@@ -1,3 +1,4 @@
+import { summarizeQueryQuality } from './bing-quality.mjs';
 import path from 'node:path';
 
 import {
@@ -74,6 +75,7 @@ async function main() {
     skipped: false,
     warnings,
     ...data,
+    queryQuality: summarizeQueryQuality(data.queryStats),
   };
 
   writeJson(path.join(outputDir, 'bing-webmaster.json'), report);

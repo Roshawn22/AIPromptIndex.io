@@ -1,3 +1,4 @@
+import { isSpreadsheetQuery } from './bing-quality.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -88,6 +89,7 @@ async function main() {
   const candidates = new Map();
 
   function addCandidate(keyword, data) {
+    if (isSpreadsheetQuery(keyword)) return;
     const key = normalizeText(keyword);
     if (!key) return;
 

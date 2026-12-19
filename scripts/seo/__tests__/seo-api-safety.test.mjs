@@ -147,3 +147,50 @@ test('live IndexNow sends one deduplicated batch and surfaces submission failure
   assert.equal(result.report('indexnow-submission').status, 'failed');
   assert.deepEqual(result.requests, ['/sitemap-index.xml', '/sitemap-0.xml', '/indexnow']);
 });
+
+test('Brand Radar requests citation counts and surfaces unavailable reports', (t) => {
+  const result = runPull(t, 'pull-brand-radar', {
+    env: { AHREFS_API_TOKEN: key },
+    respond: (url) => {
+      if (!url.pathname.endsWith('/cited-pages')) return Response.json({ metrics: [] });
+      if (url.searchParams.get('select') !== 'url,cited_responses,responses,volume' ||
+          url.searchParams.get('prompts') !== 'custom' ||
+          url.searchParams.get('data_source') === 'gemini') return new Response('invalid', { status: 400 });
+      return Response.json({ pages: [] });
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const report = result.report('brand-radar');
+  assert.deepEqual(report.citedPages.chatgpt, { pages: [] });
+  assert.deepEqual(report.citedPages.google_ai_mode, { pages: [] });
+  assert.ok(report.warnings.includes('gemini: cited pages unavailable'));
+  assert.equal(report.citedPages.gemini, undefined);
+});
+
+test('visibility counts only confirmed site citations and separates empty from missing samples', (t) => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-analysis-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const dir = path.join(cwd, 'output/seo/fixture');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'brand-radar.json'), JSON.stringify({
+    activeSources: ['chatgpt', 'gemini', 'perplexity'],
+    impressions: { gemini: { metrics: [{ total: 0 }] } },
+    aiResponses: { gemini: { ai_responses: [] } },
+    citedPages: {
+      chatgpt: { pages: [
+        { url: 'https://aipromptindex.io/best/?ref=test', cited_responses: 2, responses: 15 },
+        { url: 'https://aipromptindex.io.evil.test/best/', cited_responses: 5 },
+        { url: 'https://aipromptindex.io/', responses: 12, cited_responses: 0 },
+        { url: 'invalid', cited_responses: 3 },
+      ] },
+      gemini: { pages: [] },
+    },
+  }));
+  const entry = new URL('../analyze-ai-visibility.mjs', import.meta.url);
+  const result = spawnSync(process.execPath, [entry.pathname, '--date=fixture'], { cwd, env: {}, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const report = JSON.parse(fs.readFileSync(path.join(dir, 'ai-visibility-analysis.json')));
+  assert.deepEqual(report.citedPages.map(p => p.totalResponses), [2]);
+  assert.equal(report.summary.totalPlatformsMeasured, 0);
+  assert.deepEqual(report.summary.citationCoverage.map(c => c.status), ['sampled', 'no-sample', 'unavailable']);
+});
