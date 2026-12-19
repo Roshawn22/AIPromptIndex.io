@@ -11,11 +11,43 @@ import toolsJson from '../data/tools/tools.json';
 const allPrompts = await getCollection('prompts');
 
 const prompts = allPrompts.map((p) => template(p.data)).sort((a, b) => a.title.localeCompare(b.title));
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'AIPromptIndex Prompt Builder',
+  url: `${siteUrl}/prompt-builder/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  description: `Interactive prompt customizer with ${prompts.length} fill-in-the-blank AI prompt templates for ChatGPT, Claude, Gemini, Midjourney, Cursor, and more.`,
+  publisher: { '@id': `${siteUrl}/#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+  },
+  featureList: [
+    'Customize prompt template variables interactively',
+    'One-click copy for ChatGPT, Claude, Gemini, Midjourney, and Cursor',
+    'No signup or subscription required',
+  ],
+};
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompt Builder', url: '/prompt-builder/' },
+];
 ---
 
 <BaseLayout
   title="AI Prompt Builder — Customize Any Prompt"
-  description="Customize any AI prompt with your own variables. Choose a template, fill in the blanks, and copy a ready-to-use prompt for ChatGPT, Claude, Midjourney, and more."
+  description="Customize any AI prompt with your own variables. Pick a template, fill in the blanks, and copy a ready-to-use prompt for ChatGPT, Claude, or Midjourney."
+  jsonLd={webAppJsonLd}
+  breadcrumbs={breadcrumbs}
 >
   <Header slot="header" />
 

@@ -24,6 +24,7 @@ interface Props {
   publishedTime?: string;
   loadMonoFont?: boolean;
   locale?: SiteLocale;
+  breadcrumbs?: Array<{ name: string; url: string }>;
 }
 
 const {
@@ -38,6 +39,7 @@ const {
   publishedTime,
   loadMonoFont = true,
   locale: localeProp,
+  breadcrumbs,
 } = Astro.props;
 
 function clampMetaText(value: string, maxLength: number) {
@@ -97,6 +99,21 @@ const organizationJsonLd = {
     height: 32,
   },
   image: `${siteUrl}/og-default.png`,
+  sameAs: [
+    'https://github.com/Roshawn22/AIPromptIndex.io',
+    'https://aitoolindex.io',
+  ],
+  knowsAbout: [
+    'AI Prompts',
+    'Prompt Engineering',
+    'ChatGPT Prompts',
+    'Claude Prompts',
+    'Gemini Prompts',
+    'Midjourney Prompts',
+    'Stable Diffusion Prompts',
+    'Cursor Prompts',
+    'GitHub Copilot Prompts',
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',
@@ -110,7 +127,16 @@ const websiteJsonLd = {
   name: 'AIPromptIndex',
   alternateName: 'AI Prompt Index',
   url: siteUrl,
+  inLanguage: 'en',
   publisher: { '@id': `${siteUrl}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${siteUrl}/prompts/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
 const pageJsonLd = {
   '@context': 'https://schema.org',
@@ -129,8 +155,26 @@ const pageJsonLd = {
   datePublished: publishedTime || undefined,
   dateModified: articleModifiedTime || publishedTime || undefined,
 };
+const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.url.startsWith('http') ? crumb.url : new URL(crumb.url, siteOrigin).toString(),
+      })),
+    }
+  : null;
 const pageJsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdEntries];
+const allJsonLd = [
+  organizationJsonLd,
+  websiteJsonLd,
+  pageJsonLd,
+  ...(breadcrumbJsonLd ? [breadcrumbJsonLd] : []),
+  ...pageJsonLdEntries,
+];
 ---
 
 <!doctype html>
@@ -169,10 +213,12 @@ const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdE
       <meta name="ahrefs-site-verification" content={ahrefsVerification} />
     )}
 
-    <!-- Favicons -->
+    <!-- Favicons & Machine-Readable Discovery -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0f766e" />
     <link rel="alternate" type="application/rss+xml" title="AIPromptIndex RSS Feed" href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -325,6 +371,9 @@ const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdE
         trackNewsletterCtaClick,
         trackOutboundToolClick,
       } from '../lib/analytics';
+      import { registerWebMcpTools } from '../lib/webmcp';
+
+      registerWebMcpTools();
 
       const analyticsWindow = window as Window & typeof globalThis & {
         __apiAnalyticsInteractions?: boolean;

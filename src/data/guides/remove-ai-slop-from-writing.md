@@ -2,7 +2,7 @@
 title: "AI Slop: The 19 Writing Patterns That Scream ChatGPT (and How to Fix Them)"
 description: "Learn to spot and remove the specific patterns that make writing read as AI-generated — banned words, binary contrasts, dramatic colon reveals, fake-profound endings — with before/after examples and two free prompts that do the editing for you."
 metaTitle: "AI Slop: 19 Patterns That Make Writing Sound Like ChatGPT"
-metaDescription: "Spot and fix AI slop in your writing. 19 checkable patterns with before/after examples, plus free prompts to remove AI-sounding text while keeping your voice."
+metaDescription: "Spot and fix AI slop in your writing: 19 checkable patterns with before/after examples and free copy-ready prompts to humanize ChatGPT drafts."
 author: "Roshawn Franklin"
 pubDate: 2026-07-23
 difficulty: "beginner"

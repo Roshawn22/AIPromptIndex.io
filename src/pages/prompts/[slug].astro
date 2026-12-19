@@ -7,6 +7,7 @@ import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
 import PromptViewTracker from '../../components/analytics/PromptViewTracker.tsx';
 import { promptMatchesBestOfFilter } from '../../lib/bestof';
+import { CATEGORY_DISPLAY_NAMES as categoryDisplayNames } from '../../lib/constants';
 import toolsData from '../../data/tools/tools.json';
 import toolCategoryPages from '../../data/seo/tool-category-pages.json';
 import audiencePages from '../../data/seo/audience-pages.json';
@@ -61,8 +62,38 @@ for (const page of bestofPages) {
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 const pageUrl = `${siteUrl}/prompts/${data.slug}/`;
+const categoryName = categoryDisplayNames[data.category] || data.category;
 
-// --- Structured Data: HowTo + FAQPage schemas ---
+// --- Structured Data: CreativeWork (free digital template offer) + HowTo + FAQPage ---
+const creativeWorkJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': `${pageUrl}#prompt`,
+  name: data.title,
+  headline: data.title,
+  description: data.description,
+  url: pageUrl,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  genre: categoryName,
+  keywords: [...(data.tags || []), toolName, categoryName, 'AI prompt'].join(', '),
+  datePublished: data.dateAdded,
+  dateModified: data.lastUpdated || data.dateAdded,
+  author: { '@id': `${siteUrl}/#organization` },
+  publisher: { '@id': `${siteUrl}/#organization` },
+  isPartOf: { '@id': `${siteUrl}/#catalog` },
+  about: [
+    { '@type': 'SoftwareApplication', name: toolName },
+    { '@type': 'Thing', name: categoryName },
+  ],
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: pageUrl,
+  },
+};
 const howToJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
@@ -125,7 +156,13 @@ const faqJsonLd =
       }
     : null;
 
-const promptJsonLd = [howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
+const promptJsonLd = [creativeWorkJsonLd, howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompt Library', url: '/prompts/' },
+  { name: categoryName, url: `/categories/${data.category}/` },
+  { name: data.title, url: `/prompts/${data.slug}/` },
+];
 ---
 
 <BaseLayout
@@ -133,6 +170,7 @@ const promptJsonLd = [howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
   description={data.metaDescription || data.description.slice(0, 160)}
   loadMonoFont={true}
   jsonLd={promptJsonLd}
+  breadcrumbs={breadcrumbs}
   publishedTime={data.dateAdded}
   articleModifiedTime={data.lastUpdated || data.dateAdded}
 >

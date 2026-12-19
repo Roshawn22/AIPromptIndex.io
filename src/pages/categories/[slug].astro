@@ -76,11 +76,20 @@ const audienceMatches = audiencePages
   .sort((a: any, b: any) => b.count - a.count)
   .slice(0, 4);
 
-const topToolSummary = topTools.map((tool) => tool.name).join(', ');
+const topToolSummary = topTools.slice(0, 3).map((tool) => tool.name).join(', ');
 const seoTitle = `AI Prompts for ${category.data.name}`;
-const seoDescription = `Discover ${prompts.length} free AI prompts for ${category.data.name.toLowerCase()} across ${topToolSummary || 'leading AI tools'}. Copy-ready templates help you write better outputs, customize examples, and save reusable prompt workflows.`;
+const seoDescription = `Copy ${prompts.length} free AI prompts for ${category.data.name.toLowerCase()} across ${topToolSummary || 'leading AI tools'}. Customize variables and paste into your AI tool in seconds.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+const collectionPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Best AI Prompts for ${category.data.name}`,
+  description: seoDescription,
+  url: `${siteUrl}/categories/${category.data.slug}/`,
+  isPartOf: { '@id': `${siteUrl}/#catalog` },
+};
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',
@@ -95,6 +104,12 @@ const itemListJsonLd = {
     url: `${siteUrl}/prompts/${prompt.data.slug}/`,
   })),
 };
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompts by Category', url: '/categories/' },
+  { name: category.data.name, url: `/categories/${category.data.slug}/` },
+];
 
 const editorialEntryMap = {
   blog: new Map(allPosts.map((entry) => [entry.id, entry])),
@@ -159,7 +174,7 @@ const editorialResources = (editorialResourceMap[category.data.slug] || [])
   .filter(Boolean);
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} jsonLd={[itemListJsonLd]}>
+<BaseLayout title={seoTitle} description={seoDescription} jsonLd={[collectionPageJsonLd, itemListJsonLd]} breadcrumbs={breadcrumbs}>
   <Header slot="header" />
   <Listing
     title={`Best AI Prompts for ${category.data.name}`}

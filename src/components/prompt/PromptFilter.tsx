@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { TOOL_DISPLAY_NAMES as tools, CATEGORY_DISPLAY_NAMES as cats } from '../../lib/constants';
 import { dailyPrompt, type Entry } from '../../lib/library';
+import { trackPromptView, trackSearchResults } from '../../lib/analytics';
 import Icon from '../ui/Icon';
 import { Bookmark, Favorites, useFavorites } from './Favorites';
 import { Select, Search, Tag, Copy, Highlight, More } from './Controls';
@@ -29,8 +30,9 @@ function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () 
   useEffect(() => {
     const el = modal.current!;
     el.showModal();
+    trackPromptView(p.slug, p.tool, p.category);
     return () => el.close();
-  }, []);
+  }, [p.slug, p.tool, p.category]);
   return (
     <dialog
       ref={modal}
@@ -163,6 +165,14 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
   const total = matches.length,
     page = Math.max(1, Math.min(Math.ceil(total / 8), state.page)),
     start = (page - 1) * 8;
+  useEffect(() => {
+    const trimmed = q.trim();
+    if (!ready || trimmed.length < 2) return;
+    const timer = window.setTimeout(() => {
+      trackSearchResults(total, trimmed.length);
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [ready, q, total]);
   useEffect(() => {
     if (!ready) return;
     const url = new URL(location.href);

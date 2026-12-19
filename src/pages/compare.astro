@@ -9,12 +9,36 @@ import PromptCompare from '../components/prompt/PromptCompare';
 const allPrompts = await getCollection('prompts');
 
 const prompts = allPrompts.map((p) => template(p.data)).sort((a, b) => a.title.localeCompare(b.title));
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+const webAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'AIPromptIndex Prompt Comparison Tool',
+  url: `${siteUrl}/compare/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  description: 'Compare two AI prompt templates side by side across tools, categories, difficulty, and full prompt text.',
+  publisher: { '@id': `${siteUrl}/#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+  },
+};
 ---
 
 <BaseLayout
   title="Compare AI Prompts Side by Side"
   description="Compare two AI prompts side by side. See differences in tools, categories, difficulty, and prompt text to find the best prompt for your needs."
   noindex={true}
+  jsonLd={webAppJsonLd}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Compare Prompts', url: '/compare/' },
+  ]}
 >
   <Header slot="header" />
 

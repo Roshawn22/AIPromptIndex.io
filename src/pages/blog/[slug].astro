@@ -61,6 +61,11 @@ const related = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 3)
   .map(({ id, data }) => ({ href: '/blog/' + id + '/', title: data.title, description: data.description }));
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: data.title, url: `/blog/${post.id}/` },
+];
 ---
 
 <BaseLayout
@@ -70,6 +75,7 @@ const related = (await getCollection('blog'))
   publishedTime={pubDateStr}
   articleModifiedTime={updatedDateStr || pubDateStr}
   jsonLd={blogPostingJsonLd}
+  breadcrumbs={breadcrumbs}
 >
   <Header slot="header" />
 

@@ -552,8 +552,9 @@
     "title": "Best GitHub Copilot Prompts",
     "description": "Curated GitHub Copilot prompts and comment patterns for better autocomplete, code generation, and pair programming.",
     "filter": { "tool": "github-copilot" },
-    "metaTitle": "Best GitHub Copilot Prompts (2026)",
-    "metaDescription": "Curated GitHub Copilot prompts for autocomplete, code generation, testing, and debugging. Comment patterns that unlock better suggestions.",
+    "metaTitle": "GitHub Copilot Prompts: Copy-Ready Templates",
+    "metaDescription": "Copy free GitHub Copilot prompts and Chat templates for code generation, refactoring, unit tests, and debugging. Ready to paste into VS Code.",
+    "lastReviewed": "2026-12-19",
     "keyword": "github copilot prompts",
     "intro": "GitHub Copilot's inline suggestions are only as good as the context you provide. The most productive Copilot users have mastered the art of writing comments and code structures that guide Copilot toward accurate, useful completions. These curated GitHub Copilot prompts cover comment patterns for code generation, Copilot Chat prompts for debugging and explanations, and techniques for getting better autocomplete suggestions. Each prompt is tested across popular languages and frameworks to help you write code faster without sacrificing quality.",
     "tips": [

@@ -57,6 +57,10 @@ const discoveryLinks = [
   title="AI Prompt Library — Browse Free Prompt Templates"
   description="Explore a curated AI prompt catalog for ChatGPT, Claude, Midjourney, and more. Filter free prompt templates by tool, category, and difficulty level."
   jsonLd={itemListJsonLd}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Prompt Library', url: '/prompts/' },
+  ]}
 >
   <Header slot="header" />
   <Listing

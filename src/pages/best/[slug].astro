@@ -119,12 +119,18 @@ for (const slug of Array.isArray(roundup.exampleSlugs) ? roundup.exampleSlugs : 
 }
 
 const editorialRelatedLinks = Array.isArray(roundup.relatedLinks) ? roundup.relatedLinks : [];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompt Collections', url: '/best/' },
+  { name: roundup.title, url: `/best/${roundup.slug}/` },
+];
 ---
 
 <BaseLayout
   title={seoTitle}
   description={seoDescription}
   jsonLd={allJsonLd}
+  breadcrumbs={breadcrumbs}
   publishedTime={publishedTime}
   articleModifiedTime={modifiedTime}
 >

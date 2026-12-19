@@ -75,16 +75,6 @@ if (page.faqs && page.faqs.length > 0) {
   });
 }
 
-if (page.lastReviewed) {
-  allJsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: page.title,
-    dateModified: page.lastReviewed,
-    url: `${siteUrl}/prompts/for/${page.slug}/`,
-  });
-}
-
 // Related audience pages, excluding current
 const relatedPages = allPages.filter((p: any) => p.slug !== page.slug).slice(0, 4);
 
@@ -102,9 +92,20 @@ for (const slug of Array.isArray(page.exampleSlugs) ? page.exampleSlugs : []) {
 }
 
 const editorialRelatedLinks = Array.isArray(page.relatedLinks) ? page.relatedLinks : [];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompt Library', url: '/prompts/' },
+  { name: page.title, url: `/prompts/for/${page.slug}/` },
+];
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} jsonLd={allJsonLd}>
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  jsonLd={allJsonLd}
+  breadcrumbs={breadcrumbs}
+  articleModifiedTime={page.lastReviewed}
+>
   <Header slot="header" />
   <Listing
     title={page.title}

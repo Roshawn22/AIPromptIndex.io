@@ -12,6 +12,58 @@ import { getCollection } from 'astro:content';
 const allPrompts = await getCollection('prompts');
 
 const prompts = allPrompts.map(libraryEntry).sort(homepageOrder);
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DataCatalog',
+    '@id': `${siteUrl}/#catalog`,
+    name: 'AIPromptIndex Prompt Catalog',
+    description: `A free, searchable library of ${prompts.length} copy-ready AI prompts with customizable variables for ChatGPT, Claude, Gemini, Midjourney, DALL-E, Stable Diffusion, Cursor, and GitHub Copilot.`,
+    url: `${siteUrl}/`,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    publisher: { '@id': `${siteUrl}/#organization` },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    },
+    dataset: {
+      '@type': 'Dataset',
+      name: 'AIPromptIndex Curated AI Prompts',
+      description: `Machine-readable catalog of ${prompts.length} copy-ready AI prompts with variables, usage tips, and example outputs.`,
+      url: `${siteUrl}/prompts/`,
+      isAccessibleForFree: true,
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${siteUrl}/catalog.json`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/plain',
+          contentUrl: `${siteUrl}/llms-full.txt`,
+        },
+      ],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Featured AI Prompts',
+    numberOfItems: Math.min(prompts.length, 12),
+    itemListElement: prompts.slice(0, 12).map((p, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: p.title,
+      url: `${siteUrl}/prompts/${p.slug}/`,
+    })),
+  },
+];
 const startHereResources = [
   {
     title: 'AI Prompt Templates',
@@ -99,6 +151,7 @@ const editorialResources = [
 <BaseLayout
   title="Free AI Prompt Library for ChatGPT, Claude & More"
   description="Browse a free AI prompt library with prompt templates for ChatGPT, Claude, Midjourney, Gemini, Cursor, and more. Copy, customize, and use them fast."
+  jsonLd={homeJsonLd}
 >
   <Header slot="header" />
   <PromptFilter client:load home prompts={prompts} />

@@ -20,6 +20,17 @@ const samplePages = [
   { label: 'programmatic', pathname: '/prompts/for/teachers/' },
 ];
 
+const discoveryEndpoints = [
+  { label: 'llmsTxt', pathname: '/llms.txt', json: false },
+  { label: 'llmsFullTxt', pathname: '/llms-full.txt', json: false },
+  { label: 'catalogJson', pathname: '/catalog.json', json: true },
+  { label: 'openApiJson', pathname: '/openapi.json', json: true },
+  { label: 'apiCatalog', pathname: '/.well-known/api-catalog', json: true },
+  { label: 'ucpProfile', pathname: '/.well-known/ucp', json: true },
+  { label: 'agentSkills', pathname: '/.well-known/agent-skills/index.json', json: true },
+  { label: 'mcpServerCard', pathname: '/.well-known/mcp/server-card.json', json: true },
+];
+
 function extractAll(pattern, input) {
   return [...input.matchAll(pattern)].map((match) => match[1] || match[0]);
 }
@@ -155,6 +166,27 @@ async function main() {
   const sitemapIndexResponse = await fetchText(`${siteUrl}/sitemap-index.xml`);
   const sitemapResponse = await fetchText(`${siteUrl}/sitemap-0.xml`);
   const pageResponses = await Promise.all(samplePages.map((page) => fetchText(`${siteUrl}${page.pathname}`)));
+  const discoveryResponses = await Promise.all(
+    discoveryEndpoints.map(async (endpoint) => {
+      const response = await fetchText(`${siteUrl}${endpoint.pathname}`);
+      let validJson = null;
+      if (endpoint.json && response.ok) {
+        try {
+          JSON.parse(response.text);
+          validJson = true;
+        } catch {
+          validJson = false;
+        }
+      }
+      return {
+        label: endpoint.label,
+        pathname: endpoint.pathname,
+        status: response.status,
+        ok: response.ok && (validJson !== false),
+        validJson,
+      };
+    }),
+  );
 
   const pages = pageResponses.map((response, index) => (
     inspectHtmlPage(samplePages[index].label, samplePages[index].pathname, response)
@@ -169,6 +201,7 @@ async function main() {
     robots: inspectRobots(robotsResponse),
     sitemapIndex: inspectSitemapIndex(sitemapIndexResponse),
     sitemap: inspectSitemap(sitemapResponse),
+    discovery: discoveryResponses,
   };
 
   writeJson(path.join(outputDir, 'live-verification.json'), report);
@@ -181,6 +214,7 @@ async function main() {
     homepageIssues: homepage.issues,
     sitemapUrlCount: report.sitemap.urlCount,
     samplePageIssues: Object.fromEntries(pages.map((page) => [page.label, page.issues])),
+    discoveryIssues: discoveryResponses.filter((d) => !d.ok).map((d) => `${d.pathname} (${d.status})`),
   }, null, 2));
 }
 

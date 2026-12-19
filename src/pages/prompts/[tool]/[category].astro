@@ -127,12 +127,19 @@ for (const slug of Array.isArray(page.exampleSlugs) ? page.exampleSlugs : []) {
 }
 
 const editorialRelatedLinks = Array.isArray(page.relatedLinks) ? page.relatedLinks : [];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompt Library', url: '/prompts/' },
+  { name: toolName, url: `/tools/${tool}/` },
+  { name: page.title, url: `/prompts/${tool}/${category}/` },
+];
 ---
 
 <BaseLayout
   title={seoTitle}
   description={seoDescription}
   jsonLd={allJsonLd}
+  breadcrumbs={breadcrumbs}
   publishedTime={publishedTime}
   articleModifiedTime={modifiedTime}
 >

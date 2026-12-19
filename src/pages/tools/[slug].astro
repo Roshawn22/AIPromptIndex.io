@@ -71,11 +71,21 @@ const audienceMatches = audiencePages
   .slice(0, 4);
 
 const currentYear = new Date().getFullYear();
-const topCategorySummary = topCategories.map((category) => category.name).join(', ');
+const topCategorySummary = topCategories.slice(0, 3).map((category) => category.name).join(', ');
 const seoTitle = `Best ${tool.data.name} Prompts (${currentYear}) — ${prompts.length} Free Prompts`;
-const seoDescription = `Browse ${prompts.length} free ${tool.data.name} prompts for ${topCategorySummary || 'popular use cases'}. Copy-ready templates help you customize examples, improve AI outputs, and build a reusable prompt library.`;
+const seoDescription = `Copy ${prompts.length} free ${tool.data.name} prompts for ${topCategorySummary || 'everyday workflows'}. Fill-in-the-blank templates with tips and examples — no signup needed.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
+
+const collectionPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Best ${tool.data.name} Prompts`,
+  description: seoDescription,
+  url: `${siteUrl}/tools/${tool.data.slug}/`,
+  isPartOf: { '@id': `${siteUrl}/#catalog` },
+  about: { '@type': 'SoftwareApplication', name: tool.data.name },
+};
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',
@@ -90,6 +100,12 @@ const itemListJsonLd = {
     url: `${siteUrl}/prompts/${prompt.data.slug}/`,
   })),
 };
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Prompts by AI Tool', url: '/tools/' },
+  { name: tool.data.name, url: `/tools/${tool.data.slug}/` },
+];
 
 const editorialEntryMap = {
   blog: new Map(allPosts.map((entry) => [entry.id, entry])),
@@ -154,7 +170,7 @@ const editorialResources = (editorialResourceMap[tool.data.slug] || [])
   .filter(Boolean);
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} jsonLd={[itemListJsonLd]}>
+<BaseLayout title={seoTitle} description={seoDescription} jsonLd={[collectionPageJsonLd, itemListJsonLd]} breadcrumbs={breadcrumbs}>
   <Header slot="header" />
   <Listing
     title={`Best ${tool.data.name} Prompts`}

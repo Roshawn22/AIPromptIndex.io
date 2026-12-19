@@ -2,14 +2,16 @@
 # https://aipromptindex.io
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Allow: /.well-known/
 Disallow: /404
 Disallow: /api/
 
-# Sitemap
+# Sitemap & LLM/Agent Discovery
 Sitemap: https://aipromptindex.io/sitemap-index.xml
 
-# AI Crawlers — explicitly allowed
+# AI Search & Assistant Crawlers — explicitly allowed for GEO/AEO citation
 User-agent: GPTBot
 Allow: /
 
@@ -28,7 +30,16 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Applebot-Extended
@@ -40,13 +51,19 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
 User-agent: cohere-ai
 Allow: /
 
 User-agent: YouBot
 Allow: /
 
-# Block known scrapers
+# Block known non-search scrapers
 User-agent: Bytespider
 Disallow: /
 
