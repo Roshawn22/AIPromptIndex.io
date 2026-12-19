@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 
 import {
@@ -14,10 +15,25 @@ const args = parseCliArgs();
 const outputDir = getSeoOutputDir(args);
 const siteUrl = (args.site || process.env.PUBLIC_SITE_URL || defaultSiteUrl).replace(/\/$/, '');
 const host = new URL(siteUrl).host || defaultHost;
-const key = args.key || optionalEnv('INDEXNOW_KEY') || optionalEnv('BING_INDEXNOW_KEY');
-const keyLocation = args.keyLocation || optionalEnv('INDEXNOW_KEY_LOCATION', key ? `${siteUrl}/${key}.txt` : '');
 const dryRun = args['dry-run'] === 'true' || args.dryRun === 'true';
+const fromSitemap = args['from-sitemap'] === 'true' || args.fromSitemap === 'true';
 const endpoint = args.endpoint || 'https://api.indexnow.org/indexnow';
+
+function discoverPublicIndexNowKey(publicDir = path.join(process.cwd(), 'public')) {
+  if (!fs.existsSync(publicDir)) return '';
+  const candidates = fs.readdirSync(publicDir)
+    .filter((name) => /^[0-9a-f]{32}\.txt$/i.test(name))
+    .sort();
+  for (const fileName of candidates) {
+    const stem = fileName.slice(0, -4);
+    const content = fs.readFileSync(path.join(publicDir, fileName), 'utf8').trim();
+    if (content === stem) return stem;
+  }
+  return '';
+}
+
+const key = args.key || optionalEnv('INDEXNOW_KEY') || optionalEnv('BING_INDEXNOW_KEY') || discoverPublicIndexNowKey();
+const keyLocation = args.keyLocation || optionalEnv('INDEXNOW_KEY_LOCATION', key ? `${siteUrl}/${key}.txt` : '');
 
 function splitUrls(value = '') {
   return String(value)
@@ -37,6 +53,28 @@ function uniqueUrls(urls) {
   });
 }
 
+function extractLocs(xml) {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
+}
+
+async function loadUrlsFromLiveSitemap() {
+  const indexRes = await fetch(`${siteUrl}/sitemap-index.xml`);
+  if (!indexRes.ok) {
+    throw new Error(`Failed to fetch ${siteUrl}/sitemap-index.xml (${indexRes.status})`);
+  }
+  const sitemapUrls = extractLocs(await indexRes.text());
+  const urls = [];
+  for (const smUrl of sitemapUrls) {
+    const res = await fetch(smUrl);
+    if (!res.ok) continue;
+    urls.push(...extractLocs(await res.text()));
+  }
+  return {
+    artifactPath: `${siteUrl}/sitemap-index.xml`,
+    urls,
+  };
+}
+
 function loadIndexNowUrlsFromAhrefs() {
   const artifactPath = args.input
     ? path.resolve(args.input)
@@ -50,7 +88,7 @@ function loadIndexNowUrlsFromAhrefs() {
   };
 }
 
-async function submitIndexNow(urls) {
+async function submitIndexNow(targetEndpoint, urls) {
   const body = {
     host,
     key,
@@ -58,13 +96,14 @@ async function submitIndexNow(urls) {
     urlList: urls,
   };
 
-  const response = await fetch(endpoint, {
+  const response = await fetch(targetEndpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
 
   return {
+    endpoint: targetEndpoint,
     status: response.status,
     ok: response.ok,
     text: await response.text(),
@@ -73,7 +112,11 @@ async function submitIndexNow(urls) {
 
 async function main() {
   const generatedAt = new Date().toISOString();
-  const source = args.urls ? { artifactPath: null, urls: splitUrls(args.urls) } : loadIndexNowUrlsFromAhrefs();
+  const source = args.urls
+    ? { artifactPath: null, urls: splitUrls(args.urls) }
+    : fromSitemap
+      ? await loadUrlsFromLiveSitemap()
+      : loadIndexNowUrlsFromAhrefs();
   const urls = uniqueUrls(source.urls);
 
   const report = {
@@ -98,8 +141,16 @@ async function main() {
   } else if (!key || !keyLocation) {
     report.status = 'misconfigured';
     report.warnings.push('Set INDEXNOW_KEY and make the matching key file reachable, or pass --key and --keyLocation.');
+  } else if (args.allEndpoints === 'true' || args['all-endpoints'] === 'true') {
+    const endpoints = ['https://www.bing.com/indexnow', 'https://api.indexnow.org/indexnow'];
+    const responses = [];
+    for (const targetEndpoint of endpoints) {
+      responses.push(await submitIndexNow(targetEndpoint, urls));
+    }
+    report.response = responses;
+    report.status = responses.every((r) => r.ok) ? 'submitted' : 'failed';
   } else {
-    report.response = await submitIndexNow(urls);
+    report.response = await submitIndexNow(endpoint, urls);
     report.status = report.response.ok ? 'submitted' : 'failed';
   }
 

@@ -116,6 +116,13 @@ jobs:
         run: npm run seo:pull:ga4
         continue-on-error: true
 
+      - name: Pull Bing Webmaster data
+        if: steps.gate.outputs.run_pull == 'true'
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: npm run seo:pull:bing
+        continue-on-error: true
+
       - name: Pull OpenSEO data
         id: pull_openseo
         if: steps.gate.outputs.run_pull == 'true' && steps.preflight.outputs.can_run_openseo == 'true'

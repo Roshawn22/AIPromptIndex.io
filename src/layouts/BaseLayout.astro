@@ -79,6 +79,9 @@ const gaMeasurementId = rawGaMeasurementId && rawGaMeasurementId !== 'G-XXXXXXXX
 const googleSiteVerification = (
   import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as string | undefined
 )?.trim();
+const bingSiteVerification = (
+  import.meta.env.PUBLIC_BING_SITE_VERIFICATION as string | undefined
+)?.trim();
 const ahrefsVerification = (
   import.meta.env.PUBLIC_AHREFS_SITE_VERIFICATION as string | undefined
 )?.trim();
@@ -208,6 +211,9 @@ const allJsonLd = [
     ) : null}
     {googleSiteVerification && (
       <meta name="google-site-verification" content={googleSiteVerification} />
+    )}
+    {bingSiteVerification && (
+      <meta name="msvalidate.01" content={bingSiteVerification} />
     )}
     {ahrefsVerification && (
       <meta name="ahrefs-site-verification" content={ahrefsVerification} />

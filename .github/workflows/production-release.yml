@@ -171,3 +171,8 @@ jobs:
             --max-time 15 \
             --output /dev/null \
             https://aipromptindex.io/
+
+      - name: Submit live sitemap URLs to Bing & IndexNow
+        if: steps.release_guard.outputs.deploy == 'true'
+        run: npm run seo:submit:indexnow:live
+        continue-on-error: true
