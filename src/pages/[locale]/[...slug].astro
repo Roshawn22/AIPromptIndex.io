@@ -124,6 +124,12 @@ const roundupJsonLd = sourceRoundup
       },
     ]
   : undefined;
+const localizedBreadcrumbs = page.type !== 'home'
+  ? [
+      { name: common.nav?.home || 'AIPromptIndex', url: `/${locale}/` },
+      { name: page.title, url: canonicalUrl },
+    ]
+  : undefined;
 ---
 
 <BaseLayout
@@ -134,6 +140,7 @@ const roundupJsonLd = sourceRoundup
   loadMonoFont={page.type === 'prompt'}
   locale={locale}
   jsonLd={roundupJsonLd}
+  breadcrumbs={localizedBreadcrumbs}
   publishedTime={promptDates?.published ?? roundupArticle?.publishedTime}
   articleModifiedTime={promptDates?.modified ?? roundupArticle?.modifiedTime}
 >

@@ -19,6 +19,10 @@ const toolsWithCounts = tools
 <BaseLayout
   title="AI Prompts by Tool"
   description="Browse curated AI prompts organized by tool. Find the best prompts for ChatGPT, Claude, Midjourney, Gemini, and more."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools/' },
+  ]}
 >
   <Header slot="header" />
   <Directory items={toolsWithCounts} tools />

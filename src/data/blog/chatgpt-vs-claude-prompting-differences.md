@@ -2,6 +2,7 @@
 title: "ChatGPT vs Claude: How Prompting Differs Between the Two Best AI Models"
 description: "Learn the key differences between prompting ChatGPT and Claude. Side-by-side examples, strengths of each model, and when to use which for your AI workflows."
 metaTitle: "ChatGPT vs Claude Prompting Guide (2026)"
+metaDescription: "Compare ChatGPT vs Claude prompting with side-by-side examples, model strengths, and practical tips for choosing the right model for every task."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
 category: "comparisons"

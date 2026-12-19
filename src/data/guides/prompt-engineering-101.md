@@ -1,8 +1,8 @@
 ---
 title: "Prompt Engineering 101: The Complete Beginner's Guide"
 description: "Learn the fundamentals of prompt engineering from scratch. Master the 5 pillars of great prompts, understand variables and templates, and start getting dramatically better results from ChatGPT, Claude, and Gemini."
-metaTitle: "Prompt Engineering 101: A Beginner's Guide (2026)"
-metaDescription: "Learn prompt engineering for beginners with a practical 101 guide. Master prompt structure, variables, templates, and better ChatGPT, Claude, and Gemini outputs."
+metaTitle: "Prompt Engineering 101: Beginner Guide"
+metaDescription: "Learn prompt engineering from scratch: master the 5 pillars, reusable variables, and templates to get better results from ChatGPT, Claude, and Gemini."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
 difficulty: "beginner"

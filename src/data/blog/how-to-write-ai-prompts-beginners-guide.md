@@ -2,6 +2,7 @@
 title: "How to Write AI Prompts: A Beginner's Guide to Prompt Engineering"
 description: "Learn the fundamentals of prompt engineering with practical examples. Master the art of writing AI prompts that get consistently useful results from ChatGPT, Claude, and Gemini."
 metaTitle: "How to Write Better AI Prompts for Beginners"
+metaDescription: "Learn prompt engineering fundamentals with practical examples. Write clear AI prompts that get reliable results from ChatGPT, Claude, and Gemini."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
 category: "tutorials"

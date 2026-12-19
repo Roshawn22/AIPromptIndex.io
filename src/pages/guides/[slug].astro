@@ -52,6 +52,21 @@ const articleJsonLd = {
   },
   keywords: data.tags.join(', '),
 };
+const faqJsonLd = data.faqs && data.faqs.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: data.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    }
+  : null;
+const guideJsonLd = faqJsonLd ? [articleJsonLd, faqJsonLd] : articleJsonLd;
 const seoTitle = data.metaTitle && data.metaTitle.length <= 60 ? data.metaTitle : data.title;
 const related = (await getCollection('guides'))
   .filter((item) => item.id !== guide.id && !item.data.draft)
@@ -71,7 +86,7 @@ const breadcrumbs = [
   ogType="article"
   publishedTime={pubDateStr}
   articleModifiedTime={updatedDateStr || pubDateStr}
-  jsonLd={articleJsonLd}
+  jsonLd={guideJsonLd}
   breadcrumbs={breadcrumbs}
 >
   <Header slot="header" />
@@ -90,6 +105,17 @@ const breadcrumbs = [
     related={related}
   >
     <Content />
+    {data.faqs && data.faqs.length > 0 && (
+      <section class="band">
+        <h2 class="heading">Frequently Asked Questions</h2>
+        {data.faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </section>
+    )}
   </Article>
   <Footer slot="footer" />
 </BaseLayout>

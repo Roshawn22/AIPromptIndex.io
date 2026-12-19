@@ -6,8 +6,12 @@ import Footer from '../components/global/Footer.astro';
 ---
 
 <BaseLayout
-  title="Contact AIPromptIndex"
+  title="Contact AIPromptIndex — Support & Prompt Ideas"
   description="Contact AIPromptIndex for prompt submissions, partnership questions, feedback, media requests, and updates about the free AI prompt library."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact/' },
+  ]}
 >
   <Header slot="header" />
 

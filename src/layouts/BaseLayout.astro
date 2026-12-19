@@ -51,9 +51,9 @@ function clampMetaText(value: string, maxLength: number) {
 }
 
 const siteName = 'AIPromptIndex';
-// Search engines cut titles off at roughly 70 characters, so the brand suffix
-// is only added when the full title still fits.
-const MAX_TITLE_LENGTH = 70;
+// Keep rendered <title> within 60 characters (matching SEO_TITLE_MAX and Ahrefs Site Audit),
+// appending the brand suffix only when it still fits cleanly.
+const MAX_TITLE_LENGTH = 60;
 const brandedTitle = `${title} | ${siteName}`;
 const fullTitle = title.includes(siteName) || brandedTitle.length > MAX_TITLE_LENGTH
   ? title

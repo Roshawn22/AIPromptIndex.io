@@ -5,6 +5,7 @@ metaTitle: "AI Slop: 19 Patterns That Make Writing Sound Like ChatGPT"
 metaDescription: "Spot and fix AI slop in your writing: 19 checkable patterns with before/after examples and free copy-ready prompts to humanize ChatGPT drafts."
 author: "Roshawn Franklin"
 pubDate: 2026-07-23
+updatedDate: 2026-12-19
 difficulty: "beginner"
 tags:
   - ai-slop
@@ -12,6 +13,13 @@ tags:
   - humanize-ai-writing
   - content-writing
 draft: false
+faqs:
+  - q: "What is AI slop in writing?"
+    a: "AI slop refers to repeatable vocabulary, structural, and rhythm habits that reveal unedited AI prose — such as overused words like delve and tapestry, binary contrasts ('It is not X. It is Y.'), throat-clearing openers, trailing -ing clauses, and fake-profound endings."
+  - q: "How do I remove AI slop from ChatGPT text without losing my voice?"
+    a: "Use a minimum effective edit: keep your real opinions and spoken rhythm, cut word-level tells and filler phrases, replace binary contrasts and colon reveals with plain statements, and delete summary-recap endings. You can automate this with the free AI Slop Remover prompt on AIPromptIndex."
+  - q: "What is the best free prompt to humanize AI writing?"
+    a: "The AI Slop Remover prompt (/prompts/ai-slop-remover/) edits any draft against all 19 AI writing patterns while preserving your voice and listing every change made. If you only want a diagnostic audit without rewrites, use the AI Slop Detector prompt (/prompts/ai-slop-detector/)."
 ---
 
 You can usually tell within two sentences when something was written by AI and published without a real edit. You might not be able to name what gives it away, but you feel it — the piece is grammatically perfect, weirdly confident, and somehow says nothing.

@@ -19,6 +19,10 @@ const categoriesWithCounts = categories
 <BaseLayout
   title="Prompts by Category"
   description="Browse AI prompts by use case. Find prompts for writing, coding, marketing, image generation, business, and more."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Categories', url: '/categories/' },
+  ]}
 >
   <Header slot="header" />
   <Directory items={categoriesWithCounts} />

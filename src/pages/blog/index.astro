@@ -14,6 +14,10 @@ const posts = (await getCollection('blog'))
 <BaseLayout
   title="AI Prompting Blog and Guides"
   description="Read AI prompting tutorials, tool comparisons, prompt engineering tips, and workflow guides for ChatGPT, Claude, Gemini, Midjourney, Cursor, and more."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog/' },
+  ]}
 >
   <Header slot="header" />
 

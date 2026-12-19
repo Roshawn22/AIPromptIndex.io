@@ -89,6 +89,10 @@ const guides = defineCollection({
     difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
     tags: z.array(z.string()),
     draft: z.boolean().default(false),
+    faqs: z.array(z.object({
+      q: z.string(),
+      a: z.string(),
+    })).optional(),
   }),
 });
 

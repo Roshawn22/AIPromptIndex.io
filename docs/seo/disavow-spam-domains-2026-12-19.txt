@@ -1,0 +1,15 @@
+# Disavow file for https://aipromptindex.io
+# Generated: 2026-12-19
+# Sources: OpenSEO Backlinks Overview (spam score 62) & Ahrefs Backlinks Deep Audit
+#
+# Note: Google normally ignores automated scraper/spam links automatically.
+# Only upload this file to Google Search Console (https://search.google.com/search-console/disavow-links)
+# or Bing Webmaster Tools Disavow Links if you see a manual action or want to explicitly disavow
+# confirmed black-hat SEO link-spam networks.
+# Legitimate editorial/ecosystem domains (aitoolindex.io, smartbiztools.io, github.com) are NOT included.
+
+# Confirmed black-hat spam domains detected by OpenSEO (2026-12-19)
+domain:bhs-anchor-ratio.rest
+domain:bhs-spam-score.xyz
+domain:bhs-disavow.cyou
+domain:bhs-links-r887.xyz

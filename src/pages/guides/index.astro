@@ -14,6 +14,10 @@ const guides = (await getCollection('guides'))
 <BaseLayout
   title="Prompt Engineering Guides"
   description="Learn how to write better AI prompts with our free guides. Tips, techniques, and best practices for ChatGPT, Claude, Midjourney, and more."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Guides', url: '/guides/' },
+  ]}
 >
   <Header slot="header" />
 

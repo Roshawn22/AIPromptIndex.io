@@ -8,6 +8,10 @@ import Footer from '../components/global/Footer.astro';
 <BaseLayout
   title="AIPromptIndex Privacy Policy"
   description="Review the AIPromptIndex privacy policy for details on analytics, newsletter subscriptions, prompt submissions, third-party services, and data use."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy/' },
+  ]}
 >
   <Header slot="header" />
 

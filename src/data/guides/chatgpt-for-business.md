@@ -1,5 +1,7 @@
 ---
 title: "ChatGPT for Business: 20 Prompts That Save Hours Every Week"
+metaTitle: "ChatGPT for Business: 20 Copy-Ready Prompts"
+metaDescription: "Use 20 tested ChatGPT business prompts across marketing, sales, operations, HR, and finance to automate busywork and save hours every week."
 description: "Discover 20 battle-tested ChatGPT prompts organized by department — marketing, sales, operations, HR, and finance — that will automate repetitive tasks and free up hours in your workweek."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
