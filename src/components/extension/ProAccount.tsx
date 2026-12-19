@@ -118,7 +118,7 @@ function Session({ url }: { url: string }) {
     <>
       <SignedOut>
         <SignInButton mode="modal" forceRedirectUrl="/pro/" signUpForceRedirectUrl="/pro/">
-          <button className="btn">{available ? 'Sign in to get Pro' : 'Sign in to manage your account'}</button>
+          <button className={available ? 'btn' : 'btn secondary'}>{available ? 'Sign in to get Pro' : 'Sign in to manage your account'}</button>
         </SignInButton>
       </SignedOut>
       <SignedIn>

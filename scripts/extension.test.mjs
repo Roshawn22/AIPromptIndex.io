@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { chromium } from 'playwright';
+import { workflows } from '../extension/workflows.js';
 
 const zip = unzipSync(await readFile('output/ai-prompt-index.zip'));
 const catalog = JSON.parse(strFromU8(zip['catalog.json']));
@@ -122,7 +123,7 @@ test('Chrome loads the ZIP contents and runs the panel offline', async t => {
   assert.deepEqual(errors, []);
 });
 
-test('website preview, setup links and copy work without the other product', async t => {
+async function website(t) {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
@@ -134,22 +135,86 @@ test('website preview, setup links and copy work without the other product', asy
     return route.fulfill({ path: 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  t.after(() => assert.deepEqual(errors, []));
+  return { origin, page };
+}
+
+test('the homepage and Chrome demo fill and copy the exact packaged workflow', async t => {
+  const { origin, page } = await website(t);
+  const slug = 'blog-post-outline-generator';
+  const templates = [catalog.find(p => p.slug === slug).promptText, ...workflows[slug].prompts];
+  const values = { TOPIC: 'garden $& <b>🌱</b>', AUDIENCE: 'new writers', WORD_COUNT: '750' };
   await page.goto(origin);
   for (const path of ['/', '/extension/']) {
     assert.equal(new URL(page.url()).pathname, path);
     assert.equal(await page.locator('a[href*="' + oldId + '"]').count(), 0);
-    await page.locator('.stages button').last().click();
-    const review = await page.locator('[data-prompt]:visible').textContent();
-    assert.match(review, /Review the draft/);
-    await page.locator('.sample-actions button').press('Enter');
-    await page.getByText('Copied', { exact: true }).waitFor();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), review);
+    const sample = page.locator('.prompt-sample');
+    const output = sample.locator('[data-prompt]');
+    await sample.locator('[data-field=TOPIC]').waitFor();
+    if (path === '/extension/') {
+      await page.getByText('Try interactive demo').click();
+      await page.waitForFunction(() => document.activeElement.dataset.field === 'TOPIC');
+      await page.getByText('Show full prompt').click();
+      assert.equal(await output.evaluate(el => el.scrollHeight <= el.clientHeight + 1), true);
+      await page.getByText('Show less').click();
+    }
+    for (const [name, value] of Object.entries(values)) {
+      await sample.locator('[data-field=' + name + ']').fill(value);
+    }
+    for (const [i, template] of templates.entries()) {
+      await sample.locator('.stages button').nth(i).press('Enter');
+      const expected = template.replace(/\[([A-Z_]+)\]/g, (_, name) => values[name]);
+      assert.equal(await output.textContent(), expected);
+      assert.equal(await output.locator('b').count(), 0);
+      await sample.getByRole('button', { name: 'Copy prompt' }).press('Enter');
+      await sample.getByText('Copied', { exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+    }
+    await sample.locator('[data-field=TOPIC]').fill(' ');
+    assert.match(await output.textContent(), /\[TOPIC\]/);
+    assert.ok(await sample.getByText('Copy template').isVisible());
+    await sample.getByRole('button', { name: 'Reset example' }).click();
+    assert.match(await output.textContent(), /800-word article about balcony gardening/);
     if (path === '/') {
-      assert.match(await page.locator('[data-demo-text]').textContent(), /first-time gardeners/);
       await page.locator('[data-extension-placement=home-setup]').click();
     }
   }
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.locator('.sample-actions button').click();
+  await page.getByText('Copy the selected text manually.').waitFor();
+  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('[data-prompt]').textContent());
+});
+
+test('Chrome discovery, screenshots, help and phone layout', async t => {
+  const { origin, page } = await website(t);
+  await page.goto(origin);
+  for (const width of [1180, 1280, 1320, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    assert.equal(await page.locator('.extension-nav').innerText(), 'Chrome Extension');
+    assert.ok((await page.locator('.mast .nav').boundingBox()).height < 35);
+    assert.ok((await page.locator('[data-extension-placement=library-search]').boundingBox()).y < 400);
+  }
+  await page.locator('[data-extension-placement=library-search]').click();
+  await page.locator('.stages button').first().waitFor();
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://aipromptindex.io/extension/');
+  assert.match(await page.locator('.availability').innerText(), /Coming soon to the Chrome Web Store/);
+  assert.equal(await page.getByText(/Add to Chrome/).count(), 0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok((await page.locator('.stages').boundingBox()).y < 800);
+  await page.getByText('Screenshots', { exact: true }).click();
+  for (const view of ['saved', 'workflows', 'pro', 'library']) {
+    const choice = page.locator('.choices').getByRole('button', { name: new RegExp('^' + view + '$', 'i') });
+    await choice.press('Enter');
+    assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+    const image = page.locator('#panel-view img:visible');
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('#panel-view img:not([hidden])')?.naturalWidth > 0);
+    await image.evaluate(img => img.decode());
+    assert.equal(await image.getAttribute('src'), '/images/extension/' + view + '.png');
+    assert.equal(await page.locator('.caption:visible').count(), 1);
+  }
   await page.setViewportSize({ width: 320, height: 740 });
   await page.getByText('Get help', { exact: true }).click();
   await page.locator('#help summary').first().click();

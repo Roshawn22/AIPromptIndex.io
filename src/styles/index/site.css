@@ -18,14 +18,11 @@
   color: var(--on);
 }
 @container page (width >= 1180px) {
-  .index-ui .extension-nav .chrome-label {
-    display: none;
-  }
   .index-ui .mast .nav:has(.extension-nav) {
-    gap: clamp(12px, 6cqw - 60px, 24px);
+    gap: clamp(10px, 5cqw - 50px, 22px);
   }
 }
-@container page (width < 1180px) {
+@container page (width < 1380px) {
   .index-ui .mast .extension-nav svg {
     display: none;
   }
@@ -400,8 +397,8 @@ html:has(.index-ui dialog[open]) {
   .index-ui .mast:has(.extension-nav) {
     width: calc(100% - 2 * var(--s8));
   }
-  .index-ui .mast:has([data-language-switcher]) :is(.account, .nav) {
-    gap: var(--s3);
+  .index-ui .mast:has(.extension-nav) :is(.account, .nav) {
+    gap: 10px;
   }
 }
 @container page (width >= 1180px) {
@@ -413,4 +410,15 @@ html:has(.index-ui dialog[open]) {
     justify-content: center;
     row-gap: var(--s2);
   }
+}
+
+.index-ui .overview .library-extension {
+  margin-top: var(--s2);
+  gap: 6px;
+  min-height: 32px;
+  font-weight: 600;
+}
+.index-ui .library-extension:hover { text-decoration: underline; }
+@container page (width < 720px) {
+  .index-ui .overview .library-extension { min-height: 44px; margin-top: 2px; }
 }

@@ -1,0 +1,96 @@
+---
+const views = [
+  {
+    id: 'library', title: 'Library', heading: 'Find a prompt beside your chat',
+    text: 'Search by task, then narrow the results by tool or category. The library works offline.',
+    alt: 'A search for blog in the Chrome side panel shows two prompts and tool and category filters.',
+  },
+  {
+    id: 'saved', title: 'Saved', heading: 'Keep your favorites close',
+    text: 'Star the templates you use most. Open Saved to find them again without repeating a search.',
+    alt: 'Three starred templates appear in Saved, including Flashcard Generator.',
+  },
+  {
+    id: 'workflows', title: 'Workflows', heading: 'Keep going after the first reply',
+    text: 'Draft a blog post, study for a quiz or turn meeting notes into a follow-up. Each workflow gives you the next prompt.',
+    alt: 'The Workflows view shows three tasks with the steps for each.',
+  },
+  {
+    id: 'pro', title: 'Pro', heading: 'Reuse a workspace across devices',
+    text: 'Save your own prompts, multi-step workflows and profiles. Sync changes and restore earlier versions with Pro.',
+    alt: 'A sample Pro workspace with a research workflow, a client proposal and a studio profile.',
+  },
+];
+---
+<section class="band gallery" id="tour" aria-labelledby="gallery-title">
+  <div class="gallery-copy">
+    <h2 class="heading" id="gallery-title">Inside the Chrome side panel</h2>
+    <p>See the extension with example prompts and profiles.</p>
+    <div class="choices" role="group" aria-label="Extension screenshots" hidden>
+      {views.map((view,i) => (
+        <button type="button" class="sm" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="panel-view">{view.title}</button>
+      ))}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {views.map((view,i) => (
+        <div class="caption" hidden={i !== 0}>
+          <h3>{view.heading}</h3>
+          <p>{view.text}</p>
+          {view.id === 'pro' && <a class="sm link" href="/pro/">Compare Free and Pro</a>}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="screen" id="panel-view">
+    {views.map((view,i) => (
+      <img src={'/images/extension/' + view.id + '.png'} hidden={i !== 0} width="380"
+        height={view.id === 'pro' ? '700' : '604'} loading="lazy" alt={view.alt} />
+    ))}
+  </div>
+</section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const choices = gallery.querySelector<HTMLElement>('.choices')!;
+  choices.hidden = false;
+  const buttons = choices.querySelectorAll('button');
+  const images = gallery.querySelectorAll('img');
+  const captions = gallery.querySelectorAll<HTMLElement>('.caption');
+  buttons.forEach((button, index) => {
+    button.onclick = () => buttons.forEach((item, i) => {
+      item.setAttribute('aria-pressed', String(i === index));
+      images[i].hidden = captions[i].hidden = i !== index;
+    });
+  });
+</script>
+
+<style>
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; }
+  .gallery .heading { font: 600 clamp(26px,3cqw,38px)/1.12 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+  .gallery-copy { min-width: 0; }
+  .gallery .choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0; }
+  .choices button {
+    padding: 0 14px; min-height: 44px; border-radius: var(--radius);
+    border: 1px solid var(--line); font-weight: 600;
+  }
+  .choices button:hover { background: var(--wash); }
+  .choices [aria-pressed=true] { background: var(--mint); color: var(--teal); border-color: var(--teal); }
+  .caption h3 { margin: 0; font: 600 20px/1.25 var(--display); letter-spacing: -.025em; }
+  .caption p { line-height: 1.55; max-width: 44ch; }
+  .caption a { display: inline-block; margin-top: 12px; }
+  .screen {
+    display: grid; justify-items: center; align-items: start;
+    background: radial-gradient(var(--line) 1px, transparent 1px) 0 0/15px 15px, var(--wash);
+    padding: 24px; border-radius: 20px; border: 1px solid var(--line);
+  }
+  .screen img { width: min(100%,360px); height: auto; border-radius: 12px; box-shadow: 0 12px 28px #032a2321; }
+  @container page (width < 850px) {
+    .gallery { grid-template-columns: 100%; gap: 18px; }
+    .gallery .choices { margin: 16px 0; }
+    .choices button { padding-inline: 10px; flex: auto; }
+    .screen { padding: 10px; }
+  }
+  @container page (width < 385px) {
+    .gallery .choices { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+</style>

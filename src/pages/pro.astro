@@ -17,7 +17,7 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
   <Header slot="header" accountInPage={enabled} />
   <div class="overview">
     <h1 class="display">AI Prompt Index Pro</h1>
-    <p>Save the prompts, steps, and client details you use every week.</p>
+    <p>Use the free library in desktop Chrome or sync your own prompts, workflows and profiles with Pro.</p>
   </div>
   <div class="band pro-plans">
     <section>
@@ -25,26 +25,26 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
       <p>Search the public library, fill in templates, and use three guided workflows without signing in.</p>
       <p>Stars stay in your Chrome profile until you choose to import them.</p>
       <div class="actions">
-        <a class="btn secondary" href="/extension/">Try a workflow</a>
-        {store && <template data-store-live><a class="link" data-extension-placement="pro" href={store}>Add to Chrome</a></template>}
+        <a class="btn secondary" href="/extension/#demo">Try a workflow</a>
+        {store && <template data-store-live><a class="link" data-extension-placement="pro" href={store}>Add to Chrome — Free</a></template>}
       </div>
     </section>
     <section class="paid">
       <h2 class="heading">Pro · $4.99 USD per month</h2>
       <ul>
-        <li>Preview and apply reusable business profiles.</li>
+        <li>Fill in repeated details like audience and tone with a saved profile.</li>
         <li>Build private prompts and workflows with up to 12 steps.</li>
         <li>Sync favorites and up to 100 workspace items across devices.</li>
         <li>Review and restore up to 20 earlier versions per item.</li>
       </ul>
       {enabled ? (
         <>
-          <p data-store-preview>New subscriptions will be available when the extension is listed in the Chrome Web Store.</p>
+          <p data-store-preview>Coming soon to the Chrome Web Store. <a class="link" href="/extension/#demo">Try the free demo</a>.</p>
           <template data-store-live><p class="sm">Renews monthly until canceled. Manage your plan here after signing in.</p></template>
           <ProAccount client:only="react"><p slot="fallback">Loading your account…</p></ProAccount>
         </>
       ) : (
-        <p>Pro checkout is not available yet. You can still try the free workflow.</p>
+        <p>Coming soon to the Chrome Web Store. <a class="link" href="/extension/#demo">Try the free demo</a>.</p>
       )}
     </section>
   </div>
@@ -72,6 +72,9 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
     border-radius: var(--panel);
   }
   .pro-plans .paid { background: var(--wash); }
+  .pro-plans .paid p { margin-bottom: 14px; }
+  .pro-plans .paid :global(.btn) { max-width: 100%; white-space: normal; }
+  .pro-plans .actions { flex-wrap: wrap; }
   .pro-plans ul { list-style: disc; margin-bottom: var(--s5); }
   .pro-plans :global(.stack) { margin-top: var(--s4); min-width: 0; }
   .pro-plans :global(input) {

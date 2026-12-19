@@ -307,6 +307,9 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
           <div>
             <h1 className="display">The AI Prompt Library</h1>
             <p>Choose a task or search the library. Replace the brackets and paste the prompt into your AI tool.</p>
+            <a className="library-extension inline link sm" href="/extension/" data-extension-placement="library-search">
+              <Icon name="panel" /> Try the Chrome extension <Icon name="arrow" />
+            </a>
           </div>
           <div className="quick-links">
             <button

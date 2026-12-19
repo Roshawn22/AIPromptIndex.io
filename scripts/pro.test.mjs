@@ -216,17 +216,24 @@ async function checkout(t, alice, billing, errors) {
     return route.fulfill({ path: site + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   await page.goto(origin + '/pro/');
+  assert.match(await page.locator('.paid').innerText(), /Coming soon to the Chrome Web Store/);
   await page.getByText('Sign in to manage your account').click();
   await page.getByText('Refresh plan').waitFor();
   assert.equal(await page.getByText('Upgrade to Pro').count(), 0);
-  assert.equal(await page.getByText('Add to Chrome').count(), 0);
+  assert.equal(await page.getByText(/Add to Chrome/).count(), 0);
   listed = true;
   for (const path of ['/', '/extension/', '/pro/']) {
     await page.goto(origin + path);
-    const link = page.getByText('Add to Chrome', { exact: true });
+    const link = page.getByRole('link', { name: 'Add to Chrome — Free', exact: true });
     await link.waitFor();
     assert.equal(await link.getAttribute('href'), extensionStoreUrl(listing));
     assert.equal(await page.locator('[data-store-preview]').count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
+    if (path === '/extension/') {
+      await page.getByText('Try interactive demo').click();
+      await page.locator('[data-field=TOPIC]').fill('Writing a newsletter');
+      assert.match(await page.locator('[data-prompt]').textContent(), /Writing a newsletter/);
+    }
   }
   await page.getByText('Sign in to get Pro').click();
   await page.getByText('Upgrade to Pro').click();
