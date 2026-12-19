@@ -1,0 +1,75 @@
+---
+import { Copy, Highlight } from '../prompt/Controls';
+import examples from '../../data/seo/cover-letter-examples.json';
+import customizer from '../../data/prompts/cover-letter-customizer.json';
+
+const requirements = customizer.variables.find(v => v.name === 'KEY_REQUIREMENTS')!.example;
+const opening = customizer.exampleOutput.split('\n\n')[1];
+---
+
+<section class="letter-prompts" aria-labelledby="pick-letter">
+  <h2 class="heading" id="pick-letter">Choose a cover letter prompt</h2>
+  {examples.map((example, index) => (
+    <details name="letter-prompt" open={index === 0}>
+      <summary>{example.title}</summary>
+      <div class="prompt-box">
+        <div class="between">
+          <span class="sm">ChatGPT</span>
+          <Copy client:load p={{ ...example, tool: 'chatgpt', category: 'writing' }} />
+        </div>
+        <pre class="code"><Highlight text={example.promptText} /></pre>
+      </div>
+    </details>
+  ))}
+</section>
+
+<section class="letter-case band" id="worked-example" aria-labelledby="letter-example">
+  <h2 id="letter-example" class="heading">From job posting to cover letter</h2>
+  <p>In this fictional example, Alex is applying for a service coordinator job at Northbank Cycles. The posting says, “{requirements}”</p>
+  <table>
+    <caption>Which claims can Alex support?</caption>
+    <thead>
+      <tr><th scope="col">Job requirement</th><th scope="col">Alex’s evidence</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Scheduling</th><td>Organized 12 volunteers for Saturday repair clinics and handled shift swaps.</td></tr>
+      <tr><th scope="row">Customer updates</th><td>Created a checklist so the next shift knew which bike owners needed a call.</td></tr>
+      <tr><th scope="row">Booking software</th><td>No system named in Alex’s notes. Leave out any claim of software experience.</td></tr>
+    </tbody>
+  </table>
+  <h3 class="title">Before</h3>
+  <blockquote>“I am a highly organized team player with excellent communication skills and a passion for customer service.”</blockquote>
+  <h3 class="title">After</h3>
+  <blockquote class="revised">“{opening}”</blockquote>
+  <p>The shift swap shows how Alex kept a schedule accurate. The number 12 describes the size of the group, without claiming an improvement Alex never measured.</p>
+  <details class="sample-output">
+    <summary>Read the complete cover letter</summary>
+    <div class="example">{customizer.exampleOutput}</div>
+  </details>
+  <p><a class="link" href="/prompts/cover-letter-customizer/">Customize this letter with your own experience</a></p>
+</section>
+
+<h2 class="heading supporting">Related résumé and cover letter templates</h2>
+
+<style>
+  .letter-prompts .prompt-box { margin-top: var(--s3); }
+  .letter-case { scroll-margin-top: 6rem; }
+  .letter-case table { width: 100%; min-width: 0; margin-block: var(--s6); border-collapse: collapse; text-align: left; }
+  .letter-case caption { text-align: left; font-weight: 600; margin-bottom: var(--s3); }
+  .letter-case :is(th, td) { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .letter-case thead { background: var(--wash); }
+  .letter-case td { color: var(--body); }
+  .letter-case blockquote {
+    margin: var(--s2) 0 var(--s4);
+    padding: var(--s4);
+    border-left: 3px solid var(--control);
+    background: var(--wash);
+  }
+  .letter-case .revised { border-color: var(--teal); background: var(--mint); }
+  .supporting { margin-bottom: var(--s4); }
+  @media (max-width: 520px) {
+    .letter-case :is(th, td) { padding: 8px; }
+    .letter-prompts .prompt-box > .between { margin-inline: 12px; flex-wrap: wrap; }
+    .letter-prompts .prompt-box .code { padding: 16px; }
+  }
+</style>

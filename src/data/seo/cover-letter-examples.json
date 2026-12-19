@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "cover-letter-first-draft",
+    "title": "Tailor a first draft to a job description",
+    "promptText": "Write a cover letter for [ROLE] at [COMPANY] in under 250 words.\n\nThe posting asks for [TWO REQUIREMENTS].\nMy relevant work and results are [EXAMPLES].\nI want this role because [REASON].\n\nOpen with one action I took and its result. Connect it to the job, then use a second example to show how I work. Close with a specific point I’d like to discuss. Use only my facts. If a key detail is missing, ask me one question before drafting."
+  },
+  {
+    "slug": "cover-letter-first-job",
+    "title": "Apply for a first job or internship",
+    "promptText": "Draft a short cover letter for [ROLE] at [COMPANY]. The posting asks for [SKILL]. In [CLASS OR VOLUNTEER PROJECT], my part was [ACTION]. The result was [OUTCOME].\n\nUse this example to show how I would handle [JOB TASK]. Identify the project as coursework or volunteering and distinguish my contribution from the team’s. Do not invent employment, clients or figures. End by explaining why I want to develop [LEARNING GOAL] in this role."
+  },
+  {
+    "slug": "cover-letter-career-change",
+    "title": "Explain a career change",
+    "promptText": "Help me move from [CURRENT FIELD] to [TARGET ROLE] at [COMPANY]. The new role involves [RESPONSIBILITY]. In my previous work, I [ACTION AND RESULT]. I want to switch because [REASON].\n\nWrite two paragraphs in plain language. Start with the task both roles share. Translate my example into the new field’s vocabulary and explain why I’m making the move. Do not imply I have held the new job or used tools I haven’t mentioned."
+  },
+  {
+    "slug": "cover-letter-revision",
+    "title": "Rewrite and fact-check an existing letter",
+    "promptText": "Review my cover letter against the posting and my notes.\n\nJob posting: [RELEVANT LINES]\nMy evidence: [VERIFIED FACTS]\nDraft: [LETTER]\n\nQuote each claim you cannot support from my notes and tell me what to verify. Then rewrite the opening in my voice using one concrete example. Preserve my level of responsibility and all verified numbers. Remove unsupported claims throughout the letter and leave other sentences unchanged."
+  }
+]

@@ -10,6 +10,7 @@ import {
   CATEGORY_DISPLAY_NAMES as categoryDisplayNames,
 } from '../../lib/constants';
 import EditorialBody from '../../components/seo/EditorialBody.astro';
+import CoverLetterExamples from '../../components/seo/CoverLetterExamples.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
 import { buildListingArticle } from '../../lib/listingSchema';
@@ -23,6 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { roundup, allRoundups } = Astro.props;
+const isCoverLetter = roundup.slug === 'chatgpt-cover-letter-prompts';
 
 const allPrompts = await getCollection('prompts');
 
@@ -64,8 +66,8 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptin
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: roundup.title,
-  description: roundup.description,
+  name: isCoverLetter ? 'Related résumé and cover letter templates' : roundup.title,
+  description: isCoverLetter ? 'Editable templates for matching a résumé and cover letter to a job description.' : roundup.description,
   numberOfItems: prompts.length,
   itemListElement: prompts.map((p, i) => ({
     '@type': 'ListItem',
@@ -139,10 +141,21 @@ const breadcrumbs = [
     title={roundup.title}
     intro={roundup.intro || roundup.description}
     prompts={prompts}
+    primaryLink={isCoverLetter ? { href: '#worked-example', label: 'See a worked example' } : undefined}
     parent={['/best/', 'Prompt Collections']}
     countLabel={`${prompts.length} ${prompts.length === 1 ? 'prompt' : 'prompts'} — copy-ready`}
   >
+    <Fragment slot="beforeResults">
+      {isCoverLetter && <CoverLetterExamples />}
+    </Fragment>
     <Fragment slot="related">
+      {isCoverLetter && (
+        <Links title="Work on your letter" links={[
+          { href: '/prompt-builder/?prompt=cover-letter-customizer', title: 'Fill in your own details' },
+          { href: '#worked-example', title: 'See a sample letter' },
+          { href: '/prompts/cover-letter-customizer/', title: 'View the full template' },
+        ]} />
+      )}
       {editorialRelatedLinks.length === 0 && (
         <Links
           title="You Might Also Like"

@@ -112,3 +112,24 @@ test('prompt next steps point to existing, distinct public pages', () => {
   }
   assert.ok(new Set(Object.values(steps).map(step => step.href)).size >= 56);
 });
+
+test('cover letter scenarios are copyable and the worked example uses the editable template', () => {
+  const examples = readJson('src/data/seo/cover-letter-examples.json');
+  const page = readJson('src/data/seo/bestof-pages.json').find(p => p.slug === 'chatgpt-cover-letter-prompts');
+  const template = readJson('src/data/prompts/cover-letter-customizer.json');
+  assert.ok(page.filter.promptSlugs.includes(template.slug));
+  assert.ok(examples.length >= 4);
+  assert.equal(new Set(examples.map(e => e.slug)).size, examples.length);
+  for (const { title, slug, promptText } of examples) {
+    assert.ok(title.trim());
+    assert.match(slug, /^cover-letter-[a-z-]+$/);
+    assert.match(promptText, /\[[A-Z ]+\]/);
+  }
+  const fields = Object.fromEntries(template.variables.map(v => [v.name, v.example]));
+  const used = [...template.promptText.matchAll(/\[([A-Z_]+)\]/g)].map(m => m[1]);
+  assert.deepEqual(new Set(used), new Set(Object.keys(fields)));
+  assert.ok(fields.KEY_REQUIREMENTS);
+  assert.ok(template.exampleOutput.includes(fields.COMPANY_NAME));
+  assert.ok(template.exampleOutput.split('\n\n')[1]?.length > 80);
+  assert.doesNotMatch(template.exampleOutput, /\.\.\.|…|\[[A-Z_]+\]/);
+});

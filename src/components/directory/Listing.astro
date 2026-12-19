@@ -14,8 +14,9 @@ interface Props {
   combination?: boolean;
   library?: boolean;
   countLabel?: string;
+  primaryLink?: { href: string; label: string };
 }
-const { title, intro, prompts, parent, tool, category, combination, library, countLabel } = Astro.props;
+const { title, intro, prompts, parent, tool, category, combination, library, countLabel, primaryLink } = Astro.props;
 ---
 
 <div class="overview between">
@@ -29,7 +30,9 @@ const { title, intro, prompts, parent, tool, category, combination, library, cou
     <h1 class="display">{title}</h1>
     <p>{intro}</p>
   </div>
-  {tool?.affiliateUrl ? (
+  {primaryLink ? (
+    <a class="btn secondary" href={primaryLink.href}>{primaryLink.label}</a>
+  ) : tool?.affiliateUrl ? (
     <a
       href={tool.affiliateUrl}
       data-outbound-tool-slug={tool.slug}
@@ -50,6 +53,7 @@ const { title, intro, prompts, parent, tool, category, combination, library, cou
 </div>
 <div class="split browse">
   <div>
+    <slot name="beforeResults" />
     <PromptFilter
       client:load
       prompts={prompts.map(libraryEntry)}

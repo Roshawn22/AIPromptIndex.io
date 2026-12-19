@@ -251,30 +251,63 @@
   },
   {
     "slug": "chatgpt-cover-letter-prompts",
-    "title": "Best ChatGPT Cover Letter Prompts",
-    "description": "Prompts for cover letters and the resume bullets that back them up. Written for ChatGPT, and they work in Claude and Gemini too.",
-    "filter": { "promptSlugs": ["cover-letter-customizer", "resume-cover-letter-writer", "resume-achievement-rewriter", "resume-rewriter-ats-optimized"] },
-    "metaTitle": "Best ChatGPT Cover Letter Prompts (2026)",
-    "metaDescription": "Write personalized cover letters with ChatGPT. Prompts for tailoring to job descriptions, highlighting achievements, and matching company culture.",
+    "title": "ChatGPT Cover Letter Prompts With Examples",
+    "description": "Four prompts for drafting and editing a cover letter, plus a sample job posting and a complete letter based on the applicant’s experience.",
+    "filter": {
+      "promptSlugs": [
+        "cover-letter-customizer",
+        "resume-cover-letter-writer",
+        "resume-achievement-rewriter",
+        "resume-rewriter-ats-optimized"
+      ]
+    },
+    "metaTitle": "ChatGPT Cover Letter Prompts With Examples",
+    "metaDescription": "Copy four ChatGPT cover letter prompts for a first job, a career change or a rewrite. See a job description, a stronger opening and a complete sample letter.",
     "keyword": "chatgpt cover letter prompts",
-    "intro": "Writing cover letters is one of the most tedious parts of job searching, but a well-crafted cover letter can be the difference between landing an interview and getting filtered out. ChatGPT can generate personalized, compelling cover letters in seconds when you give it the right prompts. These curated cover letter prompts help you tailor each letter to the specific job description, highlight your most relevant achievements, and match the company's tone and culture. Stop sending generic templates and start writing cover letters that get callbacks.",
+    "intro": "Choose a prompt, replace the brackets with a few lines from the job posting and your own experience, then paste it into ChatGPT. Leave out contact details and confidential information.",
     "tips": [
-      "Always paste the full job description and your resume into the prompt so ChatGPT can match your experience to the role's requirements.",
-      "Ask ChatGPT to highlight specific achievements with metrics rather than listing generic responsibilities.",
-      "Generate three versions in different tones (formal, confident, conversational) and choose the one that best fits the company culture."
+      "Highlight every number, tool and job title in the draft. Check each one against your notes before you send it.",
+      "Read the first paragraph aloud. If you could send it to ten employers unchanged, replace a general claim with a decision you made or a problem you solved.",
+      "Follow the posting’s length and format instructions. Add the recipient’s name and your contact details yourself after editing."
     ],
     "faqs": [
       {
-        "q": "Can ChatGPT write a good cover letter?",
-        "a": "Yes, when properly prompted. Provide the job description, your resume, and any specific points you want to emphasize. ChatGPT can produce tailored cover letters that highlight relevant experience and match the company's tone."
+        "q": "What should I give ChatGPT to write a tailored cover letter?",
+        "a": "Pick two responsibilities from the job description. For each, give one example of what you did and what changed. Add a specific reason you want this role. A few relevant résumé lines are enough."
       },
       {
-        "q": "How do I make my AI cover letter sound human?",
-        "a": "Add personal anecdotes, specific company details that show you researched them, and genuine enthusiasm for the role. Ask ChatGPT to write in a natural, conversational tone and then edit to add your authentic voice."
+        "q": "How do I write a cover letter with no work experience?",
+        "a": "Use a class, volunteer shift or personal project. For example, if the role involves scheduling, describe how you coordinated a club event and handled a last-minute change. Name the setting so a reader can tell it was volunteer or school experience."
       },
       {
-        "q": "Should I tell employers my cover letter was AI-generated?",
-        "a": "You are not obligated to disclose AI use in cover letter writing. However, always review and personalize AI-generated content. The cover letter should accurately represent your experience and voice."
+        "q": "How can I explain a career change in my cover letter?",
+        "a": "Start with a task both jobs share. A teacher moving into customer training might describe how they adapted a lesson after learners got stuck. Then explain why they want to teach customers how to use a product."
+      },
+      {
+        "q": "What if I don’t have numbers for my achievements?",
+        "a": "Describe an observable result. “The next shift used my checklist to finish open requests” tells the reader what changed. Leave out any estimate you cannot support."
+      },
+      {
+        "q": "Can I use ChatGPT if the employer has rules about AI?",
+        "a": "Check the application instructions before drafting. If the employer asks for unaided work, write the letter yourself. If it asks how you used AI, describe your use accurately."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "relatedLinks": [
+      {
+        "href": "/best/resume-ai-prompts/",
+        "label": "Résumé prompts",
+        "note": "Choose a project that backs up your opening paragraph."
+      },
+      {
+        "href": "/guides/remove-ai-slop-from-writing/",
+        "label": "Edit generic AI writing",
+        "note": "Replace stock phrases with details a hiring manager can check."
+      },
+      {
+        "href": "/prompt-checker/",
+        "label": "Check your prompt",
+        "note": "Look for missing instructions and unfilled brackets before you paste."
       }
     ]
   },

@@ -1,8 +1,8 @@
 {
   "title": "Cover Letter Customizer",
   "slug": "cover-letter-customizer",
-  "promptText": "You are a career coach and professional resume writer with expertise in crafting cover letters that get interviews. Write a customized cover letter for the following job application:\n\nJob Title: [JOB_TITLE]\nCompany Name: [COMPANY_NAME]\nJob Description Key Requirements: [KEY_REQUIREMENTS]\nMy Relevant Experience: [MY_EXPERIENCE]\nMy Top 3 Achievements: [ACHIEVEMENTS]\nWhy I Want This Role: [MOTIVATION]\nCompany Value or Mission I Admire: [COMPANY_VALUE]\n\nThe cover letter should:\n- Open with a compelling hook that immediately connects my background to the role (no generic 'I am writing to apply' openings)\n- Draw clear parallels between the job requirements and my specific experience using the STAR method (Situation, Task, Action, Result) for at least one achievement\n- Demonstrate genuine knowledge of and enthusiasm for the company without being sycophantic\n- Address any potential concerns (career change, employment gap, overqualification) if applicable\n- Close with a confident call to action that suggests a specific next step\n- Maintain a professional yet authentic tone that lets my personality come through\n\nKeep the letter to 300-350 words. Format it as a proper business letter.",
-  "description": "This prompt creates tailored cover letters that directly connect your experience to specific job requirements, moving far beyond the generic templates that hiring managers see hundreds of times. By incorporating the STAR method for achievements and requiring genuine company research, the output reads like it was carefully crafted by a professional career coach. It is particularly valuable for job seekers applying to multiple positions who need to efficiently customize each letter without starting from scratch. The structured inputs ensure that every cover letter hits the key persuasion points that recruiters look for, while the personality guidelines prevent the output from sounding robotic or formulaic.",
+  "promptText": "Draft a cover letter for [JOB_TITLE] at [COMPANY_NAME].\n\nRequirements from the posting: [KEY_REQUIREMENTS]\nMy relevant experience: [MY_EXPERIENCE]\nA result I can support: [ACHIEVEMENTS]\nWhy I want this work: [MOTIVATION]\nA detail I verified about the employer: [COMPANY_VALUE]\n\nStart with a specific action I took. Connect it to one requirement, then use a second example to show how I work. Explain my interest in the role in my own terms. Close with what I would like to discuss.\n\nUse only the facts above. Never invent a result, company detail or qualification. If the evidence for a requirement is missing, leave that claim out and ask me about it separately. Keep the letter under 250 words unless the posting specifies a different limit.",
+  "description": "Turn two job requirements and one real result into a tailored cover letter. The prompt asks ChatGPT to flag gaps in your evidence before you send the draft.",
   "tool": "chatgpt",
   "category": "writing",
   "tags": [
@@ -17,52 +17,53 @@
   "variables": [
     {
       "name": "JOB_TITLE",
-      "description": "Title of the position you are applying for",
-      "example": "Senior Product Marketing Manager"
+      "description": "Role as listed in the posting",
+      "example": "Service coordinator"
     },
     {
       "name": "COMPANY_NAME",
-      "description": "Name of the hiring company",
-      "example": "Notion"
+      "description": "Employer’s name",
+      "example": "Northbank Cycles"
     },
     {
       "name": "KEY_REQUIREMENTS",
-      "description": "Top requirements from the job posting",
-      "example": "5+ years B2B SaaS marketing, product launch experience, cross-functional collaboration, data-driven decision making"
+      "description": "Responsibilities from the job description",
+      "example": "Schedule weekend repair appointments, keep customers informed and update records in the booking system."
     },
     {
       "name": "MY_EXPERIENCE",
-      "description": "Your relevant background and skills",
-      "example": "7 years in B2B SaaS marketing at HubSpot and Asana, led 4 major product launches, managed $2M annual budget"
+      "description": "Relevant work, study or volunteer experience",
+      "example": "I scheduled 12 volunteers for Saturday clinics at a community bike workshop. When two swapped shifts, I updated the rota and sent reminders with their new times."
     },
     {
       "name": "ACHIEVEMENTS",
-      "description": "Three quantified accomplishments",
-      "example": "1) Launched Asana AI features campaign driving 40% increase in enterprise trials 2) Built product marketing team from 2 to 8 people 3) Created competitive intelligence program adopted company-wide"
+      "description": "One result you can verify, with or without figures",
+      "example": "I wrote a checklist the next shift used to track bikes waiting for parts and owners who needed a call."
     },
     {
       "name": "MOTIVATION",
-      "description": "Why you want this specific role",
-      "example": "Passionate about productivity tools and want to shape how teams collaborate with AI"
+      "description": "Why this work interests you",
+      "example": "I liked telling people what would happen next when their bike wasn’t ready."
     },
     {
       "name": "COMPANY_VALUE",
-      "description": "Something specific about the company you admire",
-      "example": "Notion's mission to make toolmaking accessible and their approach to building an all-in-one workspace"
+      "description": "A verified detail from the posting",
+      "example": "Northbank Cycles offers Saturday repairs for commuters."
     }
   ],
   "tips": [
-    "Copy the exact language from the job posting into KEY_REQUIREMENTS — this helps mirror the employer's terminology",
-    "Quantify every achievement with numbers, percentages, or dollar amounts for maximum impact",
-    "Research the company's recent news or product launches and reference them in COMPANY_VALUE for extra personalization"
+    "Copy only the relevant lines from the posting. Remove names and private details from your work examples.",
+    "Describe a result you observed. If you have no reliable figures, use a concrete change in how the work was done.",
+    "Check the employer detail against the job posting. If you cannot verify it, write “omit” and remove the line from the draft."
   ],
   "relatedGuide": {
     "title": "AI Slop: The 19 Writing Patterns That Scream ChatGPT",
     "url": "/guides/remove-ai-slop-from-writing/"
   },
-  "exampleOutput": "Dear Hiring Team,\n\nWhen Notion launched its AI features last year, I found myself explaining the product to every colleague who would listen — not because I had to, but because I genuinely believe in what you are building. That same passion for productivity tools has driven my 7 years of B2B SaaS marketing, and I would love to bring that energy to the Senior Product Marketing Manager role.\n\nAt Asana, I led the go-to-market strategy for their AI-powered features — a campaign that drove a 40% increase in enterprise trial signups within 90 days...",
+  "exampleOutput": "Dear Northbank Cycles hiring team,\n\nAt a community bike workshop, I scheduled 12 volunteers for Saturday repair clinics. When two volunteers swapped shifts, I updated the rota and sent each person a reminder with their new time. I’d bring that same attention to scheduling to the service coordinator role at Northbank Cycles.\n\nI also wrote a handoff checklist for repairs that needed another visit. The next shift used it to see which bikes were waiting for parts and which owners needed a call. I liked being able to tell someone exactly what would happen next when their bike wasn’t ready.\n\nYour posting mentions Saturday repairs for commuters. I’d welcome the chance to discuss how I could keep customers informed when the workshop gets busy.\n\nBest,\nAlex",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
   "metaTitle": "Cover Letter Customizer Prompt for ChatGPT",
-  "metaDescription": "Write tailored cover letters for any job posting with this free ChatGPT prompt. Get interview-winning letters in minutes, not hours."
+  "metaDescription": "Customize a ChatGPT cover letter prompt with job requirements and examples from your experience. See a full sample letter and check every claim.",
+  "lastUpdated": "2026-12-19"
 }
