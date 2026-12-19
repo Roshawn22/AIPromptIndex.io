@@ -26,13 +26,19 @@
     "label": "Idioma"
   },
   "newsletter": {
-    "heading": "Receba os melhores prompts de IA toda semana",
-    "subheading": "Prompts, dicas e guias selecionados, entregues gratuitamente no seu e-mail.",
+    "heading": "Receba a Indexed por e-mail",
+    "subheading": "Quando houver novidades importantes em IA, receba uma ferramenta, um prompt pronto e um passo a passo. Grátis, em inglês.",
     "subscribe": "Assinar grátis",
-    "opensIndexed": "Abre a newsletter Indexed em inglês. Sem spam — cancele quando quiser.",
-    "iframeTitle": "Assine a newsletter do AIPromptIndex",
-    "noSpam": "Sem spam. Cancele quando quiser.",
-    "unavailable": "A assinatura da newsletter está temporariamente indisponível."
+    "email": "Seu e-mail",
+    "joining": "Enviando…",
+    "success": "Sua assinatura da Indexed está ativa.",
+    "pending": "Confira seu e-mail para confirmar a assinatura da Indexed.",
+    "review": "A Indexed recebeu sua solicitação. Sua assinatura está em análise.",
+    "existing": "Você já está na lista da Indexed. Confira suas preferências ou o status de aprovação.",
+    "limited": "Aguarde um minuto e tente novamente.",
+    "unavailable": "Não foi possível confirmar. Tente de novo ou use a página de assinatura.",
+    "opensIndexed": "Abrir a página da Indexed",
+    "noSpam": "Cancele quando quiser."
   },
   "footer": {
     "crossPromoPrefix": "Procurando ferramentas de IA? Visite",

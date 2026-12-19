@@ -34,10 +34,6 @@
 .pages .prose .astro-code span {
   white-space: pre-wrap;
 }
-.index-ui .newsletter iframe {
-  max-width: 100%;
-  border: 0;
-}
 .pages .submission .form input[type='radio'] {
   padding: 0;
 }

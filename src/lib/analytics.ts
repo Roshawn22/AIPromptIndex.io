@@ -1,6 +1,10 @@
 type EventType =
   | 'extension_cta_click'
   | 'newsletter_cta_clicked'
+  | 'newsletter_signup_success'
+  | 'newsletter_signup_existing'
+  | 'newsletter_signup_pending'
+  | 'newsletter_signup_error'
   | 'outbound_tool_clicked'
   | 'prompt_copied'
   | 'prompt_saved'
@@ -56,7 +60,7 @@ export function trackShare(promptSlug: string, platform: string) {
 }
 
 export function trackNewsletterCtaClick(placement: string) {
-  trackEvent('newsletter_cta_clicked', { placement });
+  trackEvent('newsletter_cta_clicked', { placement, signup_site: 'aipromptindex' });
 }
 
 export function trackPromptSubmissionSucceeded(tool: string, category: string, difficulty: string) {

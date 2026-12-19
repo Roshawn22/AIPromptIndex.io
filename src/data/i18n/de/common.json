@@ -73,13 +73,19 @@
     "prompt-templates": "Vorlagen"
   },
   "newsletter": {
-    "heading": "Die besten KI-Prompts – jede Woche",
-    "iframeTitle": "AIPromptIndex-Newsletter abonnieren",
-    "noSpam": "Kein Spam. Jederzeit abbestellbar.",
-    "opensIndexed": "Öffnet den englischsprachigen Newsletter Indexed. Kein Spam. Jederzeit abbestellbar.",
-    "subheading": "Ausgewählte Prompts, Tipps und Anleitungen – kostenlos direkt in dein Postfach.",
+    "heading": "Indexed per E-Mail erhalten",
+    "subheading": "Bei wichtigen KI-Neuigkeiten bekommst du ein Tool, einen fertigen Prompt und eine Schritt-für-Schritt-Anleitung. Kostenlos auf Englisch.",
     "subscribe": "Kostenlos abonnieren",
-    "unavailable": "Die Newsletter-Anmeldung ist vorübergehend nicht verfügbar."
+    "email": "E-Mail-Adresse",
+    "joining": "Wird gesendet…",
+    "success": "Du hast Indexed abonniert.",
+    "pending": "Bestätige dein Indexed-Abo über die E-Mail in deinem Postfach.",
+    "review": "Deine Anfrage ist bei Indexed eingegangen. Dein Abo wird noch geprüft.",
+    "existing": "Du bist bereits bei Indexed angemeldet. Prüfe deine Einstellungen oder den Freigabestatus.",
+    "limited": "Bitte versuche es in einer Minute erneut.",
+    "unavailable": "Die Anmeldung konnte nicht bestätigt werden. Versuche es erneut oder nutze die Anmeldeseite.",
+    "opensIndexed": "Indexed-Anmeldung öffnen",
+    "noSpam": "Jederzeit abbestellbar."
   },
   "save": {
     "save": "Speichern",

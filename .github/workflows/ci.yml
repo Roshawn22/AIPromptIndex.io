@@ -40,6 +40,7 @@ jobs:
       - name: Test the Chrome package and Pro workflows
         run: |
           npx playwright install --with-deps chromium
+          node --test scripts/newsletter.test.mjs
           node scripts/build-extension.mjs
           node --test scripts/extension.test.mjs
           npm run test:pro
