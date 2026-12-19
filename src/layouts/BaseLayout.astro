@@ -36,7 +36,7 @@ const {
   jsonLd,
   articleModifiedTime,
   publishedTime,
-  loadMonoFont = false,
+  loadMonoFont = true,
   locale: localeProp,
 } = Astro.props;
 
@@ -134,7 +134,7 @@ const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdE
 ---
 
 <!doctype html>
-<html lang={locale} class="dark">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -171,7 +171,7 @@ const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdE
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0d9488" />
+    <meta name="theme-color" content="#0f766e" />
     <link rel="alternate" type="application/rss+xml" title="AIPromptIndex RSS Feed" href="/rss.xml" />
 
     <!-- Open Graph -->
@@ -291,7 +291,8 @@ const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdE
     <!-- Theme: light-first, prevent flash -->
     <script is:inline>
       (function() {
-        var theme = localStorage.getItem('api-theme');
+        var theme;
+        try { theme=localStorage.getItem('api-theme'); } catch {}
         if (!theme) {
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
@@ -307,11 +308,16 @@ const allJsonLd = [organizationJsonLd, websiteJsonLd, pageJsonLd, ...pageJsonLdE
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-[var(--color-accent-fill)] focus:text-[var(--color-on-accent)] focus:rounded-[var(--radius-md)]">
       {skipToContent}
     </a>
-    <slot name="header" />
-    <main id="main-content">
-      <slot />
-    </main>
-    <slot name="footer" />
+    <div class:list={[{
+      'index-ui adaptive site-shell': locale === DEFAULT_LOCALE,
+      pages: locale === DEFAULT_LOCALE && canonicalPath !== '/',
+    }]}>
+      <slot name="header" />
+      <main id="main-content" class:list={[{ wrap: locale === DEFAULT_LOCALE }]}>
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
     <SearchWrapper />
     <ScrollReveal />
     <script>

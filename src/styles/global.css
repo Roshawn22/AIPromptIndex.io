@@ -12,3 +12,7 @@
 @import "./theme.css";
 
 @plugin "@tailwindcss/typography";
+@import "./index/library.css";
+@import "./index/responsive.css";
+@import "./index/interior.css";
+@import "./index/site.css";

@@ -1,13 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Article from '../../components/directory/Article.astro';
 import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
-import Badge from '../../components/ui/Badge.astro';
-import Tag from '../../components/ui/Tag.astro';
-import Breadcrumb from '../../components/common/Breadcrumb.astro';
-import ShareButtons from '../../components/common/ShareButtons.astro';
-import NewsletterSignup from '../../components/common/NewsletterSignup.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -21,25 +17,13 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { data } = post;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 const pageUrl = `${siteUrl}/blog/${post.id}/`;
 
 const pubDateStr = data.pubDate.toISOString();
 const updatedDateStr = data.updatedDate?.toISOString();
-
-const formattedPubDate = data.pubDate.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
-
-const formattedUpdatedDate = data.updatedDate?.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
 
 const seoTitle = data.metaTitle && data.metaTitle.length <= 60 ? data.metaTitle : data.title;
 const seoDescription = data.metaDescription || data.description;
@@ -72,13 +56,11 @@ const blogPostingJsonLd = {
   keywords: data.tags.join(', '),
 };
 
-const categoryColors: Record<string, 'teal' | 'blue' | 'purple' | 'orange' | 'green' | 'neutral'> = {
-  tutorial: 'teal',
-  news: 'blue',
-  opinion: 'purple',
-  review: 'orange',
-  guide: 'green',
-};
+const related = (await getCollection('blog'))
+  .filter((item) => item.id !== post.id && !item.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3)
+  .map(({ id, data }) => ({ href: '/blog/' + id + '/', title: data.title, description: data.description }));
 ---
 
 <BaseLayout
@@ -91,67 +73,20 @@ const categoryColors: Record<string, 'teal' | 'blue' | 'purple' | 'orange' | 'gr
 >
   <Header slot="header" />
 
-  <article class="mx-auto max-w-3xl px-[var(--space-page)] py-8">
-    <Breadcrumb items={[
-      { label: 'Home', href: '/' },
-      { label: 'Blog', href: '/blog/' },
-      { label: data.title },
-    ]} />
-
-    <!-- Category & Tags badges -->
-    <div class="flex flex-wrap items-center gap-2 mb-4">
-      <Badge variant={categoryColors[data.category] || 'neutral'} size="md">{data.category}</Badge>
-    </div>
-
-    <h1 class="mb-4">{data.title}</h1>
-
-    <!-- Author byline -->
-    <div class="flex items-center gap-3 text-sm text-[var(--color-text-muted)] mb-8">
-      <span>By <strong class="text-[var(--color-text-secondary)]">{data.author}</strong></span>
-      <span aria-hidden="true">&middot;</span>
-      <time datetime={pubDateStr}>{formattedPubDate}</time>
-      {formattedUpdatedDate && (
-        <>
-          <span aria-hidden="true">&middot;</span>
-          <span>Updated <time datetime={updatedDateStr}>{formattedUpdatedDate}</time></span>
-        </>
-      )}
-    </div>
-
-    <!-- Prose content -->
-    <div class="prose prose-lg prose-invert max-w-none
-      prose-headings:font-[var(--font-display)] prose-headings:text-[var(--color-text-primary)]
-      prose-p:text-[var(--color-text-secondary)] prose-p:leading-relaxed
-      prose-a:text-[var(--color-accent)] prose-a:no-underline hover:prose-a:underline
-      prose-strong:text-[var(--color-text-primary)]
-      prose-code:text-[var(--color-accent)] prose-code:bg-[var(--color-surface-2)] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-[var(--radius-sm)]
-      prose-pre:bg-[var(--color-surface-2)] prose-pre:border prose-pre:border-[var(--color-border)]
-      prose-blockquote:border-[var(--color-accent)] prose-blockquote:text-[var(--color-text-secondary)]
-      prose-li:text-[var(--color-text-secondary)]
-      prose-img:rounded-[var(--radius-lg)]
-      mb-8">
-      <Content />
-    </div>
-
-    <!-- Tags -->
-    {data.tags.length > 0 && (
-      <div class="mb-8">
-        <div class="flex flex-wrap gap-2">
-          {data.tags.map((tag) => (
-            <Tag>{tag}</Tag>
-          ))}
-        </div>
-      </div>
-    )}
-
-    <!-- Share buttons -->
-    <div class="mb-8 border-t border-[var(--color-border)] pt-6">
-      <ShareButtons url={pageUrl} title={data.title} />
-    </div>
-  </article>
-
-  <!-- Newsletter -->
-  <NewsletterSignup />
-
+  <Article
+    section="Blog"
+    href="/blog/"
+    title={data.title}
+    url={pageUrl}
+    author={data.author}
+    published={pubDateStr}
+    updated={updatedDateStr}
+    label={data.category}
+    tags={data.tags}
+    headings={headings}
+    related={related}
+  >
+    <Content />
+  </Article>
   <Footer slot="footer" />
 </BaseLayout>

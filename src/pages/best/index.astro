@@ -1,9 +1,9 @@
 ---
+import Cards from '../../components/directory/Cards.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
-import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import NewsletterSignup from '../../components/common/NewsletterSignup.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import { getPromptsForBestOf, isFeaturedBestOfFilter } from '../../lib/bestof';
@@ -23,9 +23,9 @@ const featuredCollections = roundupsWithCounts.filter((r: any) => isFeaturedBest
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 
 // Same order the page renders: featured collections, then by tool, then by category.
-const listedRoundups = [...new Map(
-  [...featuredCollections, ...byTool, ...byCategory].map((r: any) => [r.slug, r]),
-).values()];
+const listedRoundups = [
+  ...new Map([...featuredCollections, ...byTool, ...byCategory].map((r: any) => [r.slug, r])).values(),
+];
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',
@@ -41,8 +41,15 @@ const itemListJsonLd = {
 };
 
 // Full tool libraries behind the "By Tool" collections.
-const toolLibraryLinks = [...new Set(byTool.map((r: any) => r.filter.tool as string))]
-  .map((tool) => ({ tool, name: toolDisplayNames[tool] || tool }));
+const toolLibraryLinks = [...new Set(byTool.map((r: any) => r.filter.tool as string))].map((tool) => ({
+  tool,
+  name: toolDisplayNames[tool] || tool,
+}));
+const groups = [
+  { title: 'Featured Collections', pages: featuredCollections },
+  { title: 'By Tool', pages: byTool },
+  { title: 'By Category', pages: byCategory },
+];
 ---
 
 <BaseLayout
@@ -51,104 +58,65 @@ const toolLibraryLinks = [...new Set(byTool.map((r: any) => r.filter.tool as str
   jsonLd={itemListJsonLd}
 >
   <Header slot="header" />
-
-  <section class="mx-auto max-w-7xl px-[var(--space-page)] py-8">
-    <Breadcrumb items={[
-      { label: 'Home', href: '/' },
-      { label: 'Best Prompts' },
-    ]} />
-
-    <div class="mb-10">
-      <h1 class="mb-2">Prompt Collections</h1>
-      <p class="text-lg text-[var(--color-text-secondary)]">
-        Curated collections of the best prompts, organized by tool and category.
-      </p>
+  <div class="overview between">
+    <div>
+      <h1 class="display">Prompt Collections</h1>
+      <p>Curated collections of the best prompts, organized by tool and category.</p>
     </div>
-
-    {featuredCollections.length > 0 && (
-      <div class="mb-12">
-        <h2 class="mb-6 text-xl">Featured Collections</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredCollections.map((r: any) => (
-            <a
-              href={`/best/${r.slug}/`}
-              class="group block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6 transition-all duration-200 hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--color-accent-muted)]"
-            >
-              <h3 class="font-[var(--font-display)] text-lg font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
-                {r.title}
-              </h3>
-              <p class="mt-2 text-sm text-[var(--color-text-secondary)] line-clamp-2">{r.metaDescription || r.description}</p>
-              <p class="mt-3 text-sm font-medium text-[var(--color-accent)]">
-                {r.count} {r.count === 1 ? 'prompt' : 'prompts'}
-                <svg class="ml-1 inline h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-
-    <!-- By Tool -->
-    <div class="mb-12">
-      <h2 class="mb-6 text-xl">By Tool</h2>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {byTool.map((r) => (
-          <a
-            href={`/best/${r.slug}/`}
-            class="group block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6 transition-all duration-200 hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--color-accent-muted)]"
-          >
-            <h3 class="font-[var(--font-display)] text-lg font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
-              {r.title}
-            </h3>
-            <p class="mt-2 text-sm text-[var(--color-text-secondary)] line-clamp-2">{r.description}</p>
-            <p class="mt-3 text-sm font-medium text-[var(--color-accent)]">
-              {r.count} {r.count === 1 ? 'prompt' : 'prompts'}
-              <svg class="ml-1 inline h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </p>
-          </a>
-        ))}
-      </div>
-      <p class="mt-6 text-sm text-[var(--color-text-secondary)]">
-        Full libraries:{' '}
-        {toolLibraryLinks.map((t, i) => (
-          <>
-            {i > 0 && ' · '}
-            <a href={`/tools/${t.tool}/`} class="font-medium text-[var(--color-accent)] hover:underline">{t.name} prompts</a>
-          </>
-        ))}
-      </p>
-    </div>
-
-    <!-- By Category -->
-    <div class="mb-12">
-      <h2 class="mb-6 text-xl">By Category</h2>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {byCategory.map((r) => (
-          <a
-            href={`/best/${r.slug}/`}
-            class="group block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6 transition-all duration-200 hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--color-accent-muted)]"
-          >
-            <h3 class="font-[var(--font-display)] text-lg font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
-              {r.title}
-            </h3>
-            <p class="mt-2 text-sm text-[var(--color-text-secondary)] line-clamp-2">{r.description}</p>
-            <p class="mt-3 text-sm font-medium text-[var(--color-accent)]">
-              {r.count} {r.count === 1 ? 'prompt' : 'prompts'}
-              <svg class="ml-1 inline h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
+  </div>
+  <div class="collection-switch" role="group" aria-label="Prompt collections">
+    {groups.map((g) => (
+      <button aria-pressed="false">{g.title}</button>
+    ))}
+  </div>
+  <div class="collections">
+    {groups.map((g, i) => (
+      <section class="band">
+        <h2 class="heading">{g.title}</h2>
+        <Cards
+          items={g.pages.map((r) => ({
+            href: `/best/${r.slug}/`,
+            title: r.title,
+            count: r.count,
+            description: (i === 0 && r.metaDescription) || r.description,
+          }))}
+        />
+        {i === 1 && (
+          <div class="bits actions">
+            {toolLibraryLinks.map((t) => (
+              <a class="sm link" href={`/tools/${t.tool}/`}>
+                {t.name} prompts
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
   <NewsletterSignup />
-
+  <script>
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.collection-switch button')];
+    const panels = document.querySelectorAll<HTMLElement>('.collections>.band');
+    function choose(i: number) {
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      panels.forEach((panel, j) => (panel.hidden = i !== j));
+    }
+    const url = new URL(location.href);
+    choose(
+      Math.max(
+        0,
+        buttons.findIndex((b) => b.textContent === url.searchParams.get('group')),
+      ),
+    );
+    buttons.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          choose(i);
+          if (i) url.searchParams.set('group', button.textContent || '');
+          else url.searchParams.delete('group');
+          history.replaceState(null, '', url);
+        }),
+    );
+  </script>
   <Footer slot="footer" />
 </BaseLayout>

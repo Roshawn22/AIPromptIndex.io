@@ -1,5 +1,4 @@
 ---
-import LogoMark from './LogoMark.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import {
   DEFAULT_LOCALE,
@@ -42,24 +41,28 @@ const englishDirectoryLinks = [
   { href: '/categories/image-generation/', label: 'Image Prompts' },
   { href: '/categories/business/', label: 'Business Prompts' },
 ];
-const directoryLinks = locale === DEFAULT_LOCALE
-  ? englishDirectoryLinks
-  : [
-      ...(localizedHome && common ? [{ href: getLocalizedPath('/', locale), label: common.content.home }] : []),
-      ...localizedRoundups.map(localizedLink),
-    ];
+const directoryLinks =
+  locale === DEFAULT_LOCALE
+    ? englishDirectoryLinks
+    : [
+        ...(localizedHome && common
+          ? [{ href: getLocalizedPath('/', locale), label: common.content.home }]
+          : []),
+        ...localizedRoundups.map(localizedLink),
+      ];
 
 const englishResourceLinks = [
   { href: '/guides/', label: 'Guides' },
   { href: '/blog/', label: 'Blog' },
   { href: '/submit/', label: 'Submit a Prompt' },
 ];
-const resourceLinks = locale === DEFAULT_LOCALE
-  ? englishResourceLinks
-  : [
-      ...localizedPrompts.map(localizedLink),
-      { href: '/submit/', label: common?.header.submit || 'Submit a Prompt' },
-    ];
+const resourceLinks =
+  locale === DEFAULT_LOCALE
+    ? englishResourceLinks
+    : [
+        ...localizedPrompts.map(localizedLink),
+        { href: '/submit/', label: common?.header.submit || 'Submit a Prompt' },
+      ];
 
 const englishBestPromptsLinks = [
   { href: '/best/', label: 'All Collections' },
@@ -73,9 +76,8 @@ const englishBestPromptsLinks = [
   { href: '/best/prompt-templates/', label: 'Prompt Templates' },
   { href: '/prompts/cursor/coding/', label: 'Cursor Coding Prompts' },
 ];
-const bestPromptsLinks = locale === DEFAULT_LOCALE
-  ? englishBestPromptsLinks
-  : localizedRoundups.map(localizedLink);
+const bestPromptsLinks =
+  locale === DEFAULT_LOCALE ? englishBestPromptsLinks : localizedRoundups.map(localizedLink);
 
 const englishToolLinks = [
   { href: '/tools/chatgpt/', label: 'ChatGPT Prompts' },
@@ -84,9 +86,10 @@ const englishToolLinks = [
   { href: '/tools/gemini/', label: 'Gemini Prompts' },
   { href: '/tools/cursor/', label: 'Cursor Prompts' },
 ];
-const toolLinks = locale === DEFAULT_LOCALE
-  ? englishToolLinks
-  : localizedRoundups.filter((page) => toolCollectionSlugs.has(page.sourceSlug)).map(localizedLink);
+const toolLinks =
+  locale === DEFAULT_LOCALE
+    ? englishToolLinks
+    : localizedRoundups.filter((page) => toolCollectionSlugs.has(page.sourceSlug)).map(localizedLink);
 
 const communityLinks = [
   { href: 'https://www.skool.com/aifreedomlab', label: 'AI Freedom Lab', external: true },
@@ -100,75 +103,61 @@ const companyLinks = [
   { href: '/privacy/', label: footerCopy?.privacy || 'Privacy Policy' },
 ];
 
+const english = locale === DEFAULT_LOCALE;
 const columns = [
-  { heading: footerCopy?.directory || 'Directory', links: directoryLinks },
-  { heading: footerCopy?.resources || 'Resources', links: resourceLinks },
-  { heading: footerCopy?.bestPrompts || 'Best Prompts', links: bestPromptsLinks },
-  { heading: footerCopy?.byTool || 'By Tool', links: toolLinks },
+  {
+    heading: footerCopy?.directory || 'Directory',
+    links: english
+      ? [
+          englishDirectoryLinks[0],
+          { href: '/categories/', label: 'Categories' },
+          { href: '/tools/', label: 'Tools' },
+          { href: '/prompt-of-the-day/', label: 'Prompt of the Day' },
+        ]
+      : directoryLinks,
+  },
+  {
+    heading: footerCopy?.resources || 'Resources',
+    links: english ? [{ href: '/prompt-builder/', label: 'Builder' }, ...resourceLinks] : resourceLinks,
+  },
+  ...(!english
+    ? [
+        { heading: footerCopy?.bestPrompts || 'Best Prompts', links: bestPromptsLinks },
+        { heading: footerCopy?.byTool || 'By Tool', links: toolLinks },
+      ]
+    : []),
   { heading: footerCopy?.community || 'Community', links: communityLinks },
   { heading: footerCopy?.company || 'Company', links: companyLinks },
-].filter((column) => column.links.length > 0);
+].filter((c) => c.links.length);
 ---
 
-
-<footer class="border-t border-[var(--color-border)] bg-[var(--color-surface-1)]">
-  <div class="mx-auto max-w-7xl px-[var(--space-page)] py-16">
-    <!-- Cross-promo -->
-    <div class="mb-12 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-2)] p-6 text-center">
-      <p class="text-sm text-[var(--color-text-secondary)]">
-        {footerCopy?.crossPromoPrefix || 'Looking for AI tools? Visit'}
-        <a href="https://aitoolindex.io" target="_blank" rel="noopener noreferrer" class="font-[var(--font-display)] font-semibold text-[var(--color-accent)] hover:underline">
-          AIToolIndex.io
-        </a>
-        {footerCopy?.crossPromoSuffix || '— The AI Tools Directory'}
-      </p>
-    </div>
-
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
-      {columns.map((column) => (
+<div class:list={[{ 'index-ui adaptive': !english }]}>
+  <footer>
+    <div class="wrap foot sm">
+      {columns.map((c) => (
         <div>
-          <h2 class="mb-4 font-[var(--font-display)] text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-            {column.heading}
-          </h2>
-          <ul class="space-y-2.5">
-            {column.links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  target={'external' in link && link.external ? '_blank' : undefined}
-                  rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}
-                  class="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h2>{c.heading}</h2>
+          {c.links.map((link) => (
+            <a
+              href={link.href}
+              target={link.href.startsWith('https:') ? '_blank' : undefined}
+              rel={link.href.startsWith('https:') ? 'noopener noreferrer' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       ))}
     </div>
-
-    <!-- Bottom bar -->
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--color-border)] pt-8 sm:flex-row">
-      <div class="flex items-center gap-2">
-        <LogoMark size="sm" />
-        <span class="font-[var(--font-display)] text-sm font-semibold text-[var(--color-text-primary)]">
-          AIPromptIndex
-        </span>
-      </div>
-
-      <p class="text-xs text-[var(--color-text-muted)]">
-        &copy; {new Date().getFullYear()} AIPromptIndex. {footerCopy?.rights || 'All rights reserved.'}
-      </p>
-
-      <div class="flex items-center gap-3">
-        <!-- YouTube -->
-        <a href="https://youtube.com/@AIHeavyOfficial" target="_blank" rel="noopener noreferrer" aria-label={footerCopy?.watchYoutube || 'Watch on YouTube'} class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</footer>
+    {english && (
+      <details class="wrap more-links sm">
+        <summary>More prompts</summary>
+        <div>
+          {[...directoryLinks.slice(1), ...bestPromptsLinks, ...toolLinks].map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </div>
+      </details>
+    )}
+  </footer>
+</div>

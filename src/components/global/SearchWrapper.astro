@@ -1,9 +1,10 @@
 <div id="search-modal-root"></div>
 
 <script>
-  const globalWindow = window as Window & typeof globalThis & {
-    __apiSearchBootstrap?: boolean;
-  };
+  const globalWindow = window as Window &
+    typeof globalThis & {
+      __apiSearchBootstrap?: boolean;
+    };
 
   if (!globalWindow.__apiSearchBootstrap) {
     globalWindow.__apiSearchBootstrap = true;
@@ -40,8 +41,14 @@
       }
 
       if (event.key === '/' && !isEditableTarget(target)) {
+        if (document.querySelector('dialog[open]')) return;
         event.preventDefault();
-        void requestOpenSearch();
+        const search = document.querySelector<HTMLInputElement>('[data-library-search]');
+        if (search) {
+          const picker = search.closest('details');
+          if (picker) picker.open = true;
+          search.focus();
+        } else void requestOpenSearch();
       }
     });
 
@@ -56,7 +63,7 @@
           void requestOpenSearch();
         }
       },
-      true
+      true,
     );
   }
 </script>

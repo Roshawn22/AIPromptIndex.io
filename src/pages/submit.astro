@@ -11,16 +11,13 @@ import SubmitForm from '../components/prompt/SubmitForm.tsx';
 >
   <Header slot="header" />
 
-  <section class="mx-auto max-w-2xl px-[var(--space-page)] py-16">
-    <h1>Submit a Prompt</h1>
-    <p class="mt-2 text-lg text-[var(--color-text-secondary)]">
-      Share your best AI prompts with the community. We review every submission for quality.
-    </p>
-
-    <div class="mt-10">
-      <SubmitForm client:load />
+  <div class="overview between">
+    <div>
+      <h1 class="display">Submit a Prompt</h1>
+      <p>Share your best AI prompts with the community. We review every submission for quality.</p>
     </div>
-  </section>
+  </div>
+  <SubmitForm client:load />
 
   <Footer slot="footer" />
 </BaseLayout>

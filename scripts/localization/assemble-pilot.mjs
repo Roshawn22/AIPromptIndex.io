@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+import { sourceFingerprint } from './source-fingerprint.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,14 +26,6 @@ const translated = read(`src/data/i18n/${locale}/${sourceName}.json`).pages;
 const bestof = read('src/data/seo/bestof-pages.json');
 const ptBrPilot = read('src/data/i18n/pt-BR/pilot-pages.json');
 
-function fingerprintFor(page) {
-  let value = '';
-  if (page.type === 'home') value = fs.readFileSync(path.join(repoRoot, 'src/pages/index.astro'), 'utf8');
-  else if (page.type === 'roundup') value = JSON.stringify(bestof.find((roundup) => roundup.slug === page.sourceSlug));
-  else if (page.type === 'prompt') value = fs.readFileSync(path.join(repoRoot, 'src/data/prompts', `${page.sourceSlug}.json`), 'utf8');
-  return crypto.createHash('sha256').update(value).digest('hex').slice(0, 12);
-}
-
 // Page structure: reuse the pt-BR definition for the shared pilot set; derive it for extra pages.
 function structureFor(sourcePath) {
   const known = ptBrPilot.pages[sourcePath];
@@ -52,7 +44,7 @@ for (const [sourcePath, content] of Object.entries(translated)) {
   const page = {
     type: structure.type,
     reviewStatus: 'needs-human-review',
-    sourceFingerprint: fingerprintFor(structure),
+    sourceFingerprint: sourceFingerprint(repoRoot, structure, bestof),
     sourcePath,
     ...(structure.sourceSlug ? { sourceSlug: structure.sourceSlug } : {}),
     ...content,

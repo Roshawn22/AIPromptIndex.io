@@ -67,7 +67,7 @@ function getClerkSnapshot() {
   };
 }
 
-function useClerkSingleton() {
+export function useClerkSingleton() {
   const clerkSupported = useMemo(() => isClerkSupportedOnThisOrigin(), []);
   const [snapshot, setSnapshot] = useState(() =>
     clerkSupported ? getClerkSnapshot() : { isLoaded: true, isSignedIn: false },
@@ -147,7 +147,7 @@ function useClerkSingleton() {
   );
 }
 
-function useConvexAuthFromClerkSingleton() {
+export function useConvexAuthFromClerkSingleton() {
   const { isLoaded, isSignedIn, fetchAccessToken } = useClerkSingleton();
 
   return useMemo(

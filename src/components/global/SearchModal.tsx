@@ -105,12 +105,12 @@ const focusableSelector = [
 ].join(',');
 
 const fieldChrome = {
-  borderColor: 'var(--glass-border)',
+  borderColor: 'var(--color-border)',
 };
 
-const softGlass = {
-  backgroundColor: 'var(--glass-highlight-soft)',
-  borderColor: 'var(--glass-border)',
+const subtleSurface = {
+  backgroundColor: 'var(--color-surface-2)',
+  borderColor: 'var(--color-border)',
 };
 
 export default function SearchModal() {
@@ -334,7 +334,7 @@ export default function SearchModal() {
           initial={motionDisabled ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: motionDisabled ? 0 : 0.15 }}
           className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[15vh]"
           role="dialog"
           aria-modal="true"
@@ -346,26 +346,17 @@ export default function SearchModal() {
             initial={motionDisabled ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="absolute inset-0 bg-slate-950/70 backdrop-blur-md"
-          />
-
-          <div
-            className="pointer-events-none absolute inset-0"
-            aria-hidden="true"
-            style={{
-              background:
-                'radial-gradient(circle at 18% 20%, rgba(0,191,166,0.18), transparent 34%), radial-gradient(circle at 82% 16%, rgba(244,176,92,0.16), transparent 30%), radial-gradient(circle at 50% 100%, rgba(8,145,178,0.12), transparent 36%)',
-            }}
+            transition={{ duration: motionDisabled ? 0 : 0.15 }}
+            className="absolute inset-0 bg-[#071713]/50"
           />
 
           <motion.div
             ref={modalRef}
-            initial={motionDisabled ? false : { opacity: 0, scale: 0.96, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            className="surface-glass-prominent relative mx-4 w-full max-w-xl overflow-hidden rounded-[calc(var(--radius-xl)+4px)]"
+            initial={motionDisabled ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: motionDisabled ? 0 : 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            className="relative mx-4 w-full max-w-xl overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)]"
             onClick={(event) => event.stopPropagation()}
           >
             <div
@@ -391,7 +382,7 @@ export default function SearchModal() {
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder={copy.placeholder}
-                className="w-full bg-transparent py-4 text-base outline-none"
+                className="min-w-0 w-full bg-transparent py-4 text-base outline-none"
                 style={{
                   color: 'var(--color-text-primary)',
                   fontFamily: 'var(--font-display)',
@@ -406,11 +397,11 @@ export default function SearchModal() {
               <kbd aria-hidden="true"
                 className="hidden items-center rounded-full border px-2 py-1 text-xs sm:inline-flex"
                 style={{
-                  backgroundColor: 'var(--glass-highlight-soft)',
+                  backgroundColor: 'var(--color-surface-2)',
                   color: 'var(--color-text-muted)',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '10px',
-                  borderColor: 'var(--glass-border)',
+                  borderColor: 'var(--color-border)',
                 }}
               >
                 ESC
@@ -455,7 +446,7 @@ export default function SearchModal() {
                     key={result.item.url}
                     initial={motionDisabled ? false : { opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.2, delay: motionDisabled ? 0 : index * 0.03 }}
+                    transition={{ duration: motionDisabled ? 0 : 0.15, delay: motionDisabled ? 0 : index * 0.03 }}
                     href={result.item.url}
                     id={`search-result-${index}`}
                     role="option"
@@ -463,7 +454,7 @@ export default function SearchModal() {
                     className="flex items-center gap-3 px-5 py-3 transition-colors"
                     style={{
                       backgroundColor:
-                        index === selectedIndex ? 'var(--glass-highlight-soft)' : 'transparent',
+                        index === selectedIndex ? 'var(--color-surface-2)' : 'transparent',
                     }}
                     onMouseEnter={() => setSelectedIndex(index)}
                   >
@@ -492,10 +483,10 @@ export default function SearchModal() {
                         <span
                           className="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px]"
                           style={{
-                            backgroundColor: 'var(--glass-highlight-soft)',
+                            backgroundColor: 'var(--color-surface-2)',
                             color: 'var(--color-text-muted)',
                             fontFamily: 'var(--font-display)',
-                            borderColor: 'var(--glass-border)',
+                            borderColor: 'var(--color-border)',
                           }}
                         >
                           {copy.typeLabels[result.item.type] || result.item.type}
@@ -526,7 +517,7 @@ export default function SearchModal() {
             <div
               className="flex items-center justify-between border-t px-5 py-3 text-xs"
               style={{
-                borderColor: 'var(--glass-border)',
+                borderColor: 'var(--color-border)',
                 color: 'var(--color-text-muted)',
                 fontFamily: 'var(--font-display)',
               }}
@@ -535,7 +526,7 @@ export default function SearchModal() {
                 <span className="flex items-center gap-1">
                   <kbd aria-hidden="true"
                     className="rounded px-1.5 py-0.5"
-                    style={{ ...softGlass, borderStyle: 'solid', borderWidth: '1px' }}
+                    style={{ ...subtleSurface, borderStyle: 'solid', borderWidth: '1px' }}
                   >
                     &uarr;&darr;
                   </kbd>
@@ -544,7 +535,7 @@ export default function SearchModal() {
                 <span className="flex items-center gap-1">
                   <kbd aria-hidden="true"
                     className="rounded px-1.5 py-0.5"
-                    style={{ ...softGlass, borderStyle: 'solid', borderWidth: '1px' }}
+                    style={{ ...subtleSurface, borderStyle: 'solid', borderWidth: '1px' }}
                   >
                     &crarr;
                   </kbd>
@@ -553,7 +544,7 @@ export default function SearchModal() {
               </div>
             </div>
             {copy.catalogNotice && (
-              <p className="border-t px-5 py-2 text-center text-[11px]" style={{ borderColor: 'var(--glass-border)', color: 'var(--color-text-muted)' }}>
+              <p className="border-t px-5 py-2 text-center text-[11px]" style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-muted)' }}>
                 {copy.catalogNotice}
               </p>
             )}

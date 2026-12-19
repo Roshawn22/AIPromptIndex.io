@@ -1,52 +1,33 @@
 ---
+import Listing from '../../components/directory/Listing.astro';
+import Links from '../../components/directory/Links.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
-import PromptFilter from '../../components/prompt/PromptFilter';
-
-import toolsJson from '../../data/tools/tools.json';
-import categoriesJson from '../../data/categories/categories.json';
 
 const allPrompts = await getCollection('prompts');
 
-// Serialize to plain objects for the React island
-const prompts = allPrompts.map((p) => ({
-  title: p.data.title,
-  slug: p.data.slug,
-  description: p.data.description,
-  tool: p.data.tool,
-  category: p.data.category,
-  difficulty: p.data.difficulty,
-  tags: p.data.tags ?? [],
-  isFeatured: p.data.isFeatured ?? false,
-  dateAdded: p.data.dateAdded,
-}));
-
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 
-// Same default order as the PromptFilter island: featured first, then newest.
-const listedPrompts = [...prompts].sort((a, b) => {
-  if (a.isFeatured && !b.isFeatured) return -1;
-  if (!a.isFeatured && b.isFeatured) return 1;
-  return new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime();
-});
+const ordered = [...allPrompts].sort(
+  ({ data: a }, { data: b }) =>
+    Number(b.isFeatured) - Number(a.isFeatured) || b.dateAdded.localeCompare(a.dateAdded),
+);
+const prompts = ordered.map((p) => p.data);
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'AI Prompt Library',
-  numberOfItems: listedPrompts.length,
-  itemListElement: listedPrompts.map((p, i) => ({
+  numberOfItems: prompts.length,
+  itemListElement: prompts.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: p.title,
     url: `${siteUrl}/prompts/${p.slug}/`,
   })),
 };
-
-const tools = toolsJson.map((t: any) => ({ id: t.id, name: t.name, slug: t.slug }));
-const categories = categoriesJson.map((c: any) => ({ id: c.id, name: c.name, slug: c.slug }));
 
 const discoveryLinks = [
   {
@@ -78,61 +59,13 @@ const discoveryLinks = [
   jsonLd={itemListJsonLd}
 >
   <Header slot="header" />
-
-  <section class="mx-auto max-w-7xl px-[var(--space-page)] py-12">
-    <div class="mb-10">
-      <h1>Prompt Library</h1>
-      <p class="mt-2 text-lg text-[var(--color-text-secondary)]">
-        {prompts.length} curated prompts across {new Set(prompts.map(p => p.category)).size} categories
-      </p>
-      <div class="mt-5 flex flex-wrap gap-3 text-sm">
-        <a
-          href="/best/free-ai-prompts/"
-          class="surface-solid-content rounded-full px-4 py-2 font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
-        >
-          Free AI prompt library
-        </a>
-        <a
-          href="/best/best-ai-prompts/"
-          class="surface-solid-content rounded-full px-4 py-2 font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
-        >
-          Best AI prompt catalog
-        </a>
-        <a
-          href="/guides/prompt-engineering-101/"
-          class="surface-solid-content rounded-full px-4 py-2 font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
-        >
-          Prompt engineering guide
-        </a>
-      </div>
-    </div>
-
-    <div class="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {discoveryLinks.map((link) => (
-        <a
-          href={link.href}
-          class="surface-glass-ui group rounded-[var(--radius-lg)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent-muted)] hover:shadow-[var(--shadow-card-hover)]"
-        >
-          <h2 class="text-base font-[var(--font-display)] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)]">
-            {link.title}
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            {link.description}
-          </p>
-          <span class="mt-4 inline-flex text-sm font-medium text-[var(--color-accent)]">
-            Browse &rarr;
-          </span>
-        </a>
-      ))}
-    </div>
-
-    <PromptFilter
-      client:load
-      prompts={prompts}
-      tools={tools}
-      categories={categories}
-    />
-  </section>
-
+  <Listing
+    title="Prompt Library"
+    intro={`${prompts.length} curated prompts across ${new Set(prompts.map((p) => p.category)).size} categories`}
+    library
+    prompts={ordered}
+  >
+    <Links slot="related" title="Prompt collections" links={discoveryLinks} />
+  </Listing>
   <Footer slot="footer" />
 </BaseLayout>

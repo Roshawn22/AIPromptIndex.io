@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import { sourceFingerprint } from '../../localization/source-fingerprint.mjs';
 import path from 'node:path';
 import test from 'node:test';
 
@@ -34,3 +36,20 @@ for (const source of ['pilot-content', 'data-analysis']) {
     }
   });
 }
+
+test('pilot homepage review follows the English translation source independently of library layout', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'prompt-index-review-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const source = path.join(root, 'src/data/i18n/en/pilot-content.json');
+  fs.mkdirSync(path.dirname(source), { recursive: true });
+  const write = (heading, other) => fs.writeFileSync(source, JSON.stringify({
+    pages: { '/': { heading }, '/other/': { heading: other } },
+  }));
+  const fingerprint = () => sourceFingerprint(root, { type: 'home' }, []);
+  write('Original', 'First');
+  const approved = fingerprint();
+  write('Original', 'Second');
+  assert.equal(fingerprint(), approved);
+  write('Edited', 'Second');
+  assert.notEqual(fingerprint(), approved);
+});

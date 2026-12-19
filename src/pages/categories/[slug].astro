@@ -1,10 +1,10 @@
 ---
+import Listing from '../../components/directory/Listing.astro';
+import Links from '../../components/directory/Links.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
-import PromptCard from '../../components/prompt/PromptCard.astro';
-import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import { TOOL_DISPLAY_NAMES as toolDisplayNames } from '../../lib/constants';
 import { promptMatchesBestOfFilter } from '../../lib/bestof';
 import toolCategoryPages from '../../data/seo/tool-category-pages.json';
@@ -32,15 +32,16 @@ const prompts = allPrompts
 const allGuides = await getCollection('guides');
 const allPosts = await getCollection('blog');
 
-const toolCounts = prompts.reduce((acc, prompt) => {
-  acc[prompt.data.tool] = (acc[prompt.data.tool] || 0) + 1;
-  return acc;
-}, {} as Record<string, number>);
+const toolCounts = prompts.reduce(
+  (acc, prompt) => {
+    acc[prompt.data.tool] = (acc[prompt.data.tool] || 0) + 1;
+    return acc;
+  },
+  {} as Record<string, number>,
+);
 
 const existingToolCombos = new Set(
-  toolCategoryPages
-    .filter((page: any) => page.category === category.data.slug)
-    .map((page: any) => page.tool),
+  toolCategoryPages.filter((page: any) => page.category === category.data.slug).map((page: any) => page.tool),
 );
 
 const topTools = Object.entries(toolCounts)
@@ -58,10 +59,12 @@ const categoryCollections = toolCategoryPages
   .slice(0, 6);
 
 const categoryRoundups = bestofPages
-  .filter((page: any) => (
-    page.filter?.category === category.data.slug ||
-    (page.filter?.promptSlugs?.length && prompts.some((prompt) => promptMatchesBestOfFilter(prompt, page.filter)))
-  ))
+  .filter(
+    (page: any) =>
+      page.filter?.category === category.data.slug ||
+      (page.filter?.promptSlugs?.length &&
+        prompts.some((prompt) => promptMatchesBestOfFilter(prompt, page.filter))),
+  )
   .slice(0, 4);
 
 const audienceMatches = audiencePages
@@ -156,148 +159,33 @@ const editorialResources = (editorialResourceMap[category.data.slug] || [])
   .filter(Boolean);
 ---
 
-<BaseLayout
-  title={seoTitle}
-  description={seoDescription}
-  jsonLd={[itemListJsonLd]}
->
+<BaseLayout title={seoTitle} description={seoDescription} jsonLd={[itemListJsonLd]}>
   <Header slot="header" />
-
-  <section class="mx-auto max-w-7xl px-[var(--space-page)] py-8">
-    <Breadcrumb items={[
-      { label: 'Home', href: '/' },
-      { label: 'Categories', href: '/categories/' },
-      { label: category.data.name },
-    ]} />
-
-    <div class="mb-10">
-      <h1>Best AI Prompts for {category.data.name}</h1>
-      <p class="mt-2 text-lg text-[var(--color-text-secondary)]">
-        {prompts.length} curated prompts for {category.data.name.toLowerCase()}
-      </p>
-      <p class="mt-4 text-[var(--color-text-secondary)]">{category.data.description}</p>
-      {topTools.length > 0 && (
-        <p class="mt-4 max-w-3xl text-[var(--color-text-secondary)]">
-          This category is strongest across {topTools.map((tool, index) => (
-            <span>
-              <a href={`/prompts/${tool.slug}/${category.data.slug}/`} class="text-[var(--color-accent)] hover:underline">
-                {tool.name}
-              </a>
-              {index < topTools.length - 1 ? ', ' : ''}
-            </span>
-          ))}. Use these pages to compare prompt patterns by tool, then drop into the individual prompt pages for copy-ready examples.
-        </p>
-      )}
-    </div>
-
-    {prompts.length > 0 ? (
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {prompts.map((prompt) => (
-          <PromptCard
-            title={prompt.data.title}
-            slug={prompt.data.slug}
-            description={prompt.data.description}
-            tool={prompt.data.tool}
-            category={prompt.data.category}
-            difficulty={prompt.data.difficulty}
-            tags={prompt.data.tags}
-            isFeatured={prompt.data.isFeatured}
-          />
-        ))}
-      </div>
-    ) : (
-      <p class="text-center text-[var(--color-text-muted)] py-12">
-        No {category.data.name.toLowerCase()} prompts yet. <a href="/submit/" class="text-[var(--color-accent)] hover:underline">Submit one!</a>
-      </p>
-    )}
-
-    {categoryCollections.length > 0 && (
-      <div class="mt-16 border-t border-[var(--color-border)] pt-10">
-        <h2 class="mb-6 text-xl">Top {category.data.name} Collections by Tool</h2>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {categoryCollections.map((collection: any) => (
-            <a
-              href={`/prompts/${collection.tool}/${collection.category}/`}
-              class="block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 transition-all duration-200 hover:border-[var(--color-accent-muted)] hover:shadow-[var(--shadow-card-hover)]"
-            >
-              <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--color-text-primary)]">
-                {collection.title}
-              </h3>
-              <p class="mt-2 text-sm text-[var(--color-text-secondary)]">
-                {collection.metaDescription}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-
-    {audienceMatches.length > 0 && (
-      <div class="mt-16 border-t border-[var(--color-border)] pt-10">
-        <h2 class="mb-6 text-xl">Who These {category.data.name} Prompts Help</h2>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {audienceMatches.map((page: any) => (
-            <a
-              href={`/prompts/for/${page.slug}/`}
-              class="block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 transition-all duration-200 hover:border-[var(--color-accent-muted)] hover:shadow-[var(--shadow-card-hover)]"
-            >
-              <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--color-text-primary)]">
-                {page.title}
-              </h3>
-              <p class="mt-2 text-sm text-[var(--color-text-secondary)]">
-                {page.metaDescription}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-
-    {categoryRoundups.length > 0 && (
-      <div class="mt-16 border-t border-[var(--color-border)] pt-10">
-        <h2 class="mb-6 text-xl">Best-of {category.data.name} Pages</h2>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {categoryRoundups.map((page: any) => (
-            <a
-              href={`/best/${page.slug}/`}
-              class="block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 transition-all duration-200 hover:border-[var(--color-accent-muted)] hover:shadow-[var(--shadow-card-hover)]"
-            >
-              <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--color-text-primary)]">
-                {page.title}
-              </h3>
-              <p class="mt-2 text-sm text-[var(--color-text-secondary)]">
-                {page.metaDescription || page.description}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-
-    {editorialResources.length > 0 && (
-      <div class="mt-16 border-t border-[var(--color-border)] pt-10">
-        <h2 class="mb-6 text-xl">Guides and Articles for {category.data.name}</h2>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {editorialResources.map((resource: any) => (
-            <a
-              href={resource.href}
-              class="block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 transition-all duration-200 hover:border-[var(--color-accent-muted)] hover:shadow-[var(--shadow-card-hover)]"
-            >
-              <span class="inline-flex rounded-full bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-[var(--font-display)] font-semibold uppercase tracking-wider text-[var(--color-accent)]">
-                {resource.label}
-              </span>
-              <h3 class="mt-4 font-[var(--font-display)] text-base font-semibold text-[var(--color-text-primary)]">
-                {resource.title}
-              </h3>
-              <p class="mt-2 text-sm text-[var(--color-text-secondary)]">
-                {resource.description}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-  </section>
-
+  <Listing
+    title={`Best AI Prompts for ${category.data.name}`}
+    intro={category.data.description}
+    prompts={prompts}
+    category
+    parent={['/categories/', 'Prompts by Category']}
+  >
+    <Fragment slot="related">
+      <Links
+        title={`Top ${category.data.name} Collections by Tool`}
+        links={categoryCollections.map((p) => ({
+          href: `/prompts/${p.tool}/${p.category}/`,
+          title: p.title,
+        }))}
+      />
+      <Links
+        title={`Who These ${category.data.name} Prompts Help`}
+        links={audienceMatches.map((p) => ({ href: `/prompts/for/${p.slug}/`, title: p.title }))}
+      />
+      <Links
+        title={`Best-of ${category.data.name} Pages`}
+        links={categoryRoundups.map((p) => ({ href: `/best/${p.slug}/`, title: p.title }))}
+      />
+      <Links title={`Guides and Articles for ${category.data.name}`} links={editorialResources} />
+    </Fragment>
+  </Listing>
   <Footer slot="footer" />
 </BaseLayout>

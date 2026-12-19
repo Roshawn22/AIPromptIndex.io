@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { sourceFingerprint } from '../localization/source-fingerprint.mjs';
 
 import { repoRoot } from './_shared.mjs';
 import { SEO_DESCRIPTION_MAX, SEO_TITLE_MAX, renderedSeoTitle } from '../localization/seo-limits.mjs';
@@ -24,19 +24,6 @@ const reviewLocales = (process.env.PUBLIC_LOCALIZATION_REVIEW_LOCALES || '')
   .split(',').map((value) => value.trim()).filter(Boolean);
 const isReviewLocale = (locale) => reviewLocales.includes('*') || reviewLocales.includes(locale);
 const allowedStatuses = new Set(['needs-human-review', 'approved']);
-
-function expectedFingerprint(page) {
-  let sourceValue = '';
-  if (page.type === 'home') {
-    sourceValue = fs.readFileSync(path.join(repoRoot, 'src/pages/index.astro'), 'utf8');
-  } else if (page.type === 'roundup') {
-    sourceValue = JSON.stringify(bestofPages.find((roundup) => roundup.slug === page.sourceSlug));
-  } else if (page.type === 'prompt') {
-    const sourcePromptPath = path.join(repoRoot, 'src/data/prompts', `${page.sourceSlug}.json`);
-    if (fs.existsSync(sourcePromptPath)) sourceValue = fs.readFileSync(sourcePromptPath, 'utf8');
-  }
-  return crypto.createHash('sha256').update(sourceValue).digest('hex').slice(0, 12);
-}
 
 const errors = [];
 const warnings = [];
@@ -79,7 +66,7 @@ for (const locale of locales) {
     if (seoDescription.length > SEO_DESCRIPTION_MAX) {
       quality(`localized meta description is ${seoDescription.length} characters; maximum is ${SEO_DESCRIPTION_MAX}.`);
     }
-    if (page.sourceFingerprint !== expectedFingerprint(page)) {
+    if (page.sourceFingerprint !== sourceFingerprint(repoRoot, page, bestofPages)) {
       quality('sourceFingerprint is stale; reset reviewStatus and refresh the translation.');
     }
 

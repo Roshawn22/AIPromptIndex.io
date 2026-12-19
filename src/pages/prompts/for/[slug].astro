@@ -1,11 +1,10 @@
 ---
+import Listing from '../../../components/directory/Listing.astro';
+import Links from '../../../components/directory/Links.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/global/Header.astro';
 import Footer from '../../../components/global/Footer.astro';
-import PromptCard from '../../../components/prompt/PromptCard.astro';
-import Breadcrumb from '../../../components/common/Breadcrumb.astro';
-import NewsletterSignup from '../../../components/common/NewsletterSignup.astro';
 import EditorialBody from '../../../components/seo/EditorialBody.astro';
 import audiencePages from '../../../data/seo/audience-pages.json';
 import { audienceFit, isAudienceMember } from '../../../lib/audiences';
@@ -40,7 +39,8 @@ const prompts = allPrompts
   });
 
 const seoTitle = page.metaTitle && page.metaTitle.length <= 60 ? page.metaTitle : page.title;
-const seoDescription = page.metaDescription || page.intro?.slice(0, 160) || `Curated AI prompts for ${page.audience}.`;
+const seoDescription =
+  page.metaDescription || page.intro?.slice(0, 160) || `Curated AI prompts for ${page.audience}.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 
@@ -86,15 +86,10 @@ if (page.lastReviewed) {
 }
 
 // Related audience pages, excluding current
-const relatedPages = allPages
-  .filter((p: any) => p.slug !== page.slug)
-  .slice(0, 4);
-
-const firstBatch = prompts.slice(0, 5);
-const secondBatch = prompts.slice(5);
+const relatedPages = allPages.filter((p: any) => p.slug !== page.slug).slice(0, 4);
 
 const examplePrompts = [];
-for (const slug of (Array.isArray(page.exampleSlugs) ? page.exampleSlugs : [])) {
+for (const slug of Array.isArray(page.exampleSlugs) ? page.exampleSlugs : []) {
   const prompt = allPrompts.find((entry) => entry.data.slug === slug);
   if (!prompt) continue;
   examplePrompts.push({
@@ -109,159 +104,50 @@ for (const slug of (Array.isArray(page.exampleSlugs) ? page.exampleSlugs : [])) 
 const editorialRelatedLinks = Array.isArray(page.relatedLinks) ? page.relatedLinks : [];
 ---
 
-<BaseLayout
-  title={seoTitle}
-  description={seoDescription}
-  jsonLd={allJsonLd}
->
+<BaseLayout title={seoTitle} description={seoDescription} jsonLd={allJsonLd}>
   <Header slot="header" />
-
-  <section class="mx-auto max-w-7xl px-[var(--space-page)] py-8">
-    <Breadcrumb items={[
-      { label: 'Home', href: '/' },
-      { label: 'Prompts', href: '/prompts/' },
-      { label: `For ${page.audience}` },
-    ]} />
-
-    <!-- Hero -->
-    <div class="mb-10">
-      <h1 class="mb-2">{page.title}</h1>
-      <p class="text-lg text-[var(--color-text-secondary)]">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)]/10 px-3 py-0.5 text-sm font-semibold text-[var(--color-accent)]">
-          {prompts.length} {prompts.length === 1 ? 'prompt' : 'prompts'}
-        </span>
-        <span class="ml-2">— copy-ready</span>
-      </p>
-      {page.intro && (
-        <p class="mt-4 max-w-3xl text-[var(--color-text-secondary)]">{page.intro}</p>
+  <Listing
+    title={page.title}
+    intro={page.intro || page.metaDescription}
+    prompts={prompts}
+    parent={['/prompts/', 'Prompt Library']}
+    countLabel={`${prompts.length} ${prompts.length === 1 ? 'prompt' : 'prompts'} — copy-ready`}
+  >
+    <Fragment slot="related">
+      {editorialRelatedLinks.length === 0 && (
+        <Links
+          title="Related Collections"
+          links={relatedPages.map((r: any) => ({ href: `/prompts/for/${r.slug}/`, title: r.title }))}
+        />
       )}
-    </div>
-
-    {prompts.length > 0 ? (
-      <>
-        <!-- First batch: prompts 1-5 -->
-        <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
-          {firstBatch.map((prompt, i) => (
-            <li class="relative">
-              <span class="absolute -top-2 -left-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-accent-fill)] text-xs font-bold text-[var(--color-on-accent)] shadow-md">
-                {i + 1}
-              </span>
-              <PromptCard
-                title={prompt.data.title}
-                slug={prompt.data.slug}
-                description={prompt.data.description}
-                tool={prompt.data.tool}
-                category={prompt.data.category}
-                difficulty={prompt.data.difficulty}
-                tags={prompt.data.tags}
-                isFeatured={prompt.data.isFeatured}
-              />
-            </li>
-          ))}
-        </ol>
-
-        <!-- Newsletter CTA (midway) -->
-        {prompts.length > 5 && (
-          <div class="my-10">
-            <NewsletterSignup
-              heading={`Get More AI Prompts for ${page.audience} Weekly`}
-              subheading="New prompts, tips, and guides delivered to your inbox every week. Free."
-              compact
-            />
-          </div>
-        )}
-
-        <!-- Second batch: prompts 6+ -->
-        {secondBatch.length > 0 && (
-          <ol start={6} class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
-            {secondBatch.map((prompt, i) => (
-              <li class="relative">
-                <span class="absolute -top-2 -left-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-accent-fill)] text-xs font-bold text-[var(--color-on-accent)] shadow-md">
-                  {i + 6}
-                </span>
-                <PromptCard
-                  title={prompt.data.title}
-                  slug={prompt.data.slug}
-                  description={prompt.data.description}
-                  tool={prompt.data.tool}
-                  category={prompt.data.category}
-                  difficulty={prompt.data.difficulty}
-                  tags={prompt.data.tags}
-                  isFeatured={prompt.data.isFeatured}
-                />
-              </li>
-            ))}
-          </ol>
-        )}
-      </>
-    ) : (
-      <p class="text-center text-[var(--color-text-muted)] py-12">
-        No prompts in this collection yet. <a href="/submit/" class="text-[var(--color-accent)] hover:underline">Submit one!</a>
-      </p>
-    )}
-
+    </Fragment>
     <EditorialBody
       lastReviewed={page.lastReviewed}
       sections={page.sections}
       examples={examplePrompts}
       relatedLinks={editorialRelatedLinks}
     />
-
-    <!-- Tips section -->
-    {page.tips && page.tips.length > 0 && (
-      <div class="mt-16 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-8">
-        <h2 class="mb-4 text-xl">How to Get the Best Results</h2>
-        <ul class="space-y-3">
+    {page.tips?.length > 0 && (
+      <section class="band">
+        <h2 class="heading">How to Get the Best Results</h2>
+        <ul>
           {page.tips.map((tip: string) => (
-            <li class="flex items-start gap-3 text-[var(--color-text-secondary)]">
-              <svg class="mt-1 h-5 w-5 flex-shrink-0 text-[var(--color-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{tip}</span>
-            </li>
+            <li>{tip}</li>
           ))}
         </ul>
-      </div>
+      </section>
     )}
-
-    <!-- FAQ section -->
-    {page.faqs && page.faqs.length > 0 && (
-      <div class="mt-16">
-        <h2 class="mb-6 text-xl">Frequently Asked Questions</h2>
-        <dl class="space-y-6">
-          {page.faqs.map((faq: any) => (
-            <div class="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6">
-              <dt class="font-[var(--font-display)] font-semibold text-[var(--color-text-primary)]">{faq.q}</dt>
-              <dd class="mt-2 text-[var(--color-text-secondary)]">{faq.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    {page.faqs?.length > 0 && (
+      <section class="band">
+        <h2 class="heading">Frequently Asked Questions</h2>
+        {page.faqs.map((faq: { q: string; a: string }) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </section>
     )}
-
-    <!-- Related collections -->
-    {editorialRelatedLinks.length === 0 && relatedPages.length > 0 && (
-      <div class="mt-16 border-t border-[var(--color-border)] pt-10">
-        <h2 class="mb-6 text-xl">Related Collections</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {relatedPages.map((r: any) => (
-            <a
-              href={`/prompts/for/${r.slug}/`}
-              class="block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 transition-all duration-200 hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--color-accent-muted)]"
-            >
-              <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
-                {r.title}
-              </h3>
-              <p class="mt-2 text-sm text-[var(--color-text-secondary)] line-clamp-2">{r.metaDescription}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-  </section>
-
-  <!-- Bottom Newsletter CTA -->
-  <NewsletterSignup />
-
+  </Listing>
   <Footer slot="footer" />
 </BaseLayout>

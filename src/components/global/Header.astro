@@ -1,6 +1,6 @@
 ---
+import Icon from '../ui/Icon';
 import ThemeToggle from './ThemeToggle.astro';
-import LogoMark from './LogoMark.astro';
 import AuthButtons from '../auth/AuthButtons.tsx';
 import {
   DEFAULT_LOCALE,
@@ -24,7 +24,7 @@ const common = getCommon(locale);
 const englishNavLinks = [
   { href: '/prompts/', label: 'Prompts' },
   { href: '/categories/', label: 'Categories' },
-  { href: '/tools/', label: 'Tools' },
+  { href: '/best/', label: 'Collections' },
   { href: '/prompt-builder/', label: 'Builder' },
   { href: '/guides/', label: 'Guides' },
   { href: '/blog/', label: 'Blog' },
@@ -33,11 +33,10 @@ const englishNavLinks = [
 // A localized header links to that locale's own collections, with the short labels from
 // its common.json (nav) and the collection title as the fallback.
 const localizedPages = locale === DEFAULT_LOCALE ? {} : getPilotPages(locale);
-const localizedNavLinks = (locale === DEFAULT_LOCALE ? [] : getLocalizedRoundups(locale))
-  .map((page) => ({
-    href: getLocalizedPath(page.sourcePath, locale),
-    label: common?.nav?.[page.sourceSlug] || page.title,
-  }));
+const localizedNavLinks = (locale === DEFAULT_LOCALE ? [] : getLocalizedRoundups(locale)).map((page) => ({
+  href: getLocalizedPath(page.sourcePath, locale),
+  label: common?.nav?.[page.sourceSlug] || page.title,
+}));
 const navLinks = locale === DEFAULT_LOCALE ? englishNavLinks : localizedNavLinks;
 const homeHref = locale !== DEFAULT_LOCALE && localizedPages['/'] ? getLocalizedPath('/', locale) : '/';
 const headerCopy = common?.header;
@@ -45,284 +44,128 @@ const switcherTargets = getLanguageSwitcherTargets(currentPath, locale);
 const switcherLabel = common?.languageSwitcher.label || 'Language';
 const currentLanguageName = getLanguageName(locale);
 const themeToggleLabel = headerCopy?.themeToggle || 'Toggle dark/light mode';
-const signInLabel = headerCopy?.signIn || 'Sign In';
+const isHome = currentPath === homeHref;
 ---
 
-
-<header class="sticky top-0 z-50 w-full border-b border-[var(--glass-border)] bg-[var(--glass-ui-bg)] shadow-[0_10px_40px_rgba(10,18,22,0.08)] backdrop-blur-xl">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-[var(--space-page)]">
-    <!-- Logo -->
-    <a href={homeHref} aria-label={headerCopy?.homeLabel || 'AI Prompt Index home'} class="group flex shrink-0 items-center gap-2">
-      <LogoMark size="md" />
-      <span class="whitespace-nowrap font-[var(--font-display)] text-[17px] font-bold leading-none tracking-tight sm:text-lg">
-        <span class="text-[var(--color-text-primary)]">AI</span><span class="text-gradient">PromptIndex</span>
-      </span>
-    </a>
-
-    <!-- Desktop Nav -->
-    <!-- Shown from lg: below that the logo, nav pill, search, theme, sign-in and submit do not fit on one row. -->
-    <nav class="surface-glass-ui hidden items-center gap-0.5 rounded-full px-2 py-1 lg:flex xl:gap-1" aria-label={headerCopy?.mainNavigation || 'Main navigation'}>
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          aria-current={currentPath.startsWith(link.href) ? 'page' : undefined}
-          class:list={[
-            'rounded-full px-2 py-2 text-sm font-[var(--font-display)] font-medium transition-colors xl:px-3',
-            currentPath.startsWith(link.href)
-              ? 'bg-[var(--glass-highlight)] text-[var(--color-accent)]'
-              : 'text-[var(--color-text-secondary)] hover:bg-[var(--glass-highlight-soft)] hover:text-[var(--color-text-primary)]',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
-
-    <!-- Right side -->
-    <div class="flex shrink-0 items-center gap-1.5 sm:gap-3">
-      <!-- Search trigger -->
-      <button
-        type="button"
-        data-open-search
-        class="surface-glass-ui flex h-11 w-11 items-center justify-center gap-2 rounded-[var(--radius-md)] text-[var(--color-text-muted)] sm:h-auto sm:w-auto sm:px-3 sm:py-2"
-        aria-label={headerCopy?.openSearch || 'Open search'}
-      >
-        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <span class="hidden font-[var(--font-display)] font-medium text-sm sm:inline">{headerCopy?.search || 'Search'}</span>
-        <kbd aria-hidden="true" class="hidden rounded-full border border-[var(--glass-border)] bg-[var(--glass-highlight-soft)] px-1.5 py-0.5 font-[var(--font-mono)] text-[10px] text-[var(--color-text-muted)] xl:inline-flex">&#8984;K</kbd>
-      </button>
-
-      {switcherTargets.length === 1 && (
-        <a
-          href={switcherTargets[0].href}
-          hreflang={switcherTargets[0].locale}
-          lang={switcherTargets[0].locale}
-          class="surface-glass-ui hidden rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)] lg:inline-flex"
-          aria-label={`${switcherLabel}: ${switcherTargets[0].label}`}
-        >
-          {switcherTargets[0].label}
-        </a>
-      )}
-      {switcherTargets.length > 1 && (
-        <details data-language-switcher class="relative hidden lg:block">
-          <summary
-            class="surface-glass-ui inline-flex cursor-pointer list-none items-center gap-1.5 rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)] [&::-webkit-details-marker]:hidden"
-            aria-label={`${switcherLabel}: ${currentLanguageName}`}
+<div class:list={[{ 'index-ui adaptive': locale !== DEFAULT_LOCALE }]}>
+  <header>
+    <div class="wrap mast between">
+      <a href={homeHref} aria-label={headerCopy?.homeLabel || 'AI Prompt Index home'}>
+        <span class="logo">
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="8" fill="currentColor" />
+            <path
+              d="M9 9l7 7-7 7m8-1h6"
+              stroke="var(--on)"
+              fill="none"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          AI Prompt Index
+        </span>
+      </a>
+      <nav class="nav" id="main-links">
+        {navLinks.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={
+              currentPath.startsWith(href) || (isHome && href === '/prompts/') ? 'page' : undefined
+            }
           >
-            {currentLanguageName}
-            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </summary>
-          <ul class="surface-glass-prominent absolute right-0 z-50 mt-2 min-w-40 rounded-[var(--radius-md)] p-1" role="list">
-            {switcherTargets.map((target) => (
-              <li>
-                <a
-                  href={target.href}
-                  hreflang={target.locale}
-                  lang={target.locale}
-                  class="block rounded-[var(--radius-sm)] px-3 py-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--glass-highlight-soft)] hover:text-[var(--color-text-primary)]"
-                >
-                  {target.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-      <ThemeToggle label={themeToggleLabel} />
-      <AuthButtons client:load signInLabel={signInLabel} />
-      <a
-        href="/submit/"
-        class="surface-glass-ui hidden items-center justify-center rounded-full px-4 py-2 text-sm font-[var(--font-display)] font-medium text-[var(--color-text-primary)] transition-all duration-200 hover:text-[var(--color-accent)] xl:inline-flex"
-      >
-        {headerCopy?.submit || 'Submit a Prompt'}
-      </a>
-
-      <!-- Mobile menu toggle -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        class="surface-glass-ui flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] text-[var(--color-text-secondary)] lg:hidden"
-        aria-label={headerCopy?.openMenu || 'Open menu'}
-        data-label-open={headerCopy?.openMenu || 'Open menu'}
-        data-label-close={headerCopy?.closeMenu || 'Close menu'}
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-      >
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile Nav -->
-  <!-- The collapsing 0fr row only reaches zero height when its direct child has no padding
-       or border of its own, so the padded nav sits inside a plain wrapper. -->
-  <div id="mobile-menu" class="mobile-menu-closed bg-transparent lg:hidden">
-    <div class="min-h-0 overflow-hidden">
-    <nav class="surface-glass-prominent flex flex-col gap-2 rounded-[var(--radius-xl)] p-3" aria-label={headerCopy?.mobileNavigation || 'Mobile navigation'}>
-      <button
-        type="button"
-        data-open-search
-        class="surface-glass-ui flex items-center justify-center gap-2 rounded-[var(--radius-md)] px-4 py-3 text-sm font-[var(--font-display)] font-medium text-[var(--color-text-secondary)]"
-        aria-label={headerCopy?.openSearch || 'Open search'}
-      >
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        {headerCopy?.searchPrompts || 'Search AI prompts'}
-      </button>
-
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          aria-current={currentPath.startsWith(link.href) ? 'page' : undefined}
-          class:list={[
-            'rounded-[var(--radius-md)] px-4 py-3 text-sm font-[var(--font-display)] font-medium transition-colors',
-            currentPath.startsWith(link.href)
-              ? 'bg-[var(--glass-highlight)] text-[var(--color-accent)]'
-              : 'text-[var(--color-text-secondary)] hover:bg-[var(--glass-highlight-soft)]',
-          ]}
-        >
-          {link.label}
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div class="inline account">
+        {switcherTargets.length > 0 && (
+          <details data-language-switcher>
+            <summary aria-label={switcherLabel}>{currentLanguageName}</summary>
+            <ul>
+              {switcherTargets.map((t) => (
+                <li>
+                  <a href={t.href} hreflang={t.locale} lang={t.locale}>
+                    {t.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {(!isHome || locale !== DEFAULT_LOCALE) && (
+          <button class="circle plain" data-open-search aria-label={headerCopy?.search || 'Search'}>
+            <Icon name="search" />
+          </button>
+        )}
+        <ThemeToggle label={themeToggleLabel} />
+        <span class="auth">
+          <AuthButtons client:load signInLabel={headerCopy?.signIn || 'Sign In'} />
+        </span>
+        <a href="/submit/" class="btn">
+          <Icon name="add" />
+          {headerCopy?.submit || 'Submit a Prompt'}
         </a>
-      ))}
-      {switcherTargets.map((target) => (
-        <a
-          href={target.href}
-          hreflang={target.locale}
-          lang={target.locale}
-          class="surface-glass-ui rounded-[var(--radius-md)] px-4 py-3 text-center text-sm font-[var(--font-display)] font-medium text-[var(--color-text-secondary)]"
-          aria-label={`${switcherLabel}: ${target.label}`}
+        <button
+          class="compact-control menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-links"
+          aria-label={headerCopy?.openMenu || 'Open menu'}
+          data-close-label={headerCopy?.closeMenu || 'Close menu'}
         >
-          {target.label}
-        </a>
-      ))}
-      <a
-        href="/submit/"
-        class="surface-glass-ui mt-1 rounded-[var(--radius-md)] px-4 py-3 text-center text-sm font-[var(--font-display)] font-medium text-[var(--color-text-primary)]"
-      >
-        {headerCopy?.submit || 'Submit a Prompt'}
-      </a>
-    </nav>
+          <Icon name="menu" />
+          <Icon name="close" />
+        </button>
+      </div>
     </div>
-  </div>
-</header>
-
+  </header>
+</div>
 <script>
-  let cleanupHeaderInteractions = () => {};
-
-  function initHeaderInteractions() {
-    cleanupHeaderInteractions();
-
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    const mobileMenuButton = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const searchTriggers = document.querySelectorAll('[data-open-search]');
-
-    const closeMenu = (restoreFocus: boolean) => {
-      if (!mobileMenu || !mobileMenuButton) return;
-      if (mobileMenu.classList.contains('mobile-menu-closed')) return;
-      mobileMenu.classList.remove('mobile-menu-open');
-      mobileMenu.classList.add('mobile-menu-exit');
-      mobileMenu.addEventListener('transitionend', () => {
-        mobileMenu.classList.remove('mobile-menu-exit');
-        mobileMenu.classList.add('mobile-menu-closed');
-      }, { once: true });
-      mobileMenuButton.setAttribute('aria-expanded', 'false');
-      mobileMenuButton.setAttribute('aria-label', mobileMenuButton.dataset.labelOpen || 'Open menu');
-      if (restoreFocus) {
-        mobileMenuButton.focus();
-      }
-    };
-
-    const toggleMenu = () => {
-      if (!mobileMenu || !mobileMenuButton) return;
-      const isClosed = mobileMenu.classList.contains('mobile-menu-closed');
-      if (!isClosed) {
-        closeMenu(false);
-      } else {
-        mobileMenu.classList.remove('mobile-menu-closed', 'mobile-menu-exit');
-        requestAnimationFrame(() => {
-          mobileMenu.classList.add('mobile-menu-open');
-        });
-        mobileMenuButton.setAttribute('aria-expanded', 'true');
-        mobileMenuButton.setAttribute('aria-label', mobileMenuButton.dataset.labelClose || 'Close menu');
-        const firstFocusable = mobileMenu.querySelector('a, button') as HTMLElement | null;
-        if (firstFocusable) firstFocusable.focus();
-      }
-    };
-
-    if (mobileMenuButton && mobileMenu) {
-      mobileMenuButton.addEventListener('click', toggleMenu, { signal });
-
-      document.addEventListener('click', (event) => {
-        const target = event.target;
-        if (!(target instanceof Node)) return;
-        const isOpen = !mobileMenu.classList.contains('mobile-menu-closed');
-        if (!isOpen) return;
-        if (mobileMenu.contains(target) || mobileMenuButton.contains(target)) return;
-        closeMenu(true);
-      }, { signal });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          closeMenu(true);
-          return;
-        }
-
-        if (event.key === 'Tab') {
-          const isOpen = !mobileMenu.classList.contains('mobile-menu-closed');
-          if (!isOpen) return;
-
-          const focusableEls = mobileMenu.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled])'
-          );
-          if (focusableEls.length === 0) return;
-
-          const first = focusableEls[0];
-          const last = focusableEls[focusableEls.length - 1];
-
-          if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-      }, { signal });
-    }
-
-    const languageSwitcher = document.querySelector<HTMLDetailsElement>('details[data-language-switcher]');
-    if (languageSwitcher) {
-      document.addEventListener('click', (event) => {
-        if (!languageSwitcher.open) return;
-        if (event.target instanceof Node && languageSwitcher.contains(event.target)) return;
-        languageSwitcher.open = false;
-      }, { signal });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && languageSwitcher.open) languageSwitcher.open = false;
-      }, { signal });
-    }
-
-    for (const trigger of searchTriggers) {
-      if (!(trigger instanceof HTMLElement)) continue;
-      trigger.addEventListener('click', () => {
-        document.dispatchEvent(new CustomEvent('open-search'));
-        closeMenu(false);
-      }, { signal });
-    }
-
-    cleanupHeaderInteractions = () => controller.abort();
+  const mast = document.querySelector<HTMLElement>('.mast')!;
+  const nav = mast.querySelector('nav')!,
+    menu = mast.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const account = mast.querySelector('.account')!,
+    auth = account.querySelector('.auth')!,
+    submit = account.querySelector('a.btn')!;
+  const language = mast.querySelector('details'),
+    openLabel = menu.getAttribute('aria-label')!;
+  function toggle(open: boolean) {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? menu.dataset.closeLabel! : openLabel);
+    nav.classList.toggle('expanded', open);
   }
-
-  initHeaderInteractions();
-  document.addEventListener('astro:after-swap', initHeaderInteractions);
+  const phone = matchMedia('(width < 720px)'),
+    compact = matchMedia('(width < 1180px)');
+  function layout() {
+    toggle(false);
+    if (phone.matches) nav.append(auth, submit);
+    else menu.before(auth, submit);
+    if (language) {
+      language.open = false;
+      if (compact.matches) nav.append(language);
+      else account.prepend(language);
+    }
+    if (compact.matches) mast.append(nav);
+    else account.before(nav);
+  }
+  layout();
+  for (const mq of [phone, compact]) mq.addEventListener('change', layout);
+  menu.onclick = () => toggle(!nav.classList.contains('expanded'));
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element)) return;
+    if (language && !language.contains(e.target)) language.open = false;
+    if (!menu.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) toggle(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (language?.open) {
+      language.open = false;
+      language.querySelector('summary')?.focus();
+      return;
+    }
+    if (nav.classList.contains('expanded')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
 </script>

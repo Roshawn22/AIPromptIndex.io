@@ -7,7 +7,7 @@
     "/": {
       "type": "home",
       "reviewStatus": "needs-human-review",
-      "sourceFingerprint": "b6313df36298",
+      "sourceFingerprint": "2a0a262eaed5",
       "sourcePath": "/",
       "description": "Explora una biblioteca gratuita de prompts y plantillas para ChatGPT, Claude, Midjourney, Gemini, Cursor y otras herramientas. Cópialos, personalízalos y úsalos al instante.",
       "eyebrow": "Biblioteca gratuita de prompts de IA",

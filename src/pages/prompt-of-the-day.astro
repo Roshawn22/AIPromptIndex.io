@@ -1,22 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PromptDetail from '../components/prompt/PromptDetail.astro';
+import NewsletterSignup from '../components/common/NewsletterSignup.astro';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
-import { TOOL_DISPLAY_NAMES as toolDisplayNames, DIFFICULTY_COLORS as difficultyColor } from '../lib/constants';
-import Badge from '../components/ui/Badge.astro';
 import PromptViewTracker from '../components/analytics/PromptViewTracker.tsx';
-import PromptCodeBlock from '../components/prompt/PromptCodeBlock.tsx';
-import CopyButton from '../components/ui/CopyButton.tsx';
-import VoteButtons from '../components/prompt/VoteButtons.tsx';
-import ShareButtons from '../components/common/ShareButtons.astro';
 
 const allPrompts = await getCollection('prompts');
 
 // Deterministic daily selection based on date
 const today = new Date();
 const dayOfYear = Math.floor(
-  (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24)
+  (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24),
 );
 const promptIndex = dayOfYear % allPrompts.length;
 const prompt = allPrompts.sort((a, b) => a.data.slug.localeCompare(b.data.slug))[promptIndex];
@@ -27,8 +23,6 @@ const data = prompt.data;
 // sends the visitor to today's prompt instead of showing a stale one.
 const sortedSlugs = allPrompts.map((p) => p.data.slug);
 const dailyRedirectScript = `(function(){var slugs=${JSON.stringify(sortedSlugs)};var now=new Date();var day=Math.floor((now.getTime()-new Date(now.getFullYear(),0,0).getTime())/864e5);var slug=slugs[day%slugs.length];if(slug&&slug!==${JSON.stringify(data.slug)}){window.location.replace('/prompts/'+slug+'/');}})();`;
-
-/* toolDisplayNames, difficultyColor imported from lib/constants */
 
 const siteUrl = 'https://aipromptindex.io';
 const pageUrl = `${siteUrl}/prompt-of-the-day/`;
@@ -49,63 +43,7 @@ const formattedDate = today.toLocaleDateString('en-US', {
   <Header slot="header" />
   <script is:inline set:html={dailyRedirectScript} />
   <PromptViewTracker client:load promptSlug={data.slug} tool={data.tool} category={data.category} />
-
-  <section class="mx-auto max-w-3xl px-[var(--space-page)] py-12">
-    <div class="text-center mb-10">
-      <p class="text-sm font-[var(--font-display)] font-medium uppercase tracking-wider text-[var(--color-accent)] mb-2">
-        Prompt of the Day
-      </p>
-      <h1>{data.title}</h1>
-      <p class="mt-2 text-[var(--color-text-muted)]">{formattedDate}</p>
-      <div class="mt-4 flex items-center justify-center gap-2">
-        <Badge variant="teal" size="md">{toolDisplayNames[data.tool] || data.tool}</Badge>
-        <Badge variant={difficultyColor[data.difficulty]} size="md">{data.difficulty}</Badge>
-      </div>
-    </div>
-
-    <!-- Prompt -->
-    <div class="mb-6">
-      <PromptCodeBlock client:load promptText={data.promptText} promptSlug={data.slug} tool={data.tool} category={data.category} />
-    </div>
-
-    <div class="flex items-center justify-between mb-8">
-      <div class="flex items-center gap-3">
-        <CopyButton client:load text={data.promptText} label="Copy Prompt" size="lg" promptSlug={data.slug} tool={data.tool} category={data.category} />
-        <VoteButtons client:load promptSlug={data.slug} />
-      </div>
-      <ShareButtons url={pageUrl} title={`Prompt of the Day: ${data.title}`} />
-    </div>
-
-    <!-- Description -->
-    <div class="mb-8">
-      <h2 class="text-xl mb-3">About This Prompt</h2>
-      <p class="text-[var(--color-text-secondary)] leading-relaxed">{data.description}</p>
-    </div>
-
-    <!-- Variables -->
-    {data.variables.length > 0 && (
-      <div class="mb-8">
-        <h2 class="text-xl mb-3">Variables to Customize</h2>
-        <div class="space-y-3">
-          {data.variables.map((v) => (
-            <div class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4">
-              <code class="rounded bg-teal-500/10 px-2 py-0.5 text-sm font-[var(--font-mono)] text-[var(--color-accent)]">
-                [{v.name}]
-              </code>
-              <p class="mt-1 text-sm text-[var(--color-text-secondary)]">{v.description}</p>
-              <p class="mt-1 text-xs text-[var(--color-text-muted)]">Example: {v.example}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    )}
-
-    <div class="text-center mt-12">
-      <a href={`/prompts/${data.slug}/`} class="text-sm font-[var(--font-display)] font-medium text-[var(--color-accent)] hover:underline">
-        View full prompt details &rarr;
-      </a>
-    </div>
-  </section>
-
+  <PromptDetail data={data} pageUrl={pageUrl} daily={formattedDate} />
+  <NewsletterSignup compact />
   <Footer slot="footer" />
 </BaseLayout>

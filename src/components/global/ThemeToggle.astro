@@ -7,12 +7,7 @@ interface Props {
 const { label = 'Toggle dark/light mode' } = Astro.props;
 ---
 
-<button
-  id="theme-toggle"
-  type="button"
-  aria-label={label}
-  class="surface-glass-ui relative flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] transition-colors"
->
+<button id="theme-toggle" type="button" aria-label={label} class="circle plain">
   <!-- Moon icon (shown in light mode — click to go dark) -->
   <svg
     class="theme-icon-moon h-4 w-4 text-[var(--color-text-muted)]"
@@ -62,7 +57,11 @@ const { label = 'Toggle dark/light mode' } = Astro.props;
       html.classList.add('theme-transition-disabled');
       html.classList.remove('dark', 'light');
       if (newTheme === 'dark') html.classList.add('dark');
-      localStorage.setItem('api-theme', newTheme);
+      try {
+        localStorage.setItem('api-theme', newTheme);
+      } catch {
+        /* Session only. */
+      }
       updateIcons();
 
       requestAnimationFrame(() => {

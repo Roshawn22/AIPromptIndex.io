@@ -1,0 +1,57 @@
+---
+import Icon, { type IconName } from '../ui/Icon';
+import NewsletterSignup from '../common/NewsletterSignup.astro';
+import { CATEGORY_DISPLAY_NAMES } from '../../lib/constants';
+interface Props {
+  items: { slug: string; name: string; description: string; promptCount: number }[];
+  tools?: boolean;
+}
+const { items, tools } = Astro.props;
+const categories = Object.keys(CATEGORY_DISPLAY_NAMES);
+---
+
+<div class="overview between">
+  <div>
+    <h1 class="display">{tools ? 'Prompts by AI Tool' : 'Prompts by Category'}</h1>
+    <p>
+      {tools
+        ? 'Find the best prompts for your favorite AI tool'
+        : 'Find the perfect prompt for your use case'}
+    </p>
+  </div>
+  <a class="btn secondary" href={tools ? '/categories/' : '/tools/'}>
+    {tools ? 'Prompts by Category' : 'Prompts by AI Tool'}
+    <Icon name="arrow" />
+  </a>
+</div>
+<div class="cards directory">
+  {items.map((item, i) => (
+    <a class="card" href={`/${tools ? 'tools' : 'categories'}/${item.slug}/`}>
+      <div class="between">
+        <span class="title inline">
+          <span
+            class:list={['tag tile', tools ? categories[i % categories.length] : item.slug]}
+            aria-hidden="true"
+          >
+            {tools ? (
+              item.name
+                .split(/[- ]/)
+                .map((w) => w[0])
+                .join('')
+                .slice(0, 2)
+            ) : (
+              <Icon name={item.slug as IconName} />
+            )}
+          </span>
+          {item.name}
+        </span>
+        <Icon name="arrow" />
+      </div>
+      <p class="sm">{item.description}</p>
+      <span class="cap muted">
+        {item.promptCount} {item.promptCount === 1 ? 'prompt' : 'prompts'}
+      </span>
+    </a>
+  ))}
+</div>
+<NewsletterSignup />

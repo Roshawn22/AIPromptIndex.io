@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import crypto from 'node:crypto';
+import { sourceFingerprint } from './scripts/localization/source-fingerprint.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import react from '@astrojs/react';
@@ -188,20 +188,6 @@ const localizedLocales = fs.existsSync(i18nDirPath)
       .sort()
   : [];
 
-/** @param {any} page */
-function getPilotSourceFingerprint(page) {
-  let sourceValue = '';
-  if (page?.type === 'home') {
-    sourceValue = fs.readFileSync(path.join(repoRoot, 'src/pages/index.astro'), 'utf8');
-  } else if (page?.type === 'roundup') {
-    sourceValue = JSON.stringify(bestofPages.find((roundup) => roundup.slug === page.sourceSlug));
-  } else if (page?.type === 'prompt') {
-    const sourcePath = path.join(promptsDirPath, `${page.sourceSlug}.json`);
-    if (fs.existsSync(sourcePath)) sourceValue = fs.readFileSync(sourcePath, 'utf8');
-  }
-  return crypto.createHash('sha256').update(sourceValue).digest('hex').slice(0, 12);
-}
-
 // A locale is approved when every page is approved against the current English source.
 const approvedLocales = localizedLocales.filter((locale) => {
   const pilot = loadJsonFile(path.join(i18nDirPath, locale, 'pilot-pages.json'), { pages: {} });
@@ -209,7 +195,7 @@ const approvedLocales = localizedLocales.filter((locale) => {
   return pages.length > 0 && pages.every(
     (page) => page
       && page.reviewStatus === 'approved'
-      && page.sourceFingerprint === getPilotSourceFingerprint(page)
+      && page.sourceFingerprint === sourceFingerprint(repoRoot, page, bestofPages)
   );
 });
 const indexableLocales = publicEnv.PUBLIC_LOCALIZATION_PILOT_INDEXABLE === 'true' ? approvedLocales : [];

@@ -1,0 +1,110 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../ui/Icon';
+import { Info, More } from './Controls';
+import PromptEditor from './PromptEditor';
+import SavePrompt from './Favorites';
+import VoteButtons from './VoteButtons';
+import ShareButtons from '../common/ShareButtons.astro';
+import Links from '../directory/Links.astro';
+import { CATEGORY_DISPLAY_NAMES as categories } from '../../lib/constants';
+import tools from '../../data/tools/tools.json';
+import { template } from '../../lib/library';
+interface Props {
+  data: CollectionEntry<'prompts'>['data'];
+  pageUrl: string;
+  daily?: string;
+  relatedPrompts?: CollectionEntry<'prompts'>[];
+  collections?: { url: string; title: string }[];
+  faq?: { q: string; a: string }[];
+}
+const { data, pageUrl, daily, relatedPrompts = [], collections = [], faq = [] } = Astro.props;
+const p = template(data);
+const tool = tools.find((t) => t.slug === p.tool);
+---
+
+<div class="detail-head">
+  <div>
+    {daily ? (
+      <div class="inline link sm return">
+        <Icon name="day" />
+        Prompt of the Day · {daily}
+      </div>
+    ) : (
+      <a class="inline sm link return" href={'/categories/' + p.category + '/'}>
+        <Icon name="back" />
+        {categories[p.category]}
+      </a>
+    )}
+    <h1 class="display">{p.title}</h1>
+    <Info p={p} />
+  </div>
+  <div class="bits">
+    <a class="btn secondary" href={'/compare/?left=' + p.slug} aria-label="Compare">
+      <Icon name="compare" />
+      Compare
+    </a>
+    <SavePrompt client:load slug={p.slug} title={p.title} />
+  </div>
+</div>
+<div class="workbench detail">
+  <PromptEditor client:load p={p} toolUrl={tool?.affiliateUrl || tool?.websiteUrl} />
+  <div class="notes">
+    <section class="band">
+      <h2 class="heading">About This Prompt</h2>
+      <p>{data.description}</p>
+    </section>
+    {data.tips.length > 0 && (
+      <section class="band">
+        <h2 class="heading">Tips for Best Results</h2>
+        <ul>
+          {data.tips.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {data.exampleOutput && (
+      <details class="sample-output">
+        <summary>Example Output</summary>
+        <div class="example">{data.exampleOutput}</div>
+      </details>
+    )}
+    {faq.length > 0 && (
+      <details>
+        <summary>Frequently Asked Questions</summary>
+        {faq.map((f) => (
+          <section class="band">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </section>
+        ))}
+      </details>
+    )}
+    {data.tags.length > 0 && <p class="sm muted actions">{data.tags.join(' · ')}</p>}
+    {data.relatedGuide && (
+      <div class="actions">
+        <More href={data.relatedGuide.url}>{data.relatedGuide.title}</More>
+      </div>
+    )}
+    <div class="between actions">
+      <VoteButtons client:visible promptSlug={p.slug} />
+      <ShareButtons url={pageUrl} title={daily ? 'Prompt of the Day: ' + p.title : p.title} />
+    </div>
+  </div>
+  <aside>
+    <Links
+      title="Related Prompts"
+      links={relatedPrompts.map(({ data: r }) => ({ href: '/prompts/' + r.slug + '/', title: r.title }))}
+    />
+    {collections.length > 0 && (
+      <details>
+        <summary>Also Featured In</summary>
+        {collections.map((c) => (
+          <More href={c.url}>{c.title}</More>
+        ))}
+      </details>
+    )}
+    {daily && <More href="/prompts/">View all prompts</More>}
+  </aside>
+</div>

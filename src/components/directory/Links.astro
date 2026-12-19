@@ -1,0 +1,23 @@
+---
+import Icon from '../ui/Icon';
+interface Props {
+  title: string;
+  links: ({ href: string; title: string } | null)[];
+}
+const { title, links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <div class="side-section">
+    <h2 class="heading">{title}</h2>
+    {links.map(
+      (l) =>
+        l && (
+          <a class="inline sm link" href={l.href}>
+            {l.title}
+            <Icon name="arrow" />
+          </a>
+        ),
+    )}
+  </div>
+)}

@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { libraryEntry } from '../../lib/library';
+import Icon from '../ui/Icon';
+import PromptFilter from '../prompt/PromptFilter';
+import NewsletterSignup from '../common/NewsletterSignup.astro';
+interface Props {
+  title: string;
+  intro: string;
+  prompts: CollectionEntry<'prompts'>[];
+  parent?: [string, string];
+  tool?: { name: string; slug: string; affiliateUrl?: string };
+  category?: boolean;
+  combination?: boolean;
+  library?: boolean;
+  countLabel?: string;
+}
+const { title, intro, prompts, parent, tool, category, combination, library, countLabel } = Astro.props;
+---
+
+<div class="overview between">
+  <div>
+    {parent && (
+      <a class="inline sm link return" href={parent[0]}>
+        <Icon name="back" />
+        {parent[1]}
+      </a>
+    )}
+    <h1 class="display">{title}</h1>
+    <p>{intro}</p>
+  </div>
+  {tool?.affiliateUrl ? (
+    <a
+      href={tool.affiliateUrl}
+      data-outbound-tool-slug={tool.slug}
+      data-outbound-tool-destination="official_site"
+      rel="noopener noreferrer sponsored"
+      target="_blank"
+      class="btn secondary"
+    >
+      Visit {tool.name}
+      <Icon name="arrow" />
+    </a>
+  ) : (
+    <a href="/prompt-of-the-day/" class="btn secondary">
+      <Icon name="day" />
+      Prompt of the Day
+    </a>
+  )}
+</div>
+<div class="split browse">
+  <div>
+    <PromptFilter
+      client:load
+      prompts={prompts.map(libraryEntry)}
+      fixedTool={Boolean(tool || combination)}
+      fixedCategory={Boolean(category || combination)}
+      library={library}
+      countLabel={countLabel}
+    />
+    <slot />
+    {prompts.length > 8 && (
+      <details class="all-links">
+        <summary>All Prompts ({prompts.length})</summary>
+        <div class="stack sm">
+          {prompts.map(({ data: p }) => (
+            <a class="link" href={`/prompts/${p.slug}/`}>
+              {p.title}
+            </a>
+          ))}
+        </div>
+      </details>
+    )}
+  </div>
+  <aside>
+    <slot name="related" />
+    <a href="/best/" class="inline sm link">
+      All Collections
+      <Icon name="arrow" />
+    </a>
+  </aside>
+</div>
+<NewsletterSignup />

@@ -1,0 +1,160 @@
+import { useRef, useState } from 'react';
+import { promptParts, type Template } from '../../lib/library';
+import { checkVariableFit } from '../../lib/assist';
+import { TOOL_DISPLAY_NAMES as tools } from '../../lib/constants';
+import Icon from '../ui/Icon';
+import { Copy, More, PromptBox } from './Controls';
+
+export default function PromptEditor({
+  p,
+  builder = false,
+  toolUrl,
+}: {
+  p: Template;
+  builder?: boolean;
+  toolUrl?: string;
+}) {
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [hints, setHints] = useState<Record<string, string>>({});
+  const [editing, setEditing] = useState('');
+  const fields = useRef(new Map<string, HTMLInputElement>());
+  const parts = promptParts(p, values);
+  const text = parts.map((part) => part.text).join('');
+  const filled = (name: string) => Boolean(values[name]?.trim());
+  const count = p.variables.filter((v) => filled(v.name)).length;
+  function edit(name: string) {
+    const input = fields.current.get(name);
+    input?.focus({ preventScroll: true });
+    input?.scrollIntoView({ block: 'nearest' });
+  }
+  async function check(v: Template['variables'][number], value: string) {
+    if (!builder || !value.trim() || value.trim() === v.example) return;
+    const fits = await checkVariableFit({
+      promptTitle: p.title,
+      variableName: v.name,
+      variableDescription: v.description,
+      example: v.example,
+      value: value.trim(),
+    });
+    if (fits !== null && fits < 0.25 && fields.current.get(v.name)?.value === value)
+      setHints((old) => ({ ...old, [v.name]: value }));
+  }
+  const parameters = (
+    <section className="form stack parameters" aria-label="Customize Variables">
+      <div className="between">
+        <h2>Customize Variables</h2>
+        <span className="sm muted" data-progress aria-live="polite">
+          {count} / {p.variables.length}
+        </span>
+      </div>
+      <div className="segments" aria-hidden="true">
+        {p.variables.map((v) => (
+          <i key={v.name} className={filled(v.name) ? 'complete' : ''} />
+        ))}
+      </div>
+      {p.variables.map((v) => (
+        <label key={v.name}>
+          <span>{v.description}</span>
+          <input
+            name={v.name}
+            placeholder={'[' + v.name + ']'}
+            autoComplete="off"
+            ref={(el) => {
+              if (el) fields.current.set(v.name, el);
+              else fields.current.delete(v.name);
+            }}
+            value={values[v.name] ?? ''}
+            onChange={(e) => setValues({ ...values, [v.name]: e.target.value })}
+            onFocus={() => setEditing(v.name)}
+            onBlur={(e) => {
+              setEditing('');
+              void check(v, e.currentTarget.value);
+            }}
+          />
+          <small className="muted sm">e.g., {v.example}</small>
+          {hints[v.name] && hints[v.name] === values[v.name] && (
+            <small role="status">Check that this value matches the example.</small>
+          )}
+        </label>
+      ))}
+      <div className="between reset-line">
+        <button
+          className="sm link"
+          disabled={!Object.values(values).some(Boolean)}
+          onClick={() => {
+            setValues({});
+            setHints({});
+          }}
+        >
+          Reset to defaults
+        </button>
+        {count > 0 && (
+          <span data-custom>
+            <Copy p={p} text={text} />
+          </span>
+        )}
+      </div>
+    </section>
+  );
+  const output = (
+    <div className="output">
+      {!builder && p.variables.length > 0 && (
+        <button
+          className="inline sm link"
+          data-edit
+          onClick={() => edit((p.variables.find((v) => !filled(v.name)) ?? p.variables[0]).name)}
+        >
+          <Icon name="sliders" />
+          Customize Variables
+          <Icon name="down" />
+        </button>
+      )}
+      <PromptBox p={p} text={text} title={builder ? 'Preview & Copy' : 'Prompt'}>
+        {parts.map(({ name, text }, i) =>
+          name ? (
+            <button
+              key={i}
+              type="button"
+              className={'slot' + (filled(name) ? ' filled' : '') + (editing === name ? ' editing' : '')}
+              aria-label={'Edit [' + name + ']'}
+              onClick={() => edit(name)}
+            >
+              {text}
+            </button>
+          ) : (
+            text
+          ),
+        )}
+      </PromptBox>
+      <div className="between actions">
+        <More href={builder ? '/prompts/' + p.slug + '/' : '/prompt-builder/?prompt=' + p.slug}>
+          {builder ? 'View full prompt page' : 'Prompt Builder'}
+        </More>
+        {toolUrl && (
+          <a
+            className="inline sm link"
+            href={toolUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            data-outbound-tool-slug={p.tool}
+            data-outbound-tool-destination="official_site"
+          >
+            Open in {tools[p.tool]}
+            <Icon name="arrow" />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+  return builder ? (
+    <div className="workbench builder">
+      {parameters}
+      {output}
+    </div>
+  ) : (
+    <>
+      {output}
+      {parameters}
+    </>
+  );
+}

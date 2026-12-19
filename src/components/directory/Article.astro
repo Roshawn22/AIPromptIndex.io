@@ -1,0 +1,111 @@
+---
+import Icon from '../ui/Icon';
+import ShareButtons from '../common/ShareButtons.astro';
+import Cards from './Cards.astro';
+import NewsletterSignup from '../common/NewsletterSignup.astro';
+interface Props {
+  section: string;
+  href: string;
+  title: string;
+  url: string;
+  author: string;
+  published: string;
+  updated?: string;
+  tags: string[];
+  label: string;
+  headings: { depth: number; slug: string; text: string }[];
+  related: { title: string; href: string; description: string }[];
+}
+const { section, href, title, url, author, published, updated, tags, label, headings, related } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2);
+const date = (d: string) =>
+  new Date(d).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<div class="overview between">
+  <div>
+    <a class="inline sm link return" href={href}>
+      <Icon name="back" />
+      {section}
+    </a>
+    <h1 class="display">{title}</h1>
+    <p>
+      By <strong>{author}</strong> · <time datetime={published}>{date(published)}</time>
+      {updated && (
+        <>
+          {' '}
+          · Updated <time datetime={updated}>{date(updated)}</time>
+        </>
+      )}{' '}
+      · <span class="capitalize">{label}</span>
+    </p>
+  </div>
+</div>
+<div class="split article">
+  <article>
+    <div class="prose">
+      <slot />
+    </div>
+    <div class="between actions">
+      <span class="sm muted">{tags.join(' · ')}</span>
+      <ShareButtons url={url} title={title} />
+    </div>
+  </article>
+  {toc.length > 0 && (
+    <aside>
+      <div class="side-section">
+        <details class="contents" open>
+          <summary>Table of Contents</summary>
+          <nav class="toc" aria-label="Table of Contents">
+            {toc.map((h) => (
+              <a class="sm quiet" href={'#' + h.slug}>
+                {h.text}
+              </a>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </aside>
+  )}
+</div>
+{related.length > 0 && (
+  <section class="band">
+    <h2 class="heading">{section}</h2>
+    <Cards items={related} />
+  </section>
+)}
+<NewsletterSignup compact />
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.article .contents');
+  if (menu) {
+    const desktop = matchMedia('(min-width:980px)');
+    const layout = () => {
+      menu.open = desktop.matches;
+    };
+    layout();
+    desktop.addEventListener('change', layout);
+    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('nav a'));
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let active = -1;
+    function mark() {
+      let next = 0;
+      heads.forEach((h, i) => {
+        if (h && h.getBoundingClientRect().top <= 72) next = i;
+      });
+      if (next === active) return;
+      links[active]?.removeAttribute('aria-current');
+      links[next]?.setAttribute('aria-current', 'location');
+      active = next;
+    }
+    mark();
+    window.addEventListener('scroll', mark, { passive: true });
+    menu.querySelector('nav')?.addEventListener('click', () => {
+      if (!desktop.matches) menu.open = false;
+    });
+  }
+</script>
