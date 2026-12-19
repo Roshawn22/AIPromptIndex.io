@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     `> Free, curated library of ${prompts.length} copy-ready AI prompts with customizable variables, usage tips, and example outputs across ${tools.length} AI tools and ${categories.length} categories. No login or paywall required to browse, customize, or copy prompts.`,
     '',
     '## Core Pages',
+    `- [Prompt field research](${siteUrl}/research/prompt-fields/): Field counts and labels across 177 templates, with dated CSV and JSON downloads`,
     `- [Homepage & Prompt Library](${siteUrl}/): Search, filter, preview, and copy all ${prompts.length} prompts`,
     `- [Full Prompt Library](${siteUrl}/prompts/): Browse and filter all prompts by tool, category, and difficulty`,
     `- [AI Prompt Checker](${siteUrl}/prompt-checker/): Check a draft for task, context, audience, format and limits in the browser`,

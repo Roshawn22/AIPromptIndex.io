@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/global/Header.astro';
+import Footer from '../../../components/global/Footer.astro';
+import rows from '../../../data/research/prompt-fields-2026-12-19.json';
+import { groupBy, summarize } from '../../../lib/prompt-research';
+
+const path = '/research/prompt-fields/';
+const url = new URL(path, Astro.site).href;
+const date = '2026-12-19';
+const title = 'Inside 177 AI prompt templates';
+const description = 'Explore 857 fill-in fields across 177 AI prompt templates. Compare categories, tools and difficulty levels, then download the field names and counts.';
+const downloads = [
+  { label: 'CSV', type: 'text/csv', href: path + date + '.csv' },
+  { label: 'JSON', type: 'application/json', href: path + date + '.json' },
+];
+const stats = summarize(rows);
+const histogram = Array.from({ length: Math.max(...rows.map(r => r.field_count)) }, (_, i) =>
+  rows.filter(r => r.field_count === i + 1).length);
+const peak = Math.max(...histogram);
+const frequency = new Map<string, number>();
+for (const name of rows.flatMap(r => r.fields)) frequency.set(name, (frequency.get(name) ?? 0) + 1);
+const once = [...frequency.values()].filter(n => n === 1).length;
+const example = rows.find(r => r.url.endsWith('/portfolio-case-study/'))!;
+const groups = [
+  { label: 'Category', data: groupBy(rows, 'category') },
+  { label: 'Tool', data: groupBy(rows, 'tool') },
+  { label: 'Difficulty', data: groupBy(rows, 'difficulty') },
+];
+const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
+---
+<BaseLayout
+  title={title}
+  description={description}
+  loadMonoFont
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Prompt research', url: path }]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: title,
+    description,
+    url,
+    datePublished: date,
+    creator: { '@type': 'Organization', name: 'AI Prompt Index', url: Astro.site?.href },
+    isBasedOn: new URL('/catalog.json', url).href,
+    variableMeasured: ['Field count per template', 'Field names'],
+    distribution: downloads.map(d => ({
+      '@type': 'DataDownload', encodingFormat: d.type, contentUrl: new URL(d.href, url).href,
+    })),
+  }}
+>
+  <Header slot="header" />
+  <article class="study">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Research · <time datetime={date}>December 19, 2026</time></p>
+        <h1>{title}</h1>
+        <p class="lead">We counted {stats.total} fill-in fields across our library. The median template asks for {stats.median} details, but some ask for as many as {histogram.length}.</p>
+        <div class="downloads">
+          {downloads.map((d, i) => (
+            <a class:list={['btn', { secondary: i === 1 }]} href={d.href} download>Download {d.label}</a>
+          ))}
+        </div>
+        <a class="text-link sm" href="#method">How we counted fields</a>
+      </div>
+      <figure>
+        <figcaption class="heading">How many fields per template?</figcaption>
+        <p class="sm muted">Number of templates</p>
+        <ol class="bars" role="list">
+          {histogram.map((count, i) => (
+            <li class:list={[{ peak: count === peak }]}>
+              <span class="sr-only">{i + 1} fields, {count} templates</span>
+              <span aria-hidden="true">{count}</span>
+              <i aria-hidden="true" style={{height: count * 100 / peak + '%'}}></i>
+              <span aria-hidden="true">{i + 1}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="axis sm muted">Fields per template</p>
+        <p class="note"><strong>{peak} templates</strong> have four fields. {histogram.slice(2, 5).reduce((a,b) => a+b)} of {rows.length} have three to five.</p>
+      </figure>
+    </div>
+    <section class="study-section">
+      <div>
+        <p class="eyebrow">A closer look</p>
+        <h2>What counts as a field?</h2>
+        <p>A field is a named blank that you fill in before using a prompt. For example, <a class="text-link" href={example.url}>{example.title}</a> asks for these four details.</p>
+        <ul class="tokens" role="list">{example.fields.map(field => <li>[{field}]</li>)}</ul>
+      </div>
+      <div class="finding">
+        <h2>{once} of {frequency.size} field names appear just once</h2>
+        <p>Most names are specific to a single template. Even the most common label, <code>[LANGUAGE]</code>, appears in only {frequency.get('LANGUAGE')} templates.</p>
+        <p>Exact wording matters here. We count <code>[TARGET_CLIENTS]</code> and <code>[AUDIENCE]</code> separately, even when both describe who will read the result.</p>
+      </div>
+    </section>
+    <section class="study-section">
+      <div>
+        <p class="eyebrow">Explore the data</p>
+        <h2>Where do the counts differ?</h2>
+        <p>Image generation templates have a median of 6.5 fields, compared with 4 for coding. The two middle image templates have 6 and 7 fields, so their midpoint falls between whole numbers.</p>
+        <p>More fields don’t necessarily mean a harder task. Beginner and advanced templates both have a median of 4.</p>
+      </div>
+      <div>
+        {groups.map(({label, data}, i) => (
+          <details open={i === 0}>
+            <summary>By {label.toLowerCase()}</summary>
+            <table aria-label={'Fields by ' + label.toLowerCase()}>
+              <thead><tr>
+                <th scope="col">{label}</th><th scope="col">Templates</th><th scope="col">Total fields</th><th scope="col">Median fields</th>
+              </tr></thead>
+              <tbody>
+                {data.map(d => <tr>
+                  <th scope="row">{d.name}</th><td>{d.templates}</td><td>{d.total}</td>
+                  <td><div class="meter"><i aria-hidden="true" style={{width: d.median * 72 / maxMedian + '%'}}></i>{d.median}</div></td>
+                </tr>)}
+              </tbody>
+            </table>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section class="study-section" id="method">
+      <div>
+        <p class="eyebrow">Method and scope</p>
+        <h2>How to reproduce the results</h2>
+        <p>We took a snapshot of all {rows.length} templates in the <a class="text-link" href="/catalog.json">AI Prompt Index catalog</a> on December 19, 2026. The live catalog can change. Both files above preserve the same snapshot.</p>
+        <p>Each template has one editorial category, tool and difficulty level. These findings describe our library only. We didn’t collect user inputs or test model performance.</p>
+      </div>
+      <div>
+        <h3>Read the files</h3>
+        <p>Each row gives the template title, URL, tool, category, difficulty, field count and field names. The <code>fields</code> column is a list in JSON and uses a vertical bar (|) as the separator in CSV.</p>
+        <h3>Count and compare</h3>
+        <p>Count each named placeholder once per template, even if it repeats in the text. Group rows by category, tool or difficulty and take the median of <code>field_count</code>. To find unique labels, combine the field lists and tally exact, case-sensitive matches without brackets.</p>
+        <h3>Suggested citation</h3>
+        <p>AI Prompt Index. <cite>{title}</cite>. December 19, 2026. <a class="text-link" href={url}>{url}</a></p>
+      </div>
+    </section>
+  </article>
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .study { padding: 24px 0 48px; line-height: 1.55; }
+  .intro, .study-section { display: grid; grid-template-columns: 1fr 1.18fr; gap: clamp(32px, 6vw, 96px); padding: 48px 0; }
+  .intro { align-items: center; }
+  .study-section { border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .study h1, .study h2 { font: 600 clamp(26px, 2.4vw, 34px)/1.18 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+  .study h1 { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.07; margin: 18px 0; }
+  .study h3 { font: 600 18px/1.4 var(--display); }
+  .study p { color: var(--body); overflow-wrap: anywhere; }
+  .study p + p, .study-section h2 + p, .study h3 + p { margin-top: 12px; }
+  .study p + h3 { margin-top: 24px; }
+  .study .eyebrow { font: 500 12px/18px var(--mono); color: var(--teal); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+  .lead { font-size: 19px; line-height: 1.5; }
+  .downloads, .study .tokens { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; list-style: none; }
+  .text-link { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+  .text-link:hover { color: var(--deep); }
+  .study figure { background: var(--wash); border: 1px solid var(--line); border-radius: var(--panel); margin: 0; padding: clamp(16px, 2.5vw, 32px); }
+  figcaption { margin-bottom: 24px; }
+  .study li + li { margin-top: 0; }
+  .study .tokens { padding: 0; }
+  .study .bars { display: grid; grid-template-columns: repeat(13, 1fr); padding: 0; margin: 30px 0 0; height: 155px; list-style: none; border-bottom: 1px solid var(--control); }
+  .bars li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: end; font: 500 12px/18px var(--mono); }
+  .bars li > span:last-child { position: absolute; top: calc(100% + 6px); }
+  .bars i { width: 72%; flex: none; background: var(--teal); opacity: .57; border-radius: 4px 4px 0 0; }
+  .bars .peak i, .bars li:hover i { opacity: 1; }
+  .peak, strong, code { color: var(--deep); }
+  .study .axis { margin-top: 29px; text-align: center; }
+  .note { padding-top: 16px; border-top: 1px solid var(--line); }
+  .tokens li, code { font: 500 13px/20px var(--mono); }
+  .tokens li { color: var(--deep); background: var(--mint); border-radius: var(--radius); padding: 5px 9px; }
+  .finding { border-left: 3px solid var(--teal); padding-left: 24px; align-self: center; }
+  details { border-bottom: 1px solid var(--line); }
+  .study summary { padding: 14px 0; font-weight: 600; }
+  summary::marker { color: var(--teal); }
+  .study table { min-width: 0; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+  .study th, .study td { padding: 10px 5px; border-top: 1px solid var(--line); }
+  th { font-weight: 500; }
+  th:first-child { text-align: left; text-transform: capitalize; }
+  th:last-child { width: 29%; }
+  .study thead { font-size: 13px; color: var(--soft); }
+  .meter { display: flex; align-items: center; justify-content: space-between; }
+  .meter i { height: 7px; background: var(--teal); border-radius: var(--pill); }
+  @media (max-width: 900px) {
+    .intro, .study-section { grid-template-columns: minmax(0, 1fr); padding: 32px 0; gap: 28px; }
+    .study { padding: 0 0 24px; }
+  }
+  @media (max-width: 520px) {
+    .study h1 { font-size: 36px; }
+    .study .btn { padding: 0 10px; font-size: 13px; }
+    .bars li { font-size: 10px; }
+    .study table, .study thead { font-size: 12px; line-height: 1.4; }
+    .study th, .study td { padding: 9px 3px; }
+    th:last-child { width: 22%; }
+    .study th { overflow-wrap: normal; }
+    .meter { justify-content: end; }
+    .meter i { display: none; }
+  }
+</style>
