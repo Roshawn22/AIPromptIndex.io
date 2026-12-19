@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodeHTML } from 'entities';
+import { SEO_TITLE_MAX } from '../localization/seo-limits.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -78,6 +80,21 @@ function findPatternIssues(files, patterns, label) {
   return issues;
 }
 
+function findTitleIssues(files) {
+  const issues = [];
+  const seen = new Map();
+  for (const file of files) {
+    const html = fs.readFileSync(file, 'utf8');
+    const title = decodeHTML(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '').trim();
+    const label = !title.includes('AIPromptIndex') ? 'missing title or site name'
+      : title.length > SEO_TITLE_MAX ? 'title too long'
+      : seen.has(title) ? `duplicate title with ${seen.get(title)}` : null;
+    if (label) issues.push({ label, file: relative(file), line: 1, text: title });
+    seen.set(title, relative(file));
+  }
+  return issues;
+}
+
 function findSitemapQueryUrls() {
   const issues = [];
   const sitemapFiles = walkFiles(distRoot).filter((filePath) => /sitemap.*\.xml$/.test(path.basename(filePath)));
@@ -108,6 +125,7 @@ const issues = [
   ...findPatternIssues(sourceFiles, blockedSourcePatterns, 'source prompt query link'),
   ...findPatternIssues(htmlFiles, blockedSourcePatterns, 'built prompt query link'),
   ...findSitemapQueryUrls(),
+  ...findTitleIssues(htmlFiles),
 ];
 
 if (issues.length > 0) {

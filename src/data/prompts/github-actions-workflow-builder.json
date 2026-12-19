@@ -18,6 +18,6 @@
   "exampleOutput": "```yaml\nname: CI/CD Pipeline\n\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  release:\n    types: [published]\n  workflow_dispatch:\n    inputs:\n      environment:\n        description: 'Deploy target'\n        required: true\n        type: choice\n        options: [staging, production]\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n\njobs:\n  lint-and-typecheck:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: pnpm/action-setup@v3\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: 'pnpm'\n      # Lint and type check run in parallel...\n```",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
-  "metaTitle": "GitHub Actions Workflow Builder Prompt for GitHub Copilot",
+  "metaTitle": "GitHub Actions Workflows for GitHub Copilot",
   "metaDescription": "Build production CI/CD workflows for GitHub Actions with this Copilot prompt. Includes caching, matrix testing, deployment gates, and rollback procedures."
 }

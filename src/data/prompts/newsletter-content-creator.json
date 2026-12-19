@@ -49,6 +49,6 @@
   "exampleOutput": "**Subject:** Your notes are a graveyard. Fix that.\n**Preview:** How Claude Projects turns scattered thoughts into a working system\n\n---\n\nHey friend,\n\nI spent last Tuesday looking for a client brief I *know* I saved somewhere. Twenty minutes of searching. Found it in my Downloads folder, sandwiched between two memes.\n\nThat was my wake-up call. This week, I rebuilt my entire knowledge system in under an hour.\n\n---\n\n## The Second Brain You'll Actually Use\n\nMost \"second brain\" systems fail for one reason: they require you to be organized *before* you can get organized...\n\n---\n\n## 3 Links Worth Your Time\n1. **Claude Projects Documentation** — The official guide is actually well-written...\n2. **Tiago Forte's PARA Method (Updated for AI)** — The original framework, now adapted...\n3. **My Template** — I'm sharing the exact project structure I use...",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
-  "metaTitle": "Weekly Newsletter Content Creator Prompt for ChatGPT",
+  "metaTitle": "Weekly Newsletter Generator for ChatGPT",
   "metaDescription": "Generate complete weekly newsletter editions with ChatGPT. Subject lines, articles, and curated links ready to send."
 }

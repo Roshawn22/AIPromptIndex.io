@@ -17,6 +17,6 @@
   "exampleOutput": "## Executive Summary\n\n1. Revenue peaked in Q4 with a 34% increase over Q3, driven primarily by the holiday promotional campaign launched November 15.\n2. Customer acquisition cost (CAC) increased 22% year-over-year while lifetime value (LTV) decreased 8%, creating a concerning LTV:CAC ratio decline from 3.2 to 2.4.\n3. Mobile transactions now represent 67% of all orders, up from 51% in the prior year.\n4. Three product categories account for 78% of total revenue...",
   "isFeatured": true,
   "dateAdded": "2026-04-01",
-  "metaTitle": "CSV Data Analysis Report Generator for ChatGPT",
+  "metaTitle": "CSV Data Analysis Report for ChatGPT",
   "metaDescription": "Turn raw CSV data into actionable business reports with statistics and recommendations. Try this free ChatGPT data analysis prompt."
 }

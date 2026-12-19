@@ -17,6 +17,6 @@
   "exampleOutput": "## Plain-English Summary\nResearchers found that people make worse purchasing decisions when they have already made many choices in an online shopping session. After about 12 product decisions, shoppers are 34% more likely to either impulse-buy or abandon their cart entirely. The effect is strongest in the evening hours.\n\n## Structured Summary\n**Research Question:** Does decision fatigue accumulate during online shopping sessions, and if so, how does it affect purchase quality and cart abandonment rates?\n**Methodology:** Randomized controlled experiment with 2,400 participants, tracked via eye-tracking and click-stream data across a simulated e-commerce platform over 3 sessions.\n**Key Findings:** Decision quality degraded significantly after 12+ product evaluations (p < 0.001)...\n\n## Methodology Critique\n**Strengths:** Large sample size (n=2,400), rigorous randomization, objective behavioral measures rather than self-report.\n**Weaknesses:** Simulated environment may not replicate real shopping motivation; participants knew they were being observed (Hawthorne effect).",
   "isFeatured": false,
   "dateAdded": "2026-04-01",
-  "metaTitle": "Research Paper Summarizer and Critic for Claude",
+  "metaTitle": "Research Paper Summary and Review for Claude",
   "metaDescription": "Summarize and critically evaluate research papers with methodology analysis. Try this Claude prompt for literature reviews and academic study."
 }

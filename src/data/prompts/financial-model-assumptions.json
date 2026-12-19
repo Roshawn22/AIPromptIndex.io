@@ -53,6 +53,6 @@
   "exampleOutput": "## Revenue Drivers\n| Assumption | Conservative | Base Case | Aggressive | Rationale |\n|-----------|-------------|-----------|------------|----------|\n| Monthly customer growth rate | 8% | 12% | 18% | Base: Median B2B SaaS growth at $180K ARR (OpenView SaaS Benchmarks 2025). Conservative: Assumes current sales capacity only. Aggressive: Assumes new sales hire in Q2. |\n| Monthly gross churn | 4.0% | 3.2% | 2.5% | Base: Current trailing 6-month average. Industry median for mid-market SaaS: 3-5% (Bessemer Cloud Index). |",
   "isFeatured": false,
   "dateAdded": "2026-04-01",
-  "metaTitle": "Financial Model Assumptions Builder for Claude",
+  "metaTitle": "Financial Model Assumptions for Claude",
   "metaDescription": "Build credible financial model assumptions with three-scenario analysis and industry benchmarks. Try this Claude prompt for startup financial planning."
 }

@@ -113,6 +113,15 @@ for (const locale of locales) {
       if (!html.includes(`<html lang="${locale}"`)) {
         errors.push(`${locale} ${sourcePath}: localized output is missing lang=${locale}.`);
       }
+      if (sourcePath !== '/') {
+        const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+          .map((match) => JSON.parse(match[1]));
+        const home = schemas.find((schema) => schema['@type'] === 'BreadcrumbList')?.itemListElement?.[0];
+        const homePath = pilot.pages['/'] ? `/${locale}/` : '/';
+        if (!home || home.name !== common.content.home || new URL(home.item).pathname !== homePath) {
+          errors.push(`${locale} ${sourcePath}: missing or incorrect localized home breadcrumb.`);
+        }
+      }
       if (indexable) {
         if (!html.includes('<link rel="alternate" hreflang="en"') || !html.includes(`<link rel="alternate" hreflang="${locale}"`)) {
           errors.push(`${locale} ${sourcePath}: approved output is missing reciprocal hreflang.`);

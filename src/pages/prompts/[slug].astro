@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { promptSeoTitle } from '../../../scripts/localization/seo-limits.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromptDetail from '../../components/prompt/PromptDetail.astro';
 import NewsletterSignup from '../../components/common/NewsletterSignup.astro';
@@ -64,29 +65,6 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptin
 const pageUrl = `${siteUrl}/prompts/${data.slug}/`;
 const categoryName = categoryDisplayNames[data.category] || data.category;
 
-const productJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  '@id': `${pageUrl}#product`,
-  name: data.title,
-  description: data.description,
-  image: `${siteUrl}/og-default.png`,
-  sku: data.slug,
-  category: `${toolName} > ${categoryName}`,
-  brand: {
-    '@type': 'Brand',
-    name: 'AIPromptIndex',
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    url: pageUrl,
-  },
-};
-
-// --- Structured Data: CreativeWork + Product + HowTo + FAQPage ---
 const creativeWorkJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -108,13 +86,6 @@ const creativeWorkJsonLd = {
     { '@type': 'SoftwareApplication', name: toolName },
     { '@type': 'Thing', name: categoryName },
   ],
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    url: pageUrl,
-  },
 };
 const howToJsonLd = {
   '@context': 'https://schema.org',
@@ -178,7 +149,7 @@ const faqJsonLd =
       }
     : null;
 
-const promptJsonLd = [creativeWorkJsonLd, productJsonLd, howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
+const promptJsonLd = [creativeWorkJsonLd, howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Prompt Library', url: '/prompts/' },
@@ -188,7 +159,7 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title={data.metaTitle || data.title}
+  title={promptSeoTitle(data)}
   description={data.metaDescription || data.description.slice(0, 160)}
   loadMonoFont={true}
   jsonLd={promptJsonLd}

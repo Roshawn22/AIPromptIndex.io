@@ -18,6 +18,6 @@
   "exampleOutput": "```yaml\nopenapi: 3.1.0\ninfo:\n  title: TaskFlow API\n  version: 2.1.0\n  description: Task management platform API for projects, tasks, and team collaboration.\n\nservers:\n  - url: https://api.taskflow.io/v2\n    description: Production\n\npaths:\n  /projects:\n    get:\n      summary: List all projects\n      description: Returns a paginated list of projects the authenticated user has access to.\n      tags: [Projects]\n      parameters:\n        - name: page\n          in: query\n          schema:\n            type: integer\n            default: 1\n        - name: per_page\n          in: query\n          schema:\n            type: integer\n            default: 20\n            maximum: 100\n      responses:\n        '200':\n          description: Successful response\n          content:\n            application/json:\n              schema:\n                $ref: '#/components/schemas/ProjectList'\n```",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
-  "metaTitle": "API Documentation Generator Prompt for GitHub Copilot",
+  "metaTitle": "API Docs Generator for GitHub Copilot",
   "metaDescription": "Auto-generate comprehensive API documentation from code with GitHub Copilot. OpenAPI specs and developer guides."
 }

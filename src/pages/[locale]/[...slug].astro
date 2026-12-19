@@ -126,7 +126,7 @@ const roundupJsonLd = sourceRoundup
   : undefined;
 const localizedBreadcrumbs = page.type !== 'home'
   ? [
-      { name: common.nav?.home || 'AIPromptIndex', url: `/${locale}/` },
+      { name: common.content.home, url: localizedPages['/'] ? localized('/') : '/' },
       { name: page.title, url: canonicalUrl },
     ]
   : undefined;

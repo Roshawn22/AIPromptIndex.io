@@ -18,6 +18,6 @@
   "exampleOutput": "## Pattern\n```\n^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$\n```\n\n## Breakdown\n- `^` - Start of string (ensures no leading characters)\n- `[a-zA-Z0-9._%+-]+` - One or more valid local-part characters (letters, digits, dots, underscores, percent, plus, hyphen)\n- `@` - Literal at symbol (exactly one)\n- `[a-zA-Z0-9.-]+` - One or more valid domain characters (supports subdomains via dots)\n- `\\.` - Literal dot before TLD\n- `[a-zA-Z]{2,}` - TLD must be at least 2 letters\n- `$` - End of string\n\n## Edge Cases to Test\n- `a [at] b.cc` (minimum valid email, convert [at] to the at symbol before testing) - Should MATCH\n- `user [at] 123.123.123.123` (IP address domain, convert [at] before testing) - Currently does NOT match...",
   "isFeatured": false,
   "dateAdded": "2026-04-01",
-  "metaTitle": "Regex Pattern Builder and Explainer for ChatGPT",
+  "metaTitle": "Regex Builder and Explainer for ChatGPT",
   "metaDescription": "Build and understand regex patterns with plain-English explanations and test cases. Try this free ChatGPT prompt for text validation and parsing."
 }

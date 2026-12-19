@@ -72,7 +72,7 @@ const audienceMatches = audiencePages
 
 const currentYear = new Date().getFullYear();
 const topCategorySummary = topCategories.slice(0, 3).map((category) => category.name).join(', ');
-const seoTitle = `Best ${tool.data.name} Prompts (${currentYear}) — ${prompts.length} Free Prompts`;
+const seoTitle = `${prompts.length} Best Free ${tool.data.name} Prompts (${currentYear})`;
 const seoDescription = `Copy ${prompts.length} free ${tool.data.name} prompts for ${topCategorySummary || 'everyday workflows'}. Fill-in-the-blank templates with tips and examples — no signup needed.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';

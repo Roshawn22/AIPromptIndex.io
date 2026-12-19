@@ -53,6 +53,6 @@
   "exampleOutput": "Email 1 - Welcome (Send: Immediately after purchase)\nSubject A: Welcome to glowing skin, [FIRST_NAME]!\nSubject B: Your vitamin C journey starts now\nPreview: Here is exactly what to expect over the next 30 days\n\nHi [FIRST_NAME],\n\nYou just made your skin's new best friend. Your Vitamin C Serum Starter Kit is on its way, and we cannot wait for you to see the results...",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
-  "metaTitle": "Customer Onboarding Email Sequence Prompt for Claude",
+  "metaTitle": "Customer Onboarding Emails for Claude",
   "metaDescription": "Create a complete post-purchase email sequence with Claude. Get subject lines, copy, timing, and CTAs for your onboarding automation."
 }

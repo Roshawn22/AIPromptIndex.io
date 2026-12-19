@@ -17,6 +17,6 @@
   "exampleOutput": "```\nfix(cart): prevent duplicate items when adding from quick-buy button\n\nThe quick-buy button on product cards was not checking existing cart\nitems before dispatching ADD_ITEM, causing duplicate entries when\nusers clicked rapidly. This led to incorrect totals at checkout.\n\nAdd an idempotency check in CartProvider that merges quantities\nfor matching product + variant combinations instead of creating\nnew line items.\n\nCloses #347\n```\n\n**Reviewer summary:** Fixes a cart duplication bug by adding idempotency to the add-item action.\n**Risk:** Low — isolated to cart state management, no API or schema changes.\n**Concerns:** None detected.",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
-  "metaTitle": "Conventional Git Commit Message Writer Prompt for Cursor",
+  "metaTitle": "Conventional Git Commit Messages for Cursor",
   "metaDescription": "Generate precise conventional commit messages from git diffs with Cursor. Explains the why, not just the what."
 }

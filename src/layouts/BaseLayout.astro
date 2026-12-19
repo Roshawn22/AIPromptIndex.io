@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { renderedSeoTitle, SEO_DESCRIPTION_MAX } from '../../scripts/localization/seo-limits.mjs';
 import ScrollReveal from '../components/global/ScrollReveal.astro';
 import SearchWrapper from '../components/global/SearchWrapper.astro';
 import monoFontStylesHref from '../styles/mono-font.css?url';
@@ -50,15 +51,8 @@ function clampMetaText(value: string, maxLength: number) {
   return `${clipped.replace(/[.,;:!?-]+$/, '')}...`;
 }
 
-const siteName = 'AIPromptIndex';
-// Keep rendered <title> within 60 characters (matching SEO_TITLE_MAX and Ahrefs Site Audit),
-// appending the brand suffix only when it still fits cleanly.
-const MAX_TITLE_LENGTH = 60;
-const brandedTitle = `${title} | ${siteName}`;
-const fullTitle = title.includes(siteName) || brandedTitle.length > MAX_TITLE_LENGTH
-  ? title
-  : brandedTitle;
-const metaDescription = clampMetaText(description, 155);
+const fullTitle = renderedSeoTitle(title);
+const metaDescription = clampMetaText(description, SEO_DESCRIPTION_MAX);
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 const siteOrigin = new URL(siteUrl).origin;
 const canonicalPath = canonicalUrl ? new URL(canonicalUrl, siteOrigin).pathname : Astro.url.pathname;
@@ -98,9 +92,7 @@ const organizationJsonLd = {
   foundingDate: '2026',
   logo: {
     '@type': 'ImageObject',
-    url: `${siteUrl}/og-default.png`,
-    width: 1200,
-    height: 630,
+    url: `${siteUrl}/favicon.svg`,
   },
   image: `${siteUrl}/og-default.png`,
   sameAs: [

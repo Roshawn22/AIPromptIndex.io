@@ -40,15 +40,7 @@ const blogPostingJsonLd = {
   datePublished: pubDateStr,
   dateModified: updatedDateStr || pubDateStr,
   url: pageUrl,
-  publisher: {
-    '@type': 'Organization',
-    name: 'AIPromptIndex',
-    url: siteUrl,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${siteUrl}/favicon.svg`,
-    },
-  },
+  publisher: { '@id': `${siteUrl}/#organization` },
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': pageUrl,

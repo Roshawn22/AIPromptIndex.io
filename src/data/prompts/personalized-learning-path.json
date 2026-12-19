@@ -18,6 +18,6 @@
   "exampleOutput": "## 90-Day Python Data Analysis Learning Path\n\n### Weeks 1-2: Python Fundamentals\n**Time:** ~9 hours/week\n\n**Week 1: Setup and Core Syntax** (9 hrs)\n- Day 1-2: Install Python, VS Code, Jupyter Notebook. Complete 'Hello World' through functions (3 hrs)\n  - Resource: freeCodeCamp Python Tutorial (YouTube, free) - Watch chapters 1-4\n- Day 3-4: Data types, lists, dictionaries, and loops (3 hrs)\n  - Resource: Codecademy Python 3 Course (free tier) - Modules 1-3\n- Day 5-7: File reading, CSV basics, and your first script (3 hrs)\n  - Resource: Automate the Boring Stuff, Chapter 1-3 (free online)\n\n**Project (end of Week 2):** Write a Python script that reads your bank statement CSV and categorizes expenses into buckets, outputting a summary. This replaces an Excel task you already know how to do, making the value immediately tangible.",
   "isFeatured": false,
   "dateAdded": "2026-04-01",
-  "metaTitle": "Personalized Learning Path Generator for Claude",
+  "metaTitle": "Personalized Learning Path for Claude",
   "metaDescription": "Create a structured 90-day learning path with resources, projects, and milestones. Try this Claude prompt for self-directed skill building."
 }

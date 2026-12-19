@@ -1,7 +1,7 @@
 ---
 title: "25 Best ChatGPT Prompts for 2026 — Tried, Tested & Ready to Copy"
 description: "Discover the 25 best ChatGPT prompts for 2026, organized by use case. Each prompt is battle-tested and ready to copy into your next conversation."
-metaTitle: "Best ChatGPT Prompts for 2026 — 25 Free Prompts to Copy"
+metaTitle: "25 Best Free ChatGPT Prompts for 2026"
 metaDescription: "Discover 25 of the best ChatGPT prompts for 2026 across writing, business, coding, and productivity. Free, tested prompts you can copy and use today."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
