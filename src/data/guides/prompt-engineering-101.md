@@ -5,6 +5,7 @@ metaTitle: "Prompt Engineering 101: Beginner Guide"
 metaDescription: "Learn prompt engineering from scratch: master the 5 pillars, reusable variables, and templates to get better results from ChatGPT, Claude, and Gemini."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
+updatedDate: 2026-12-19
 difficulty: "beginner"
 tags:
   - prompt-engineering
@@ -155,6 +156,8 @@ Here is a simple process for creating templates:
 > **Tip:** Good variable names are descriptive. Use `[TARGET_AUDIENCE]` instead of `[X]`. Use `[DESIRED_TONE]` instead of `[TONE]`. The clearer the variable name, the easier the template is to use.
 
 ## Iteration: How to Refine Prompts for Better Results
+
+Try the [free prompt checker](/prompt-checker/) with your first draft. Pick one missing detail, run both versions against the same input, and compare the results against your goal.
 
 Something the pros figure out early: **your first prompt is almost never your best one**. Prompt engineering is iteration, not one-shot perfection.
 

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import PromptCheckerIsland from '../components/prompt/PromptChecker';
+import '../styles/prompt-checker.css';
+
+const description = 'Check your AI prompt for a clear task, context, audience, format and limits. Add missing details and copy your revised prompt for free, without signing up.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'AI Prompt Checker',
+  url: new URL('/prompt-checker/', Astro.site).href,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': 'https://aipromptindex.io/#organization' },
+};
+---
+<BaseLayout title="Free AI Prompt Checker and Editor" description={description} jsonLd={schema}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Prompt Checker', url: '/prompt-checker/' }]}>
+  <Header slot="header" />
+  <div class="overview">
+    <h1 class="display">AI Prompt Checker</h1>
+    <p>Check a draft, fill in missing details and copy the result. The checker runs in your browser and keeps your text out of analytics.</p>
+  </div>
+  <noscript>Enable JavaScript for live checks or use the example below to review your draft.</noscript>
+  <PromptCheckerIsland client:load />
+  <section class="band check-guide">
+    <h2 class="heading">How to improve a vague prompt</h2>
+    <p>“Summarize the meeting” gives the model a task. A project lead may need a handoff instead of a recap. Give the model a source, a reader and a way to handle gaps.</p>
+    <blockquote>Use the meeting notes below to write a handoff for the project leads. Return a table with one row per decision, its owner and the due date. Mark anything the notes don’t specify as unknown.</blockquote>
+    <p>Paste your notes after the instructions. Compare each name and date with the original before sharing the result.</p>
+    <h2 class="heading">What does the score mean?</h2>
+    <p>The count shows how many of five common instructions the checker spotted. It looks for English words and patterns, so it can miss a detail or flag one by mistake. A short translation request may need only a task and the text. A full score cannot predict accuracy.</p>
+    <p>Starting from scratch? Try the <a class="link" href="/prompt-builder/">Prompt Builder</a> or follow the <a class="link" href="/guides/prompt-engineering-101/">prompt writing guide</a>.</p>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

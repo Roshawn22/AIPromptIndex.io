@@ -28,6 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Core Pages',
     `- [Homepage & Prompt Library](${siteUrl}/): Search, filter, preview, and copy all ${prompts.length} prompts`,
     `- [Full Prompt Library](${siteUrl}/prompts/): Browse and filter all prompts by tool, category, and difficulty`,
+    `- [AI Prompt Checker](${siteUrl}/prompt-checker/): Check a draft for task, context, audience, format and limits in the browser`,
     `- [Prompt Builder](${siteUrl}/prompt-builder/): Interactive template customizer for filling prompt variables`,
     `- [Best-Of Prompt Collections](${siteUrl}/best/): ${bestofPages.length} curated prompt roundups`,
     `- [Prompt of the Day](${siteUrl}/prompt-of-the-day/): Daily featured copy-ready prompt`,

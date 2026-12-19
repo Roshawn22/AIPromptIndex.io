@@ -136,6 +136,28 @@ async function main() {
   const warnings = [];
   const addonStatus = {};
 
+  // API access alone does not establish whether a report is collecting any answers.
+  const [configuration, tracked] = await Promise.all([
+    safePull('reports', () => fetchAhrefsJson('management/brand-radar-reports', { output: 'json' })),
+    safePull('prompts', () => fetchAhrefsJson('management/brand-radar-prompts', { report_id: reportId, output: 'json' })),
+  ]);
+  const report = configuration.data?.reports?.find(r => r.report_id === reportId);
+  const frequency = Object.fromEntries((report?.prompts_frequency || []).map(r => [r.data_source, r.frequency]));
+  const promptCount = Array.isArray(tracked.data?.prompts) ? tracked.data.prompts.length : null;
+  if (promptCount === null) warnings.push('Custom prompt inventory unavailable');
+  if (promptCount === 0) warnings.push('No custom prompts configured. Citation coverage is unknown.');
+  if (!report) warnings.push('Custom prompt schedule unavailable');
+  if (report && !Object.values(frequency).some(value => value && value !== 'off')) {
+    warnings.push('No active custom prompt schedule found');
+  }
+  const shouldPull = source => {
+    if (frequency[source] === 'off') {
+      addonStatus[source] = 'tracking_off';
+      return false;
+    }
+    return true;
+  };
+
   const impressions = {};
   const mentions = {};
   const sov = {};
@@ -144,7 +166,7 @@ async function main() {
   const impressionsHistory = {};
   const mentionsHistory = {};
 
-  for (const source of NON_GOOGLE_SOURCES) {
+  for (const source of NON_GOOGLE_SOURCES.filter(shouldPull)) {
     const result = await safePull(`impressions-${source}`, () => pullImpressions(source));
     if (result.ok) {
       addonStatus[source] = 'active';
@@ -182,7 +204,7 @@ async function main() {
     }
   }
 
-  for (const source of GOOGLE_SOURCES) {
+  for (const source of GOOGLE_SOURCES.filter(shouldPull)) {
     const result = await safePull(`impressions-${source}`, () => pullImpressions(source));
     if (result.ok) {
       addonStatus[source] = 'active';
@@ -246,6 +268,7 @@ async function main() {
       aiResponses: 100,
       citedPages: 100,
     },
+    tracking: { promptCount, frequency },
     addonStatus,
     activeSources,
     warnings,

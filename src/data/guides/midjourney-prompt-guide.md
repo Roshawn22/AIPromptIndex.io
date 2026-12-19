@@ -1,8 +1,8 @@
 ---
 title: "Midjourney Prompt Guide: From Beginner to Advanced"
 metaTitle: "Midjourney Prompt Guide: Structure & Tips"
-metaDescription: "Master Midjourney prompting with clear structure, aspect ratio and stylize parameters, style keywords, multi-prompts, and copy-ready examples."
-description: "Master Midjourney prompt writing with this comprehensive guide. Learn the basic prompt structure, Midjourney-specific parameters, style keywords, and advanced techniques like multi-prompts and permutations."
+metaDescription: "Learn how to write Midjourney prompts with 10 examples, a lighting exercise and a V9 guide to aspect ratios, style references and older parameters."
+description: "Write a Midjourney prompt from scratch, compare two lighting setups and adapt older prompt examples to V9."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
 updatedDate: 2026-12-19
@@ -22,23 +22,25 @@ faqs:
     a: "Browse copy-ready Midjourney prompts with customizable variables on AIPromptIndex at /tools/midjourney/ or /best/midjourney-prompts/ — free with no login required."
 ---
 
-If you care even a little about visual quality, Midjourney is the image generator you keep coming back to. Marketing visuals, concept art, product shots, moodboards — it keeps turning out stuff that actually looks intentional, not "AI-generated."
+Start with a subject you can picture. Add the setting, light and framing, then put Midjourney parameters at the end. Here are two versions of the same product shot you can try in the Imagine bar.
 
-But nailing those results isn't luck. It's understanding how Midjourney reads your prompt — which words carry weight, which structure tells it to stay on task, and which parameters give you the steering wheel.
+## Midjourney prompt example for V9
 
-This guide takes you from typing your first `/imagine` to pulling off the stuff pro creators ship daily.
+**Soft light**
 
-## What Makes Midjourney Different from DALL-E and Stable Diffusion
+```
+Blue enamel mug on a plain oak desk, soft window light from the left, eye-level product photograph, handle facing right, square crop --ar 1:1 --v 9
+```
 
-Before diving into prompt techniques, it helps to understand what sets Midjourney apart from other image generators.
+**Hard light**
 
-**Midjourney** is the aesthetic one. It has strong opinions about composition, lighting, and color, and it defaults toward looking like a real artist or photographer made the thing. You get beauty without fighting for it. The tradeoff is literal, compositional precision — hard to pin it down when you need "red ball on top of blue cube."
+```
+Blue enamel mug on a plain oak desk, direct afternoon sun from the left, eye-level product photograph, handle facing right, square crop --ar 1:1 --v 9
+```
 
-**DALL-E** (inside ChatGPT) is the literal one. It tries hard to match your words exactly, which is a win for specific compositions but sometimes costs you that painterly quality.
+Compare the edge of the shadow under the handle. Does the second image have a sharper edge? Keep the wording for the lighting you prefer. To adapt the shot for a vertical poster, remove “square crop” and change `--ar 1:1` to `--ar 4:5`. Leave space above the mug for the headline.
 
-**Stable Diffusion** is the power-user one. Open-source, locally runnable, fine-tunable on your own data. Maximum control, highest learning curve.
-
-**Short version:** Midjourney if you want gorgeous images with minimal effort. DALL-E if you need literal precision. Stable Diffusion if you want to actually customize the model.
+Midjourney made V9 the default on December 9, 2026. An older prompt can still contain unsupported parameters. Check the [official model compatibility table](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version) if a job fails. For a different starting image, browse the [Midjourney prompt templates](/tools/midjourney/).
 
 ## Basic Prompt Structure
 
@@ -150,8 +152,9 @@ Controls the width-to-height ratio of the image.
 Controls how strongly Midjourney applies its own artistic interpretation. Values range from 0 to 1000.
 
 - `--s 0` -- Minimal artistic interpretation. Closest to your literal description.
-- `--s 100` -- Low stylization. Good balance of accuracy and beauty.
-- `--s 250` -- Default. Midjourney's standard artistic touch.
+- `--s 100` gives you a starting point for comparison.
+- `--s 250` allows more interpretation. Compare it with the lower setting while keeping the subject and framing fixed.
+
 - `--s 500` -- High stylization. More artistic, less literal.
 - `--s 750-1000` -- Maximum artistic interpretation. Beautiful but may deviate significantly from your prompt.
 
@@ -168,15 +171,9 @@ Controls how varied the four initial image options are. Values range from 0 to 1
 
 Use low chaos when you know what you want. Use high chaos when you are exploring ideas and want to see different interpretations.
 
-### --quality (or --q)
+### When to remove --quality (or --q)
 
-Controls rendering quality and generation time.
-
-- `--q .25` -- Fastest, lowest detail. Good for quick concept exploration.
-- `--q .5` -- Moderate quality. Good balance for iteration.
-- `--q 1` -- Default. Full quality rendering.
-
-Use lower quality during the exploration phase when you are testing prompt ideas, then switch to full quality for your final output.
+V9 and V8.1/8.2 do not accept the quality parameter. Remove `--q .5` or `--quality 1` when adapting an older prompt. If your project specifically uses V7, that model accepts quality values of 1, 2 or 4. Check the [parameter list](https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List) before mixing settings from different models.
 
 ### --no (Negative Prompts)
 
@@ -284,17 +281,13 @@ Low stylization (`--s 200`) keeps these icons clean and consistent. Running this
 
 Once you are comfortable with basic prompts and parameters, these advanced techniques will take your Midjourney work to the next level.
 
-### Multi-Prompts
+### Replace legacy multi-prompts with composition cues
 
-Multi-prompts use double colons `::` to separate concepts and assign relative importance (weights) to each part.
+V7, V8.1/8.2 and V9 do not support the `::` weights you may see in older examples. Describe the size and location of the important objects instead.
 
 ```
-futuristic city::2 sunset sky::1 flying vehicles::1.5
+A dense city fills the lower two thirds of the frame. Two small aircraft cross a narrow strip of orange sky above the rooftops. Wide establishing shot --ar 16:9 --v 9
 ```
-
-The numbers after `::` control how much weight Midjourney gives each concept. In this example, the futuristic city is the primary focus (weight 2), flying vehicles are secondary (weight 1.5), and the sunset sky is the background element (weight 1).
-
-This is powerful when your prompt has multiple elements and you want to control which ones dominate the image. Without weights, Midjourney distributes attention evenly, which sometimes means your main subject gets lost.
 
 ### Permutations
 
@@ -312,7 +305,7 @@ You can combine multiple permutation sets:
 a {cat, dog} wearing a {top hat, crown}, studio portrait --ar 1:1
 ```
 
-This generates four images: cat with top hat, cat with crown, dog with top hat, dog with crown.
+This generates four jobs: cat with top hat, cat with crown, dog with top hat, dog with crown.
 
 ### Image Prompting
 
@@ -338,15 +331,9 @@ a mountain landscape at sunset --sref [image URL] --ar 16:9
 
 This is different from image prompting because it only borrows the style, not the content. Powerful for creating consistent visual brands across different subjects.
 
-### Character References (--cref)
+### Keeping a character consistent
 
-The `--cref` parameter maintains character consistency across multiple generations. Provide an image of a character, and Midjourney will try to keep that character's appearance consistent in new compositions.
-
-```
-a woman walking through a futuristic market --cref [character image URL] --ar 16:9
-```
-
-This is game-changing for anyone creating visual narratives, character-based content, or brand mascots that need to appear in multiple scenes.
+Older examples may use `--cref`. In V9, start from a character image you have permission to use and choose the editing workflow. Describe which details must stay fixed and which should change. For example, “Keep the red scarf, short hair and freckles. Move the scene to a train station at dusk.” Compare the face and clothing with the source before starting the next edit. V7 uses Omni Reference (`--oref`) instead.
 
 ## Common Mistakes and How to Avoid Them
 
@@ -393,13 +380,10 @@ High `--s` values produce beautiful images, but they can deviate significantly f
 For professionals using Midjourney regularly, here is a recommended workflow:
 
 1. **Brief:** Define what you need (subject, style, where it will be used, aspect ratio)
-2. **Explore:** Run your prompt with `--c 50` and `--q .5` to quickly explore options
-3. **Refine:** Take the best option, adjust the prompt, lower chaos, raise quality
-4. **Iterate:** Use V1-V4 variations and remix to dial in the details
-5. **Upscale:** Generate the final high-resolution version
-6. **Post-process:** Make final adjustments in Photoshop, Lightroom, or Canva if needed
-
-This workflow prevents wasting generation credits on fully rendered images during the exploration phase.
+2. **Explore** several compositions with a higher chaos setting such as `--c 50`.
+3. **Refine** one image by lowering chaos and changing a single phrase at a time.
+4. **Check** the crop in the final layout and look for unwanted details.
+5. **Export** the selected version at the size your project needs.
 
 ---
 

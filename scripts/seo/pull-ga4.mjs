@@ -15,6 +15,7 @@ const keyEventNames = [
   'outbound_tool_clicked',
   'prompt_copied',
   'prompt_saved',
+  'prompt_shared',
   'prompt_unsaved',
   'prompt_submission_succeeded',
   'prompt_viewed',
@@ -227,6 +228,32 @@ async function fetchReferrals(propertyId, window) {
   };
 }
 
+// All traffic, separately from the organic-only landing page report. Event counts
+// include repeat actions; the sessions metric is deduplicated within each row.
+async function conversionReport(propertyId, window, dimensions, metrics) {
+  const response = await runReport(propertyId, {
+    dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
+    dimensions: dimensions.map(name => ({ name })),
+    metrics: metrics.map(name => ({ name })),
+    ...(dimensions.includes('eventName') && {
+      dimensionFilter: {
+        filter: { fieldName: 'eventName', inListFilter: { values: [...keyEventNames, 'page_view'] } },
+      },
+    }),
+    limit: '30000',
+  });
+  const rows = (response.rows || []).map(row => Object.fromEntries([
+    ...dimensions.map((name, index) => [name, row.dimensionValues[index].value]),
+    ...metrics.map((name, index) => [name, numberValue(row.metricValues[index].value)]),
+  ]));
+  return {
+    rows,
+    truncated: response.rowCount > rows.length,
+    subjectToThresholding: response.metadata?.subjectToThresholding ?? false,
+    dataLossFromOtherRow: response.metadata?.dataLossFromOtherRow ?? false,
+  };
+}
+
 async function main() {
   const propertyId = requireEnv('GOOGLE_ANALYTICS_PROPERTY_ID');
   const generatedAt = new Date().toISOString();
@@ -263,14 +290,33 @@ async function main() {
   });
 
   const referrals = {};
+  const conversions = {};
+  const conversionWarnings = [];
   const warnings = [];
   for (const window of windows.filter(({ label }) => ['last28', 'previous28'].includes(label))) {
+    const range = { ...window };
+    conversions[window.label] = range;
+    for (const [name, dimensions, metrics] of [
+      ['events', ['eventName'], ['eventCount', 'sessions', 'totalUsers']],
+      ['pages', ['pagePath', 'eventName'], ['eventCount', 'totalUsers']],
+      ['actions', ['landingPage', 'eventName'], ['eventCount', 'sessions']],
+      ['visits', ['landingPage', 'newVsReturning'], ['sessions', 'engagedSessions']],
+    ]) {
+      try {
+        range[name] = await conversionReport(propertyId, window, dimensions, metrics);
+      } catch {
+        conversionWarnings.push(`${name} unavailable for ${window.label}`);
+      }
+    }
     try {
       referrals[window.label] = await fetchReferrals(propertyId, window);
     } catch {
       warnings.push(`Referral breakdown unavailable for ${window.label}`);
     }
   }
+  writeJson(path.join(outputDir, 'ga4-conversions.json'), {
+    source: 'ga4-data-api', generatedAt, ranges: conversions, warnings: conversionWarnings,
+  });
   writeJson(path.join(outputDir, 'ga4-referrals.json'), {
     source: 'ga4-data-api', generatedAt, ranges: referrals, warnings,
   });

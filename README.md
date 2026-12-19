@@ -4,6 +4,8 @@ Eight copy-ready prompts from [AI Prompt Index](https://aipromptindex.io/), one 
 
 Pick a task below. Open **Customize** to fill in the fields in your browser, or copy the code block and replace the listed fields yourself. Leave other bracketed examples intact. In the flashcard template, for instance, `[X]` and `[Y]` show the model how to phrase a comparison.
 
+Have your own draft? The [free prompt checker](https://aipromptindex.io/prompt-checker/) looks for five common instructions and flags unfilled fields. Try the meeting example below, add a reader and an output format, then compare the two versions. The check runs locally in your browser.
+
 | Task | Category | Suggested tool |
 | --- | --- | --- |
 | [Decide whether to start a customer pilot](#meeting-agenda-facilitator) | Business | Gemini |

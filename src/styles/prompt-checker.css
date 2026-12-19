@@ -1,0 +1,60 @@
+.pages .checker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: var(--s10);
+}
+.checker .check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.checker .checker-work {
+  display: grid;
+  gap: 12px;
+}
+.checker .examples { justify-content: flex-start; }
+.checker .examples .btn { height: 34px; padding-inline: 12px; }
+.checker .checker-work > .check-row:has([for="result"]) { margin-top: 16px; }
+.checker :is(textarea, input) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--control);
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 16px/1.5 var(--sans);
+}
+.checker textarea { resize: vertical; min-height: 110px; }
+.checker #result { background: var(--wash); border-color: var(--line); }
+.checker input { padding: 8px 10px; margin-top: 7px; }
+.checker :is(textarea, input):focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.checker :is(textarea, input)::placeholder { color: var(--soft); opacity: 1; }
+.checker .check-panel {
+  background: var(--wash);
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--panel);
+}
+.checker .check-meter { display: flex; gap: 5px; margin-block: 12px; }
+.checker .check-meter span { height: 6px; flex: 1; border-radius: var(--pill); background: var(--line); }
+.checker .check-meter .found { background: var(--teal); }
+.checker :is(.signal, strong, [role="status"]) { color: var(--deep); }
+.checker .check-item { padding-top: 14px; }
+.checker .check-item p { margin-top: 3px; }
+.pages .checker .check-warning { color: var(--amber); background: var(--sand); padding: 12px; }
+.checker .btn:disabled { background: var(--wash); color: var(--soft); }
+.pages .check-guide { max-width: 76ch; margin-bottom: 40px; }
+.pages .check-guide p + :is(p, h2) { margin-top: 20px; }
+.pages .check-guide blockquote { margin: 18px 0; padding: 16px 20px; background: var(--wash); border-left: 3px solid var(--teal); }
+@media (max-width: 820px) {
+  .pages .checker { grid-template-columns: 1fr; gap: 20px; }
+  .checker .checker-work { display: contents; }
+  .checker .check-panel { grid-row: 4; }
+  .checker .checker-work > .check-row:has([for="result"]) { margin-top: 0; }
+}

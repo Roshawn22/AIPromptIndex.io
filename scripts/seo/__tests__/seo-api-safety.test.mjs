@@ -194,3 +194,26 @@ test('visibility counts only confirmed site citations and separates empty from m
   assert.equal(report.summary.totalPlatformsMeasured, 0);
   assert.deepEqual(report.summary.citationCoverage.map(c => c.status), ['sampled', 'no-sample', 'unavailable']);
 });
+
+test('Brand Radar separates empty tracking and disabled platforms from a measured zero', (t) => {
+  const result = runPull(t, 'pull-brand-radar', {
+    env: { AHREFS_API_TOKEN: key, BRAND_RADAR_REPORT_ID: 'example' },
+    respond: (url) => {
+      if (url.pathname.endsWith('/brand-radar-prompts')) return Response.json({ prompts: [] });
+      if (url.pathname.endsWith('/brand-radar-reports')) return Response.json({ reports: [
+        { report_id: 'example', prompts_frequency: [
+          { data_source: 'chatgpt', frequency: 'weekly' },
+          { data_source: 'copilot', frequency: 'off' },
+        ] },
+      ] });
+      return Response.json({ metrics: [], pages: [] });
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const report = result.report('brand-radar');
+  assert.equal(report.tracking.promptCount, 0);
+  assert.equal(report.addonStatus.copilot, 'tracking_off');
+  assert.equal(report.impressions.copilot, undefined);
+  assert.ok(report.activeSources.includes('chatgpt'));
+  assert.ok(report.warnings.some(w => w.includes('No custom prompts configured')));
+});

@@ -18,6 +18,7 @@ const categories = Object.keys(CATEGORY_DISPLAY_NAMES);
         ? 'Find the best prompts for your favorite AI tool'
         : 'Find the perfect prompt for your use case'}
     </p>
+    {tools && <p>Already have a draft? <a class="link" href="/prompt-checker/">Check your prompt</a> before using it.</p>}
   </div>
   <a class="btn secondary" href={tools ? '/categories/' : '/tools/'}>
     {tools ? 'Prompts by Category' : 'Prompts by AI Tool'}

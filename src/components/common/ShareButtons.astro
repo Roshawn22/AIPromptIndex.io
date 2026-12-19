@@ -3,15 +3,16 @@ interface Props {
   url: string;
   title: string;
   text?: string;
+  promptSlug?: string;
 }
 
-const { url, title, text } = Astro.props;
+const { url, title, text, promptSlug } = Astro.props;
 const encodedUrl = encodeURIComponent(url);
 const encodedTitle = encodeURIComponent(title);
 const encodedText = encodeURIComponent(text || title);
 ---
 
-<div class="flex items-center gap-2">
+<div class="flex items-center gap-2" data-share-prompt={promptSlug}>
   <span class="text-xs font-[var(--font-display)] font-medium text-[var(--color-text-muted)] uppercase tracking-wider">
     Share
   </span>
@@ -21,6 +22,7 @@ const encodedText = encodeURIComponent(text || title);
     href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`}
     target="_blank"
     rel="noopener noreferrer"
+    data-share-platform="x"
     aria-label="Share on X"
     class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"
   >
@@ -34,6 +36,7 @@ const encodedText = encodeURIComponent(text || title);
     href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
     target="_blank"
     rel="noopener noreferrer"
+    data-share-platform="linkedin"
     aria-label="Share on LinkedIn"
     class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"
   >
@@ -47,6 +50,7 @@ const encodedText = encodeURIComponent(text || title);
     href={`https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`}
     target="_blank"
     rel="noopener noreferrer"
+    data-share-platform="reddit"
     aria-label="Share on Reddit"
     class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"
   >
@@ -73,30 +77,26 @@ const encodedText = encodeURIComponent(text || title);
 </div>
 
 <script>
-  function initShareButtons() {
-    document.querySelectorAll('.copy-link-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const url = (btn as HTMLElement).dataset.copyUrl;
-        if (!url) return;
-        try {
-          await navigator.clipboard.writeText(url);
-        } catch {
-          return;
-        }
-        const copyIcon = btn.querySelector('.copy-icon');
-        const checkIcon = btn.querySelector('.check-icon');
-        if (copyIcon && checkIcon) {
-          copyIcon.classList.add('hidden');
-          checkIcon.classList.remove('hidden');
-          setTimeout(() => {
-            copyIcon.classList.remove('hidden');
-            checkIcon.classList.add('hidden');
-          }, 2000);
-        }
-      });
-    });
-  }
+  import { trackShare } from '../../lib/analytics';
+  import { copyTextToClipboard } from '../../lib/clipboard';
 
-  initShareButtons();
-  document.addEventListener('astro:after-swap', initShareButtons);
+  // A social click opens a compose window. It does not confirm a published post.
+  document.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const action = event.target.closest<HTMLElement>('[data-share-platform], .copy-link-btn');
+    if (!action) return;
+    const slug = action.closest<HTMLElement>('[data-share-prompt]')?.dataset.sharePrompt;
+    const { sharePlatform, copyUrl } = action.dataset;
+    if (sharePlatform && slug) trackShare(slug, sharePlatform);
+    if (!copyUrl || !(await copyTextToClipboard(copyUrl))) return;
+    if (slug) trackShare(slug, 'copy_link');
+    const copyIcon = action.querySelector('.copy-icon');
+    const checkIcon = action.querySelector('.check-icon');
+    copyIcon?.classList.add('hidden');
+    checkIcon?.classList.remove('hidden');
+    setTimeout(() => {
+      copyIcon?.classList.remove('hidden');
+      checkIcon?.classList.add('hidden');
+    }, 2000);
+  });
 </script>

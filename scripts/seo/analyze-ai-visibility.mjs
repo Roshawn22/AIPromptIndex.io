@@ -292,6 +292,7 @@ async function main() {
   const recommendations = generateRecommendations(platformMentions, citedPages, topQuestions, sov);
 
   const summary = {
+    tracking: brandRadar.tracking ?? null,
     activePlatforms: brandRadar.activeSources || [],
     totalPlatformsMeasured: platformMentions.filter(p => p.totalImpressions > 0 || p.totalMentions > 0).length,
     citationCoverage: coverage,
