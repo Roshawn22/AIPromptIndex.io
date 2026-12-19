@@ -11,6 +11,8 @@ import {
 } from '../../lib/constants';
 import EditorialBody from '../../components/seo/EditorialBody.astro';
 import CoverLetterExamples from '../../components/seo/CoverLetterExamples.astro';
+import PromptWorkshop from '../../components/seo/PromptWorkshop.astro';
+import workshops from '../../data/seo/prompt-workshops.json';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
 import { buildListingArticle } from '../../lib/listingSchema';
@@ -25,6 +27,7 @@ export async function getStaticPaths() {
 
 const { roundup, allRoundups } = Astro.props;
 const isCoverLetter = roundup.slug === 'chatgpt-cover-letter-prompts';
+const workshop = Object.hasOwn(workshops, roundup.slug) ? roundup.slug as keyof typeof workshops : undefined;
 
 const allPrompts = await getCollection('prompts');
 
@@ -120,7 +123,7 @@ for (const slug of Array.isArray(roundup.exampleSlugs) ? roundup.exampleSlugs : 
   if (examplePrompts.length >= 4) break;
 }
 
-const editorialRelatedLinks = Array.isArray(roundup.relatedLinks) ? roundup.relatedLinks : [];
+const editorialRelatedLinks: { href: string; label: string; note?: string }[] = Array.isArray(roundup.relatedLinks) ? roundup.relatedLinks : [];
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Prompt Collections', url: '/best/' },
@@ -141,14 +144,17 @@ const breadcrumbs = [
     title={roundup.title}
     intro={roundup.intro || roundup.description}
     prompts={prompts}
-    primaryLink={isCoverLetter ? { href: '#worked-example', label: 'See a worked example' } : undefined}
+    primaryLink={isCoverLetter ? { href: '#worked-example', label: 'See a worked example' }
+      : workshop ? { href: '#templates', label: 'Browse templates' } : undefined}
     parent={['/best/', 'Prompt Collections']}
     countLabel={`${prompts.length} ${prompts.length === 1 ? 'prompt' : 'prompts'} — copy-ready`}
   >
     <Fragment slot="beforeResults">
       {isCoverLetter && <CoverLetterExamples />}
+      {workshop && <PromptWorkshop slug={workshop} />}
     </Fragment>
     <Fragment slot="related">
+      {workshop && <Links title="Next steps" links={editorialRelatedLinks.map(link => ({ href: link.href, title: link.label }))} />}
       {isCoverLetter && (
         <Links title="Work on your letter" links={[
           { href: '/prompt-builder/?prompt=cover-letter-customizer', title: 'Fill in your own details' },

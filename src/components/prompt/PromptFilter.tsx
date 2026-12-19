@@ -5,6 +5,7 @@ import { trackPromptView, trackSearchResults } from '../../lib/analytics';
 import Icon from '../ui/Icon';
 import { Bookmark, Favorites, useFavorites } from './Favorites';
 import { Select, Search, Tag, Copy, Highlight, More } from './Controls';
+import QuickStart from './QuickStart';
 
 type Props = {
   prompts: Entry[];
@@ -305,7 +306,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
         <div className="overview between">
           <div>
             <h1 className="display">The AI Prompt Library</h1>
-            <p>Copy one, fill in the variables, and paste it into your tool.</p>
+            <p>Choose a task or search the library. Replace the brackets and paste the prompt into your AI tool.</p>
           </div>
           <div className="quick-links">
             <button
@@ -342,6 +343,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
                   {select('sort')}
                 </div>
               </div>
+              {!active && page === 1 && !sort && <QuickStart />}
               {active && (
                 <div className="filter-info between sm">
                   <span>

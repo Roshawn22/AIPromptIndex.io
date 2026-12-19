@@ -1,5 +1,6 @@
 ---
 import Listing from '../../components/directory/Listing.astro';
+import PromptWorkshop from '../../components/seo/PromptWorkshop.astro';
 import Links from '../../components/directory/Links.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -72,8 +73,12 @@ const audienceMatches = audiencePages
 
 const currentYear = new Date().getFullYear();
 const topCategorySummary = topCategories.slice(0, 3).map((category) => category.name).join(', ');
-const seoTitle = `${prompts.length} Best Free ${tool.data.name} Prompts (${currentYear})`;
+const seoTitle = tool.data.slug === 'claude' ? 'Claude Prompts for Study and Research' : `${prompts.length} Best Free ${tool.data.name} Prompts (${currentYear})`;
 const starters: Record<string, { description: string; intro: string }> = {
+  claude: {
+    description: 'Copy Claude prompts for studying from notes, checking claims and comparing drafts. Follow a source check, then adapt a template for your own project.',
+    intro: 'Start with a short passage you can verify. Ask Claude to quote its evidence, check what the passage leaves open and revise any claim that goes too far.',
+  },
   chatgpt: {
     description: 'Copy free ChatGPT prompts for writing, planning and email. Fill in the blanks, then compare your draft with a worked example. No signup required.',
     intro: 'Try this free ChatGPT prompt with a few meeting notes. “Write a follow-up email in 100 words. List each decision, owner and due date. Mark missing details as unknown. Notes: [paste notes].” Check the names and dates before sending.',
@@ -198,6 +203,9 @@ const editorialResources = (editorialResourceMap[tool.data.slug] || [])
     tool={tool.data}
     parent={['/tools/', 'Prompts by AI Tool']}
   >
+    <Fragment slot="beforeResults">
+      {tool.data.slug === 'claude' && <PromptWorkshop slug="claude" />}
+    </Fragment>
     <Fragment slot="related">
       <Links
         title={`Popular ${tool.data.name} Collections`}

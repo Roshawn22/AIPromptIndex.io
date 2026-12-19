@@ -1,0 +1,87 @@
+---
+import { Copy, Highlight } from '../prompt/Controls';
+import { TOOL_DISPLAY_NAMES } from '../../lib/constants';
+import workshops from '../../data/seo/prompt-workshops.json';
+
+interface Props { slug: keyof typeof workshops }
+const { slug } = Astro.props;
+const w = workshops[slug];
+---
+
+<section class="workshop" aria-labelledby="workshop-heading">
+  <div class="between">
+    <h2 class="heading" id="workshop-heading">{w.heading}</h2>
+    <a class="link sm" href="#worked-example">See the example ↓</a>
+  </div>
+  <p class="sm">Copy a prompt and replace the brackets with your own details. Remove private information first.</p>
+  {w.prompts.map((p, i) => (
+    <details name="task-prompt" open={i === 0}>
+      <summary>{p.title}</summary>
+      <div class="prompt-box">
+        <div class="between">
+          <span class="sm">{TOOL_DISPLAY_NAMES[w.tool]}</span>
+          <Copy client:load p={{ ...p, tool: w.tool, category: w.category }} />
+        </div>
+        <pre class="code"><Highlight text={p.promptText} /></pre>
+      </div>
+    </details>
+  ))}
+  <section class="band" id="worked-example" aria-labelledby="example-title">
+    <h2 class="heading" id="example-title">{w.title}</h2>
+    <p>{w.context}</p>
+    <table aria-labelledby="example-title">
+      <thead><tr>{w.columns.map(label => <th scope="col">{label}</th>)}</tr></thead>
+      <tbody>
+        {w.rows.map(([first, ...rest]) => (
+          <tr>
+            <th scope="row"><span aria-hidden="true">{w.columns[0]} · </span>{first}</th>
+            {rest.map((cell, i) => <td><span aria-hidden="true">{w.columns[i + 1]}</span>{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>{w.lesson}</p>
+    <div class="rewrite">
+      <div><h3 class="title">Before</h3><blockquote>{w.before}</blockquote></div>
+      <div><h3 class="title">After</h3><blockquote>{w.after}</blockquote></div>
+    </div>
+    <h3 class="title">{w.review}</h3>
+    <ol>{w.steps.map(step => <li>{step}</li>)}</ol>
+    <div class="next sm">
+      <a class="link" href={'/prompt-builder/?prompt=' + w.template}>{w.link} →</a>
+      <a class="link" href="/prompt-checker/">Check your prompt</a>
+      <a class="link" href="/compare/#drafts">Compare two drafts</a>
+    </div>
+  </section>
+</section>
+<h2 id="templates" class="heading more-templates">Browse editable templates</h2>
+
+<style>
+  .workshop { container-type: inline-size; }
+  .workshop .between, .next { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .workshop .prompt-box, .workshop > p { margin-top: var(--s3); }
+  #worked-example, #templates { scroll-margin-top: 6rem; }
+  .workshop table { min-width: 0; width: 100%; text-align: left; }
+  .workshop table, .rewrite { margin-block: var(--s5); }
+  .workshop :is(th,td) { padding: 12px; }
+  .workshop tbody th { background: none; font-weight: 600; }
+  .workshop th span, .workshop td span { display: none; }
+  .rewrite { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .rewrite > div { padding: var(--s4); background: var(--wash); border-left: 3px solid var(--control); }
+  .rewrite > div + div { background: var(--mint); border-color: var(--teal); }
+  .rewrite blockquote { margin: var(--s2) 0 0; background: transparent; padding: 0; border: 0; }
+  .next { margin-top: var(--s5); }
+  .more-templates { margin-bottom: var(--s4); }
+  @container (max-width: 490px) {
+    .workshop .prompt-box > .between { margin-inline: 12px; }
+    .workshop .prompt-box .code { padding: 16px; }
+    .workshop thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .workshop :is(table,tbody,tr,th) { display: block; }
+    .workshop tr { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .workshop tbody th { background: var(--wash); padding: 8px 12px; }
+    .workshop tbody th span { display: inline; }
+    .workshop td { display: grid; grid-template-columns: 38% 1fr; gap: 6px; padding: 7px 12px; }
+    .workshop td:last-child { border: 0; }
+    .workshop tbody td span { display: block; color: var(--body); font-size: 14px; }
+  }
+</style>

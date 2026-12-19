@@ -1,0 +1,260 @@
+{
+  "seo-prompts": {
+    "heading": "Six SEO prompts for a page review",
+    "tool": "chatgpt",
+    "category": "marketing",
+    "prompts": [
+      {
+        "slug": "seo-intent-clusters",
+        "title": "Group search queries by intent",
+        "promptText": "Group [QUERY ROWS WITH IMPRESSIONS AND CLICKS] by what the searcher needs to do. Keep each query in one group and mark ambiguous rows for review. For each group, show the totals, a suggested destination from [EXISTING PAGES] and a reason to split or combine pages. Reconcile your totals with the input."
+      },
+      {
+        "slug": "seo-keyword-questions",
+        "title": "Find keyword ideas worth checking",
+        "promptText": "Using [PRODUCT DESCRIPTION] and [ANONYMIZED CUSTOMER QUESTIONS], list search phrases for three stages: learning, comparing and buying. Quote the customer wording behind each idea. Separate observed phrases from guesses. Leave volume and competition blank unless I supply data."
+      },
+      {
+        "slug": "seo-content-brief",
+        "title": "Build a content brief",
+        "promptText": "Write a brief for [READER] searching for [QUERY]. Start with their immediate question. Map each section to a fact from [SOURCE NOTES], a practical example and a question the draft must answer. Flag any missing evidence and suggest one section to cut."
+      },
+      {
+        "slug": "seo-page-revision",
+        "title": "Optimize an existing page",
+        "promptText": "Compare [PAGE TEXT] with [SEARCH QUERIES]. Which important question takes longest to answer? Quote the current opening, then rewrite it in under 60 words using [VERIFIED FACTS]. Preserve limitations, remove filler and explain which query the change serves."
+      },
+      {
+        "slug": "seo-title-snippet",
+        "title": "Write a title and search description",
+        "promptText": "Using [PAGE TEXT], draft two distinct title and description pairs for [MAIN QUERY]. One should lead with the task and one with the result. Quote the line that supports each promise. Remove any unsupported price, superlative or deadline. Recommend the clearer pair and explain why."
+      },
+      {
+        "slug": "seo-priority-audit",
+        "title": "Prioritize an SEO audit",
+        "promptText": "Review [PAGE URLs, QUERY DATA AND CRAWL NOTES]. Separate observed problems from hypotheses. Rank three actions by likely reader impact, evidence and effort. For each, give one concrete edit, a way to verify it and a metric to track over [PERIOD]. Do not infer an indexing problem from zero clicks alone."
+      }
+    ],
+    "title": "Which queries belong on the same page?",
+    "context": "Fictional shop Riverbend Repairs offers same-day puncture repairs for $18, including a tube. Its repair page opens with a slogan and omits the price. Its illustrated guide covers patching a tube at home.",
+    "columns": [
+      "Search query",
+      "Impressions",
+      "Clicks",
+      "Destination"
+    ],
+    "rows": [
+      [
+        "bike flat repair cost",
+        "120",
+        "2",
+        "Repair service"
+      ],
+      [
+        "bike puncture price",
+        "80",
+        "1",
+        "Repair service"
+      ],
+      [
+        "how to patch a tube",
+        "60",
+        "6",
+        "DIY guide"
+      ]
+    ],
+    "lesson": "The two price queries total 200 impressions and 3 clicks (1.5% CTR). The how-to query has 6 clicks from 60 impressions (10%). Both groups account for all 260 impressions and 9 clicks. A customer comparing prices and a rider holding a patch kit need different answers.",
+    "before": "We offer top-quality solutions for all your cycling needs.",
+    "after": "A flat tire repair costs $18 at Riverbend Repairs. That includes a new tube and same-day service.",
+    "review": "A short audit, in priority order",
+    "steps": [
+      "Put the verified price and turnaround in the service page opening. Check the posted price against the shop’s current rate sheet.",
+      "Keep the patching instructions on the DIY page. Add a link to the repair service where the guide explains when a tube needs replacing.",
+      "After 28 days, compare clicks and impressions for each group separately. Check position and query mix before attributing any change to the rewrite."
+    ],
+    "template": "keyword-clustering-assistant",
+    "link": "Customize the keyword clustering template"
+  },
+  "chatgpt-business-prompts": {
+    "heading": "Choose a business decision",
+    "tool": "chatgpt",
+    "category": "business",
+    "prompts": [
+      {
+        "slug": "business-pilot-plan",
+        "title": "Draft a one-page business plan",
+        "promptText": "Turn [CUSTOMER PROBLEM], [OFFER], [COSTS] and [EVIDENCE OF DEMAND] into a one-page plan for [READER]. Separate facts from assumptions. End with the cheapest pilot that tests the riskiest assumption, a success threshold and a reason to stop. Leave unknown numbers blank."
+      },
+      {
+        "slug": "business-break-even",
+        "title": "Check whether a pilot can break even",
+        "promptText": "For [OFFER], the price per sale is [PRICE], variable cost per sale is [COST], fixed cost is [FIXED COST] and capacity is [LIMIT]. Show contribution per sale and break-even units rounded up. If contribution is zero or negative, explain why volume alone cannot cover fixed costs. Check the result against capacity and name omitted costs."
+      },
+      {
+        "slug": "business-interview",
+        "title": "Test a customer assumption",
+        "promptText": "I think [CUSTOMER GROUP] struggles with [PROBLEM]. Write five neutral questions about the last time it happened. Ask about the workaround, time and money spent, and who made the decision. Include one answer that would challenge my assumption. Do not pitch the product."
+      },
+      {
+        "slug": "business-scope-reply",
+        "title": "Respond to a change in scope",
+        "promptText": "Use [AGREED DELIVERABLES] and [CLIENT REQUEST] to draft a reply under 140 words. Identify the new work and offer two choices: swap one deliverable or estimate the extra work separately. Ask which they prefer. Make no price or timing commitments beyond [APPROVED TERMS]."
+      }
+    ],
+    "title": "Can a repair workshop cover its costs?",
+    "context": "A fictional studio can seat 10 people. It charges $35 per seat, spends $11 per attendee on parts and pays $180 for the room. The owner wants to test demand before booking.",
+    "columns": [
+      "Seats sold",
+      "Ticket sales",
+      "Parts and room",
+      "Balance"
+    ],
+    "rows": [
+      [
+        "7",
+        "$245",
+        "$257",
+        "−$12"
+      ],
+      [
+        "8",
+        "$280",
+        "$268",
+        "$12"
+      ],
+      [
+        "10",
+        "$350",
+        "$290",
+        "$60"
+      ]
+    ],
+    "lesson": "Each sale contributes $24 toward the room. Dividing $180 by $24 gives 7.5, so the first whole number that covers those costs is eight. The balance excludes the owner’s time and any payment fees.",
+    "before": "The workshop is profitable if we sell eight tickets.",
+    "after": "Eight tickets cover parts and rent with $12 left. We still need to price our time and check payment fees before booking.",
+    "review": "What to check before you commit",
+    "steps": [
+      "Ask the venue when the booking becomes nonrefundable. Set a decision date before that deadline.",
+      "Include labor and fees, then recalculate the minimum attendance. If it exceeds ten, revisit the offer."
+    ],
+    "template": "startup-pitch-one-pager",
+    "link": "Build a one-page pitch"
+  },
+  "resume-ai-prompts": {
+    "heading": "Choose a résumé task",
+    "tool": "chatgpt",
+    "category": "writing",
+    "prompts": [
+      {
+        "slug": "resume-evidence-check",
+        "title": "Match a résumé to a job description",
+        "promptText": "Compare [JOB DESCRIPTION] with [REDACTED RESUME]. For each requirement, quote my strongest supporting line or mark it missing. Identify transferable experience separately. Ask one question about the biggest gap before suggesting changes. Do not add skills or years of experience."
+      },
+      {
+        "slug": "resume-bullet-edit",
+        "title": "Rewrite a bullet without inventing numbers",
+        "promptText": "Rewrite [BULLET] using only [NOTES ABOUT MY ROLE AND RESULT]. Start with a precise verb and show what changed. Give me one version with a verified number if available and one without numbers. Flag any claim that would need confirmation from a teammate."
+      },
+      {
+        "slug": "resume-first-role",
+        "title": "Turn a project into first-job experience",
+        "promptText": "I am applying for [ROLE]. In [COURSE OR VOLUNTEER PROJECT] I personally did [ACTION]. The team achieved [RESULT]. Write two résumé bullets that separate my contribution from the group outcome. Label the experience accurately and connect it to [JOB DUTY]."
+      },
+      {
+        "slug": "resume-plain-text",
+        "title": "Check a résumé in plain text",
+        "promptText": "Read [PLAIN TEXT RESUME] as copied from my final file. List each job, employer and date range in order. Flag jumbled columns, detached dates and unclear headings. Compare terminology with [POSTING] and suggest only accurate wording. Do not estimate a screening score."
+      }
+    ],
+    "title": "What can a hiring manager verify?",
+    "context": "A fictional applicant is moving from a campus help desk to customer support. The job asks for ticket triage, documentation and experience with Zendesk. The applicant’s notes mention a shared inbox and a saved reply.",
+    "columns": [
+      "Requirement",
+      "Evidence",
+      "Decision"
+    ],
+    "rows": [
+      [
+        "Triage",
+        "Sorted incoming email by urgency",
+        "Use the actual task"
+      ],
+      [
+        "Documentation",
+        "Wrote a reset guide used by three teammates",
+        "Keep the scope"
+      ],
+      [
+        "Zendesk",
+        "No tool named",
+        "Ask before adding"
+      ]
+    ],
+    "lesson": "The number three describes who used the guide. The notes say nothing about response time, ticket volume or the software used.",
+    "before": "Responsible for helping users and improving efficiency.",
+    "after": "Sorted help desk emails by urgency and wrote a password reset guide used by three teammates.",
+    "review": "Check the final file",
+    "steps": [
+      "Paste the exported résumé into a plain text editor. Make sure each role still sits beside the right dates.",
+      "Use the cover letter to explain why the team needed the guide. Keep the résumé bullet short."
+    ],
+    "template": "resume-achievement-rewriter",
+    "link": "Rewrite a résumé bullet with your own facts"
+  },
+  "claude": {
+    "heading": "Three Claude prompts for working with sources",
+    "tool": "claude",
+    "category": "education",
+    "prompts": [
+      {
+        "slug": "claude-evidence-study",
+        "title": "Study from class notes",
+        "promptText": "Use only [CLASS NOTES]. Ask me one question at a time, starting with a distinction I might confuse. Wait for my answer. Then quote the line that supports your correction and give a short explanation. If my notes are incomplete, name the gap before moving on."
+      },
+      {
+        "slug": "claude-source-claims",
+        "title": "Check a claim against an excerpt",
+        "promptText": "Break [CLAIM] into separate statements. For each one, quote the shortest supporting or conflicting passage from [EXCERPT] and label the statement supported, contradicted or unclear. Rewrite the claim using only supported details. Keep uncertainty and scope intact."
+      },
+      {
+        "slug": "claude-compare-versions",
+        "title": "Compare two document versions",
+        "promptText": "Compare [VERSION A] and [VERSION B] for [READER]. Return a table of changed obligations, deadlines and exceptions. Quote both versions for each change and include section labels where present. Separate wording changes from changes in meaning. List unresolved questions at the end."
+      }
+    ],
+    "title": "Did the source actually say that?",
+    "context": "Try the claim check with this fictional library notice. “During April, the East branch will stay open until 8 p.m. on Tuesdays. The board will review attendance in May.”",
+    "columns": [
+      "Draft claim",
+      "Verdict",
+      "Evidence"
+    ],
+    "rows": [
+      [
+        "All branches",
+        "Unclear",
+        "Only East is named"
+      ],
+      [
+        "Until 8 p.m. on Tuesdays",
+        "Supported",
+        "The notice gives that time and day"
+      ],
+      [
+        "Hours are permanent",
+        "Unclear",
+        "Only April is confirmed"
+      ]
+    ],
+    "lesson": "The notice does not say what happens after April. A review date tells you when to check again.",
+    "before": "All library branches are permanently extending their Tuesday hours.",
+    "after": "In April, the East branch will stay open until 8 p.m. on Tuesdays. The board will review attendance in May.",
+    "review": "How to check Claude’s answer",
+    "steps": [
+      "Find each quoted phrase in your original document. Check whether a neighboring sentence narrows the claim.",
+      "Ask a follow-up about any missing evidence. Keep the source open while you revise."
+    ],
+    "template": "research-paper-summarizer",
+    "link": "Customize a research summary"
+  }
+}

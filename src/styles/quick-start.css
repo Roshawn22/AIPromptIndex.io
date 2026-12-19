@@ -1,0 +1,34 @@
+.index-ui .quick-start {
+  padding: clamp(12px, 2vw, 20px);
+  margin-block: var(--s4);
+  background: var(--wash);
+  border-radius: var(--panel);
+  border: 1px solid var(--line);
+}
+.quick-start :is(.tasks, .actions-row) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.quick-start .tasks button {
+  padding: 6px 0;
+  color: var(--body);
+  border-bottom: 2px solid transparent;
+}
+.quick-start .tasks button[aria-pressed="true"] {
+  border-color: var(--teal);
+  font-weight: 600;
+  color: var(--deep);
+}
+.index-ui .quick-start p {
+  margin: 12px 0 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.quick-start .actions-row .btn { min-height: 40px; height: auto; padding: 8px 14px; }
+@container (max-width: 480px) {
+  .quick-start .tasks { gap: 4px 12px; font-size: 13px; }
+  .quick-start .actions-row .btn { width: 100%; justify-content: center; }
+}

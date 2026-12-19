@@ -19,7 +19,7 @@ const webAppJsonLd = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
   isAccessibleForFree: true,
-  description: 'Compare two AI prompt templates side by side across tools, categories, difficulty, and full prompt text.',
+  description: 'Compare library templates or edit two private drafts side by side, review changed passages and copy either version.',
   publisher: { '@id': `${siteUrl}/#organization` },
   offers: {
     '@type': 'Offer',
@@ -32,7 +32,7 @@ const webAppJsonLd = {
 
 <BaseLayout
   title="Compare AI Prompts Side by Side"
-  description="Compare two AI prompts side by side. See differences in tools, categories, difficulty, and prompt text to find the best prompt for your needs."
+  description={webAppJsonLd.description}
   noindex={true}
   jsonLd={webAppJsonLd}
   breadcrumbs={[
@@ -45,7 +45,7 @@ const webAppJsonLd = {
   <div class="overview between">
     <div>
       <h1 class="display">Compare Prompts</h1>
-      <p>Select two prompts to compare side by side. Differences are highlighted.</p>
+      <p>Compare library templates or paste your own drafts to see what changed and copy either version.</p>
     </div>
   </div>
   <PromptCompare client:load prompts={prompts} />

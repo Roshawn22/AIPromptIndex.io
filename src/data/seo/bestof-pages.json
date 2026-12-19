@@ -746,88 +746,146 @@
   },
   {
     "slug": "seo-prompts",
-    "title": "Best SEO Prompts",
-    "description": "AI prompts for keyword research, content briefs, meta descriptions, content optimization, and technical SEO workflows.",
-    "filter": { "tag": "seo" },
-    "metaTitle": "Best SEO Prompts (2026)",
-    "metaDescription": "Copy-ready SEO prompts for keyword research, content briefs, meta descriptions, on-page optimization, and technical SEO workflows.",
+    "title": "SEO Prompts for Keyword Research, Content and Audits",
+    "description": "Copy six SEO prompts for keyword research, clustering, content optimization and audits. See how a bike shop uses query data to rewrite its repair page.",
+    "filter": {
+      "tag": "seo"
+    },
+    "metaTitle": "SEO Prompts for Keywords, Content and Audits",
+    "metaDescription": "Copy six SEO prompts for keyword research, clustering, content optimization and audits. See how a bike shop uses query data to rewrite its repair page.",
     "keyword": "seo prompts",
-    "intro": "SEO prompts help turn raw search data into repeatable workflows for keyword research, content planning, optimization, and reporting. This collection focuses on prompts that support practical search work: clustering keywords, writing meta descriptions, finding content gaps, building briefs, and improving on-page relevance. Use them alongside Ahrefs, Google Search Console, and your own analytics data to move from generic AI output to search-informed content decisions.",
+    "intro": "Start with search data from one page. Group queries by what visitors want, rewrite the answer they came for and decide which change to measure first.",
     "tips": [
-      "Paste real keyword, competitor, and Search Console data into each prompt so the output is grounded in evidence.",
-      "Ask for search intent, page type, and internal-link recommendations before writing new content.",
-      "Use the same prompt structure repeatedly so you can compare outputs across topics and pages."
+      "Use the same date range and search type for every row. Remove totals before pasting the data.",
+      "Give the model a list of pages that actually exist. Check any suggested destination before linking to it."
     ],
     "faqs": [
       {
-        "q": "What are the best AI prompts for SEO?",
-        "a": "The best SEO prompts combine a target keyword, search intent, competitor context, and a specific output format such as a content brief, title tag set, meta description, or internal-link plan."
+        "q": "What data should I paste into an SEO prompt?",
+        "a": "Start with query, landing page, clicks and impressions for a fixed period. Include the relevant copy if you want an edit. Remove confidential searches and sensitive URL parameters."
       },
       {
-        "q": "Can AI do SEO keyword research?",
-        "a": "AI can expand topics, cluster keywords, and infer intent, but it should be paired with keyword tools for real volume, difficulty, and ranking data."
+        "q": "How can I check an AI keyword cluster?",
+        "a": "Ask whether one page can satisfy every search in the group. A price page can answer two ways of asking about cost. A repair tutorial needs different instructions."
       },
       {
-        "q": "How should I use SEO prompts safely?",
-        "a": "Use AI to structure and accelerate the workflow, then verify recommendations against live SERPs, Search Console, and trusted SEO tooling before publishing."
+        "q": "How do I use these prompts without a search export?",
+        "a": "Start with customer questions and a draft page. Ask for possible search terms, label them as ideas and check them against real search data when you have it."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "relatedLinks": [
+      {
+        "href": "/prompts/seo-keyword-research-strategy/",
+        "label": "Keyword research",
+        "note": "Turn customer questions into a research plan."
+      },
+      {
+        "href": "/prompts/seo-blog-post-optimizer/",
+        "label": "Content optimization",
+        "note": "Revise an existing article."
+      },
+      {
+        "href": "/prompts/content-gap-analyzer/",
+        "label": "Content gaps",
+        "note": "Find important questions your page leaves unanswered."
       }
     ]
   },
   {
     "slug": "resume-ai-prompts",
-    "title": "Best AI Resume Prompts",
-    "description": "AI prompts for rewriting resumes, tailoring cover letters, improving ATS fit, and turning job history into measurable achievements.",
-    "filter": { "tag": "resume" },
-    "metaTitle": "Best AI Resume Prompts (2026) — ATS-Ready",
-    "metaDescription": "Copy-ready AI resume prompts for ATS optimization, achievement rewriting, job-specific cover letters, and career positioning.",
+    "title": "AI Resume Prompts for Job Matching and Stronger Bullets",
+    "description": "Copy four AI resume prompts to match a job description, rewrite bullets and check plain text formatting. See an example that uses only verified experience.",
+    "filter": {
+      "tag": "resume"
+    },
+    "metaTitle": "AI Resume Prompts With Before and After",
+    "metaDescription": "Copy four AI resume prompts to match a job description, rewrite bullets and check plain text formatting. See an example that uses only verified experience.",
     "keyword": "resume ai prompts",
-    "intro": "Resume AI prompts are most useful when they convert vague work history into specific, measurable achievements. This collection helps you rewrite bullets, tailor experience to a job description, improve ATS alignment, and draft cover letters without losing your real voice. Paste your resume, the job post, and any metrics you can share, then use these prompts to create stronger application materials faster.",
+    "intro": "Bring a job posting and a few lines about work you actually did. Match the requirements, improve a bullet and check what survives when you export your résumé.",
     "tips": [
-      "Include the job description so AI can mirror relevant skills without inventing experience.",
-      "Ask for achievement bullets using action, scope, metric, and business impact.",
-      "Review every generated claim for accuracy before using it in an application."
+      "Remove phone numbers, addresses and references before sharing a draft.",
+      "Keep a copy of your original bullet. Highlight every new number and job title in the rewrite and verify it."
     ],
     "faqs": [
       {
-        "q": "Can AI write my resume?",
-        "a": "AI can help rewrite, structure, and tailor your resume, but you should verify every claim and keep the final version accurate to your experience."
+        "q": "How can I improve a résumé without performance metrics?",
+        "a": "Name the problem, the action you took and who used the result. A checklist the next shift relied on is a specific outcome even if nobody measured time saved."
       },
       {
-        "q": "What should I include in a resume prompt?",
-        "a": "Include your current resume, target job description, measurable achievements, industry, seniority level, and any keywords you want to emphasize."
+        "q": "Can a prompt tell me whether my résumé will pass an ATS?",
+        "a": "A prompt can flag confusing text or missing information. It cannot know how an employer has configured its screening process. Follow the requested file format and check the exported text."
       },
       {
-        "q": "Are AI resume prompts good for ATS?",
-        "a": "They can help align language with a job description, but ATS performance also depends on clean formatting, truthful keywords, and relevant experience."
+        "q": "How do I turn a résumé bullet into a cover letter?",
+        "a": "Choose one example the role calls for. Explain the situation, the decision you made and why it matters for this job. Keep the facts consistent across both documents."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "relatedLinks": [
+      {
+        "href": "/best/chatgpt-cover-letter-prompts/",
+        "label": "Turn one bullet into a cover letter",
+        "note": "Follow a complete letter from job posting to final draft."
+      },
+      {
+        "href": "/prompts/resume-rewriter-ats-optimized/",
+        "label": "Review résumé formatting",
+        "note": "Check headings, dates and wording."
+      },
+      {
+        "href": "/prompts/cover-letter-customizer/",
+        "label": "Customize a cover letter",
+        "note": "Use verified results from your résumé."
       }
     ]
   },
   {
     "slug": "chatgpt-business-prompts",
-    "title": "Best ChatGPT Business Prompts",
-    "description": "ChatGPT prompts for business planning, strategy, operations, customer communication, and professional decision support.",
-    "filter": { "tool": "chatgpt", "category": "business" },
-    "metaTitle": "ChatGPT Business Prompts (2026) — Strategy",
-    "metaDescription": "Copy-ready ChatGPT business prompts for strategy, planning, operations, customer communication, and professional workflows.",
+    "title": "ChatGPT Prompts for Business Plans, Pricing and Sales",
+    "description": "Copy ChatGPT business prompts for a one-page plan, break-even calculation, customer interview or client reply. Check a worked example before you commit.",
+    "filter": {
+      "tool": "chatgpt",
+      "category": "business"
+    },
+    "metaTitle": "ChatGPT Business Prompts for Plans and Sales",
+    "metaDescription": "Copy ChatGPT business prompts for a one-page plan, break-even calculation, customer interview or client reply. Check a worked example before you commit.",
     "keyword": "chatgpt prompts for business",
-    "intro": "ChatGPT business prompts help turn scattered ideas, notes, and assumptions into structured plans and professional documents. Use this collection for business planning, customer communication, operations, startup decisions, and everyday strategy work. The best results come from giving ChatGPT real context about your audience, offer, constraints, and success metric before asking for a polished output.",
+    "intro": "Test a business idea with a small pilot. Turn customer notes into a plan, check the numbers and draft a client reply with clear limits.",
     "tips": [
-      "Start with company context, target customer, offer, and business goal before asking for a plan.",
-      "Ask ChatGPT to state assumptions separately so you can correct weak or invented details.",
-      "Request decision matrices, action plans, and executive summaries when you need business-ready outputs."
+      "Use anonymized notes and approved figures. Mark estimates so a reader can tell them apart from actual costs.",
+      "Ask for the formula and units, then recalculate the result outside ChatGPT."
     ],
     "faqs": [
       {
-        "q": "What are the best ChatGPT prompts for business?",
-        "a": "Strong business prompts specify the company, audience, objective, constraints, and output format. They work well for planning, customer emails, competitive analysis, and operational documents."
+        "q": "How should I prompt ChatGPT for a business plan?",
+        "a": "Give it the buyer, problem, offer, expected costs and evidence of demand. Ask for one decision a small pilot can resolve and the result that would make you reconsider."
       },
       {
-        "q": "Can ChatGPT write a business plan?",
-        "a": "Yes, ChatGPT can draft business plan sections when you provide the business idea, market, customer, revenue model, and constraints."
+        "q": "What if I have no sales history?",
+        "a": "Ask for a list of assumptions and a way to test each one. Use interviews or a trial offer to collect evidence before writing a forecast."
       },
       {
-        "q": "Should I use ChatGPT for business decisions?",
-        "a": "Use it to organize thinking and generate options, but validate important decisions with real data, domain expertise, and financial review."
+        "q": "Can I use a business prompt for client communication?",
+        "a": "Include the agreed work, the new request and what you are authorized to offer. Review the reply for unintended promises about price, timing or deliverables."
+      }
+    ],
+    "lastReviewed": "2026-12-19",
+    "relatedLinks": [
+      {
+        "href": "/guides/chatgpt-for-business/",
+        "label": "ChatGPT for business",
+        "note": "See how to use a brief in day-to-day work."
+      },
+      {
+        "href": "/prompts/sales-objection-handler/",
+        "label": "Sales objections",
+        "note": "Practice responding to a buyer’s concern."
+      },
+      {
+        "href": "/prompts/scope-creep-response/",
+        "label": "Client scope changes",
+        "note": "Agree on tradeoffs before starting new work."
       }
     ]
   },
