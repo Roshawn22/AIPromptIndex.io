@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+import { fetchJson, getSemrushApiUnitsBalance } from '../_shared.mjs';
+
+// Run the real CLI in an empty directory, without developer credentials or network access.
+function runPull(t, script, { env = {}, args = [], respond }) {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-mock-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const entry = new URL(`../${script}.mjs`, import.meta.url);
+  const harness = `
+    import fs from 'node:fs';
+    const respond = ${respond.toString()};
+    globalThis.fetch = async (input, options) => {
+      const url = new URL(input);
+      fs.appendFileSync('requests.txt', url.pathname + '\\n');
+      return respond(url, options);
+    };
+    await import(${JSON.stringify(entry.href)});
+  `;
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', harness, script, '--date=fixture', ...args], {
+    cwd, env, encoding: 'utf8', timeout: 10000,
+  });
+  assert.ifError(result.error);
+  const log = path.join(cwd, 'requests.txt');
+  return {
+    ...result,
+    requests: fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : [],
+    report: (name) => JSON.parse(fs.readFileSync(path.join(cwd, 'output/seo/fixture', name + '.json'), 'utf8')),
+  };
+}
+
+const key = 'privateTestKey+&=/ abc';
+
+test('keyed requests suppress reflected URLs, response bodies and transport errors', async (t) => {
+  const url = new URL('https://example.test/stats');
+  url.searchParams.set('apiKey', key);
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(`echo ${url} ${key}`, { status: 403 }));
+  await assert.rejects(fetchJson(url), { message: 'Request failed (403) for https://example.test/stats' });
+  fetchMock.mock.mockImplementation(async (input) => { throw new Error(String(input)); });
+  const balance = await getSemrushApiUnitsBalance(key);
+  assert.equal(balance.error, 'Request failed for https://www.semrush.com/users/countapiunits.html');
+  fetchMock.mock.mockImplementation(async (input) => new Response(`API UNITS BALANCE IS ZERO ${input}`, { status: 403 }));
+  const blocked = await getSemrushApiUnitsBalance(key);
+  assert.equal(blocked.status, 'blocked');
+  assert.doesNotMatch(blocked.error, /privateTestKey|key=/);
+});
+
+test('Bing never writes a key to logs or artifacts and exits nonzero on total failure', (t) => {
+  const result = runPull(t, 'pull-bing', {
+    env: { BING_WEBMASTER_API_KEY: key },
+    respond: (url) => {
+      if (url.pathname.endsWith('GetQueryStats')) throw new Error(String(url));
+      if (url.pathname.endsWith('GetPageStats')) return Response.json({ d: [String(url)] });
+      if (url.pathname.endsWith('GetLinkCounts')) return Response.json({ error: 'invalid' });
+      return new Response(url.searchParams.get('apikey'), { status: 429 });
+    },
+  });
+  assert.equal(result.status, 1);
+  const report = result.report('bing-webmaster');
+  assert.equal(report.status, 'failed');
+  assert.equal(report.warnings.length, 4);
+  assert.match(report.warnings.join(' '), /HTTP 429/);
+  assert.equal(JSON.parse(result.stdout).ok, false);
+  assert.doesNotMatch(result.stdout + result.stderr + JSON.stringify(report), /privateTestKey|apikey=|ssl\.bing\.com/i);
+});
+
+test('Bing preserves valid data on partial failure, including nested link counts', (t) => {
+  const result = runPull(t, 'pull-bing', {
+    env: { BING_WEBMASTER_API_KEY: key },
+    respond: (url) => {
+      if (url.pathname.endsWith('GetQueryStats')) return new Response('bad gateway', { status: 502 });
+      return Response.json({ d: url.pathname.endsWith('GetLinkCounts') ? { Links: [{}] } : [] });
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const report = result.report('bing-webmaster');
+  assert.equal(report.status, 'partial');
+  assert.equal(report.queryStats, null);
+  assert.deepEqual(report.pageStats, []);
+  assert.equal(JSON.parse(result.stdout).linkRows, 1);
+});
+
+test('unconfigured Bing is skipped without sending requests', (t) => {
+  const result = runPull(t, 'pull-bing', { respond: () => { throw new Error('Unexpected request'); } });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.report('bing-webmaster').status, 'skipped');
+  assert.deepEqual(result.requests, []);
+});
+
+const ahrefsEnv = {
+  SEO_ENABLE_AHREFS: 'true', AHREFS_API_TOKEN: 'mock-token',
+  AHREFS_SITE_AUDIT_PROJECT_ID: '42', AHREFS_RANK_TRACKER_PROJECT_ID: '43',
+};
+
+for (const reason of ['ahrefs_api_units_exhausted', 'ahrefs_access_denied']) {
+  test(`Ahrefs preflight reports ${reason} and skips paid project probes`, (t) => {
+    const result = runPull(t, 'verify-setup', {
+      env: ahrefsEnv,
+      respond: reason === 'ahrefs_access_denied'
+        ? () => new Response('expired', { status: 401 })
+        : () => Response.json({ limits_and_usage: { units_limit_workspace: 100, units_usage_workspace: 100 } }),
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const report = result.report('setup-verification');
+    assert.equal(report.liveProbes.ahrefsApi.blockedReason, reason);
+    assert.deepEqual(report.summary.blockedEndpoints, ['ahrefs.api']);
+    assert.equal(report.summary.workflowGates.canRunAhrefs, false);
+    assert.deepEqual(result.requests, ['/v3/subscription-info/limits-and-usage']);
+  });
+}
+
+test('Ahrefs overview makes one request and manual full audits cap issue sampling', (t) => {
+  const respond = (url) => {
+    if (url.pathname.endsWith('/issues')) {
+      return Response.json({ issues: Array.from({ length: 25 }, (_, i) => ({ issue_id: String(i), crawled: i + 1 })) });
+    }
+    return Response.json({ healthscores: [{ project_id: 42 }], pages: [] });
+  };
+  const overview = runPull(t, 'pull-ahrefs-site-audit', { env: ahrefsEnv, respond });
+  assert.equal(overview.status, 0, overview.stderr);
+  assert.deepEqual(overview.requests, ['/v3/site-audit/projects']);
+  const full = runPull(t, 'pull-ahrefs-site-audit', { env: ahrefsEnv, respond, args: ['--mode=full'] });
+  assert.equal(full.status, 0, full.stderr);
+  const report = full.report('ahrefs-site-audit');
+  assert.equal(report.issueDetails.length, 5);
+  assert.equal(report.issueDetails[0].crawled, 25);
+  assert.equal(full.requests.length, 8);
+  assert.ok(report.unitCostEstimate.issueDetails > 0);
+});
+
+test('live IndexNow sends one deduplicated batch and surfaces submission failure', (t) => {
+  const result = runPull(t, 'submit-indexnow', {
+    env: { INDEXNOW_KEY: 'mock' }, args: ['--from-sitemap'],
+    respond: (url, options) => {
+      if (url.pathname === '/sitemap-index.xml') return new Response('<loc>https://aipromptindex.io/sitemap-0.xml</loc>');
+      if (url.pathname === '/sitemap-0.xml') return new Response('<loc>https://aipromptindex.io/</loc>'.repeat(2));
+      if (url.hostname !== 'api.indexnow.org' || JSON.parse(options.body).urlList.length !== 1) throw new Error('Unexpected batch');
+      return new Response('Too many requests', { status: 429 });
+    },
+  });
+  assert.equal(result.status, 1);
+  assert.equal(result.report('indexnow-submission').status, 'failed');
+  assert.deepEqual(result.requests, ['/sitemap-index.xml', '/sitemap-0.xml', '/indexnow']);
+});

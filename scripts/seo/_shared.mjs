@@ -159,24 +159,53 @@ export function slugify(value) {
   return normalizeText(value).replace(/\s+/g, '-');
 }
 
+// Only these diagnostics can appear in HTTP errors. Keep the payload private even
+// when a provider echoes a key in an unexpected format.
+const apiDiagnostics = [
+  /API units balance is zero|not enough API units|campaign not found|project access/i,
+  /API units limit reached|API units left:\s*0|expected usage:|too many requests/i,
+  /access denied|not found|unauthorized|forbidden|not enough money|insufficient funds/i,
+  /(?:invalid|expired) (?:API )?(?:key|token)|(?:key|token) (?:has |is )?(?:expired|invalid)/i,
+];
+
+export async function fetchApiText(url, options = {}) {
+  const target = new URL(url);
+  const endpoint = target.origin + target.pathname;
+  const secrets = [...target.searchParams]
+    .filter(([name, value]) => value && /^(?:api[_-]?key|key|access_token|token)$/i.test(name))
+    .map(([, value]) => value);
+  const auth = new Headers(options.headers).get('authorization');
+  if (auth) secrets.push(auth.replace(/^(?:Basic|Bearer) +/i, ''));
+  let response;
+  let text;
+  try {
+    response = await fetch(url, options);
+    text = await response.text();
+  } catch {
+    throw new Error(`Request failed for ${endpoint}`);
+  }
+
+  // Some providers return errors with HTTP 200. Do not pass echoed keys to callers.
+  const reflected = secrets.some((key) => text.includes(key)
+    || text.includes(encodeURIComponent(key))
+    || text.includes(new URLSearchParams({ key }).toString().slice('key='.length)));
+  if (!response.ok || reflected) {
+    const detail = apiDiagnostics.map((pattern) => text.match(pattern)?.[0]).find(Boolean);
+    const error = new Error(`Request failed (${response.status}) for ${endpoint}${detail ? ': ' + detail : ''}`);
+    error.status = response.status;
+    throw error;
+  }
+  return text;
+}
+
 export async function fetchJson(url, options = {}) {
-  const response = await fetch(url, options);
-  const text = await response.text();
-  let payload = null;
-
-  if (text) {
-    try {
-      payload = JSON.parse(text);
-    } catch {
-      payload = text;
-    }
+  const text = await fetchApiText(url, options);
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
   }
-
-  if (!response.ok) {
-    throw new Error(`Request failed (${response.status}) for ${url}: ${typeof payload === 'string' ? payload : JSON.stringify(payload)}`);
-  }
-
-  return payload;
 }
 
 function readGoogleServiceAccount() {
@@ -509,11 +538,10 @@ export async function fetchSemrushRows(reportType, params = {}) {
   url.searchParams.set('key', apiKey);
   Object.entries(params).forEach(([key, value]) => appendSearchParam(url, key, value));
 
-  const response = await fetch(url.toString());
-  const text = await response.text();
+  const text = await fetchApiText(url.toString());
 
-  if (!response.ok || text.startsWith('ERROR')) {
-    throw new Error(`Semrush request failed (${response.status}) for ${reportType}: ${text.slice(0, 200)}`);
+  if (text.startsWith('ERROR')) {
+    throw new Error(`Semrush request failed for ${reportType}: ${text.slice(0, 200)}`);
   }
 
   const lines = text.trim().split('\n');
@@ -539,12 +567,11 @@ export async function fetchSemrushAnalyticsRows(reportType, params = {}) {
   url.searchParams.set('key', apiKey);
   Object.entries(params).forEach(([key, value]) => appendSearchParam(url, key, value));
 
-  const response = await fetch(url.toString());
-  const text = await response.text();
+  const text = await fetchApiText(url.toString());
 
   if (text.startsWith('ERROR 50')) return []; // NOTHING FOUND — empty, not error
-  if (!response.ok || text.startsWith('ERROR')) {
-    throw new Error(`Semrush analytics request failed (${response.status}) for ${reportType}: ${text.slice(0, 200)}`);
+  if (text.startsWith('ERROR')) {
+    throw new Error(`Semrush analytics request failed for ${reportType}: ${text.slice(0, 200)}`);
   }
 
   const lines = text.trim().split('\n');
@@ -659,7 +686,7 @@ export function classifySemrushError(error) {
   if (/API UNITS BALANCE IS ZERO|not enough api units|Api units balance is zero/i.test(message)) {
     return { status: 'blocked', blockedReason: 'semrush_api_units_zero', message };
   }
-  if (/campaign not found|Access denied|project access/i.test(message)) {
+  if ([401, 403, 404].includes(error?.status) || /campaign not found|Access denied|project access/i.test(message)) {
     return { status: 'misconfigured', blockedReason: null, message };
   }
   if (/Missing required environment variable|not set/i.test(message)) {
@@ -676,14 +703,25 @@ export function classifyAhrefsError(error) {
   if (/API units limit reached|API units left:\s*0|Expected usage:/i.test(message)) {
     return { status: 'blocked', blockedReason: 'ahrefs_api_units_exhausted', message };
   }
-  if (/429|Too Many Requests|throttl/i.test(message)) {
+  if ([401, 403].includes(error?.status) || /unauthorized|forbidden|(?:expired|invalid) (?:api )?(?:token|key)|(?:token|key) (?:has |is )?(?:expired|invalid)/i.test(message)) {
+    return { status: 'blocked', blockedReason: 'ahrefs_access_denied', message };
+  }
+  if (error?.status === 429 || /429|Too Many Requests|throttl/i.test(message)) {
     return { status: 'blocked', blockedReason: 'ahrefs_rate_limited', message };
   }
   return { status: 'unknown', blockedReason: null, message };
 }
 
+function ahrefsBalanceStatus(probe) {
+  const status = normalizeStatus(probe?.status);
+  if (status !== 'ok') return status;
+  const remaining = finiteNumberOrNull(probe.unitsRemaining);
+  if (remaining === null) return 'unknown';
+  return remaining > 0 ? 'ok' : 'blocked';
+}
+
 export function summarizeSeoWorkflowGates(liveProbes = {}) {
-  const ahrefsApiStatus = normalizeStatus(liveProbes.ahrefsApi?.status);
+  const ahrefsApiStatus = ahrefsBalanceStatus(liveProbes.ahrefsApi);
   const ahrefsSiteAuditStatus = normalizeStatus(liveProbes.ahrefsSiteAudit?.status);
   const ahrefsRankTrackerStatus = normalizeStatus(liveProbes.ahrefsRankTracker?.status);
   const openSeoApiStatus = normalizeStatus(liveProbes.openSeoApi?.status);
@@ -729,17 +767,16 @@ export function summarizeSeoWorkflowGates(liveProbes = {}) {
 
 export async function getSemrushApiUnitsBalance(apiKey = requireEnv('SEMRUSH_API_KEY')) {
   try {
-    const response = await fetch(`https://www.semrush.com/users/countapiunits.html?key=${apiKey}`);
-    const text = (await response.text()).trim();
-    if (!response.ok || text.startsWith('ERROR')) {
-      throw new Error(text || `HTTP ${response.status}`);
-    }
+    const url = new URL('https://www.semrush.com/users/countapiunits.html');
+    url.searchParams.set('key', apiKey);
+    const text = (await fetchApiText(url)).trim();
+    if (text.startsWith('ERROR')) throw new Error(text);
+    if (!text || !Number.isFinite(Number(text))) throw new Error('Invalid Semrush balance response');
     const unitsRemaining = Number(text);
-    const normalizedUnits = Number.isFinite(unitsRemaining) ? unitsRemaining : null;
     return {
-      status: normalizedUnits !== null && normalizedUnits <= 0 ? 'blocked' : 'ok',
-      blockedReason: normalizedUnits !== null && normalizedUnits <= 0 ? 'semrush_api_units_zero' : null,
-      unitsRemaining: normalizedUnits,
+      status: unitsRemaining <= 0 ? 'blocked' : 'ok',
+      blockedReason: unitsRemaining <= 0 ? 'semrush_api_units_zero' : null,
+      unitsRemaining,
       raw: text,
     };
   } catch (error) {
@@ -798,22 +835,23 @@ export function summarizeAhrefsUsage({
 
 export async function getAhrefsLimitsAndUsage(apiToken = requireEnv('AHREFS_API_TOKEN')) {
   try {
-    const response = await fetch('https://api.ahrefs.com/v3/subscription-info/limits-and-usage', {
+    const payload = await fetchJson('https://api.ahrefs.com/v3/subscription-info/limits-and-usage', {
       headers: { Authorization: `Bearer ${apiToken}` },
     });
-    const payload = await response.json();
-    if (!response.ok) {
-      throw new Error(JSON.stringify(payload));
-    }
+    if (payload?.error) throw new Error(String(payload.error));
+    if (!payload?.limits_and_usage) throw new Error('Invalid Ahrefs usage response');
     const subscription = payload.limits_and_usage?.subscription || null;
     const unitsLimit = payload.limits_and_usage?.units_limit_workspace ?? null;
     const unitsUsed = payload.limits_and_usage?.units_usage_workspace ?? null;
+    const usage = summarizeAhrefsUsage({ subscription, unitsLimit, unitsUsed });
+    const status = ahrefsBalanceStatus({ status: 'ok', ...usage });
     return {
-      status: 'ok',
+      status,
+      blockedReason: status === 'blocked' ? 'ahrefs_api_units_exhausted' : null,
       subscription,
       unitsLimit,
       unitsUsed,
-      ...summarizeAhrefsUsage({ subscription, unitsLimit, unitsUsed }),
+      ...usage,
       keyExpires: payload.limits_and_usage?.api_key_expiration_date ?? null,
     };
   } catch (error) {

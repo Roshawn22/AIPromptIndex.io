@@ -44,7 +44,7 @@
     "seo:verify:ga4-live": "node scripts/seo/verify-ga4-live.mjs",
     "seo:verify:all": "npm run seo:verify:setup && npm run seo:verify:live",
     "seo:submit:indexnow": "node scripts/seo/submit-indexnow.mjs",
-    "seo:submit:indexnow:live": "node scripts/seo/submit-indexnow.mjs --from-sitemap --all-endpoints",
+    "seo:submit:indexnow:live": "node scripts/seo/submit-indexnow.mjs --from-sitemap",
     "seo:pull:daily": "npm run seo:pull:gsc && npm run seo:pull:ga4 && npm run seo:pull:openseo && npm run seo:brief",
     "seo:pull:weekly": "npm run seo:pull:openseo && npm run seo:pull:openseo:weekly",
     "seo:pull:monthly": "npm run seo:pull:openseo",
@@ -96,7 +96,9 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
     "astro-compress": "^2.3.9",
-    "gt": "^2.22.3"
+    "entities": "^4.5.0",
+    "gt": "^2.22.3",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "css-what": "8.1.0",

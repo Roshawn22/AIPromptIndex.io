@@ -134,26 +134,21 @@ jobs:
           if-no-files-found: warn
 
       - name: Open or update blocked SEO endpoint issue
-        if: steps.gate.outputs.run == 'true' && steps.preflight.outputs.blocked_endpoints != ''
+        if: always() && steps.gate.outputs.run == 'true' && steps.preflight.outputs.blocked_endpoints != ''
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         env:
           BLOCKED_ENDPOINTS: ${{ steps.preflight.outputs.blocked_endpoints }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          RUN_AT: ${{ github.run_started_at }}
         with:
           script: |
             const title = 'SEO API Endpoint Blocked';
-            const blocked = process.env.BLOCKED_ENDPOINTS.split(',').filter(Boolean)
-              .filter((name) => !name.startsWith('ahrefs.'));
+            const blocked = process.env.BLOCKED_ENDPOINTS.split(',').filter(Boolean);
             if (blocked.length === 0) return;
             const body = [
               'One or more SEO API surfaces are blocked in the scheduled automation.',
               '',
               `- Blocked endpoints: ${blocked.join(', ')}`,
-              `- First observed in this run: ${process.env.RUN_AT}`,
               `- Run: ${process.env.RUN_URL}`,
-              '',
-              'The monthly workflow now uses OpenSEO/DataForSEO. Ahrefs blocks are ignored unless SEO_ENABLE_AHREFS is set.'
             ].join('\n');
 
             const { owner, repo } = context.repo;

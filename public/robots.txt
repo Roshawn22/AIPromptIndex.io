@@ -11,13 +11,8 @@ Disallow: /api/
 # Sitemap & LLM/Agent Discovery
 Sitemap: https://aipromptindex.io/sitemap-index.xml
 
-# Search & AI Assistant Crawlers — explicitly allowed for SEO/GEO/AEO citation
-User-agent: bingbot
-Allow: /
-
-User-agent: BingPreview
-Allow: /
-
+# Bing crawlers inherit the wildcard rules above.
+# AI assistant crawlers explicitly allowed for citation
 User-agent: GPTBot
 Allow: /
 

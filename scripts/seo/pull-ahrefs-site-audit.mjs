@@ -19,7 +19,12 @@ const args = parseCliArgs();
 const outputDir = getSeoOutputDir(args);
 const projectId = optionalEnv('AHREFS_SITE_AUDIT_PROJECT_ID');
 const mode = args.mode || 'overview';
-const issueDetailLimit = Number.parseInt(args.issueDetailsLimit || '25', 10);
+if (!['overview', 'full'].includes(mode)) throw new Error('Expected --mode=overview or --mode=full');
+const issueDetailLimit = Number(args.issueDetailsLimit || 25);
+if (!Number.isInteger(issueDetailLimit) || issueDetailLimit < 1 || issueDetailLimit > 250) {
+  throw new Error('Expected --issueDetailsLimit between 1 and 250');
+}
+const maxDetailRequests = 5;
 
 const issueDetailSelect = [
   'url',
@@ -81,7 +86,7 @@ async function loadIssueDetails(issues) {
     });
 
   const details = [];
-  for (const issue of detailTargets) {
+  for (const issue of detailTargets.slice(0, maxDetailRequests)) {
     try {
       const response = await fetchAhrefsJson('site-audit/page-explorer', {
         project_id: projectId,
@@ -113,6 +118,7 @@ async function loadIssueDetails(issues) {
         warning: classified.message,
         pages: [],
       });
+      if (classified.status === 'blocked') break;
     }
   }
 
@@ -164,7 +170,7 @@ async function main() {
       endpoint: 'site-audit',
       generatedAt,
       status: 'misconfigured',
-      unitCostEstimate: { overview: 50, issues: 150, pageExplorer: 100, pageContent: 150 },
+      unitCostEstimate: { overview: 0, issues: 0, pageExplorer: 0, pageContent: 0, issueDetails: 0 },
       projectId: null,
       reason,
       overview: null,
@@ -289,6 +295,15 @@ async function main() {
   let issueDetails = [];
   if (mode === 'full' && issues.length > 0) {
     issueDetails = await loadIssueDetails(issues);
+    const eligibleCount = issues.filter((issue) => issue.issueId && issue.crawled > 0).length;
+    if (eligibleCount > issueDetails.length) {
+      issuesSection.warnings.push(`Requested details for ${issueDetails.length} of ${eligibleCount} active issues.`);
+    }
+    for (const detail of issueDetails) {
+      if (!detail.status) continue;
+      issuesSection.status = rollupStatuses(issuesSection.status, detail.status);
+      issuesSection.warnings.push(detail.warning);
+    }
   }
 
   const severityCounts = issues.reduce((acc, issue) => {
@@ -335,6 +350,8 @@ async function main() {
       issues: mode === 'full' ? 500 : 0,
       pageExplorer: mode === 'full' ? 250 : 0,
       pageContent: mode === 'full' ? 250 : 0,
+      // Use the same provisional per-request estimate as Page Explorer.
+      issueDetails: issueDetails.length * 250,
     },
     projectId,
     mode,

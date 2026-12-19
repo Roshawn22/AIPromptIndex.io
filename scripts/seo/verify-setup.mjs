@@ -3,6 +3,8 @@ import path from 'node:path';
 
 import {
   classifyAhrefsError,
+  classifySemrushError,
+  fetchApiText,
   getAhrefsLimitsAndUsage,
   getArtifactEnvelope,
   getDataForSeoAuthHeader,
@@ -135,20 +137,9 @@ async function probeAhrefsProject(token, projectId, kind) {
       ? 'https://api.ahrefs.com/v3/site-audit/projects?limit=100'
       : `https://api.ahrefs.com/v3/rank-tracker/overview?project_id=${projectId}&date=${today}&device=desktop&country=us&select=${encodeURIComponent('keyword,position')}&limit=1`;
 
-    const response = await fetch(endpoint, {
+    const text = await fetchApiText(endpoint, {
       headers: { Authorization: `Bearer ${token}` },
     });
-    const text = await response.text();
-    if (!response.ok) {
-      const classified = classifyAhrefsError(text);
-      return {
-        status: /not found|missing/i.test(text) ? 'misconfigured' : classified.status,
-        blockedReason: /not found|missing/i.test(text) ? null : classified.blockedReason,
-        checked: true,
-        message: text.slice(0, 200),
-      };
-    }
-
     if (kind === 'siteAudit') {
       const payload = JSON.parse(text);
       const healthscores = Array.isArray(payload?.healthscores) ? payload.healthscores : [];
@@ -161,6 +152,9 @@ async function probeAhrefsProject(token, projectId, kind) {
     return { status: 'ok', checked: true, message: null };
   } catch (error) {
     const classified = classifyAhrefsError(error);
+    if (classified.status === 'unknown' && /not found|missing/i.test(classified.message)) {
+      classified.status = 'misconfigured';
+    }
     return {
       status: classified.status,
       blockedReason: classified.blockedReason,
@@ -179,19 +173,11 @@ async function probeSemrushSiteAudit(projectId, apiKey) {
     const url = new URL(`https://api.semrush.com/reports/v1/projects/${projectId}/siteaudit/page/list`);
     url.searchParams.set('key', apiKey);
     url.searchParams.set('limit', '1');
-    const response = await fetch(url);
-    const text = await response.text();
-    if (!response.ok) {
-      return {
-        status: /API units balance is zero/i.test(text) ? 'blocked' : 'misconfigured',
-        checked: true,
-        message: text.slice(0, 200),
-      };
-    }
+    const text = await fetchApiText(url);
+    if (text.startsWith('ERROR')) throw new Error(text);
     return { status: 'ok', checked: true, message: null };
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return { status: 'unknown', checked: true, message };
+    return { ...classifySemrushError(error), checked: true };
   }
 }
 
@@ -363,6 +349,16 @@ async function main() {
 
   if (isAhrefsEnabled() && process.env.AHREFS_API_TOKEN) {
     liveProbes.ahrefsApi = await getAhrefsLimitsAndUsage(process.env.AHREFS_API_TOKEN);
+  } else {
+    liveProbes.ahrefsApi = {
+      status: 'skipped',
+      message: isAhrefsEnabled()
+        ? 'AHREFS_API_TOKEN missing.'
+        : 'Ahrefs is opt-in. Set SEO_ENABLE_AHREFS=true only if you are back on a paid Ahrefs API plan.',
+    };
+  }
+
+  if (liveProbes.ahrefsApi.status === 'ok') {
     liveProbes.ahrefsSiteAudit = await probeAhrefsProject(
       process.env.AHREFS_API_TOKEN,
       process.env.AHREFS_SITE_AUDIT_PROJECT_ID,
@@ -374,12 +370,6 @@ async function main() {
       'rankTracker',
     );
   } else {
-    liveProbes.ahrefsApi = {
-      status: 'skipped',
-      message: isAhrefsEnabled()
-        ? 'AHREFS_API_TOKEN missing.'
-        : 'Ahrefs is opt-in. Set SEO_ENABLE_AHREFS=true only if you are back on a paid Ahrefs API plan.',
-    };
     liveProbes.ahrefsSiteAudit = { status: 'skipped', message: 'Ahrefs site audit skipped.' };
     liveProbes.ahrefsRankTracker = { status: 'skipped', message: 'Ahrefs rank tracker skipped.' };
   }

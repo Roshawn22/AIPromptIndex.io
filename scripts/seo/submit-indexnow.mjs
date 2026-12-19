@@ -66,7 +66,7 @@ async function loadUrlsFromLiveSitemap() {
   const urls = [];
   for (const smUrl of sitemapUrls) {
     const res = await fetch(smUrl);
-    if (!res.ok) continue;
+    if (!res.ok) throw new Error(`Failed to fetch sitemap (${res.status})`);
     urls.push(...extractLocs(await res.text()));
   }
   return {
@@ -134,21 +134,13 @@ async function main() {
   };
 
   if (urls.length === 0) {
-    report.status = 'skipped';
+    report.status = fromSitemap ? 'failed' : 'skipped';
     report.warnings.push('No same-host HTTPS URLs found for IndexNow submission.');
   } else if (dryRun) {
     report.status = 'dry-run';
   } else if (!key || !keyLocation) {
     report.status = 'misconfigured';
     report.warnings.push('Set INDEXNOW_KEY and make the matching key file reachable, or pass --key and --keyLocation.');
-  } else if (args.allEndpoints === 'true' || args['all-endpoints'] === 'true') {
-    const endpoints = ['https://www.bing.com/indexnow', 'https://api.indexnow.org/indexnow'];
-    const responses = [];
-    for (const targetEndpoint of endpoints) {
-      responses.push(await submitIndexNow(targetEndpoint, urls));
-    }
-    report.response = responses;
-    report.status = responses.every((r) => r.ok) ? 'submitted' : 'failed';
   } else {
     report.response = await submitIndexNow(endpoint, urls);
     report.status = report.response.ok ? 'submitted' : 'failed';

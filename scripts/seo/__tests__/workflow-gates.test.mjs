@@ -35,7 +35,7 @@ test('classifyDataForSeoError marks empty balance as blocked', () => {
 
 test('summarizeSeoWorkflowGates keeps Ahrefs core enabled when only Site Audit is blocked', () => {
   const summary = withAhrefsEnabled(() => summarizeSeoWorkflowGates({
-    ahrefsApi: { status: 'ok' },
+    ahrefsApi: { status: 'ok', unitsRemaining: 1000 },
     ahrefsSiteAudit: { status: 'blocked', blockedReason: 'ahrefs_api_units_exhausted' },
     ahrefsRankTracker: { status: 'ok' },
     semrushAnalytics: { status: 'ok', unitsRemaining: 1200 },
@@ -54,7 +54,7 @@ test('summarizeSeoWorkflowGates keeps Ahrefs core enabled when only Site Audit i
 
 test('summarizeSeoWorkflowGates keeps Ahrefs enabled when optional probes are skipped', () => {
   const summary = withAhrefsEnabled(() => summarizeSeoWorkflowGates({
-    ahrefsApi: { status: 'ok' },
+    ahrefsApi: { status: 'ok', unitsRemaining: 1000 },
     ahrefsSiteAudit: { status: 'skipped' },
     ahrefsRankTracker: { status: 'skipped' },
     semrushAnalytics: { status: 'ok', unitsRemaining: 500 },
@@ -132,3 +132,16 @@ for (const workflow of scheduledWorkflows) {
   });
 }
 
+test('zero, negative and unknown balances close all Ahrefs gates', () => {
+  for (const unitsRemaining of [0, -1, null, undefined, 'invalid']) {
+    const summary = withAhrefsEnabled(() => summarizeSeoWorkflowGates({
+      ahrefsApi: { status: 'ok', unitsRemaining },
+      ahrefsSiteAudit: { status: 'ok' },
+      ahrefsRankTracker: { status: 'ok' },
+    }));
+    assert.equal(summary.workflowGates.canRunAhrefs, false);
+    assert.equal(summary.workflowGates.canRunAhrefsSiteAudit, false);
+    assert.equal(summary.workflowGates.canRunAhrefsRankTracker, false);
+    if (typeof unitsRemaining === 'number') assert.deepEqual(summary.blockedEndpoints, ['ahrefs.api']);
+  }
+});
