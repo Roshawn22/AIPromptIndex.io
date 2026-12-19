@@ -73,13 +73,17 @@
     "prompt-templates": "Modèles"
   },
   "newsletter": {
-    "heading": "Recevez les meilleurs prompts d’IA chaque semaine",
-    "iframeTitle": "Abonnez-vous à la newsletter d’AIPromptIndex",
-    "noSpam": "Pas de spam. Désabonnement possible à tout moment.",
-    "opensIndexed": "Ouvre la newsletter Indexed, en anglais. Pas de spam. Désabonnement possible à tout moment.",
-    "subheading": "Des prompts sélectionnés, des conseils et des guides, directement dans votre boîte mail et sans frais.",
-    "subscribe": "Abonnez-vous gratuitement",
-    "unavailable": "L’inscription à la newsletter est temporairement indisponible."
+    "heading": "Recevez Indexed par e-mail",
+    "subheading": "À chaque évolution importante de l’IA, découvrez un outil, un prompt prêt à l’emploi et un guide pas à pas. Gratuit, en anglais.",
+    "subscribe": "Je m’abonne",
+    "email": "Adresse e-mail",
+    "joining": "Envoi en cours…",
+    "success": "Votre abonnement à Indexed est actif.",
+    "pending": "Consultez vos e-mails pour confirmer votre abonnement à Indexed.",
+    "limited": "Veuillez réessayer dans une minute.",
+    "unavailable": "Impossible de confirmer votre inscription. Réessayez ou utilisez la page d’inscription.",
+    "opensIndexed": "Ouvrir la page d’inscription à Indexed",
+    "noSpam": "Désabonnement à tout moment."
   },
   "save": {
     "save": "Enregistrer",

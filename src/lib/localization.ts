@@ -82,7 +82,11 @@ export interface LocaleCommon {
     subheading: string;
     subscribe: string;
     opensIndexed: string;
-    iframeTitle: string;
+    email: string;
+    joining: string;
+    success: string;
+    pending: string;
+    limited: string;
     noSpam: string;
     unavailable: string;
   };

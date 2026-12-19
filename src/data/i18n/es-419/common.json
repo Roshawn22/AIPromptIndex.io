@@ -73,13 +73,17 @@
     "prompt-templates": "Plantillas"
   },
   "newsletter": {
-    "heading": "Recibe los mejores prompts de IA cada semana",
-    "iframeTitle": "Suscríbete al boletín de AIPromptIndex",
-    "noSpam": "Sin spam. Cancela tu suscripción cuando quieras.",
-    "opensIndexed": "Abre el boletín Indexed, en inglés. Sin spam. Cancela tu suscripción cuando quieras.",
-    "subheading": "Recibe gratis en tu correo prompts seleccionados, consejos y guías.",
+    "heading": "Recibe Indexed en tu correo",
+    "subheading": "Cuando haya cambios importantes en IA, recibe una herramienta, un prompt listo para usar y una guía paso a paso. Gratis y en inglés.",
     "subscribe": "Suscríbete gratis",
-    "unavailable": "La suscripción al boletín no está disponible por el momento."
+    "email": "Correo electrónico",
+    "joining": "Enviando…",
+    "success": "Tu suscripción a Indexed está activa.",
+    "pending": "Revisa tu correo para confirmar tu suscripción a Indexed.",
+    "limited": "Espera un minuto antes de volver a intentarlo.",
+    "unavailable": "No pudimos confirmar tu suscripción. Vuelve a intentarlo o usa la página de registro.",
+    "opensIndexed": "Abrir el registro de Indexed",
+    "noSpam": "Cancela cuando quieras."
   },
   "save": {
     "save": "Guardar",

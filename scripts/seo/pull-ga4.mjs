@@ -12,6 +12,10 @@ import {
 const outputDir = getSeoOutputDir();
 const keyEventNames = [
   'newsletter_cta_clicked',
+  'newsletter_signup_success',
+  'newsletter_signup_existing',
+  'newsletter_signup_pending',
+  'newsletter_signup_error',
   'outbound_tool_clicked',
   'prompt_copied',
   'prompt_saved',
