@@ -64,7 +64,29 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptin
 const pageUrl = `${siteUrl}/prompts/${data.slug}/`;
 const categoryName = categoryDisplayNames[data.category] || data.category;
 
-// --- Structured Data: CreativeWork (free digital template offer) + HowTo + FAQPage ---
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  '@id': `${pageUrl}#product`,
+  name: data.title,
+  description: data.description,
+  image: `${siteUrl}/og-default.png`,
+  sku: data.slug,
+  category: `${toolName} > ${categoryName}`,
+  brand: {
+    '@type': 'Brand',
+    name: 'AIPromptIndex',
+  },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: pageUrl,
+  },
+};
+
+// --- Structured Data: CreativeWork + Product + HowTo + FAQPage ---
 const creativeWorkJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -156,7 +178,7 @@ const faqJsonLd =
       }
     : null;
 
-const promptJsonLd = [creativeWorkJsonLd, howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
+const promptJsonLd = [creativeWorkJsonLd, productJsonLd, howToJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Prompt Library', url: '/prompts/' },
