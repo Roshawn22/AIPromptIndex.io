@@ -29,7 +29,7 @@ test('deterministic SEO pulls do not depend on removed AI or Medium automation',
   assert.match(dailyWorkflow, /DATAFORSEO_API_KEY/);
   assert.match(dailyWorkflow, /OPENSEO_API_KEY/);
   assert.match(dailyWorkflow, /npm run seo:pull:openseo/);
-  assert.doesNotMatch(dailyWorkflow, /npm run seo:pull:ahrefs[^\-]/);
+  assert.match(dailyWorkflow, /steps\.preflight\.outputs\.can_run_ahrefs == 'true'/);
   assert.doesNotMatch(envExample, /ANTHROPIC_API_KEY|ANTHROPIC_SEO_MODEL|MEDIUM_API_TOKEN/);
   assert.match(envExample, /DATAFORSEO_API_KEY=/);
   assert.match(envExample, /OPENSEO_API_KEY=/);

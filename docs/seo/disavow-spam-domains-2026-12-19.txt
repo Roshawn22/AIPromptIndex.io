@@ -1,15 +1,83 @@
 # Disavow file for https://aipromptindex.io
-# Generated: 2026-12-19
-# Sources: OpenSEO Backlinks Overview (spam score 62) & Ahrefs Backlinks Deep Audit
+# Generated: 2026-12-19 from live DataForSEO Backlinks API (backlinks/referring_domains/live)
+# Total confirmed spam domains: 73 (all rank 0; casino, pharma, scraper & SEO-spam networks)
 #
-# Note: Google normally ignores automated scraper/spam links automatically.
-# Only upload this file to Google Search Console (https://search.google.com/search-console/disavow-links)
-# or Bing Webmaster Tools Disavow Links if you see a manual action or want to explicitly disavow
-# confirmed black-hat SEO link-spam networks.
-# Legitimate editorial/ecosystem domains (aitoolindex.io, smartbiztools.io, github.com) are NOT included.
+# Upload to:
+#   - Google Search Console: https://search.google.com/search-console/disavow-links
+#   - Bing Webmaster Tools:  https://www.bing.com/webmasters (Disavow Links)
+#
+# Legitimate domains (aitoolindex.io, smartbiztools.io, github.com) are intentionally excluded.
 
-# Confirmed black-hat spam domains detected by OpenSEO (2026-12-19)
+domain:8pw.ru
+domain:archive-hu.com
+domain:autowellcar.com
+domain:bazerdaily.com
+domain:bestnz-poker-casinoslot.com
+domain:bestwebs123.site
+domain:betulcrime.com
+domain:betwinnermirror.com
 domain:bhs-anchor-ratio.rest
-domain:bhs-spam-score.xyz
 domain:bhs-disavow.cyou
 domain:bhs-links-r887.xyz
+domain:bhs-spam-score.xyz
+domain:bomcaminho.com
+domain:bureatag.com
+domain:clifflisting.com
+domain:clinto.shop
+domain:cmocheatsheets.com
+domain:cvillico.com
+domain:dailywritemagazine.com
+domain:dbike-us.com
+domain:demirlaw.com
+domain:dupurgeniefr.com
+domain:fashionclothingnews.com
+domain:filmizleten.com
+domain:fittyfoody.com
+domain:forbesstories.com
+domain:furnituretogoscatalog.com
+domain:gameeffect.xyz
+domain:ggmap.us.com
+domain:glamourtribune.com
+domain:growyoursitetraffic.shop
+domain:homesforsaleoldgreenwichct.com
+domain:kernelpanicpodcast.com
+domain:ku3933net22.click
+domain:lawyersrules.com
+domain:leaptimes.com
+domain:lorentius.com
+domain:mediaboooster.com
+domain:merrigoldfinance.com
+domain:newsvalley.net
+domain:onlinecasinogamesforrealmoneyusa.online
+domain:onlinecasinouknew.online
+domain:onlinegamblingbonus.online
+domain:onlyhealthydeals.com
+domain:onvaxs.com
+domain:prepaidgiftbalance.online
+domain:quiblo.shop
+domain:quotesblom.com
+domain:realwinningonlinecasino.online
+domain:recipefoodrevolution.com
+domain:sahammurah.com
+domain:seo-growth-authority-boost-hub.shop
+domain:seo-growth-optimization-hub.shop
+domain:seopxl-organic-boost-lab.shop
+domain:seopxl-ranking-boost-lab.shop
+domain:seopxl-traffic-growth-lab.shop
+domain:shanzytechs.site
+domain:stromectol-europe.site
+domain:sylexsoftware.xyz
+domain:ta88vn.one
+domain:teaserspublichouse.com
+domain:techbumppy.com
+domain:thcradar.com
+domain:thedocmag.com
+domain:theforbestimes.com
+domain:theminee.com
+domain:topentreno.com
+domain:totoonepick.com
+domain:ufabettererm4.com
+domain:uncledspizza.com
+domain:usainsiderguide.com
+domain:websquemolan.com
+domain:wioutlet.com
