@@ -26,7 +26,7 @@ signup.searchParams.set('utm_content', placement);
   </div>
   <div class="signup" data-indexed-signup>
     <form hidden method="post" aria-label={copy.heading}
-      data-success={copy.success} data-pending={copy.pending} data-limited={copy.limited} data-unavailable={copy.unavailable}>
+      data-existing={copy.existing} data-success={copy.success} data-pending={copy.pending} data-limited={copy.limited} data-unavailable={copy.unavailable}>
       <input type="email" required autocomplete="email" maxlength="254" placeholder={copy.email} aria-label={copy.email} />
       <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit" class="btn" data-joining={copy.joining}>{copy.subscribe}</button>
@@ -80,6 +80,12 @@ signup.searchParams.set('utm_content', placement);
           }),
         });
         const result = await response.json().catch(() => null);
+        if (response.status === 409 && result?.error === 'manage_subscription') {
+          status.dataset.state = 'ok';
+          status.textContent = form.dataset.existing!;
+          trackEvent('newsletter_signup_existing', analytics);
+          return;
+        }
         const pending = ['pending', 'validating'].includes(result?.status);
         if (!response.ok || result?.ok !== true || (!pending && !['active', 'subscribed'].includes(result.status))) {
           throw new Error(response.status === 429 ? 'limited' : 'unavailable');

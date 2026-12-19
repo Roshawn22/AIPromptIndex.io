@@ -33,6 +33,7 @@
     "joining": "Enviando…",
     "success": "Sua assinatura da Indexed está ativa.",
     "pending": "Confira seu e-mail para confirmar a assinatura da Indexed.",
+    "existing": "Você já está na lista da Indexed. Confira suas preferências ou o status de aprovação.",
     "limited": "Aguarde um minuto e tente novamente.",
     "unavailable": "Não foi possível confirmar. Tente de novo ou use a página de assinatura.",
     "opensIndexed": "Abrir a página da Indexed",

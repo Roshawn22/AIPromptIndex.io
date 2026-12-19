@@ -86,6 +86,7 @@ export interface LocaleCommon {
     joining: string;
     success: string;
     pending: string;
+    existing: string;
     limited: string;
     noSpam: string;
     unavailable: string;

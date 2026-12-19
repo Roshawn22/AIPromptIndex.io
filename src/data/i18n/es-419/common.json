@@ -80,6 +80,7 @@
     "joining": "Enviando…",
     "success": "Tu suscripción a Indexed está activa.",
     "pending": "Revisa tu correo para confirmar tu suscripción a Indexed.",
+    "existing": "Ya estás en la lista de Indexed. Revisa tus preferencias o el estado de aprobación.",
     "limited": "Espera un minuto antes de volver a intentarlo.",
     "unavailable": "No pudimos confirmar tu suscripción. Vuelve a intentarlo o usa la página de registro.",
     "opensIndexed": "Abrir el registro de Indexed",

@@ -153,6 +153,7 @@ write('src/data/i18n/en/common.json', {
     joining: 'Joining…',
     success: 'You’re subscribed to Indexed.',
     pending: 'Check your inbox to confirm your Indexed subscription.',
+    existing: 'You’re already on the Indexed list. Check your subscription settings or approval status before trying again.',
     limited: 'Please wait a minute before trying again.',
     unavailable: 'We couldn’t confirm your signup. Try again or use the signup page.',
     opensIndexed: 'Open Indexed signup',
