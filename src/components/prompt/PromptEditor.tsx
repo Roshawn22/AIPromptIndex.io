@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { promptParts, type Template } from '../../lib/library';
 import { checkVariableFit } from '../../lib/assist';
 import { TOOL_DISPLAY_NAMES as tools } from '../../lib/constants';
@@ -18,6 +18,14 @@ export default function PromptEditor({
   const [hints, setHints] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState('');
   const fields = useRef(new Map<string, HTMLInputElement>());
+  useEffect(() => {
+    // The server-rendered fields can receive input before React handles changes.
+    const early: Record<string, string> = {};
+    for (const [name, input] of fields.current) {
+      if (input.value) early[name] = input.value;
+    }
+    if (Object.keys(early).length) setValues(current => ({ ...early, ...current }));
+  }, []);
   const parts = promptParts(p, values);
   const text = parts.map((part) => part.text).join('');
   const filled = (name: string) => Boolean(values[name]?.trim());
@@ -64,7 +72,10 @@ export default function PromptEditor({
               else fields.current.delete(v.name);
             }}
             value={values[v.name] ?? ''}
-            onChange={(e) => setValues({ ...values, [v.name]: e.target.value })}
+            onChange={(e) => {
+              const value = e.currentTarget.value;
+              setValues(current => ({ ...current, [v.name]: value }));
+            }}
             onFocus={() => setEditing(v.name)}
             onBlur={(e) => {
               setEditing('');
