@@ -1,5 +1,7 @@
 ---
 import Listing from '../../components/directory/Listing.astro';
+import CollectionLesson from '../../components/seo/CollectionLesson.astro';
+import lessons from '../../data/seo/collection-lessons.json';
 import Links from '../../components/directory/Links.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -77,8 +79,9 @@ const audienceMatches = audiencePages
   .slice(0, 4);
 
 const topToolSummary = topTools.slice(0, 3).map((tool) => tool.name).join(', ');
-const seoTitle = `AI Prompts for ${category.data.name}`;
-const seoDescription = `Copy ${prompts.length} free AI prompts for ${category.data.name.toLowerCase()} across ${topToolSummary || 'leading AI tools'}. Customize variables and paste into your AI tool in seconds.`;
+const lesson = category.data.slug === 'marketing' ? lessons.marketing : undefined;
+const seoTitle = lesson?.title ?? `AI Prompts for ${category.data.name}`;
+const seoDescription = lesson?.description ?? `Copy ${prompts.length} free AI prompts for ${category.data.name.toLowerCase()} across ${topToolSummary || 'leading AI tools'}. Customize variables and paste into your AI tool in seconds.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 
@@ -177,12 +180,16 @@ const editorialResources = (editorialResourceMap[category.data.slug] || [])
 <BaseLayout title={seoTitle} description={seoDescription} jsonLd={[collectionPageJsonLd, itemListJsonLd]} breadcrumbs={breadcrumbs}>
   <Header slot="header" />
   <Listing
-    title={`Best AI Prompts for ${category.data.name}`}
-    intro={category.data.description}
+    title={lesson?.title ?? `Best AI Prompts for ${category.data.name}`}
+    intro={lesson?.intro ?? category.data.description}
+    primaryLink={lesson ? { href: '#full-library', label: 'Browse templates' } : undefined}
     prompts={prompts}
     category
     parent={['/categories/', 'Prompts by Category']}
   >
+    <Fragment slot="beforeResults">
+      {lesson && <CollectionLesson slug="marketing" prompts={prompts} />}
+    </Fragment>
     <Fragment slot="related">
       <Links
         title={`Top ${category.data.name} Collections by Tool`}

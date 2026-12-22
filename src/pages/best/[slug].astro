@@ -12,6 +12,8 @@ import {
 import EditorialBody from '../../components/seo/EditorialBody.astro';
 import CoverLetterExamples from '../../components/seo/CoverLetterExamples.astro';
 import PromptWorkshop from '../../components/seo/PromptWorkshop.astro';
+import CollectionLesson from '../../components/seo/CollectionLesson.astro';
+import lessons from '../../data/seo/collection-lessons.json';
 import workshops from '../../data/seo/prompt-workshops.json';
 import bestofPages from '../../data/seo/bestof-pages.json';
 import { getPromptsForBestOf } from '../../lib/bestof';
@@ -25,7 +27,13 @@ export async function getStaticPaths() {
   }));
 }
 
-const { roundup, allRoundups } = Astro.props;
+const { roundup: original, allRoundups } = Astro.props;
+const lessonSlug = Object.hasOwn(lessons, original.slug) ? original.slug as keyof typeof lessons : undefined;
+const lesson = lessonSlug && lessons[lessonSlug];
+const roundup = lesson ? {
+  ...original, title: lesson.title, metaTitle: lesson.title, intro: lesson.intro,
+  description: lesson.description, metaDescription: lesson.description, lastReviewed: lesson.date,
+} : original;
 const isCoverLetter = roundup.slug === 'chatgpt-cover-letter-prompts';
 const workshop = Object.hasOwn(workshops, roundup.slug) ? roundup.slug as keyof typeof workshops : undefined;
 
@@ -145,13 +153,15 @@ const breadcrumbs = [
     intro={roundup.intro || roundup.description}
     prompts={prompts}
     primaryLink={isCoverLetter ? { href: '#worked-example', label: 'See a worked example' }
-      : workshop ? { href: '#templates', label: 'Browse templates' } : undefined}
+      : workshop ? { href: '#templates', label: 'Browse templates' }
+      : lesson ? { href: '#full-library', label: 'Browse templates' } : undefined}
     parent={['/best/', 'Prompt Collections']}
     countLabel={`${prompts.length} ${prompts.length === 1 ? 'prompt' : 'prompts'} — copy-ready`}
   >
     <Fragment slot="beforeResults">
       {isCoverLetter && <CoverLetterExamples />}
       {workshop && <PromptWorkshop slug={workshop} />}
+      {lessonSlug && <CollectionLesson slug={lessonSlug} prompts={prompts} />}
     </Fragment>
     <Fragment slot="related">
       {workshop && <Links title="Next steps" links={editorialRelatedLinks.map(link => ({ href: link.href, title: link.label }))} />}

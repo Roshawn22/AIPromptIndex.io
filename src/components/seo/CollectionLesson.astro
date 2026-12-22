@@ -1,0 +1,44 @@
+---
+import { Copy, Highlight } from '../prompt/Controls';
+import lessons from '../../data/seo/collection-lessons.json';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  slug: keyof typeof lessons;
+  prompts: CollectionEntry<'prompts'>[];
+}
+const { slug, prompts } = Astro.props;
+const lesson = lessons[slug];
+const entries = lesson.examples.map(example => {
+  const source = prompts.find(p => p.data.slug === example.template);
+  if (!source) throw new Error('Missing template in collection ' + slug + ' / ' + example.template);
+  return { example, source: source.data };
+});
+---
+<section class="lesson" aria-labelledby="lesson-heading">
+  <h2 class="heading" id="lesson-heading">{lesson.heading}</h2>
+  {entries.map(({ example, source }, index) => (
+    <details open={index === 0 || slug === 'stable-diffusion-prompts'}>
+      <summary>{example.title}</summary>
+      <div class="prompt-box">
+        <div class="between">
+          <span class="sm">{slug === 'stable-diffusion-prompts' ? 'SDXL' : 'Copy and adapt'}</span>
+          <Copy client:load p={{ title: example.title, slug: slug + '-' + example.id, category: source.category, tool: source.tool, promptText: example.promptText }} />
+        </div>
+        <pre class="code"><Highlight text={example.promptText} /></pre>
+      </div>
+      <p>{example.note}</p>
+      <a class="link sm" href={'/prompts/' + source.slug + '/'}>{source.title} →</a>
+    </details>
+  ))}
+  <a class="link sm" href={lesson.link}>{lesson.linkLabel} →</a>
+</section>
+<h2 class="heading" id="full-library">{lesson.more}</h2>
+<style>
+  .lesson { margin-bottom: var(--s6); }
+  .lesson .prompt-box, .lesson p, .lesson a { margin-top: 12px; }
+  .lesson a { display: inline-block; }
+  .lesson .prompt-box > .between { margin-inline: 14px; gap: 8px; flex-wrap: wrap; }
+  .lesson .prompt-box .code { padding: 16px; }
+  #full-library { scroll-margin-top: 6rem; margin-bottom: var(--s4); }
+</style>

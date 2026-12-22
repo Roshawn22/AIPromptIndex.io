@@ -178,6 +178,12 @@ function buildRouteLastmodMap() {
   for (const page of bestofPages) {
     addRouteDate(`/best/${page.slug}`, parseDate(page.lastReviewed));
   }
+  const lessons = loadJsonFile(path.join(seoDir, 'collection-lessons.json'), {});
+  for (const [slug, lesson] of Object.entries(lessons)) {
+    const route = slug === 'marketing' ? '/categories/marketing' : `/best/${slug}`;
+    addRouteDate(route, maxDate([parseDate(routeDates.get(route)), parseDate(lesson.date)]));
+  }
+  addRouteDate('/best', parseDate('2026-12-22'));
   for (const page of loadJsonFile(path.join(seoDir, 'audience-pages.json'), [])) {
     addRouteDate(`/prompts/for/${page.slug}`, parseDate(page.lastReviewed));
   }

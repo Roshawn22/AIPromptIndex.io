@@ -463,13 +463,15 @@
   {
     "slug": "stable-diffusion-prompts",
     "title": "Best Stable Diffusion Prompts",
-    "description": "Curated Stable Diffusion prompts with negative prompts, sampler settings, and model recommendations for stunning AI art.",
-    "filter": { "tool": "stable-diffusion" },
+    "description": "Stable Diffusion scene prompts and a two-run exercise for checking negative prompts.",
+    "filter": {
+      "tool": "stable-diffusion"
+    },
     "metaTitle": "Stable Diffusion Prompts & Negative Prompts",
     "metaDescription": "Browse the best Stable Diffusion prompts and negative prompts for portraits, anime, photorealism, and concept art. Copy settings for 2026.",
     "keyword": "stable diffusion prompts",
-    "intro": "Stable Diffusion still rewards prompt engineering more than Midjourney or DALL-E. These prompts are written for SDXL and Flux-class checkpoints, not leftover SD 1.5 token soup. Each listing is a starting recipe: subject, style, lighting, and the negative prompt that keeps extra fingers, watermarks, and mushy text out of the render.",
-    "lastReviewed": "2026-09-02",
+    "intro": "Use the same scene for two runs. Change one detail, then judge the result against the original brief.",
+    "lastReviewed": "2026-12-22",
     "exampleSlugs": [
       "sd-character-design-sheet",
       "sci-fi-concept-art-prompt",
@@ -477,16 +479,16 @@
     ],
     "sections": [
       {
-        "heading": "SD 1.5 vs SDXL vs Flux: prompt the model you actually run",
-        "body": "SD 1.5 still likes short, comma-separated tags and heavy quality tokens. SDXL wants fuller natural-language scenes plus a style/composition clause. Flux-class models often ignore classic quality-tag spam and respond better to photographic or illustration language. If a prompt on this page looks 'wordy,' it is usually an SDXL/Flux prompt; if it is a tight tag list, treat it as 1.5 and drop the extras when you switch checkpoints."
+        "heading": "Record the checkpoint before changing the scene",
+        "body": "Start with the checkpoint and interface you actually use. Record the exact version and look for a separate negative prompt field. If your setup lacks one, describe the desired scene directly and change one phrase at a time."
       },
       {
-        "heading": "Negative prompts that actually change the image",
-        "body": "A generic negative like 'low quality, blurry' barely moves SDXL. Pair the subject with the failure mode: portraits need extra fingers, extra limbs, fused eyes; product shots need watermark, logo, text, jpeg artifacts; anime needs western anatomy, photoreal skin, 3d render. Keep the negative shorter than the positive prompt. If the model starts deleting the subject, you over-weighted the negative."
+        "heading": "Choose an exclusion you can evaluate",
+        "body": "A request for an unmarked plate is easy to check. Look for letters, symbols and decorative marks separately. If text disappears but the rim pattern disappears too, try removing one term from the negative prompt."
       },
       {
-        "heading": "Sampler, CFG, and when to stop rolling seeds",
-        "body": "For SDXL, Euler a or DPM++ 2M Karras at CFG 4–7 is a sane default. Push CFG above 10 only when the prompt is being ignored; that is also when you'll get crunchy artifacts. Lock a seed once composition works, then change one clause at a time. Do not chase 40-step 'more detail' when the checkpoint or LoRA is the real style lever."
+        "heading": "Repeat the comparison with a second seed",
+        "body": "After the first pair, choose a new seed and repeat both runs with that same new seed. Compare the pairs side by side. If the effect reverses, keep the examples and avoid claiming a reliable improvement."
       }
     ],
     "relatedLinks": [
@@ -507,26 +509,22 @@
       }
     ],
     "tips": [
-      "Name the checkpoint family in your notes (SD 1.5, SDXL, Flux) before you copy a prompt; the same text does not travel cleanly across all three.",
-      "Write the negative prompt for the failure you actually see: hands, text, watermark, or wrong medium — not a 40-token junk list.",
-      "Change one weighted token or LoRA at a time after you lock composition. Sampler hopping hides whether the prompt worked."
+      "Save the settings and both versions of the prompt with each image.",
+      "Decide which details must survive the edit before judging the new image.",
+      "If you change checkpoints, run a new baseline before comparing results."
     ],
     "faqs": [
       {
-        "q": "What are the best Stable Diffusion prompts in 2026?",
-        "a": "The best prompts match the checkpoint: natural-language scenes for SDXL and Flux, tighter tag lists for SD 1.5, plus a short negative prompt aimed at the subject's failure modes. Quality-tag spam is no longer a substitute for a specific subject, lighting, and camera or medium clause."
+        "q": "What goes in a Stable Diffusion negative prompt?",
+        "a": "List visible details you want to discourage, such as lettering on a plain plate. Use the negative field in a compatible setup. Keep the subject and its desired features in the positive prompt."
       },
       {
-        "q": "How do negative prompts work in Stable Diffusion?",
-        "a": "The negative prompt is a second conditioning stream that tells the sampler what to suppress. Use it for anatomy errors, watermarks, and the wrong medium. If you paste a huge shared negative, SDXL often ignores it or starts deleting the subject; keep it shorter than the positive prompt."
+        "q": "What if my interface has no negative field?",
+        "a": "Describe the intended result in the main prompt. For a food photograph, try “plain white ceramic plate on unprinted linen.” Check the controls for your particular model and interface."
       },
       {
-        "q": "Should I use Stable Diffusion or Midjourney?",
-        "a": "Use Stable Diffusion when you need local control, LoRAs, inpainting, or repeatable seeds. Use Midjourney when you want a strong default aesthetic and do not want to manage checkpoints. The two prompt languages are not interchangeable."
-      },
-      {
-        "q": "Is Stable Diffusion still free?",
-        "a": "The model weights remain open. You can run locally on a GPU with enough VRAM, or pay for a hosted ComfyUI / Automatic1111 / Forge box. Civitai checkpoints and LoRAs are a separate license question — check each file before commercial use."
+        "q": "How can I tell whether a negative prompt helped?",
+        "a": "Compare two images made with the same settings and seed. Check the unwanted detail first, then check the subject, texture and framing. Repeat with another matched pair."
       }
     ]
   },

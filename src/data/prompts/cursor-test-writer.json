@@ -1,25 +1,60 @@
 {
   "title": "Cursor Test Writer",
   "slug": "cursor-test-writer",
-  "promptText": "You are a test engineering specialist. Write comprehensive tests for the following [LANGUAGE] code using [TEST_FRAMEWORK]. The code implements [FUNCTIONALITY] in a [PROJECT_TYPE] project.\n\n[CODE_BLOCK]\n\nGenerate tests covering these categories: Happy Path tests (expected inputs producing expected outputs), Edge Cases (boundary values, empty inputs, null/undefined values, maximum limits), Error Handling (invalid inputs, network failures, timeout scenarios), Integration Points (how this code interacts with dependencies), and Regression Guards (tests that would catch common bugs in this type of code). For each test, include a descriptive test name following the pattern 'should [expected behavior] when [condition]', arrange-act-assert structure with clear separation, meaningful assertion messages, and appropriate use of mocks, stubs, or fixtures for external dependencies. Group related tests in describe blocks. Include setup and teardown helpers where needed. Aim for at least [COVERAGE_TARGET] code coverage across all branches.",
-  "description": "This prompt generates comprehensive test suites that go far beyond basic happy-path testing. It produces tests organized into logical categories covering edge cases, error handling, integration points, and regression scenarios that developers often miss. Each test follows the arrange-act-assert pattern with descriptive naming conventions that serve as living documentation. The prompt handles mock setup, fixture creation, and test organization so you get a production-ready test file. This is invaluable for developers who know they should write more tests but struggle with identifying what to test, and for teams looking to increase their code coverage systematically.",
+  "promptText": "Write a regression test in [TEST_FRAMEWORK] for this [LANGUAGE] code in a [PROJECT_TYPE] project.\n\nExpected behavior: [FUNCTIONALITY]\nCurrent code:\n[CODE_BLOCK]\n\nFirst show a minimal test that distinguishes the expected behavior from the current one. Include the run command, expected value and actual value you predict. Wait for me to confirm the failure before changing the implementation. If the code already matches the requirement, say so.\n\nAfter confirmation, propose the smallest fix and tests on both sides of the boundary. Keep the original assertion. Treat [COVERAGE_TARGET] as a goal and only report coverage or test results you actually measured.",
+  "description": "Give Cursor a behavior to protect and a code sample. Review a failing test before accepting any proposed fix. The example checks a free-shipping threshold.",
   "tool": "cursor",
   "category": "coding",
-  "tags": ["testing", "unit-tests", "test-driven-development", "code-quality", "software-engineering"],
+  "tags": [
+    "testing",
+    "unit-tests",
+    "test-driven-development",
+    "code-quality",
+    "software-engineering"
+  ],
   "difficulty": "intermediate",
   "promptType": "text",
   "variables": [
-    { "name": "LANGUAGE", "description": "Programming language of the code to test", "example": "TypeScript" },
-    { "name": "TEST_FRAMEWORK", "description": "Testing framework to use", "example": "Jest with React Testing Library" },
-    { "name": "FUNCTIONALITY", "description": "What the code does", "example": "a shopping cart service with add, remove, and calculate total operations" },
-    { "name": "PROJECT_TYPE", "description": "Type of application", "example": "e-commerce React application" },
-    { "name": "CODE_BLOCK", "description": "The code to write tests for", "example": "// paste your code here" },
-    { "name": "COVERAGE_TARGET", "description": "Target code coverage percentage", "example": "90%" }
+    {
+      "name": "LANGUAGE",
+      "description": "Programming language of the code to test",
+      "example": "JavaScript"
+    },
+    {
+      "name": "TEST_FRAMEWORK",
+      "description": "Testing framework to use",
+      "example": "node:test and node:assert/strict"
+    },
+    {
+      "name": "FUNCTIONALITY",
+      "description": "What the code does",
+      "example": "Shipping is free on orders of 5000 cents or more"
+    },
+    {
+      "name": "PROJECT_TYPE",
+      "description": "Type of application",
+      "example": "storefront"
+    },
+    {
+      "name": "CODE_BLOCK",
+      "description": "The code to write tests for",
+      "example": "const freeShipping = cents => cents > 5000;"
+    },
+    {
+      "name": "COVERAGE_TARGET",
+      "description": "Target code coverage percentage",
+      "example": "100% of the three boundary cases"
+    }
   ],
-  "tips": ["Include your actual code for the most accurate and relevant test generation", "Focus on testing behavior rather than implementation details for more resilient tests", "Use the generated tests as a starting point and add domain-specific edge cases you know about"],
-  "exampleOutput": "describe('ShoppingCartService', () => {\n  let cart: ShoppingCartService;\n  let mockProductRepo: jest.Mocked<ProductRepository>;\n\n  beforeEach(() => {\n    mockProductRepo = createMockProductRepo();\n    cart = new ShoppingCartService(mockProductRepo);\n  });\n\n  describe('addItem', () => {\n    it('should add a new item with quantity 1 when item is not in cart', async () => {\n      // Arrange\n      const product = createTestProduct({ id: '1', price: 29.99 });\n      mockProductRepo.findById.mockResolvedValue(product);\n\n      // Act\n      await cart.addItem('1');\n\n      // Assert\n      expect(cart.getItems()).toHaveLength(1);\n      expect(cart.getItems()[0].quantity).toBe(1);\n    });\n\n    it('should increment quantity when adding an existing item', ...\n    it('should throw InvalidProductError when product ID does not exist', ...",
+  "tips": [
+    "Use a specific rule such as “shipping is free at $50 or more.” State whether the boundary itself qualifies.",
+    "Run the test before accepting a change. A missing module is a setup problem and does not prove a bug.",
+    "Keep the failing case in the suite after the fix. Rerun the neighboring cases too."
+  ],
+  "exampleOutput": "Save as shipping.test.mjs and run node --test shipping.test.mjs\n\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\n\nconst freeShipping = cents => cents > 5000;\n\ntest('qualifies at exactly $50', () => {\n  assert.equal(freeShipping(5000), true);\n});\n\nThe assertion fails. The function returns false for 5000 cents, but the rule includes $50.\n\nReplace the function line with this one and run the same test again.\n\nconst freeShipping = cents => cents >= 5000;\n\nKeep the original test and add these two checks.\n\ntest('checks both neighbors', () => {\n  assert.equal(freeShipping(4999), false);\n  assert.equal(freeShipping(5001), true);\n});",
   "isFeatured": false,
   "dateAdded": "2026-04-02",
-  "metaTitle": "Test Writer Prompt for Cursor",
-  "metaDescription": "Generate comprehensive test suites with Cursor. Get happy path, edge case, error handling, and integration tests with full coverage."
+  "metaTitle": "Cursor Test Writer With a Failing Test",
+  "metaDescription": "Write a regression test in Cursor. Reproduce an off-by-one bug, inspect the failure and verify a one-line fix with a runnable Node.js example.",
+  "lastUpdated": "2026-12-22"
 }

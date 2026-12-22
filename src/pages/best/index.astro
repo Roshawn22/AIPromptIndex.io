@@ -6,6 +6,7 @@ import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
 import NewsletterSignup from '../../components/common/NewsletterSignup.astro';
 import bestofPages from '../../data/seo/bestof-pages.json';
+import lessons from '../../data/seo/collection-lessons.json';
 import { getPromptsForBestOf, isFeaturedBestOfFilter } from '../../lib/bestof';
 import { TOOL_DISPLAY_NAMES as toolDisplayNames } from '../../lib/constants';
 
@@ -13,7 +14,8 @@ const allPrompts = await getCollection('prompts');
 
 const roundupsWithCounts = bestofPages.map((r: any) => {
   const count = getPromptsForBestOf(allPrompts, r.filter).length;
-  return { ...r, count };
+  const lesson = lessons[r.slug as keyof typeof lessons];
+  return lesson ? { ...r, count, title: lesson.title, metaDescription: lesson.description } : { ...r, count };
 });
 
 const byTool = roundupsWithCounts.filter((r: any) => r.filter.tool && !r.filter.category);
@@ -30,7 +32,7 @@ const listedRoundups = [
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Best AI Prompt Collections',
+  name: 'AI Prompt Collections by Tool and Category',
   numberOfItems: listedRoundups.length,
   itemListElement: listedRoundups.map((r: any, i: number) => ({
     '@type': 'ListItem',
@@ -53,8 +55,8 @@ const groups = [
 ---
 
 <BaseLayout
-  title="Best AI Prompts by Tool & Category"
-  description="Curated collections of the best AI prompts organized by tool and category. Copy and paste ready prompts for ChatGPT, Claude, Midjourney, and more."
+  title="AI Prompt Collections by Tool and Category"
+  description="Browse prompt collections by AI tool or task. Find ChatGPT, Claude and Gemini collections, or explore writing, coding, marketing and image prompts."
   jsonLd={itemListJsonLd}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -65,7 +67,7 @@ const groups = [
   <div class="overview between">
     <div>
       <h1 class="display">Prompt Collections</h1>
-      <p>Curated collections of the best prompts, organized by tool and category.</p>
+      <p>Browse by tool or category. For a single task, try the <a class="link" href="/best/best-ai-prompts/">best AI prompts</a>. For repeated work, start with <a class="link" href="/best/prompt-templates/">fill-in templates</a>.</p>
     </div>
   </div>
   <div class="collection-switch" role="group" aria-label="Prompt collections">

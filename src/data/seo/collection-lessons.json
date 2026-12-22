@@ -1,0 +1,127 @@
+{
+  "best-ai-prompts": {
+    "title": "Best AI Prompts for Everyday Tasks",
+    "description": "Pick a ready-to-copy AI prompt for meeting notes, study or writing. See what a useful answer looks like and how to check it against your source.",
+    "intro": "Start with the result you need. These three picks each give you a way to check the answer. Browse the full library below for more tasks.",
+    "heading": "Three prompts to try first",
+    "more": "Browse all prompts",
+    "date": "2026-12-22",
+    "examples": [
+      {
+        "id": "decisions",
+        "title": "Turn meeting notes into a handoff",
+        "template": "meeting-notes-summarizer",
+        "promptText": "Use only [NOTES]. Make a table with one row per decision, the owner and the deadline. Write “unassigned” for a missing owner and “unknown” for a missing date. Put proposals that nobody approved in a separate list.",
+        "note": "Try “Jo will send the quote. We might move the launch to Friday.” Jo owns the quote, its deadline is unknown and the launch date is still a proposal."
+      },
+      {
+        "id": "study",
+        "title": "Test your understanding of a passage",
+        "template": "interactive-quiz-creator",
+        "promptText": "Ask me one question about [PASSAGE]. Wait for my answer. Then quote the sentence that supports your feedback and ask a harder follow-up about the same idea. If the passage leaves the answer open, say so.",
+        "note": "Find the quoted sentence in the passage. A good follow-up asks you to apply the idea to a new situation."
+      },
+      {
+        "id": "draft",
+        "title": "Edit a draft without losing your voice",
+        "template": "ai-slop-remover",
+        "promptText": "Edit [DRAFT] for [READER]. Keep every name, number and direct quote unchanged. Cut one vague phrase, explain the edit and leave any unsupported claim for me to check.",
+        "note": "If “I packed 18 orders before the shop opened” becomes “I improved efficiency,” restore the original. It tells the reader what happened."
+      }
+    ],
+    "link": "/best/prompt-templates/",
+    "linkLabel": "Build a reusable template instead"
+  },
+  "prompt-templates": {
+    "title": "AI Prompt Templates With Fill-In Examples",
+    "description": "Fill in a reusable AI prompt template, compare two completed examples and learn which instructions to keep when the audience or offer changes.",
+    "intro": "A template saves the instructions you repeat. Change the bracketed details for each new job. Here’s how one template handles two audiences.",
+    "heading": "One template, two landing pages",
+    "more": "Choose a template to customize",
+    "date": "2026-12-22",
+    "examples": [
+      {
+        "id": "base",
+        "title": "Copy the blank template",
+        "template": "landing-page-copy-generator",
+        "promptText": "Write a headline and a one-sentence introduction for [AUDIENCE]. Lead with [VERIFIED BENEFIT] from [OFFER]. End with a button labeled [ACTION]. Use only these details.",
+        "note": "Keep the headline, introduction and button instruction fixed. Replace all four fields before sending."
+      },
+      {
+        "id": "commuter",
+        "title": "Fill it in for a commuter",
+        "template": "landing-page-copy-generator",
+        "promptText": "Write a headline and a one-sentence introduction for commuters. Lead with pickup before the evening ride from our same-day bike repair service. End with a button labeled Book a repair. Use only these details.",
+        "note": "Example headline — Get your bike back before the ride home. The pickup time is supported. A one-hour turnaround would be an invention."
+      },
+      {
+        "id": "parent",
+        "title": "Reuse it for a parent",
+        "template": "landing-page-copy-generator",
+        "promptText": "Write a headline and a one-sentence introduction for parents buying a child’s first bike. Lead with a free fitting from our weekend bike clinic. End with a button labeled Reserve a fitting. Use only these details.",
+        "note": "Example headline — Get a free fitting for your child’s first bike. Check that the second version drops the commuter pickup promise."
+      }
+    ],
+    "link": "/research/prompt-fields/",
+    "linkLabel": "See which fields recur in 177 templates"
+  },
+  "stable-diffusion-prompts": {
+    "title": "Stable Diffusion Prompts & Negative Prompts",
+    "description": "Try an SDXL food photography prompt with a separate negative prompt. Hold the seed and settings fixed to see what changes, then adapt the scene.",
+    "intro": "Use the same scene for two runs. Start with the positive prompt alone, then put the unwanted detail in the negative field if your setup supports it.",
+    "heading": "A two-run test for a product photo",
+    "more": "Browse Stable Diffusion templates",
+    "date": "2026-12-22",
+    "examples": [
+      {
+        "id": "positive",
+        "title": "Run A · Positive prompt",
+        "template": "sd-food-photography-style",
+        "promptText": "Overhead food photograph of one lemon tart on a white ceramic plate, pale linen tablecloth, soft window light from the left, whole plate visible, clean space on the right",
+        "note": "Leave the negative field empty. Save the image, seed, checkpoint, dimensions, sampler, guidance and step count. Check for unwanted writing on the plate or cloth."
+      },
+      {
+        "id": "negative",
+        "title": "Run B · Negative field only",
+        "template": "sd-food-photography-style",
+        "promptText": "text, lettering, watermark",
+        "note": "Keep the positive prompt and all saved settings. Put just these words in the negative field. Check whether lettering changed and whether you lost rim detail or texture. If the first image already looked right, leave the field empty."
+      }
+    ],
+    "link": "/tools/stable-diffusion/",
+    "linkLabel": "Explore the Stable Diffusion library"
+  },
+  "marketing": {
+    "title": "AI Marketing Prompts for Ads and Campaigns",
+    "description": "Turn one product brief into a landing page, ad and launch plan with copyable AI marketing prompts. Check each promise against the original offer.",
+    "intro": "Use the same offer across your ads and landing page. Start with an audience, one verified benefit and the action a customer can take.",
+    "heading": "Take a campaign from brief to launch",
+    "more": "Browse all marketing prompts",
+    "date": "2026-12-22",
+    "examples": [
+      {
+        "id": "brief",
+        "title": "Define the offer",
+        "template": "landing-page-copy-generator",
+        "promptText": "Turn [PRODUCT NOTES] into a brief with one audience, one problem, one verified benefit and one next step. Quote the source for each claim. List missing terms as questions before drafting any copy.",
+        "note": "Fictional brief — A repair shop offers a free brake check for commuters on Saturday by appointment. Parts and repairs cost extra."
+      },
+      {
+        "id": "ad",
+        "title": "Write two ad headlines",
+        "template": "google-ads-copy-generator",
+        "promptText": "Using [BRIEF], write two headlines for the same audience. Lead one with the benefit and the other with the occasion. Keep the offer identical. Flag any claim that could make a paid extra sound free.",
+        "note": "Compare “Free brake check” with “Saturday brake checks.” Keep the appointment requirement and paid extras in both descriptions."
+      },
+      {
+        "id": "launch",
+        "title": "Check the landing page before launch",
+        "template": "product-launch-campaign",
+        "promptText": "Compare [AD] with [LANDING PAGE] against [APPROVED OFFER]. Quote any conflicting price, deadline or eligibility rule. Draft a corrected call to action and name one completed action to measure.",
+        "note": "Use “Book a Saturday brake check.” Count completed bookings separately from button clicks. A repair purchase is a different outcome."
+      }
+    ],
+    "link": "/best/seo-prompts/",
+    "linkLabel": "Match landing page copy to search intent"
+  }
+}
