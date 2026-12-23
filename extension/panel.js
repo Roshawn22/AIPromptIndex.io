@@ -20,6 +20,8 @@ let step = 0;
 let previousScroll = 0;
 let values = {};
 let timer;
+let inExample = false;
+let previewRevision = 0;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -87,6 +89,8 @@ function renderLibrary() {
 }
 
 function updatePreview() {
+  previewRevision++;
+  clearTimeout(timer);
   const flow = current.flow || workflows[current.slug];
   const template = step ? flow.prompts[step - 1] : current.promptText;
   const missing = new Set();
@@ -99,6 +103,7 @@ function updatePreview() {
   byId('progress').textContent = missing.size ? missing.size + (missing.size === 1 ? ' field left' : ' fields left') : 'Ready to copy';
   byId('copy').textContent = missing.size ? 'Copy template' : 'Copy prompt';
   byId('next').hidden = true;
+  byId('start-own').hidden = true;
   status.textContent = '';
 }
 
@@ -107,7 +112,11 @@ function showStep(index) {
   const flow = current.flow || workflows[current.slug];
   byId('steps').hidden = !flow;
   if (flow) {
-    byId('guide').textContent = step
+    byId('guide').textContent = inExample ? [
+      'Copy the outline prompt and paste it into your chat. When the outline appears, choose Next: Draft.',
+      'Paste this prompt into the same chat. When the draft appears, choose Next: Review.',
+      'Paste this last prompt into the same chat. Check the suggested edits against the draft.',
+    ][step] : step
       ? 'Paste this follow-up into the same chat after the previous reply.'
       : 'Fill in the fields, then copy each step into the same chat. Wait for a reply between steps.';
     byId('stages').replaceChildren(...flow.steps.map((name, i) => {
@@ -127,10 +136,13 @@ function showStep(index) {
   updatePreview();
 }
 
-function openPrompt(prompt, defaults = {}) {
+function openPrompt(prompt, exampleValues) {
   previousScroll = window.scrollY;
   current = prompt;
-  values = { ...defaults };
+  inExample = !!exampleValues;
+  values = { ...exampleValues };
+  byId('instructions').hidden = true;
+  byId('help').setAttribute('aria-expanded', 'false');
   byId('library').hidden = true;
   byId('editor').hidden = false;
   byId('pro-button').hidden = true;
@@ -162,6 +174,8 @@ function openPrompt(prompt, defaults = {}) {
 }
 
 function back() {
+  previewRevision++;
+  inExample = false;
   byId('editor').hidden = true;
   byId('library').hidden = false;
   byId('fields').replaceChildren();
@@ -188,24 +202,38 @@ byId('next').onclick = () => {
   window.scrollTo(0, 0);
 };
 save.onclick = () => toggle(current);
-byId('reset').onclick = () => {
+function resetFields() {
+  inExample = false;
   values = {};
   for (const input of byId('fields').querySelectorAll('textarea')) input.value = '';
   setupProfiles();
-  updatePreview();
+  showStep(0);
+}
+byId('reset').onclick = resetFields;
+byId('start-own').onclick = () => {
+  resetFields();
+  byId('fields').querySelector('textarea').focus();
 };
 byId('copy').onclick = async () => {
+  const revision = ++previewRevision;
   clearTimeout(timer);
+  byId('next').hidden = byId('start-own').hidden = true;
   try {
     await navigator.clipboard.writeText(preview.textContent);
-    status.textContent = 'Copied. Paste in your chat.';
+    if (revision !== previewRevision) return;
+    status.textContent = step ? 'Copied. Paste in the same chat.' : 'Copied. Paste in your chat.';
     const next = (current.flow || workflows[current.slug])?.steps[step + 1];
     if (next) {
       byId('next').textContent = 'Next: ' + next + ' →';
       byId('next').hidden = false;
+    } else if (inExample) {
+      status.textContent = 'Review prompt copied. Paste it in the same chat, then check the suggested edits.';
+      byId('start-own').hidden = false;
+      return;
     }
     timer = setTimeout(() => { status.textContent = ''; }, 2500);
   } catch {
+    if (revision !== previewRevision) return;
     preview.focus();
     window.getSelection()?.selectAllChildren(preview);
     status.textContent = 'Copy the selected text manually.';
@@ -261,14 +289,19 @@ async function init() {
   renderLibrary();
   const example = catalog.find(p => p.slug === 'blog-post-outline-generator');
   const welcome = byId('welcome');
-  if (example && !(await chrome.storage.local.get('intro-v1'))['intro-v1']) {
-    welcome.hidden = false;
+  if (example) {
+    welcome.hidden = !!(await chrome.storage.local.get('intro-v1'))['intro-v1'];
+    byId('replay-example').hidden = false;
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes['intro-v1']?.newValue) welcome.hidden = true;
+    });
     function dismiss() {
       welcome.hidden = true;
       void chrome.storage.local.set({ 'intro-v1': true }).catch(() => {});
     }
     byId('skip-example').onclick = () => { dismiss(); search.focus(); };
-    byId('try-example').onclick = () => {
+    byId('replay-example').onclick = byId('try-example').onclick = () => {
+      if (byId('library').hidden) return;
       dismiss();
       openPrompt(example, { TOPIC: 'growing herbs on a balcony', AUDIENCE: 'first-time gardeners', WORD_COUNT: '600' });
     };

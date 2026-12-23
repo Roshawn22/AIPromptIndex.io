@@ -18,6 +18,7 @@
       <strong>Keep your chat open</strong>
       <p>Choose a prompt, fill in the fields, and copy it into your chat. For a workflow, wait for the reply before copying the next step into the same conversation.</p>
       <p>Stars save templates locally on Free and to your account while connected to Pro. Returning to the library clears your answers. Clicking the toolbar icon checks the site name for a matching tool. Your chats stay private.</p>
+      <button id="replay-example" hidden>Try the example workflow</button>
       <a href="https://aipromptindex.io/contact/" target="_blank" rel="noopener noreferrer">Contact support ↗</a>
     </section>
     <section id="pro" aria-label="AI Prompt Index Pro" hidden>
@@ -67,7 +68,7 @@
     <section id="library" aria-label="Prompt library">
       <section id="welcome" hidden aria-labelledby="welcome-title">
         <h2 id="welcome-title">Try your first workflow</h2>
-        <p>Plan a short article with sample details. Copy the outline prompt into your chat, then use the same conversation to draft and review it.</p>
+        <p>Write a short article about balcony gardening. The fields are filled in. You’ll copy three prompts into the same chat.</p>
         <div class="toolbar">
           <button id="try-example" class="primary">Try the example</button>
           <button id="skip-example">Dismiss</button>
@@ -112,6 +113,7 @@
         <div class="copy-actions">
           <button id="copy">Copy prompt</button>
           <button id="next" hidden></button>
+          <button id="start-own" hidden>Start my own post</button>
         </div>
       </div>
     </section>

@@ -114,8 +114,11 @@ test('Chrome loads the ZIP contents and runs the panel offline', async t => {
   await page.evaluate(async () => chrome.storage.session.set({ ['tool-' + (await chrome.windows.getCurrent()).id]: 'Gemini' }));
   await page.locator('#suggestion').click();
   assert.equal(await page.locator('#tool').inputValue(), 'Gemini');
-  await page.locator('#try-example').click();
+  await page.locator('#try-example').press('Enter');
   assert.match(await preview.textContent(), /600-word article about growing herbs on a balcony/);
+  await page.locator('#help').click();
+  assert.ok(await page.locator('#replay-example').isHidden());
+  await page.locator('#help').click();
   for (const step of ['Draft', 'Review']) {
     await page.locator('#copy').click();
     await page.locator('#next').waitFor();
@@ -123,10 +126,55 @@ test('Chrome loads the ZIP contents and runs the panel offline', async t => {
     await page.locator('#next').click();
     assert.match(await preview.textContent(), /first-time gardeners/);
   }
+  assert.ok(await page.locator('#start-own').isHidden());
+  await page.locator('#copy').click();
+  await page.locator('#start-own').waitFor();
+  assert.match(await page.locator('#status').innerText(), /Paste it in the same chat/);
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await preview.textContent());
+  assert.ok(await page.locator('#next').isHidden());
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  await page.locator('#start-own').press('Enter');
+  assert.match(await preview.textContent(), /\[TOPIC\]/);
+  assert.ok(await page.locator('#start-own').isHidden());
+  assert.equal(await page.evaluate(() => document.activeElement.name), 'WORD_COUNT');
+  assert.deepEqual(await page.locator('#fields textarea').evaluateAll(fields => fields.map(f => f.value)), ['', '', '']);
   await page.locator('#back').click();
   await page.reload();
   await page.locator('.row').first().waitFor();
   assert.equal(await page.locator('#welcome').isVisible(), false);
+  assert.deepEqual(await worker.evaluate(() => chrome.storage.local.get()), { 'intro-v1': true });
+  // A separate first run that skips the tutorial must still allow replay without data loss.
+  await worker.evaluate(() => chrome.storage.local.remove('intro-v1'));
+  await page.reload();
+  await page.locator('#skip-example').press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'search');
+  await page.reload();
+  await page.locator('.row').first().waitFor();
+  await page.locator('#help').click();
+  await page.locator('#replay-example').waitFor();
+  assert.ok(await page.locator('#welcome').isHidden());
+  await page.locator('#pro-button').click();
+  assert.ok(await page.locator('#replay-example').isHidden());
+  await page.locator('#pro-button').click();
+  await page.locator('#replay-example').press('Enter');
+  assert.ok(await page.locator('#instructions').isHidden());
+  assert.match(await preview.textContent(), /600-word article/);
+  await page.locator('#stages button').last().click();
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: { writeText: () => new Promise(resolve => { window.finishCopy = resolve; }) },
+  }));
+  await page.locator('#copy').click();
+  await page.locator('#stages button').first().click();
+  await page.evaluate(() => window.finishCopy());
+  assert.equal(await page.locator('#status').innerText(), '');
+  assert.ok(await page.locator('#start-own').isHidden());
+  await page.locator('#stages button').last().click();
+  await page.evaluate(() => delete navigator.clipboard);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.locator('#copy').click();
+  assert.match(await page.locator('#status').innerText(), /manually/);
+  assert.ok(await page.locator('#start-own').isHidden());
+  await page.locator('#back').click();
   assert.deepEqual(await worker.evaluate(() => chrome.storage.local.get()), { 'intro-v1': true });
   const windowId = await page.evaluate(async () => (await chrome.windows.getCurrent()).id);
   await page.evaluate(id => chrome.sidePanel.open({ windowId: id }), windowId);

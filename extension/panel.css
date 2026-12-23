@@ -79,7 +79,7 @@ label { display: block; font-weight: 600; margin-bottom: 12px; }
 #instructions { border-bottom: 1px solid var(--line); padding: 16px 0; }
 .copy-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #copy { flex: 1 1 auto; background: var(--teal); color: var(--on); padding: 12px; }
-#next { flex: 1 1 auto; background: var(--wash); padding: 12px; }
+#next, #start-own { flex: 1 1 auto; background: var(--wash); padding: 12px; }
 #error:not(:empty) { border: 1px solid var(--line); padding: 12px; }
 #steps { background: var(--wash); border-radius: 10px; margin-bottom: 16px; padding: 12px; }
 #guide { margin: 0 0 10px; }
@@ -131,3 +131,6 @@ label { display: block; font-weight: 600; margin-bottom: 12px; }
 #welcome h2 { font-size: 16px; }
 #welcome p { margin: 6px 0 10px; color: var(--soft); }
 #welcome .toolbar { flex-wrap: wrap; gap: 6px 12px; }
+#try-example { background: var(--teal); color: var(--on); padding: 9px 12px; }
+#replay-example { display: block; margin-bottom: 8px; }
+main:has(#library[hidden]) #replay-example { display: none; }

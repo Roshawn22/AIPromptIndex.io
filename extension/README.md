@@ -4,6 +4,10 @@ AI Prompt Index is an independent Manifest V3 extension. Each guided workflow he
 
 ## How it works
 
+Select **Try the example** to start with a short article about balcony gardening. Copy the outline prompt into a chat. After the reply, select **Next: Draft**, then repeat for **Review**. Paste that final prompt into the same chat and check the suggested edits. **Start my own post** clears the example and opens a blank brief.
+
+Dismiss the example to browse directly. Reopen it from **Help** in the library at any time. The panel hides the replay button while editing a prompt or using the Pro workspace so the example cannot replace work in progress.
+
 1. Open the side panel using the toolbar icon. A supported site gets an optional tool filter. Search works across titles, tags, categories, tools and workflow titles.
 2. Pick a template or open Workflows. Star any prompt to find it in Saved. Free stars are local. After connecting Pro, the Saved view uses account favorites. Import local favorites explicitly to merge them.
 3. Enter the details once. The preview counts missing fields, leaves examples intact and distinguishes copying a template from copying the filled prompt.
@@ -64,6 +68,6 @@ For a local Chrome test, open `chrome://extensions`, turn on Developer mode, cho
 ## Permissions and release
 
 - `sidePanel` displays the library. `activeTab` checks only the hostname when the user invokes the toolbar action. The matched tool name is held in session storage per window. No page content or URL is saved.
-- `storage` keeps starred template identifiers in the local Chrome profile. Form entries live in panel memory. Copy uses the user's button click. The public catalog is bundled. The extension has no external analytics, content scripts or AI API keys. Pro sends authenticated requests only to the specified Convex HTTP origin. Only a device credential and local stars persist in Chrome. The server stores a digest of the device credential.
+- `storage` keeps starred template identifiers and whether you started or dismissed the example in the local Chrome profile. Form entries live in panel memory. Copy uses the user's button click. The public catalog is bundled. The extension has no external analytics, content scripts or AI API keys. Pro sends authenticated requests only to the specified Convex HTTP origin and stores a device credential locally. The server stores a digest of the device credential.
 - Upload `output/ai-prompt-index.zip` to the standalone AI Prompt Index listing `fllepjkecegcojnodiinfckancijblmp`. Verify the hosted privacy notice and support pages before submitting. Never upload to the existing AI Tool Index listing.
 - Set `PUBLIC_PROMPT_EXTENSION_ID` to that listing ID. The website checks `/api/extension-status/` for the public listing before showing install and upgrade controls. Vercel caches the check for ten minutes. A missing ID, a failed check or an unpublished item keeps the preview available. Existing subscribers can still manage their account. If the store title or ID changes, update the check and tests together. Increment the version in the manifest for each subsequent upload.
