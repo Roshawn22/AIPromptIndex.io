@@ -162,6 +162,7 @@ function buildRouteLastmodMap() {
 
   addRouteDate('/', maxDate([latestPromptDate, parseDate('2026-12-22')]));
   addRouteDate('/research/prompt-fields', parseDate('2026-12-22'));
+  addRouteDate('/research/prompt-overlap', parseDate('2026-12-22'));
   addRouteDate('/prompts', latestPromptDate);
   addRouteDate('/blog', latestBlogDate);
   addRouteDate('/guides', latestGuideDate);

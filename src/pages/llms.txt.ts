@@ -27,6 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Core Pages',
     `- [Prompt field research](${siteUrl}/research/prompt-fields/): Field counts and labels across 177 templates, with dated CSV and JSON downloads`,
+    `- [Prompt field overlap](${siteUrl}/research/prompt-overlap/): Exact label matches across 15,576 pairs, with a reproducible Python analysis`,
     `- [Homepage & Prompt Library](${siteUrl}/): Search, filter, preview, and copy all ${prompts.length} prompts`,
     `- [Full Prompt Library](${siteUrl}/prompts/): Browse and filter all prompts by tool, category, and difficulty`,
     `- [AI Prompt Checker](${siteUrl}/prompt-checker/): Check a draft for task, context, audience, format and limits in the browser`,

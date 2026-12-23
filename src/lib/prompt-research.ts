@@ -37,3 +37,16 @@ export function toCSV(rows: Template[]) {
   );
   return [header, ...lines, ''].join('\r\n');
 }
+
+// An unordered pair is counted once even when several field names match.
+export function compareFields(rows: Template[]) {
+  const pairs = [];
+  for (const [i, left] of rows.entries()) {
+    const labels = new Set(left.fields);
+    for (const right of rows.slice(i + 1)) {
+      const shared = [...new Set(right.fields)].filter(name => labels.has(name)).sort();
+      pairs.push({ left, right, shared, same: left.category === right.category });
+    }
+  }
+  return pairs;
+}

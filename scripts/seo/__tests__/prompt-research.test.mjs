@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { groupBy, summarize, toCSV } from '../../../src/lib/prompt-research.ts';
+import { compareFields, groupBy, summarize, toCSV } from '../../../src/lib/prompt-research.ts';
 
 const rows = JSON.parse(readFileSync(
   new URL('../../../src/data/research/prompt-fields-2026-12-19.json', import.meta.url), 'utf8',
@@ -43,4 +43,16 @@ test('CSV preserves quotes, commas, field boundaries and record endings', () => 
   const csv = toCSV([{ ...rows[0], title: 'Try "one", then two', fields: ['ONE', 'TWO'], field_count: 2 }]);
   assert.ok(csv.startsWith('title,url,tool,category,difficulty,field_count,fields\r\n"Try ""one"", then two",'));
   assert.ok(csv.endsWith(',"2","ONE|TWO"\r\n'));
+});
+
+test('overlap study counts each pair once, with distinct case-sensitive labels', () => {
+  const pairs = compareFields(rows);
+  assert.equal(pairs.length, 15576);
+  assert.equal(new Set(pairs.map(p => [p.left.url, p.right.url].sort().join('|'))).size, pairs.length);
+  for (const [same, expected] of [[true, [2242,375,72,10,4,0]], [false,[13334,265,12,0,0,0]]]) {
+    assert.deepEqual(expected.map((_, min) =>
+      pairs.filter(p => p.same === same && p.shared.length >= min).length), expected);
+  }
+  const [pair] = compareFields([{fields:['X','X','Y']},{fields:['X','X','y']}]);
+  assert.deepEqual(pair.shared, ['X']);
 });

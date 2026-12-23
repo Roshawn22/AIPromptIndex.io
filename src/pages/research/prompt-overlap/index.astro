@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/global/Header.astro';
+import Footer from '../../../components/global/Footer.astro';
+import rows from '../../../data/research/prompt-fields-2026-12-19.json';
+import { compareFields } from '../../../lib/prompt-research';
+
+const title = 'How often do prompts share a field?';
+const description = 'Only 640 of 15,576 pairs in our catalog share an exact field name. Compare matches within and across categories, inspect examples and reproduce the counts.';
+const path = '/research/prompt-overlap/';
+const url = new URL(path, Astro.site).href;
+const pairs = compareFields(rows);
+const strongest = pairs.filter(pair => pair.shared.length === 4);
+const fmt = (n: number) => n.toLocaleString('en-US');
+const groups = [
+  ['Within a category', pairs.filter(p => p.same)],
+  ['Across categories', pairs.filter(p => !p.same)],
+  ['All pairs', pairs],
+] as const;
+const results = [1,2,3,4].map(min => groups.map(([name, group]) => {
+  const count = group.filter(p => p.shared.length >= min).length;
+  return { name, count, total: group.length, percent: count / group.length * 100 };
+}));
+---
+<BaseLayout title={title} description={description} loadMonoFont
+  breadcrumbs={[{name:'Home',url:'/'},{name:'Prompt research',url:'/research/prompt-fields/'},{name:'Field overlap',url:path}]}
+  jsonLd={{'@context':'https://schema.org','@type':'Article', headline:title,description,url,
+    datePublished:'2026-12-22',author:{'@type':'Organization',name:'AI Prompt Index',url:Astro.site?.href},
+    isBasedOn:new URL('/research/prompt-fields/2026-12-19.json',url).href}}>
+  <Header slot="header" />
+  <article class="overlap">
+    <section>
+      <div>
+        <p class="label">Research · December 22, 2026</p>
+        <h1>{title}</h1>
+        <p class="lead">We compared every pair of templates in our 177-prompt catalog. Only <strong>640 of {fmt(pairs.length)} pairs</strong> share even one exact field name. That’s 4.1%.</p>
+        <p>A saved answer under <code>AUDIENCE</code> might also work for <code>TARGET_AUDIENCE</code>. A tool that relies on exact spelling would miss that connection.</p>
+      </div>
+      <figure>
+        <figcaption>Pairs with matching field names</figcaption>
+        <label for="min-fields">Minimum shared names</label>
+        <select id="min-fields">
+          {[1,2,3,4].map(n => <option value={n}>{n} {n === 1 ? 'name' : 'names'}</option>)}
+        </select>
+        <div aria-live="polite">
+          {results.map((group,i) => <div data-level={i+1} hidden={i>0}>
+            {group.map(({name,count,total,percent}) => <div class="measure">
+              <div><strong>{name}</strong><strong>{percent === 0 ? '0' : percent.toFixed(2)}%</strong></div>
+              <div class="rail"><i style={{width:percent*5+'%'}}></i></div>
+              <span>{fmt(count)} of {fmt(total)} pairs</span>
+            </div>)}
+          </div>)}
+        </div>
+        <small>All bars use the same scale, from 0% to 20%. Each pair counts once.</small>
+      </figure>
+    </section>
+    <section>
+      <div>
+        <p class="label">How the threshold changes the result</p>
+        <h2>Most matches hinge on a single name</h2>
+        <p>Of 640 matching pairs, 556 share just one name. Requiring two leaves 84 pairs. Requiring three leaves ten, all within a category.</p>
+        <p>At the one-name threshold, pairs from the same category matched about 8.4 times as often as pairs from different categories. Similar tasks can use the same vocabulary, and our own naming conventions also shape this result.</p>
+      </div>
+      <div>
+        <h2>Inspect the four closest pairs</h2>
+        <p>Each pair below has four names in common. Open a pair to compare the original templates.</p>
+        {strongest.map(({left,right,shared}) => <details>
+          <summary>{left.title} + {right.title}</summary>
+          <p>{shared.map(name => <code>{name} </code>)}</p>
+          <p><a href={left.url}>{left.title}</a> · <a href={right.url}>{right.title}</a></p>
+        </details>)}
+      </div>
+    </section>
+    <section>
+      <div>
+        <h2>Should a tool reuse your answers?</h2>
+        <p>A refactoring prompt and a test writer can share the same code block. But <code>LANGUAGE</code> might mean Python in one task and Spanish in another. Show the proposed value and let the user decide before filling a new prompt.</p>
+        <p>These are label matches in one catalog. They tell us nothing about how often people reuse answers or how well a model performs. We collected no user inputs or model outputs.</p>
+      </div>
+      <div>
+        <h2>Reproduce the analysis</h2>
+        <p>Take every unordered pair in the December 19 snapshot, excluding self-pairs. Intersect the distinct, case-sensitive labels without grouping synonyms. Divide qualifying pairs by all pairs in each group. Templates appear in many pairs, so the observations are dependent.</p>
+        <p><a href="/research/prompt-fields/2026-12-19.json" download>Download data</a> · <a href="/research/prompt-overlap/compare.py" download>Download Python script</a></p>
+        <pre>python3 compare.py 2026-12-19.json &gt; pairs.csv</pre>
+        <p>Try this in class. Group the audience labels from the <a href="/research/prompt-fields/">original field study</a>. Which new matches would you trust with a saved answer?</p>
+      </div>
+    </section>
+    <p>Suggested citation · AI Prompt Index. <cite>{title}</cite> December 22, 2026. <a href={url}>{url}</a></p>
+  </article>
+  <Footer slot="footer" />
+</BaseLayout>
+<script>
+  const control = document.querySelector<HTMLSelectElement>('#min-fields');
+  function update() {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-level]')) {
+      el.hidden = el.dataset.level !== control?.value;
+    }
+  }
+  control?.addEventListener('change', update);
+  if (control) update();
+</script>
+<style>
+  .overlap{line-height:1.6;padding-bottom:52px;overflow-wrap:anywhere}
+  section{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,7vw,115px);padding:54px 0;border-bottom:1px solid var(--line)}
+  section:first-child{align-items:center}
+  h1,h2,figcaption{font:600 29px/1.16 var(--display);letter-spacing:-.04em;text-wrap:balance}
+  h1{font-size:clamp(37px,4.6vw,62px);line-height:1.06}
+  .label{font:500 12px/1.5 var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px}
+  p:not(.label),details{margin-top:15px;color:var(--body)}
+  .lead{font-size:20px}
+  figure{background:var(--mint);border-radius:18px;padding:clamp(18px,3vw,36px);margin:0;color:var(--deep)}
+  figcaption{font-size:24px;margin-bottom:18px}
+  select{padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-left:6px;background:white;color:#0a332c;max-width:100%}
+  .measure{margin:22px 0;font-variant-numeric:tabular-nums}
+  .measure>div:first-child{display:flex;justify-content:space-between;gap:10px}
+  .measure span,small{font-size:14px}
+  .rail{height:11px;border-radius:8px;background:#588e8329;margin:6px 0}
+  i{height:100%;display:block;background:var(--teal);border-radius:inherit}
+  summary,a{color:var(--teal);font-weight:600;cursor:pointer}
+  a{text-decoration:underline;text-underline-offset:3px}
+  details{border-top:1px solid var(--line);padding-top:14px}
+  pre,code{font:14px/1.6 var(--mono);white-space:pre-wrap}
+  pre{background:var(--mint);color:var(--deep);padding:14px;margin-top:15px;border-radius:10px}
+  @media(max-width:820px){section{grid-template-columns:minmax(0,1fr);gap:26px;padding:32px 0}}
+</style>
