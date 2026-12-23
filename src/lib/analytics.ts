@@ -53,11 +53,16 @@ export function trackPromptView(promptSlug: string, tool?: string, category?: st
   trackEvent('prompt_viewed', { prompt_slug: promptSlug, tool, category });
 }
 
-export function trackPromptSave(promptSlug: string, saved: boolean) {
-  trackEvent(saved ? 'prompt_saved' : 'prompt_unsaved', { prompt_slug: promptSlug });
+export function trackPromptSave(promptSlug: string, saved: boolean, destination: 'account' | 'guest' | 'import') {
+  if (saved) {
+    const event = { guest: 'guest_prompt_saved', account: 'account_prompt_saved', import: 'guest_prompt_imported' } as const;
+    trackEvent(event[destination]);
+  }
+  trackEvent(saved ? 'prompt_saved' : 'prompt_unsaved', { prompt_slug: promptSlug, destination });
 }
 
 export function trackShare(promptSlug: string, platform: string) {
+  trackEvent(platform === 'copy_link' ? 'prompt_link_copied' : 'prompt_social_clicked');
   trackEvent('prompt_shared', { prompt_slug: promptSlug, platform });
 }
 

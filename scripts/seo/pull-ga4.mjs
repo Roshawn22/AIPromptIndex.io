@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { growthEvents } from '../../src/lib/growth-events.mjs';
+import { retentionReport } from './retention.mjs';
 import { referralSources } from './referrals.mjs';
 
 import {
@@ -257,6 +258,7 @@ async function conversionReport(propertyId, window, dimensions, metrics, events 
     rows,
     truncated: response.rowCount > rows.length,
     subjectToThresholding: response.metadata?.subjectToThresholding ?? false,
+    sampled: !!response.metadata?.samplingMetadatas?.length,
     dataLossFromOtherRow: response.metadata?.dataLossFromOtherRow ?? false,
   };
 }
@@ -327,6 +329,14 @@ async function main() {
   });
   writeJson(path.join(outputDir, 'ga4-referrals.json'), {
     source: 'ga4-data-api', generatedAt, ranges: referrals, warnings,
+  });
+
+  const retention = await retentionReport(buildDateWindow, window =>
+    conversionReport(propertyId, window, ['eventName'], ['totalUsers'], ['page_view', 'prompt_copied']));
+  writeJson(path.join(outputDir, 'ga4-retention.json'), {
+    source: 'ga4-data-api', generatedAt,
+    definition: 'Estimated users performing the same event in consecutive periods, divided by prior-period users.',
+    ...retention,
   });
 
   console.log(JSON.stringify({

@@ -126,3 +126,8 @@ label { display: block; font-weight: 600; margin-bottom: 12px; }
 #versions details { padding: 12px 0; border-bottom: 1px solid var(--line); }
 #versions summary { cursor: pointer; font-weight: 600; }
 #versions p { white-space: pre-wrap; }
+
+#welcome { margin-top: 14px; padding: 14px; background: var(--wash); border-radius: 12px; }
+#welcome h2 { font-size: 16px; }
+#welcome p { margin: 6px 0 10px; color: var(--soft); }
+#welcome .toolbar { flex-wrap: wrap; gap: 6px 12px; }

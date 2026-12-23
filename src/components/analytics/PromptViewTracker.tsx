@@ -1,3 +1,4 @@
+import { rememberPrompt } from '../../lib/browser-library';
 import { useEffect } from 'react';
 import { trackPromptView } from '../../lib/analytics';
 
@@ -11,11 +12,14 @@ export default function PromptViewTracker({ promptSlug, tool, category }: Prompt
   useEffect(() => {
     if (typeof window === 'undefined' || !promptSlug) return;
 
+    rememberPrompt(promptSlug);
     const storageKey = `prompt_viewed:${window.location.pathname}:${promptSlug}`;
-    if (window.sessionStorage.getItem(storageKey) === '1') return;
+    try {
+      if (window.sessionStorage.getItem(storageKey) === '1') return;
+      window.sessionStorage.setItem(storageKey, '1');
+    } catch { /* A blocked session store only disables deduplication. */ }
 
     trackPromptView(promptSlug, tool || 'unknown', category || 'unknown');
-    window.sessionStorage.setItem(storageKey, '1');
   }, [promptSlug, tool, category]);
 
   return null;

@@ -127,10 +127,10 @@ function showStep(index) {
   updatePreview();
 }
 
-function openPrompt(prompt) {
+function openPrompt(prompt, defaults = {}) {
   previousScroll = window.scrollY;
   current = prompt;
-  values = {};
+  values = { ...defaults };
   byId('library').hidden = true;
   byId('editor').hidden = false;
   byId('pro-button').hidden = true;
@@ -144,6 +144,7 @@ function openPrompt(prompt) {
     const label = element('label', v.description);
     const input = document.createElement('textarea');
     input.name = v.name;
+    input.value = values[v.name] ?? '';
     input.rows = 2;
     input.placeholder = v.example || v.name;
     input.autocomplete = 'off';
@@ -258,6 +259,20 @@ async function init() {
     if (focused) (results.querySelector('[data-slug="' + focused + '"] + .star') || search).focus();
   });
   renderLibrary();
+  const example = catalog.find(p => p.slug === 'blog-post-outline-generator');
+  const welcome = byId('welcome');
+  if (example && !(await chrome.storage.local.get('intro-v1'))['intro-v1']) {
+    welcome.hidden = false;
+    function dismiss() {
+      welcome.hidden = true;
+      void chrome.storage.local.set({ 'intro-v1': true }).catch(() => {});
+    }
+    byId('skip-example').onclick = () => { dismiss(); search.focus(); };
+    byId('try-example').onclick = () => {
+      dismiss();
+      openPrompt(example, { TOPIC: 'growing herbs on a balcony', AUDIENCE: 'first-time gardeners', WORD_COUNT: '600' });
+    };
+  }
   await initPro(favorites => {
     cloud = favorites;
     if (current && !cloud) {

@@ -1,3 +1,5 @@
+import LibraryTools from './LibraryTools';
+import { rememberPrompt } from '../../lib/browser-library';
 import { useCopyOffer } from './useCopyOffer';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { TOOL_DISPLAY_NAMES as tools, CATEGORY_DISPLAY_NAMES as cats } from '../../lib/constants';
@@ -24,7 +26,7 @@ const collections = [
   ['All Collections', '/best/'],
 ];
 const levels = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
-const initial = { q: '', tool: '', category: '', difficulty: '', sort: '', saved: false, page: 1 };
+const initial = { q: '', tool: '', category: '', difficulty: '', sort: '', saved: false, recent: false, page: 1 };
 type State = typeof initial;
 
 function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () => void }) {
@@ -33,6 +35,7 @@ function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () 
   useEffect(() => {
     const el = modal.current!;
     el.showModal();
+    rememberPrompt(p.slug);
     trackPromptView(p.slug, p.tool, p.category);
     return () => el.close();
   }, [p.slug, p.tool, p.category]);
@@ -65,9 +68,10 @@ function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () 
             <Icon name="close" />
           </button>
         </div>
-        <h2 className="heading" id="preview-title">
-          {p.title}
-        </h2>
+        <div className="between">
+          <h2 className="heading" id="preview-title">{p.title}</h2>
+          <Bookmark compact slug={p.slug} title={p.title} />
+        </div>
         <pre className="code">
           <Highlight text={p.promptText} />
         </pre>
@@ -108,12 +112,12 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
   const section = useRef<HTMLElement>(null),
     rail = useRef<HTMLElement>(null);
   const favorites = useFavorites();
-  const { q, tool, category, difficulty, sort, saved } = state;
+  const { q, tool, category, difficulty, sort, saved, recent } = state;
   const choices = {
     tool: { '': 'All Tools', ...tools },
     category: { '': 'All Categories', ...cats },
     difficulty: { '': 'All Levels', ...levels },
-    sort: { '': home || library ? 'Featured First' : 'Default order', newest: 'Newest', az: 'A-Z' },
+    sort: { '': recent ? 'Recently viewed' : home || library ? 'Featured First' : 'Default order', newest: 'Newest', az: 'A-Z' },
   };
   type Filter = keyof typeof choices;
   const keys = (['tool', 'category', 'difficulty', 'sort'] as Filter[]).filter(
@@ -125,7 +129,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
       ),
   );
   const selected = keys.filter((k) => state[k]);
-  const active = Boolean(selected.length || q || saved);
+  const active = Boolean(selected.length || q);
   function update(values: Partial<State>) {
     setState((s) => ({ ...s, page: 1, ...values }));
   }
@@ -139,6 +143,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
       q: params.get('q') || '',
       page: Math.max(1, Math.floor(Number(params.get('page')) || 1)),
       saved: !!library && params.has('saved'),
+      recent: !!library && !params.has('saved') && params.has('recent'),
     };
     for (const key of keys) {
       const val = params.get(key);
@@ -154,6 +159,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
     const result = prompts.filter(
       (p) =>
         (!saved || favorites.items.includes(p.slug)) &&
+        (!recent || favorites.recent.includes(p.slug)) &&
         (!tool || p.tool === tool) &&
         (!category || p.category === category) &&
         (!difficulty || p.difficulty === difficulty) &&
@@ -164,10 +170,11 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
             .includes(term),
         ),
     );
+    if (recent && !sort) result.sort((a,b) => favorites.recent.indexOf(a.slug) - favorites.recent.indexOf(b.slug));
     if (sort === 'az') result.sort((a, b) => a.title.localeCompare(b.title));
     if (sort === 'newest') result.sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
     return result;
-  }, [q, category, tool, difficulty, sort, saved, prompts, favorites.items]);
+  }, [q, category, tool, difficulty, sort, saved, recent, prompts, favorites.items, favorites.recent]);
   const total = matches.length,
     page = Math.max(1, Math.min(Math.ceil(total / 8), state.page)),
     start = (page - 1) * 8;
@@ -213,7 +220,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
     return () => observer.disconnect();
   }, [category, home, panel]);
   function reset() {
-    setState(initial);
+    setState({ ...initial, recent, saved });
     setPanel('');
     section.current?.querySelector('input')?.focus();
   }
@@ -243,6 +250,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
       />
     );
   }
+  const dialog = preview && <Preview {...preview} onClose={() => setPreview(undefined)} />;
   const search = <Search value={q} onChange={(q) => update({ q })} />;
   const filterToggle = (
     <button
@@ -365,22 +373,14 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
             </>
           ) : (
             <>
+              {library && (
+                <LibraryTools prompts={prompts} view={saved ? 'saved' : recent ? 'recent' : 'all'}
+                  select={(view) => update({ saved: view === 'saved', recent: view === 'recent', sort: '' })} />
+              )}
               <div className="listing-controls">
                 <div className="toolbar">
                   {search}
                   {filterToggle}
-                  {library && (
-                    <button
-                      className="btn secondary"
-                      data-saved-only
-                      disabled={!favorites.ready}
-                      aria-pressed={saved}
-                      onClick={() => (favorites.signIn ? favorites.signIn() : update({ saved: !saved }))}
-                    >
-                      <Icon name="bookmark" />
-                      Saved <span>{favorites.items.length}</span>
-                    </button>
-                  )}
                 </div>
                 {panel === 'filters' && <div className="filter-grid">{keys.map(select)}</div>}
               </div>
@@ -458,16 +458,20 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
             {!total && (
               <div className="empty stack">
                 <h2>
-                  {saved && !favorites.items.length
+                  {recent && !favorites.recent.length
+                    ? favorites.paused ? 'History is paused' : 'Open a prompt to see it here'
+                    : saved && !favorites.items.length
                     ? 'No saved prompts'
                     : q
                       ? 'No results for “' + q + '”'
                       : 'No matching prompts'}
                 </h2>
                 <div>
-                  <button className="btn secondary" onClick={reset}>
-                    Clear filters
-                  </button>
+                  {active ? (
+                    <button className="btn secondary" onClick={reset}>Clear filters</button>
+                  ) : (
+                    <button className="btn secondary" onClick={() => setState(initial)}>Browse all prompts</button>
+                  )}
                 </div>
               </div>
             )}
@@ -497,7 +501,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
           )}
         </section>
       </div>
-      {preview && <Preview {...preview} onClose={() => setPreview(undefined)} />}
+      {home && dialog ? <Favorites>{dialog}</Favorites> : dialog}
     </div>
   );
 }

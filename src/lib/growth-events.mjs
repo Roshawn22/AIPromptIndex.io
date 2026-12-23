@@ -1,5 +1,10 @@
 // Keep these dimensions in the event names so the export works without custom GA4 definitions.
 export const growthEvents = /** @type {const} */ ([
+  'guest_prompt_saved',
+  'account_prompt_saved',
+  'guest_prompt_imported',
+  'prompt_link_copied',
+  'prompt_social_clicked',
   'extension_cta_click',
   'extension_store_click',
   'extension_demo_started',

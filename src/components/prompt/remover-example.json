@@ -1,0 +1,8 @@
+{
+  "fields": {
+    "AUDIENCE": "Staff at the neighborhood library",
+    "FORMAT": "An email about Saturday shifts",
+    "DRAFT": "In today’s fast-paced world, we’re excited to announce a transformative update to our Saturday schedule. Starting May 3, the library will open at 9 a.m. instead of 10 a.m.\n\nThe best part: this change will dramatically improve attendance. Please tell Jo by April 25 if you can cover the first hour."
+  },
+  "revision": "Starting May 3, the library will open at 9 a.m. on Saturdays instead of 10 a.m.\n\nPlease tell Jo by April 25 if you can cover the first hour.\n\nWhat changed\nI led with the new opening time and kept both dates, the contact and the request. I removed the prediction about attendance pending evidence.\n\nQuestion for the writer\nDo you have attendance data from a trial of earlier hours?"
+}

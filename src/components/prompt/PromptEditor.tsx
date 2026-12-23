@@ -1,3 +1,4 @@
+import example from './remover-example.json';
 import { useCopyOffer } from './useCopyOffer';
 import { useEffect, useRef, useState } from 'react';
 import { promptParts, type Template } from '../../lib/library';
@@ -19,7 +20,9 @@ export default function PromptEditor({
   const [values, setValues] = useState<Record<string, string>>({});
   const [hints, setHints] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState('');
-  const fields = useRef(new Map<string, HTMLInputElement>());
+  const remover = p.slug === 'ai-slop-remover';
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const fields = useRef(new Map<string, Field>());
   useEffect(() => {
     // The server-rendered fields can receive input before React handles changes.
     const early: Record<string, string> = {};
@@ -62,34 +65,68 @@ export default function PromptEditor({
           <i key={v.name} className={filled(v.name) ? 'complete' : ''} />
         ))}
       </div>
-      {p.variables.map((v) => (
-        <label key={v.name}>
-          <span>{v.description}</span>
-          <input
-            name={v.name}
-            placeholder={'[' + v.name + ']'}
-            autoComplete="off"
-            ref={(el) => {
-              if (el) fields.current.set(v.name, el);
-              else fields.current.delete(v.name);
+      {remover && (
+        <div className="draft-guide sm">
+          <p>
+            Paste the full draft, including paragraph breaks. Copy the filled prompt into your chat, then
+            check names, figures and quotes against your original.
+          </p>
+          <button
+            type="button"
+            className="link"
+            disabled={Object.values(values).some(Boolean)}
+            onClick={() => {
+              setValues(example.fields);
+              edit('DRAFT');
             }}
-            value={values[v.name] ?? ''}
-            onChange={(e) => {
-              const value = e.currentTarget.value;
-              setValues((current) => ({ ...current, [v.name]: value }));
-            }}
-            onFocus={() => setEditing(v.name)}
-            onBlur={(e) => {
-              setEditing('');
-              void check(v, e.currentTarget.value);
-            }}
-          />
-          <small className="muted sm">e.g., {v.example}</small>
-          {hints[v.name] && hints[v.name] === values[v.name] && (
-            <small role="status">Check that this value matches the example.</small>
-          )}
-        </label>
-      ))}
+          >
+            Try a sample draft
+          </button>
+          <details>
+            <summary>See a worked edit</summary>
+            <strong>Original</strong>
+            <p>{example.fields.DRAFT}</p>
+            <strong>Revision</strong>
+            <p>{example.revision}</p>
+          </details>
+        </div>
+      )}
+      {p.variables.map((v) => {
+        const draft = remover && v.name === 'DRAFT';
+        const props = {
+          name: v.name,
+          placeholder: '[' + v.name + ']',
+          autoComplete: 'off',
+          ref: (el: Field | null) => {
+            if (el) fields.current.set(v.name, el);
+            else fields.current.delete(v.name);
+          },
+          value: values[v.name] ?? '',
+          onChange: (e: React.ChangeEvent<Field>) => {
+            const value = e.currentTarget.value;
+            setValues((current) => ({ ...current, [v.name]: value }));
+          },
+          onFocus: () => setEditing(v.name),
+          onBlur: (e: React.FocusEvent<Field>) => {
+            setEditing('');
+            if (!draft) void check(v, e.currentTarget.value);
+          },
+        };
+        return (
+          <label key={v.name}>
+            <span>{v.description}</span>
+            {draft ? <textarea rows={8} {...props} /> : <input {...props} />}
+            <small className="muted sm">
+              {draft
+                ? 'Only the template is bookmarked. Keep your own copy of the draft.'
+                : 'e.g., ' + v.example}
+            </small>
+            {hints[v.name] && hints[v.name] === values[v.name] && (
+              <small role="status">Check that this value matches the example.</small>
+            )}
+          </label>
+        );
+      })}
       <div className="between reset-line">
         <button
           className="sm link"

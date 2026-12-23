@@ -349,3 +349,18 @@ test('Two Chrome profiles share Pro items, reuse fields, restore revisions, and 
   assert.equal(await a.locator('#items .row').count(), 0);
   assert.deepEqual(errors, []);
 });
+
+test('account bookmarks are idempotent, scoped to the signed-in owner and removable', async () => {
+  const backend = convexTest(schema, modules);
+  const alice = backend.withIdentity({ subject: 'user_alice' });
+  const bob = backend.withIdentity({ subject: 'user_bob' });
+  const args = { promptSlug: 'ai-slop-remover' };
+  await assert.rejects(backend.mutation(api.collections.savePrompt, args));
+  await alice.mutation(api.collections.savePrompt, args);
+  await alice.mutation(api.collections.savePrompt, args);
+  await bob.mutation(api.collections.removePrompt, args);
+  assert.deepEqual(await alice.query(api.collections.getUserFavorites, {}), [args.promptSlug]);
+  assert.deepEqual(await bob.query(api.collections.getUserFavorites, {}), []);
+  await alice.mutation(api.collections.removePrompt, args);
+  assert.deepEqual(await alice.query(api.collections.getUserFavorites, {}), []);
+});

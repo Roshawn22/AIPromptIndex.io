@@ -1,14 +1,5 @@
-/**
- * SaveButton -- React island for saving/favoriting prompts.
- * Uses Convex for storage and the page-level Clerk singleton for authentication.
- * Gracefully degrades if Convex or Clerk is not configured.
- */
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { ConvexProviderWithAuth, useQuery, useMutation } from 'convex/react';
-import { api } from '../../lib/convexApi';
-import { isClerkSupportedOnThisOrigin } from '../../lib/clerkEnv';
-import { getConvexClient } from '../../lib/convex';
-import { trackPromptSave } from '../../lib/analytics';
+import { useState } from 'react';
+import { Favorites, useFavorites } from './Favorites';
 
 export interface SaveButtonLabels {
   save: string;
@@ -21,7 +12,7 @@ const ENGLISH_LABELS: SaveButtonLabels = {
   save: 'Save',
   saved: 'Saved',
   unsaveAria: 'Unsave prompt',
-  unavailable: 'Save prompt unavailable in local development',
+  unavailable: 'Could not save this prompt.',
 };
 
 interface SaveButtonProps {
@@ -30,279 +21,49 @@ interface SaveButtonProps {
   labels?: Partial<SaveButtonLabels>;
 }
 
-// Clerk's loader gives up after 15s, so past this a blocked script is not coming.
-const CLERK_WAIT_MS = 30_000;
-
-type ClerkSessionLike = {
-  getToken?: (options?: {
-    template?: 'convex';
-    skipCache?: boolean;
-  }) => Promise<string | null>;
-};
-
-type ClerkLike = {
-  loaded?: boolean;
-  user?: { id?: string } | null;
-  session?: ClerkSessionLike | null;
-  addListener?: (listener: () => void) => (() => void) | void;
-  openSignIn?: () => void;
-};
-
-declare global {
-  interface Window {
-    Clerk?: ClerkLike;
-  }
-}
-
-function getClerk(): ClerkLike | null {
-  if (typeof window === 'undefined') return null;
-  return window.Clerk ?? null;
-}
-
-function getClerkSnapshot() {
-  const clerk = getClerk();
-  return {
-    isLoaded: !!clerk?.loaded,
-    isSignedIn: !!clerk?.user,
-  };
-}
-
-export function useClerkSingleton() {
-  const clerkSupported = useMemo(() => isClerkSupportedOnThisOrigin(), []);
-  const [snapshot, setSnapshot] = useState(() =>
-    clerkSupported ? getClerkSnapshot() : { isLoaded: true, isSignedIn: false },
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    // Live Clerk keys fail on localhost — stop polling and treat as signed-out.
-    if (!clerkSupported) {
-      setSnapshot({ isLoaded: true, isSignedIn: false });
-      return;
-    }
-
-    let detach: (() => void) | undefined;
-    const syncSnapshot = () => setSnapshot(getClerkSnapshot());
-
-    const attachListener = () => {
-      if (detach) return;
-      const maybeDetach = getClerk()?.addListener?.(syncSnapshot);
-      if (typeof maybeDetach === 'function') {
-        detach = maybeDetach;
-      }
-    };
-
-    syncSnapshot();
-    attachListener();
-
-    const startedAt = Date.now();
-    const intervalId = window.setInterval(() => {
-      syncSnapshot();
-      attachListener();
-      const timedOut = Date.now() - startedAt > CLERK_WAIT_MS;
-      if ((getClerk()?.loaded && detach) || timedOut) {
-        window.clearInterval(intervalId);
-      }
-    }, 250);
-
-    return () => {
-      window.clearInterval(intervalId);
-      detach?.();
-    };
-  }, [clerkSupported]);
-
-  const { isLoaded, isSignedIn } = snapshot;
-
-  const openSignIn = useCallback(() => {
-    getClerk()?.openSignIn?.();
-  }, []);
-
-  const fetchAccessToken = useCallback(
-    async ({ forceRefreshToken }: { forceRefreshToken: boolean }) => {
-      const getToken = getClerk()?.session?.getToken;
-      if (typeof getToken !== 'function') return null;
-
-      try {
-        return (
-          (await getToken({ template: 'convex', skipCache: forceRefreshToken })) ??
-          (await getToken({ skipCache: forceRefreshToken }))
-        );
-      } catch {
-        return null;
-      }
-    },
-    []
-  );
-
-  return useMemo(
-    () => ({
-      isLoaded,
-      isSignedIn,
-      clerkSupported,
-      openSignIn,
-      fetchAccessToken,
-    }),
-    [clerkSupported, fetchAccessToken, isLoaded, isSignedIn, openSignIn]
-  );
-}
-
-export function useConvexAuthFromClerkSingleton() {
-  const { isLoaded, isSignedIn, fetchAccessToken } = useClerkSingleton();
-
-  return useMemo(
-    () => ({
-      isLoading: !isLoaded,
-      isAuthenticated: isSignedIn,
-      fetchAccessToken,
-    }),
-    [fetchAccessToken, isLoaded, isSignedIn]
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Inner component (has Convex + Clerk context)                       */
-/* ------------------------------------------------------------------ */
-
-function SaveButtonInner({ promptSlug, labels: labelsProp }: SaveButtonProps) {
-  const { isLoaded, isSignedIn, clerkSupported, openSignIn } = useClerkSingleton();
-  const labels: SaveButtonLabels = { ...ENGLISH_LABELS, ...labelsProp };
-
-  const isSaved = useQuery(
-    api.collections.isPromptSaved,
-    isLoaded && isSignedIn ? { promptSlug } : 'skip'
-  );
-  const savePrompt = useMutation(api.collections.savePrompt);
-  const removePrompt = useMutation(api.collections.removePrompt);
-
-  const [showTooltip, setShowTooltip] = useState(false);
-
-  const [isPending, setIsPending] = useState(false);
-
-  const handleToggle = useCallback(async () => {
-    if (!isSignedIn || isPending) return;
-    setIsPending(true);
+function LocalizedSave({ promptSlug, labels: overrides }: SaveButtonProps) {
+  const labels = { ...ENGLISH_LABELS, ...overrides };
+  const { items, ready, toggle } = useFavorites();
+  const saved = items.includes(promptSlug);
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function click() {
+    if (!toggle || pending) return;
+    setPending(true);
+    setFailed(false);
     try {
-      if (isSaved) {
-        await removePrompt({ promptSlug });
-        trackPromptSave(promptSlug, false);
-      } else {
-        await savePrompt({ promptSlug });
-        trackPromptSave(promptSlug, true);
-        setShowTooltip(true);
-        setTimeout(() => setShowTooltip(false), 2000);
-      }
-    } catch (err) {
-      console.error('Save toggle failed:', err);
+      await toggle(promptSlug);
+    } catch {
+      setFailed(true);
     } finally {
-      setIsPending(false);
+      setPending(false);
     }
-  }, [isSignedIn, isSaved, isPending, promptSlug, savePrompt, removePrompt]);
-
-  if (!isLoaded) {
-    return (
-      <button
-        type="button"
-        disabled
-        className="inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3 py-2 text-sm font-medium text-[var(--color-text-muted)] opacity-50 cursor-not-allowed"
-        aria-label={labels.save}
-      >
-        <HeartIcon filled={false} />
-        {labels.save}
-      </button>
-    );
   }
-
-  // Clerk live keys are unusable on localhost — keep Save visible but inert.
-  if (!clerkSupported) {
-    return (
-      <button
-        type="button"
-        disabled
-        title="Sign in requires a Clerk test key for local development"
-        className="inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3 py-2 text-sm font-medium text-[var(--color-text-muted)] opacity-50 cursor-not-allowed"
-        aria-label={labels.unavailable}
-      >
-        <HeartIcon filled={false} />
-        {labels.save}
-      </button>
-    );
-  }
-
-  // Not signed in -- open Clerk sign-in
-  if (!isSignedIn) {
-    return (
-      <button
-        type="button"
-        onClick={openSignIn}
-        className="relative inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3 py-2 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent-muted)] hover:text-[var(--color-accent)] cursor-pointer"
-        aria-label={labels.save}
-      >
-        <HeartIcon filled={false} />
-        {labels.save}
-      </button>
-    );
-  }
-
   return (
-    <div className="relative">
+    <div>
       <button
         type="button"
-        onClick={handleToggle}
-        className={`relative inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] border px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
-          isSaved
-            ? 'border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20'
-            : 'border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-muted)] hover:border-[var(--color-accent-muted)] hover:text-[var(--color-accent)]'
-        }`}
-        aria-label={isSaved ? labels.unsaveAria : labels.save}
+        onClick={click}
+        disabled={!ready || pending}
+        aria-pressed={saved}
+        aria-label={saved ? labels.unsaveAria : labels.save}
+        className="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium"
       >
-        <HeartIcon filled={!!isSaved} />
-        {isSaved ? labels.saved : labels.save}
+        <HeartIcon filled={saved} />
+        {saved ? labels.saved : labels.save}
       </button>
-
-      {/* Tooltip */}
-      {showTooltip && (
-        <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-1 text-xs font-medium text-[var(--color-accent)] shadow-lg">
-          {labels.saved}!
-        </span>
-      )}
+      {failed && <span role="alert">{labels.unavailable}</span>}
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Outer wrapper (initializes Convex + Clerk)                         */
-/* ------------------------------------------------------------------ */
-
-export default function SaveButton({ promptSlug, labels }: SaveButtonProps) {
-  const [client] = useState(() => getConvexClient());
-  const saveLabel = labels?.save || ENGLISH_LABELS.save;
-
-  if (!client) {
-    // Fallback: static disabled button
-    return (
-      <button
-        type="button"
-        disabled
-        className="inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3 py-2 text-sm font-medium text-[var(--color-text-muted)] opacity-50 cursor-not-allowed"
-        aria-label={saveLabel}
-      >
-        <HeartIcon filled={false} />
-        {saveLabel}
-      </button>
-    );
-  }
-
+export default function SaveButton(props: SaveButtonProps) {
   return (
-    <ConvexProviderWithAuth client={client} useAuth={useConvexAuthFromClerkSingleton}>
-      <SaveButtonInner promptSlug={promptSlug} labels={labels} />
-    </ConvexProviderWithAuth>
+    <Favorites>
+      <LocalizedSave {...props} />
+    </Favorites>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/*  HeartIcon                                                          */
-/* ------------------------------------------------------------------ */
 
 function HeartIcon({ filled }: { filled: boolean }) {
   return (

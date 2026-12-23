@@ -114,6 +114,20 @@ test('Chrome loads the ZIP contents and runs the panel offline', async t => {
   await page.evaluate(async () => chrome.storage.session.set({ ['tool-' + (await chrome.windows.getCurrent()).id]: 'Gemini' }));
   await page.locator('#suggestion').click();
   assert.equal(await page.locator('#tool').inputValue(), 'Gemini');
+  await page.locator('#try-example').click();
+  assert.match(await preview.textContent(), /600-word article about growing herbs on a balcony/);
+  for (const step of ['Draft', 'Review']) {
+    await page.locator('#copy').click();
+    await page.locator('#next').waitFor();
+    assert.match(await page.locator('#next').innerText(), new RegExp(step));
+    await page.locator('#next').click();
+    assert.match(await preview.textContent(), /first-time gardeners/);
+  }
+  await page.locator('#back').click();
+  await page.reload();
+  await page.locator('.row').first().waitFor();
+  assert.equal(await page.locator('#welcome').isVisible(), false);
+  assert.deepEqual(await worker.evaluate(() => chrome.storage.local.get()), { 'intro-v1': true });
   const windowId = await page.evaluate(async () => (await chrome.windows.getCurrent()).id);
   await page.evaluate(id => chrome.sidePanel.open({ windowId: id }), windowId);
   await page.waitForFunction(async () => {
