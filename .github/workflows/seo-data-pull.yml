@@ -181,6 +181,14 @@ jobs:
         if: always() && steps.gate.outputs.run_pull == 'true'
         run: node scripts/seo/report-coverage.mjs daily
 
+      - name: Check private growth indicators
+        if: always() && steps.gate.outputs.run_pull == 'true'
+        env:
+          OPENSEO_CREDIT_GUARD: ${{ secrets.OPENSEO_CREDIT_GUARD }}
+        shell: bash scripts/seo/private-step.sh {0}
+        run: node scripts/seo/growth-alerts.mjs
+        continue-on-error: true
+
       - name: Encrypt SEO reports
         id: encrypt
         if: always() && steps.gate.outputs.run_pull == 'true'

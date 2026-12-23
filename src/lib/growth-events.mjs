@@ -9,6 +9,7 @@ export const growthEvents = /** @type {const} */ ([
   'extension_store_click',
   'extension_demo_started',
   'extension_demo_copied',
+  'extension_demo_completed',
   'research_csv_click',
   'research_json_click',
   'research_graphic_click',

@@ -309,7 +309,7 @@ async function main() {
       ['events', ['eventName'], ['eventCount', 'sessions', 'totalUsers']],
       ['pages', ['pagePath', 'eventName'], ['eventCount', 'totalUsers']],
       ['actions', ['landingPage', 'eventName'], ['eventCount', 'sessions']],
-      ['growth', ['sessionSource', 'sessionMedium', 'landingPage', 'eventName'], ['eventCount', 'sessions'], growthEvents],
+      ['growth', ['sessionSource', 'sessionMedium', 'landingPage', 'eventName'], ['eventCount', 'sessions'], [...growthEvents, 'prompt_copied']],
       ['visits', ['landingPage', 'newVsReturning'], ['sessions', 'engagedSessions']],
     ]) {
       try {

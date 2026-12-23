@@ -123,5 +123,109 @@
     ],
     "link": "/best/seo-prompts/",
     "linkLabel": "Match landing page copy to search intent"
+  },
+  "image-generation-prompts": {
+    "title": "AI Image Prompts With Composition Examples",
+    "description": "Compare square and wide product photos with the same subject and light. Adapt image prompts for product shots, logos and illustrations.",
+    "intro": "Try both prompts with the same image model. Keep the mug, lighting and background fixed so you can judge what the framing changes. If your tool has a size control, set it to the shape you want.",
+    "heading": "One mug, two crops",
+    "more": "Choose a template to edit",
+    "date": "2026-12-23",
+    "examples": [
+      {
+        "id": "square",
+        "title": "Square product photo · 1:1",
+        "template": "product-photography-prompt",
+        "promptText": "Photograph a matte blue enamel mug with a white rim on a pale oak table. Soft window light from the left. Camera at rim height. Handle facing right. Square 1:1 composition, mug centered, full handle visible. No lettering or props.",
+        "note": "Imagine a small shop thumbnail. Can you see both the white rim and the space inside the handle? If either disappears, ask for more space around the mug."
+      },
+      {
+        "id": "wide",
+        "title": "Wide shop banner · 16:9",
+        "template": "product-photography-prompt",
+        "promptText": "Photograph a matte blue enamel mug with a white rim on a pale oak table. Soft window light from the left. Camera at rim height. Handle facing right. Wide 16:9 composition, mug in the right third, full handle visible. Leave the left half clear for a headline. No lettering or props.",
+        "note": "Place a real headline over the left side after generation. If the handle touches the edge, move the mug inward before widening the scene."
+      }
+    ],
+    "link": "/guides/midjourney-prompt-guide/",
+    "linkLabel": "Compare two lighting setups"
+  },
+  "chatgpt-marketing-prompts": {
+    "title": "ChatGPT Copywriting and Marketing Prompts",
+    "description": "Try two ChatGPT copywriting prompts for the same workshop. Adapt the offer to a landing page and a search ad without adding unsupported claims.",
+    "intro": "The offer is a free, 45-minute bicycle repair class. Riders bring their own bikes and practice fixing a flat. See how the same facts fit a registration page and a small search ad.",
+    "heading": "One class, two ways to invite riders",
+    "more": "Choose a template to edit",
+    "date": "2026-12-23",
+    "examples": [
+      {
+        "id": "landing",
+        "title": "Write a registration page",
+        "template": "landing-page-copy-generator",
+        "promptText": "Write a headline, a two-sentence introduction and a button label for first-time bike commuters. Our free 45-minute class teaches riders to fix a flat on their own bike. Make the bring-your-bike requirement clear before the button. Do not invent dates, locations or availability.",
+        "note": "One possible headline is “Fix a flat on your own bike.” Check that readers learn what to bring before they choose to register."
+      },
+      {
+        "id": "ad",
+        "title": "Fit the offer into a search ad",
+        "template": "google-ads-copy-generator",
+        "promptText": "Write three search ad headlines of at most 30 characters each for a free 45-minute flat tire repair class for bike commuters. Write one description under 90 characters that says to bring a bike. Use only these facts. Show character counts including spaces.",
+        "note": "“Free Flat Tire Class” uses 20 characters including spaces. Count each line independently and reject any claim about tools, seats or dates."
+      }
+    ],
+    "link": "/prompts/product-description-writer/",
+    "linkLabel": "Write product copy from a specification"
+  },
+  "chatgpt-seo-prompts": {
+    "title": "ChatGPT SEO Prompts With Worked Examples",
+    "description": "Practice matching a search to a page, drafting an accurate description and checking each claim against the source with ChatGPT SEO prompts.",
+    "intro": "A shopper wants to know whether a lunch bag fits a food container. Use the dimensions below to decide which promise a search snippet can safely make.",
+    "heading": "From a search question to an accurate snippet",
+    "more": "Choose a template to edit",
+    "date": "2026-12-23",
+    "examples": [
+      {
+        "id": "product",
+        "title": "Identify the question the page can answer",
+        "template": "product-description-writer",
+        "promptText": "A lunch bag has internal dimensions of 24 × 16 × 18 cm. The opening measures 21 × 14 cm. For the search “lunch bag for a rigid 23 × 15 cm box”, write a short product paragraph. Distinguish interior space from opening size. Flag anything you cannot establish about fit.",
+        "note": "The box footprint is smaller than the interior but larger than the opening. The box height and flexibility of the opening are unknown. Avoid guaranteeing a fit."
+      },
+      {
+        "id": "snippet",
+        "title": "Make two descriptions and verify them",
+        "template": "meta-description-generator",
+        "promptText": "Draft two concise meta descriptions for a lunch bag size guide. The bag measures 24 × 16 × 18 cm inside and opens to 21 × 14 cm. Lead one version with the opening and the other with the interior. Give the reader a reason to measure the container. Check all numbers and avoid fit guarantees.",
+        "note": "Example — “Will your lunch box fit? Compare its size with the bag’s 21 × 14 cm opening and 24 × 16 × 18 cm interior.” Verify that the two sets of measurements stay in the right order."
+      }
+    ],
+    "link": "/best/seo-prompts/",
+    "linkLabel": "Plan research across search tools"
+  },
+  "chatgpt-prompt-examples": {
+    "title": "ChatGPT Prompt Examples With Sample Answers",
+    "description": "Copy a ChatGPT example, compare it with a sample answer and change one fact to test whether the answer follows your instructions.",
+    "intro": "Start with a request where you can check the result yourself. Try the example as written, then change one detail before reusing it.",
+    "heading": "Two examples you can check in a minute",
+    "more": "Choose a template to edit",
+    "date": "2026-12-23",
+    "examples": [
+      {
+        "id": "reply",
+        "title": "Reply without promising a delivery date",
+        "template": "email-response-templates",
+        "promptText": "A customer asks whether order 817 will arrive on Friday. Our only update says “packed, awaiting collection”. Write a two-sentence reply that explains what we know and what remains uncertain. Do not promise a delivery date.",
+        "note": "Sample reply — “We’ve packed order 817 and are waiting for the carrier to collect it. We can’t confirm Friday delivery yet.” Change “packed” to “collected” and check that the reply still avoids a delivery promise."
+      },
+      {
+        "id": "lesson",
+        "title": "Check a fraction with a paper strip",
+        "template": "lesson-plan-creator",
+        "promptText": "Give a fourth grader a five-minute activity to compare 1/2 and 3/8 with one paper strip folded into eighths. End with one question that checks understanding and a separate answer key.",
+        "note": "A useful check is “How many eighths are in half the strip?” Four eighths cover half, one more than three eighths. Try 5/8 next and check that the comparison reverses."
+      }
+    ],
+    "link": "/best/best-ai-prompts/",
+    "linkLabel": "Explore examples for other AI tools"
   }
 }

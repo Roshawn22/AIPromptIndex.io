@@ -65,6 +65,28 @@ export default function PromptEditor({
           <i key={v.name} className={filled(v.name) ? 'complete' : ''} />
         ))}
       </div>
+      {p.slug === 'logo-concept-generator' && (
+        <div className="draft-guide sm">
+          <p>Try a one-color mark for a bike repair shop. Then change only the color and check whether the shape still reads at 16 pixels.</p>
+          <button
+            type="button"
+            className="link"
+            disabled={Object.values(values).some(Boolean)}
+            onClick={() => {
+              setValues({
+                BRAND_NAME: 'Spoke Works',
+                BRAND_PERSONALITY: 'Neighborhood bicycle repair shop, practical and friendly',
+                STYLE_DIRECTION: 'A single wheel with a wrench cut out of the hub, bold silhouette',
+                COLOR_PREFERENCES: 'Solid black on white, no gradients or shadows',
+              });
+              edit('BRAND_NAME');
+            }}
+          >
+            Try the bike shop brief
+          </button>
+          <p><a className="link" href="/best/image-generation-prompts/">Compare square and wide image prompts</a></p>
+        </div>
+      )}
       {remover && (
         <div className="draft-guide sm">
           <p>

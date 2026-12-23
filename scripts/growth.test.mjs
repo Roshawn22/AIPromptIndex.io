@@ -210,3 +210,51 @@ test('guide actions and multiline copies record only the relevant tool', async (
     assert.ok(!(await page.evaluate(() => JSON.stringify(window.dataLayer).includes('Private sentence'))));
   }
 });
+
+test('demo completion requires successful copies in order with unchanged fields', async t => {
+  const page = await setup(t, '/extension/');
+  const button = page.locator('#demo .sample-actions button');
+  async function visit(...steps) {
+    for (const i of steps) {
+      await page.locator('#demo .stages button').nth(i).click();
+      await button.click();
+    }
+  }
+  const completions = async () => (await events(page)).filter(n => n === 'extension_demo_completed').length;
+  await visit(2, 1, 0);
+  await page.locator('#demo input').first().fill('Private new topic');
+  await visit(1, 2);
+  await page.evaluate(() => { window.fail = true; });
+  await visit(0);
+  await page.evaluate(() => { window.fail = false; });
+  await visit(1, 2);
+  assert.equal(await completions(), 0);
+  await visit(0, 1, 2, 0, 1, 2);
+  assert.equal(await completions(), 1);
+  assert.ok(!(await page.evaluate(() => JSON.stringify(window.dataLayer).includes('Private new topic'))));
+});
+
+test('new collections have working copy examples and editable destinations on mobile', async t => {
+  const page = await setup(t, '/best/image-generation-prompts/', 'control', true);
+  for (const slug of ['image-generation-prompts', 'chatgpt-seo-prompts', 'chatgpt-marketing-prompts', 'chatgpt-prompt-examples']) {
+    await page.goto(origin + '/best/' + slug + '/');
+    const sections = page.locator('.lesson details');
+    assert.equal(await sections.count(), 2);
+    for (let i = 0; i < 2; i++) {
+      const section = sections.nth(i);
+      if (i) await section.locator('summary').click();
+      await section.locator('astro-island:not([ssr]) button').click();
+      assert.equal(await page.evaluate(() => window.copied), await section.locator('pre').textContent());
+      assert.match(await section.locator('a').getAttribute('href'), /^\/prompts\/.+\/$/);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.goto(origin + '/prompts/logo-concept-generator/');
+  const sample = page.locator('.draft-guide button').filter({ hasText: 'Try the bike shop brief' });
+  await page.locator('astro-island:has(.parameters):not([ssr])').waitFor({ state: 'attached' });
+  await sample.click();
+  assert.ok(await sample.isDisabled());
+  await page.locator('[data-custom] button').click();
+  assert.match(await page.evaluate(() => window.copied), /Spoke Works/);
+  assert.doesNotMatch(await page.evaluate(() => window.copied), /\[[A-Z_]+\]/);
+});

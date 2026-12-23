@@ -27,7 +27,13 @@ function safeArray(value) {
   return Array.isArray(value) ? value : [];
 }
 
-function buildPlatformMentions(impressions, mentions) {
+function buildPlatformMentions({ impressions, mentions, brand = 'AI Prompt Index' }) {
+  // Brand Radar returns a row for every competitor. Each row is relative to
+  // its named brand, including the "only_target_brand" column.
+  const target = rows => {
+    const row = rows.find(m => m.brand?.trim().toLowerCase() === brand.trim().toLowerCase());
+    return Number.isFinite(row?.total) ? row.total : null;
+  };
   const platforms = new Set([
     ...Object.keys(impressions || {}),
     ...Object.keys(mentions || {}),
@@ -38,9 +44,9 @@ function buildPlatformMentions(impressions, mentions) {
     const mentionMetrics = safeArray(mentions?.[platform]?.metrics);
 
     const totalImpressions = impMetrics.reduce((sum, m) => sum + numberValue(m.total), 0);
-    const brandImpressions = impMetrics.reduce((sum, m) => sum + numberValue(m.only_target_brand), 0);
+    const brandImpressions = target(impMetrics);
     const totalMentions = mentionMetrics.reduce((sum, m) => sum + numberValue(m.total), 0);
-    const brandMentions = mentionMetrics.reduce((sum, m) => sum + numberValue(m.only_target_brand), 0);
+    const brandMentions = target(mentionMetrics);
 
     return {
       platform,
@@ -87,7 +93,9 @@ function buildCitedPages(citedPages) {
   for (const [source, data] of Object.entries(citedPages || {})) {
     const pages = safeArray(data?.pages || data?.cited_pages || data?.rows || data);
     for (const page of pages) {
-      const url = page.url || page.cited_url;
+      const raw = page.url || page.cited_url;
+      if (typeof raw !== 'string' || !/^(?:https?:\/\/)?(?:www\.)?aipromptindex\.io(?:[/?#]|$)/i.test(raw)) continue;
+      const url = /^https?:/i.test(raw) ? raw : 'https://' + raw;
       if (!URL.canParse(url) || !(numberValue(page.cited_responses) > 0)) continue;
       const parsed = new URL(url);
       if (!['http:', 'https:'].includes(parsed.protocol) ||
@@ -133,8 +141,8 @@ function compareTrends(currentData, previousData) {
   const trends = {};
 
   // Compare impressions
-  const currentPlatforms = buildPlatformMentions(currentData.impressions, currentData.mentions);
-  const previousPlatforms = buildPlatformMentions(previousData.impressions, previousData.mentions);
+  const currentPlatforms = buildPlatformMentions(currentData);
+  const previousPlatforms = buildPlatformMentions(previousData);
   const prevByPlatform = new Map(previousPlatforms.map((p) => [p.platform, p]));
 
   trends.platformChanges = currentPlatforms.map((current) => {
@@ -142,12 +150,12 @@ function compareTrends(currentData, previousData) {
     if (!prev) return { ...current, impressionDelta: null, mentionDelta: null, isNew: true };
     return {
       platform: current.platform,
-      impressionDelta: current.brandImpressions - prev.brandImpressions,
-      impressionDeltaPct: prev.brandImpressions > 0
+      impressionDelta: current.brandImpressions == null || prev.brandImpressions == null ? null : current.brandImpressions - prev.brandImpressions,
+      impressionDeltaPct: current.brandImpressions != null && prev.brandImpressions > 0
         ? Math.round(((current.brandImpressions - prev.brandImpressions) / prev.brandImpressions) * 100)
         : null,
-      mentionDelta: current.brandMentions - prev.brandMentions,
-      mentionDeltaPct: prev.brandMentions > 0
+      mentionDelta: current.brandMentions == null || prev.brandMentions == null ? null : current.brandMentions - prev.brandMentions,
+      mentionDeltaPct: current.brandMentions != null && prev.brandMentions > 0
         ? Math.round(((current.brandMentions - prev.brandMentions) / prev.brandMentions) * 100)
         : null,
       isNew: false,
@@ -183,7 +191,7 @@ function generateRecommendations(platformMentions, citedPages, topQuestions, sov
         platform: platform.platform,
         message: `Brand has zero impressions on ${platform.platform} despite ${platform.totalImpressions} total impressions in the market. Optimize content for AI citation on this platform.`,
       });
-    } else if (platform.totalImpressions > 0 && platform.brandImpressions / platform.totalImpressions < 0.05) {
+    } else if (platform.totalImpressions > 0 && platform.brandImpressions != null && platform.brandImpressions / platform.totalImpressions < 0.05) {
       recommendations.push({
         type: 'low-visibility',
         priority: 'medium',
@@ -265,7 +273,7 @@ async function main() {
   }
 
   // Analyze current data
-  const platformMentions = buildPlatformMentions(brandRadar.impressions, brandRadar.mentions);
+  const platformMentions = buildPlatformMentions(brandRadar);
   const sov = buildShareOfVoice(brandRadar.sov);
   const topQuestions = buildTopQuestions(brandRadar.aiResponses);
   const citedPages = buildCitedPages(brandRadar.citedPages);
@@ -291,13 +299,17 @@ async function main() {
   // Generate recommendations
   const recommendations = generateRecommendations(platformMentions, citedPages, topQuestions, sov);
 
+  const totalFor = key => platformMentions.length &&
+    (brandRadar.activeSources || []).every(name => platformMentions.some(p => p.platform === name)) &&
+    platformMentions.every(p => p[key] != null)
+      ? platformMentions.reduce((sum, p) => sum + p[key], 0) : null;
   const summary = {
     tracking: brandRadar.tracking ?? null,
     activePlatforms: brandRadar.activeSources || [],
-    totalPlatformsMeasured: platformMentions.filter(p => p.totalImpressions > 0 || p.totalMentions > 0).length,
+    totalPlatformsMeasured: platformMentions.filter(p => p.brandImpressions != null || p.brandMentions != null).length,
     citationCoverage: coverage,
-    totalBrandImpressions: platformMentions.reduce((sum, p) => sum + p.brandImpressions, 0),
-    totalBrandMentions: platformMentions.reduce((sum, p) => sum + p.brandMentions, 0),
+    totalBrandImpressions: totalFor('brandImpressions'),
+    totalBrandMentions: totalFor('brandMentions'),
     citedPagesCount: citedPages.length,
     topQuestionsCount: topQuestions.length,
     recommendationsCount: recommendations.length,

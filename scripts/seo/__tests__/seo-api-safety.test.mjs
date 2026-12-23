@@ -188,6 +188,9 @@ test('visibility counts only confirmed site citations and separates empty from m
         { url: 'https://aipromptindex.io.evil.test/best/', cited_responses: 5 },
         { url: 'https://aipromptindex.io/', responses: 12, cited_responses: 0 },
         { url: 'invalid', cited_responses: 3 },
+        { url: 'aipromptindex.io.evil.test/', cited_responses: 10 },
+        { url: 'aipromptindex.io@evil.test/', cited_responses: 10 },
+        { url: 'aipromptindex.io/test/', cited_responses: 1 },
       ] },
       gemini: { pages: [] },
     },
@@ -196,7 +199,7 @@ test('visibility counts only confirmed site citations and separates empty from m
   const result = spawnSync(process.execPath, [entry.pathname, '--date=fixture'], { cwd, env: {}, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   const report = JSON.parse(fs.readFileSync(path.join(dir, 'ai-visibility-analysis.json')));
-  assert.deepEqual(report.citedPages.map(p => p.totalResponses), [2]);
+  assert.deepEqual(report.citedPages.map(p => p.totalResponses), [2, 1]);
   assert.equal(report.summary.totalPlatformsMeasured, 0);
   assert.deepEqual(report.summary.citationCoverage.map(c => c.status), ['sampled', 'no-sample', 'unavailable']);
 });
@@ -340,4 +343,25 @@ test('Actions blocks baseline spending with no guard and refuses direct billing 
     assert.deepEqual(run.requests, []);
     assert.match(run.report('openseo-overview').warnings.join(), /budget check blocked|fallback disabled/);
   }
+});
+
+test('Brand Radar attributes a named competitor to itself and keeps real zeroes', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'radar-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const out = path.join(dir, 'output/seo/fixture');
+  fs.mkdirSync(out, { recursive: true });
+  const data = { gemini: { metrics: [
+    { brand: 'PromptBase', total: 1, only_target_brand: 1 },
+    { brand: 'AI Prompt Index', total: 0, only_target_brand: 0 },
+  ] } };
+  fs.writeFileSync(path.join(out, 'brand-radar.json'), JSON.stringify({
+    impressions: data, mentions: data, activeSources: ['gemini'],
+  }));
+  const result = spawnSync(process.execPath, [new URL('../analyze-ai-visibility.mjs', import.meta.url).pathname, '--date=fixture'], { cwd: dir, env: {} });
+  assert.equal(result.status, 0);
+  const report = JSON.parse(fs.readFileSync(path.join(out, 'ai-visibility-analysis.json')));
+  assert.equal(report.summary.totalBrandMentions, 0);
+  assert.equal(report.summary.totalBrandImpressions, 0);
+  assert.equal(report.summary.totalPlatformsMeasured, 1);
+  assert.equal(report.platformMentions[0].totalMentions, 1);
 });
