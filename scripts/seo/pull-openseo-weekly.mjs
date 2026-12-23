@@ -1,3 +1,4 @@
+import { research } from './openseo-research.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -101,6 +102,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     })),
   });
 
+  if (!projectId) throw new Error('OpenSEO project missing');
   const baseValues = {
     projectId,
     target,
@@ -150,7 +152,8 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
         backlinksListTool.name,
         buildToolArgs(backlinksListTool, { ...baseValues, page: 1, pageSize: 50, hideSpam: false }),
       );
-      backlinkRows = extractRows(payload, ['backlinks', 'links']);
+      backlinkRows = Array.isArray(payload.backlinks) ? payload.backlinks
+        : extractRows(payload.backlinks ?? payload, ['links']);
       if (!backlinksSummary && payload && typeof payload === 'object') {
         backlinksSummary = payload.summary || payload.overview || payload.metrics || payload;
       }
@@ -178,73 +181,22 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
   }
 
   const seeds = loadSeedKeywords();
-  const keywordIdeasTool = findMatchingTool(tools, [
-    /keyword_ideas/i,
-    /keyword_suggestions/i,
-    /related_keywords/i,
-    /research_keyword/i,
-    /keyword_overview/i,
-  ]);
-
-  const suggestions = [];
-  if (keywordIdeasTool) {
-    for (const seed of seeds) {
-      try {
-        const payload = await callOpenSeoMcp(
-          keywordIdeasTool.name,
-          buildToolArgs(keywordIdeasTool, {
-            ...baseValues,
-            keyword: seed,
-            keywords: [seed],
-            seedKeyword: seed,
-            query: seed,
-          }),
-        );
-        const rows = extractRows(payload, ['keywords', 'suggestions', 'ideas']);
-        for (const item of rows) {
-          const keyword = item.keyword || item.keyword_data?.keyword || '';
-          if (!keyword) continue;
-          suggestions.push({
-            seed,
-            keyword,
-            volume: numberValue(item.searchVolume ?? item.search_volume ?? item.volume ?? item.keyword_info?.search_volume),
-            competition: numberValue(item.competition ?? item.keywordDifficulty ?? item.keyword_info?.competition),
-            cpc: numberValue(item.cpc ?? item.keyword_info?.cpc),
-          });
-        }
-      } catch (error) {
-        warnings.push(`${keywordIdeasTool.name}(${seed}) failed: ${error instanceof Error ? error.message : error}`);
-      }
-    }
+  if (!referringDomains.length) {
+    referringDomains = extractRows(backlinksSummary?.referringDomains, ['domains']);
+  }
+  let result = { suggestions: [], competitors: [], competitorKeywords: [] };
+  if (optionalEnv('OPENSEO_ENABLE_RESEARCH', 'true') === 'true') {
+    result = await research({
+      call: callOpenSeoMcp, projectId, target, locationCode, languageCode, seeds,
+      suggestionLimit, competitorCap, competitorKeywordLimit, warnings,
+    });
   } else {
-    warnings.push('No keyword ideas tool advertised by OpenSEO MCP tools/list.');
+    warnings.push('Metered keyword research disabled');
   }
-
-  const competitorsTool = findMatchingTool(tools, [
-    /competitors/i,
-    /domain_competitors/i,
-  ]);
-  let competitorRows = [];
-  if (competitorsTool) {
-    try {
-      const payload = await callOpenSeoMcp(
-        competitorsTool.name,
-        buildToolArgs(competitorsTool, { ...baseValues, limit: competitorCap }),
-      );
-      competitorRows = extractRows(payload, ['competitors', 'domains']);
-      if (competitorRows.length > 0) {
-        writeJson(path.join(outputDir, 'openseo-competitors.json'), {
-          source: 'openseo-mcp',
-          target,
-          generatedAt,
-          warnings,
-          rows: competitorRows,
-        });
-      }
-    } catch (error) {
-      warnings.push(`${competitorsTool.name} failed: ${error instanceof Error ? error.message : error}`);
-    }
-  }
+  const { suggestions, competitors: competitorRows, competitorKeywords } = result;
+  writeJson(path.join(outputDir, 'openseo-competitors.json'), {
+    source: 'openseo-mcp', target, generatedAt, warnings, rows: competitorRows,
+  });
 
   writeJson(path.join(outputDir, 'openseo-backlinks.json'), {
     source: 'openseo-mcp',
@@ -261,16 +213,17 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     source: 'openseo-mcp',
     generatedAt,
     warnings,
-    toolUsed: keywordIdeasTool?.name || null,
+    toolUsed: 'research_keywords',
     seeds,
-    rows: uniqueBy(suggestions.filter((row) => row.keyword), (row) => `${row.seed}::${row.keyword}`),
+    rows: suggestions,
   });
   writeJson(path.join(outputDir, 'openseo-competitor-keywords.json'), {
     source: 'openseo-mcp',
     generatedAt,
     warnings,
     competitorCount: competitorRows.length,
-    rows: [],
+    target,
+    rows: competitorKeywords,
   });
 
   console.log(JSON.stringify({
@@ -381,7 +334,7 @@ async function main() {
     generatedAt,
     warnings,
     seeds,
-    rows: uniqueBy(suggestions.filter((row) => row.keyword), (row) => `${row.seed}::${row.keyword}`),
+    rows: uniqueBy(suggestions.filter(row => row.keyword), row => row.keyword.trim().toLowerCase()),
   });
   writeJson(path.join(outputDir, 'openseo-competitor-keywords.json'), {
     source: 'openseo-dataforseo',

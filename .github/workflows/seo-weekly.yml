@@ -114,6 +114,8 @@ jobs:
       - name: Pull OpenSEO weekly research
         if: steps.gate.outputs.run == 'true' && steps.preflight.outputs.can_run_openseo == 'true'
         env:
+          # Allow metered MCP research only for a workspace with verified billing controls.
+          OPENSEO_ENABLE_RESEARCH: ${{ vars.OPENSEO_ENABLE_RESEARCH == 'true' && 'true' || 'false' }}
           DATAFORSEO_API_KEY: ${{ secrets.DATAFORSEO_API_KEY }}
           OPENSEO_API_KEY: ${{ secrets.OPENSEO_API_KEY }}
         shell: bash scripts/seo/private-step.sh {0}
@@ -157,6 +159,16 @@ jobs:
         shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:keyword-gaps
         continue-on-error: true
+
+      - name: Generate weekly rank suggestions with competitor data
+        if: steps.gate.outputs.run == 'true'
+        shell: bash scripts/seo/private-step.sh {0}
+        run: npm run seo:rank-suggestions
+        continue-on-error: true
+
+      - name: Check report coverage
+        if: always() && steps.gate.outputs.run == 'true'
+        run: node scripts/seo/report-coverage.mjs weekly
 
       - name: Encrypt SEO reports
         id: encrypt

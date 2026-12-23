@@ -1,3 +1,4 @@
+import { rankedKeywords as parseRankedKeywords } from './openseo-research.mjs';
 import path from 'node:path';
 
 import {
@@ -110,7 +111,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
       languageCode,
       resultTypes: ['organic'],
     });
-    costs.push({ name: 'ranked-keywords', cost: 0 });
+    costs.push({ name: 'ranked-keywords', cost: null });
   } catch (error) {
     warnings.push(`ranked-keywords unavailable: ${error instanceof Error ? error.message : error}`);
   }
@@ -124,12 +125,12 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
       locationCode,
       languageCode,
     });
-    costs.push({ name: 'domain-overview', cost: 0 });
+    costs.push({ name: 'domain-overview', cost: null });
   } catch (error) {
     warnings.push(`domain-rank unavailable: ${error instanceof Error ? error.message : error}`);
   }
 
-  const rankedKeywords = mapRankedKeywords({ items: rankedPayload.keywords || [] });
+  const rankedKeywords = parseRankedKeywords(rankedPayload.keywords);
   const topPages = uniqueBy(
     rankedKeywords
       .filter((row) => row.best_position_url)
@@ -154,11 +155,11 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     generatedAt,
     warnings,
     costs,
-    totalCost: 0,
+    totalCost: null,
     metrics: overviewPayload.metrics || overviewPayload.overview || overviewPayload,
     rankedKeywordCount: rankedKeywords.length,
     topPageCount: topPages.length,
-    competitorCount: 0,
+    competitorCount: null,
   };
 
   writeJson(path.join(outputDir, 'openseo-overview.json'), overview);
@@ -176,14 +177,6 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     warnings,
     rows: topPages,
   });
-  writeJson(path.join(outputDir, 'openseo-competitors.json'), {
-    source: 'openseo-mcp',
-    target,
-    generatedAt,
-    warnings,
-    rows: [],
-  });
-
   console.log(JSON.stringify({
     ok: true,
     provider: 'openseo-mcp',
@@ -192,8 +185,8 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     projectId,
     keywordCount: rankedKeywords.length,
     pageCount: topPages.length,
-    competitorCount: 0,
-    totalCost: 0,
+    competitorCount: null,
+    totalCost: null,
     warnings,
   }, null, 2));
 }

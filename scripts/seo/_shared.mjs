@@ -280,6 +280,15 @@ export async function fetchGoogleJson(url, { method = 'POST', body, scopes }) {
   });
 }
 
+// Site Explorer v3 names each result set. Unknown shapes must never become a clean zero.
+export function ahrefsRows(response, key) {
+  if (!response?.error) {
+    const rows = response?.[key] ?? response?.rows ?? response?.data;
+    if (Array.isArray(rows) && rows.every(row => row && typeof row === 'object' && !Array.isArray(row))) return rows;
+  }
+  throw new Error(`Invalid Ahrefs response for ${key}`);
+}
+
 export async function fetchAhrefsJson(endpointPath, params = {}) {
   const apiToken = requireEnv('AHREFS_API_TOKEN');
   const url = new URL(`https://api.ahrefs.com/v3/${endpointPath.replace(/^\/+/, '')}`);
@@ -452,7 +461,20 @@ export async function callOpenSeoMcp(toolName, args = {}) {
     throw new Error(`OpenSEO MCP ${toolName} failed: ${message}`);
   }
 
-  return payload?.result?.structuredContent || payload?.result || {};
+  const result = payload?.result;
+  if (!result || result.isError || result.structuredContent?.error) {
+    throw new Error(`OpenSEO MCP ${toolName} failed`);
+  }
+  if (result.structuredContent) return result.structuredContent;
+  if (Array.isArray(result.content)) {
+    const text = result.content.find(item => item.type === 'text')?.text;
+    try {
+      const data = JSON.parse(text);
+      if (data && !data.error) return data;
+    } catch { /* Surface a safe tool name without logging private content. */ }
+    throw new Error(`Invalid OpenSEO MCP response for ${toolName}`);
+  }
+  return result;
 }
 
 export async function listOpenSeoMcpTools() {

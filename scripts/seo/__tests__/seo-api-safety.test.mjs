@@ -217,3 +217,101 @@ test('Brand Radar separates empty tracking and disabled platforms from a measure
   assert.ok(report.activeSources.includes('chatgpt'));
   assert.ok(report.warnings.some(w => w.includes('No custom prompts configured')));
 });
+
+test('Site Explorer reads named v3 tables and does not mistake a provider error for zero rows', t => {
+  const core = runPull(t, 'pull-ahrefs', {
+    env: ahrefsEnv,
+    respond: (url) => {
+      return Response.json({
+        'domain-rating': { domain_rating: { domain_rating: 10 } },
+        'backlinks-stats': { metrics: { live: 10 } },
+        'organic-keywords': { keywords: [{ keyword: 'ai prompts', best_position: 5 }] },
+        'top-pages': { pages: [{ url: 'https://example.org/' }] },
+        refdomains: { refdomains: [{ domain: 'publisher.test' }] },
+        'organic-competitors': { competitors: [{ competitor_domain: 'other.test' }] },
+      }[url.pathname.split('/').pop()]);
+    },
+  });
+  assert.equal(core.status, 0, core.stderr);
+  assert.equal(core.report('ahrefs-keywords').rows[0].best_position, 5);
+  assert.equal(core.report('ahrefs-top-pages').rows[0].url, 'https://example.org/');
+  assert.equal(core.report('ahrefs-overview').referringDomains[0].refdomain, 'publisher.test');
+  assert.equal(core.report('ahrefs-competitors').rows[0].domain, 'other.test');
+  const invalid = runPull(t, 'pull-ahrefs', {
+    env: ahrefsEnv, respond: () => Response.json({ error: 'private-error', rows: [] }),
+  });
+  assert.notEqual(invalid.status, 0);
+  assert.doesNotMatch(invalid.stderr, /private-error/);
+});
+
+test('deep backlink tables use the current endpoints and allow genuine empty responses', t => {
+  const deep = runPull(t, 'pull-ahrefs-backlinks-deep', {
+    env: ahrefsEnv,
+    respond: (url) => {
+      return Response.json({
+        anchors: { anchors: [] },
+        'broken-backlinks': { backlinks: [{ url_from: 'source' }] },
+        'pages-by-backlinks': { pages: [{ url_to: 'external' }] },
+        'pages-by-internal-links': { pages: [{ url_to: 'internal' }] },
+      }[url.pathname.split('/').pop()]);
+    },
+  });
+  assert.equal(deep.status, 0);
+  const report = deep.report('ahrefs-backlinks-deep');
+  assert.deepEqual(report.warnings, []);
+  assert.deepEqual(report.anchors, []);
+  assert.equal(report.brokenBacklinks[0].urlFrom, 'source');
+  assert.equal(report.bestByExternalLinks[0].url, 'external');
+  assert.equal(report.bestByInternalLinks[0].url, 'internal');
+});
+
+test('OpenSEO weekly CLI sends real seed objects, reads nested domains and writes usable competitor rankings', t => {
+  const weekly = runPull(t, 'pull-openseo-weekly', {
+    env: { OPENSEO_API_KEY: 'oseo_fixture', OPENSEO_PROJECT_ID: 'fixture',
+      SEO_SEED_KEYWORDS_PATH: path.resolve(import.meta.dirname, '../../config/seed-keywords.json') },
+    respond: (_url, options) => {
+      const { method, params } = JSON.parse(options.body);
+      if (method === 'tools/list') return Response.json({ result: { tools: [
+        { name: 'get_backlinks_overview', inputSchema: { properties: { target: {}, projectId: {} } } },
+      ] } });
+      const { name, arguments: args } = params;
+      const ok = structuredContent => Response.json({ result: { structuredContent } });
+      if (name === 'get_backlinks_overview') return ok({ referringDomains: { rows: [{ domain: 'ref.test' }] } });
+      if (name === 'research_keywords' && args.resultLimit === 150 && args.seeds.length <= 5) {
+        return ok({ results: args.seeds.map(({ seed, locationCode }) => ({
+          seed, ok: locationCode === 2840, rows: [{ keyword: 'Common Idea', searchVolume: 100 }],
+        })) });
+      }
+      if (name === 'find_serp_competitors' && args.keywords.length === 8 && args.excludeDomains[0] === 'aipromptindex.io') {
+        return ok({ competitors: [{ domain: 'aipromptindex.io' }, { domain: 'other.test' }, { domain: 'www.other.test' }] });
+      }
+      if (name === 'get_ranked_keywords' && args.target === 'other.test') {
+        return ok({ keywords: [{ keyword_data: { keyword: 'ai prompts', keyword_info: { search_volume: 80 } },
+          ranked_serp_element: { serp_item: { rank_group: 2 } } }] });
+      }
+      return Response.json({ result: { isError: true, content: [{ type: 'text', text: 'private' }] } });
+    },
+  });
+  assert.equal(weekly.status, 0, weekly.stderr);
+  assert.equal(weekly.requests.length, 6);
+  const ideas = weekly.report('openseo-keyword-ideas');
+  assert.deepEqual(ideas.warnings, []);
+  assert.equal(ideas.rows.length, 1);
+  assert.equal(ideas.rows[0].seeds.length, 8);
+  assert.equal(weekly.report('openseo-backlinks').referringDomains.length, 1);
+  assert.equal(weekly.report('openseo-competitors').rows.length, 1);
+  const keyword = weekly.report('openseo-competitor-keywords').rows[0];
+  assert.equal(keyword.domain, 'other.test');
+  assert.equal(keyword.volume, 80);
+  assert.equal(keyword.best_position, 2);
+});
+
+test('disabled OpenSEO research sends no keyword or competitor requests', t => {
+  const weekly = runPull(t, 'pull-openseo-weekly', {
+    env: { OPENSEO_API_KEY: 'oseo_fixture', OPENSEO_PROJECT_ID: 'p', OPENSEO_ENABLE_RESEARCH: 'false' },
+    respond: () => Response.json({ result: { tools: [] } }),
+  });
+  assert.equal(weekly.status, 0, weekly.stderr);
+  assert.equal(weekly.requests.length, 1);
+  assert.ok(weekly.report('openseo-competitor-keywords').warnings.includes('Metered keyword research disabled'));
+});

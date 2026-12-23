@@ -1,109 +1,47 @@
-# OpenSEO + first-party SEO stack
+# SEO reports and provider setup
 
-AIPromptIndex scheduled SEO jobs treat **Google Search Console and GA4 as first-party truth** and **OpenSEO (DataForSEO Labs)** as the third-party research source.
-
-Ahrefs is **opt-in only**. The free Ahrefs plan cannot power these jobs. Leave `SEO_ENABLE_AHREFS=false` unless you are back on a paid Ahrefs API plan.
-
-Semrush remains a **manual** helper. It is not part of the default daily path.
-
-## Current decision
-
-- Primary stack: **GSC + GA4 + OpenSEO/DataForSEO**
-- Default scheduled automation: first-party pulls every day; OpenSEO when `OPENSEO_API_KEY` or `DATAFORSEO_API_KEY` is set
-- Ahrefs: off unless `SEO_ENABLE_AHREFS=true`
-- Semrush: optional `seo:pull:hybrid` / `seo:pull:semrush-manual`
-
-## Status snapshot
-
-| System | Status | Notes |
-|---|---|---|
-| GSC | Required | Query and page truth; briefs are gated on a successful GSC pull |
-| GA4 | Required locally, continue-on-error in CI | Traffic and events |
-| OpenSEO / DataForSEO | Default third-party | Domain rank, ranked keywords, relevant pages, competitors, weekly keyword ideas |
-| Ahrefs Site Explorer / Keywords Explorer / Site Audit / Rank Tracker | Opt-in | Ignored by scheduled jobs unless `SEO_ENABLE_AHREFS=true` |
-| Semrush | Optional | Manual comparison only |
-
-## Required GitHub secret
-
-Add **`OPENSEO_API_KEY`** as a GitHub **Actions** repository secret. Use the hosted OpenSEO MCP key from Settings → API keys (`oseo_…`, sent as `Authorization: Bearer`). Scripts also accept `OPEN_SEO_API_KEY`.
-
-This secret is on Actions as of 2026-09-04. SEO Data Pull on `main` ([run 33903322489](https://github.com/Roshawn22/AIPromptIndex.io/actions/runs/33903322489)) wrote `openseo-keywords.json` with `source: "openseo-mcp"` and 50 ranked rows. The 2026-09-03 skip ([run 33701555083](https://github.com/Roshawn22/AIPromptIndex.io/actions/runs/33701555083)) was before the MCP path shipped in #29.
-
-`DATAFORSEO_API_KEY` remains an optional fallback for direct DataForSEO Labs calls (weekly backlinks / keyword suggestions). Hosted OpenSEO does not show a DataForSEO login. An `oseo_` key is not valid DataForSEO Basic auth.
-
-Without either secret:
-
-- Daily GSC / GA4 / brief still run
-- OpenSEO steps skip with `ok: true`
-- Keyword research falls back to GSC rows
-
-## Default automation
-
-```bash
-npm run seo:pull:daily
-npm run seo:pull:weekly
-npm run seo:pull:monthly
-npm run seo:pull:all
-```
-
-- `seo:pull:daily` — GSC + GA4 + OpenSEO (no-op without a key) + brief
-- `seo:pull:weekly` — OpenSEO baseline + weekly keyword ideas, backlinks summary, competitor keywords
-- `seo:pull:monthly` — OpenSEO snapshot (Ahrefs batch analysis only if opt-in)
-- `seo:pull:all` — same as daily
+Use Google Search Console for Google search performance, GA4 for on-site behavior and Bing Webmaster Tools for Bing search. Use OpenSEO and Ahrefs for research. Ahrefs Web Analytics runs independently of the Ahrefs API. IndexNow runs after production release.
 
 ## GitHub Actions
 
-| Workflow | Schedule | Purpose |
+The daylight saving time gate selects one 7 AM Pacific run. Local npm shortcuts perform a subset of the work.
+
+| Workflow | Schedule | Sources |
 |---|---|---|
-| `.github/workflows/seo-data-pull.yml` | Daily 7 AM PT | GSC + GA4 + OpenSEO + briefs |
-| `.github/workflows/seo-weekly.yml` | Mondays 7 AM PT | OpenSEO keyword ideas and competitor keywords |
-| `.github/workflows/seo-monthly.yml` | 1st of month 7 AM PT | OpenSEO snapshot + archive |
+| `seo-data-pull.yml` | Daily | GSC, GA4, Bing, OpenSEO, Ahrefs Site Explorer and Brand Radar |
+| `seo-weekly.yml` | Mondays | OpenSEO research, Ahrefs Site Explorer, deep backlinks, Brand Radar, Site Audit overview and Rank Tracker |
+| `seo-monthly.yml` | First day | OpenSEO snapshot. Preflight disables Ahrefs Batch Analysis. |
 
-Issue **#5** (`ahrefs.api` blocked) is leftover from the Ahrefs-first path. Daily jobs ignore Ahrefs-only blocks and close that issue when the body is Ahrefs-only. A new blocked-endpoint issue is opened only for OpenSEO/DataForSEO or other remaining APIs.
+Daily and weekly jobs request Ahrefs during preflight. Each operation depends on its own access and balance checks. Keep Site Audit in overview mode for scheduled runs. The custom prompt schedule in Brand Radar determines how often new observations are collected.
 
-Manual trigger:
+The weekly job generates keyword gaps and rank suggestions together with the competitor rankings. Daily jobs generate suggestions from their own available inputs. Private weekly data does not pass through a public cache.
 
-```bash
-gh workflow run seo-data-pull.yml
-gh workflow run seo-weekly.yml
-gh workflow run seo-monthly.yml
-```
+## Credentials and spending
 
-## Optional Semrush
+Store secrets in Actions or an ignored local environment file. Never commit values, unencrypted reports, or the age identity.
 
-```bash
-npm run seo:pull:semrush-manual
-npm run seo:pull:hybrid
-```
+- Google requires `GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_SEARCH_CONSOLE_PROPERTY` and `GOOGLE_ANALYTICS_PROPERTY_ID`. Production uses the separate public measurement ID.
+- Bing uses `BING_WEBMASTER_API_KEY`.
+- Ahrefs uses `AHREFS_API_TOKEN`, `AHREFS_SITE_AUDIT_PROJECT_ID` and `AHREFS_RANK_TRACKER_PROJECT_ID`. Use the subscription and remaining workspace units returned by the API for that token.
+- Hosted OpenSEO uses `OPENSEO_API_KEY`. Direct DataForSEO is an alternate implementation with separate billing. A hosted key takes priority.
+- The weekly Actions variable `OPENSEO_ENABLE_RESEARCH` controls the hosted keyword and competitor calls. Set it to `true` only after checking the workspace allowance and automatic reload policy. The existing baseline and backlink operations are separate. Local weekly research enables these calls by default. Set the environment variable to `false` to skip them.
+- Hosted weekly research uses at most eight unique seeds, five per batch, one competitor discovery request and up to five competitor ranking requests. It uses the default US English market unless configured otherwise. Provider costs vary. A missing cost is unknown.
 
-Use these only for a temporary side-by-side comparison.
+## Interpreting coverage
 
-## Local env
+Before encryption each job checks the reports in the dated directory. Missing, malformed, stale, incomplete and unexpectedly empty reports produce an Actions warning. The details stay in `report-coverage.json` inside the encrypted artifact. A successful workflow can still contain data gaps. Check this file before relying on the analysis.
 
-See `.env.example`. Required for first-party pulls:
+The gap report requires a valid own-site sample and ranked competitor terms. It filters for prompt intent and volume of at least 50. An unavailable comparison has a null summary. A valid comparison can have zero matching gaps. Positions and estimated traffic come from a sample. Check page-by-query rows in GSC before proposing new pages.
 
-```bash
-GOOGLE_SERVICE_ACCOUNT_JSON=
-GOOGLE_SEARCH_CONSOLE_PROPERTY=sc-domain:aipromptindex.io
-GOOGLE_ANALYTICS_PROPERTY_ID=
-PUBLIC_GOOGLE_SITE_VERIFICATION=
-PUBLIC_GA_MEASUREMENT_ID=
-PUBLIC_SITE_URL=https://aipromptindex.io
-OPENSEO_API_KEY=
-DATAFORSEO_API_KEY=
-```
+The default comparison uses the same provider for both samples. For a deliberate manual comparison, place the provider-specific competitors and competitor-keywords files and the chosen own-site keywords file in a private dated directory. Set `SEO_GAP_BASELINE` to `openseo` or `ahrefs`. Mixed-provider results are marked partial. Verify market and dates independently.
 
-## Verification
+## Local commands
 
-```bash
-npm run seo:verify:setup
-npm run seo:verify:live
-```
+- `npm test` runs offline regression tests.
+- `npm run seo:verify:setup` probes configured services. Keep its output private.
+- `npm run seo:pull:daily` and `npm run seo:pull:all` use GSC, GA4, OpenSEO and the brief. These shortcuts omit Bing and Ahrefs.
+- `npm run seo:pull:weekly` runs the OpenSEO baseline and weekly research. Use `npm run seo:keyword-gaps` for a local comparison after pulling inputs.
+- `npm run seo:pull:monthly` runs the OpenSEO baseline.
+- `node scripts/seo/report-coverage.mjs weekly --date=YYYY-MM-DD` checks an existing private directory. Use `daily` or `monthly` for the other report sets.
 
-Interpretation:
-
-- GSC missing: fix immediately
-- GA4 missing: fix immediately for local setup; CI continues if GA4 fails
-- OpenSEO / DataForSEO missing: jobs still run; research rows fall back to GSC until the secret is set
-- Ahrefs missing: expected
-- Semrush missing: expected
+Legacy Semrush commands, including the hybrid shortcut, are outside the scheduled stack.

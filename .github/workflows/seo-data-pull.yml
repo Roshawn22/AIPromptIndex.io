@@ -164,12 +164,7 @@ jobs:
         run: npm run seo:ai-visibility
         continue-on-error: true
 
-      - name: Keyword gap analysis
-        if: steps.gate.outputs.run_pull == 'true'
-        shell: bash scripts/seo/private-step.sh {0}
-        run: npm run seo:keyword-gaps
-        continue-on-error: true
-
+      # Competitor rankings are collected and compared together on Mondays.
       - name: Suggest rank tracker keywords
         if: steps.gate.outputs.run_pull == 'true'
         shell: bash scripts/seo/private-step.sh {0}
@@ -180,6 +175,10 @@ jobs:
         if: steps.gate.outputs.run_pull == 'true' && steps.pull_gsc.outcome == 'success'
         shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:brief
+
+      - name: Check report coverage
+        if: always() && steps.gate.outputs.run_pull == 'true'
+        run: node scripts/seo/report-coverage.mjs daily
 
       - name: Encrypt SEO reports
         id: encrypt

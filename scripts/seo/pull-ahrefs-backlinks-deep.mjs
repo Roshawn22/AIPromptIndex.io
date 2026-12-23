@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 import {
+  ahrefsRows,
   fetchAhrefsJson,
   getSeoOutputDir,
   numberValue,
@@ -26,13 +27,6 @@ async function ahrefs(endpoint, params = {}) {
   });
 }
 
-function normalizeRows(response) {
-  if (Array.isArray(response?.rows)) return response.rows;
-  if (Array.isArray(response?.data)) return response.data;
-  if (Array.isArray(response?.anchors)) return response.anchors;
-  return [];
-}
-
 async function main() {
   const generatedAt = new Date().toISOString();
   const warnings = [];
@@ -43,7 +37,7 @@ async function main() {
       limit: 100,
       select: 'anchor,refdomains,refpages,dofollow_links,top_domain_rating,first_seen,last_seen',
     });
-    anchors = normalizeRows(response).map((row) => ({
+    anchors = ahrefsRows(response, 'anchors').map((row) => ({
       anchor: row.anchor || '',
       refdomains: numberValue(row.refdomains),
       refpages: numberValue(row.refpages),
@@ -62,7 +56,7 @@ async function main() {
       limit: 100,
       select: 'url_from,url_to,anchor,domain_rating_source,first_seen,last_seen',
     });
-    brokenBacklinks = normalizeRows(response).map((row) => ({
+    brokenBacklinks = ahrefsRows(response, 'backlinks').map((row) => ({
       urlFrom: row.url_from || '',
       urlTo: row.url_to || '',
       anchor: row.anchor || '',
@@ -76,11 +70,11 @@ async function main() {
 
   let bestByExternalLinks = [];
   try {
-    const response = await ahrefs('best-by-external-links', {
+    const response = await ahrefs('pages-by-backlinks', {
       limit: 50,
       select: 'url_to,title_target,url_rating_target,links_to_target,dofollow_to_target',
     });
-    bestByExternalLinks = normalizeRows(response).map((row) => ({
+    bestByExternalLinks = ahrefsRows(response, 'pages').map((row) => ({
       url: row.url_to || row.url_to_plain || '',
       title: row.title_target || '',
       urlRating: numberValue(row.url_rating_target),
@@ -88,16 +82,16 @@ async function main() {
       dofollowToTarget: numberValue(row.dofollow_to_target),
     }));
   } catch (error) {
-    warnings.push(`best-by-external-links: ${error instanceof Error ? error.message : String(error)}`);
+    warnings.push(`pages-by-backlinks: ${error instanceof Error ? error.message : String(error)}`);
   }
 
   let bestByInternalLinks = [];
   try {
-    const response = await ahrefs('best-by-internal-links', {
+    const response = await ahrefs('pages-by-internal-links', {
       limit: 50,
       select: 'url_to,title_target,url_rating_target,links_to_target,dofollow_to_target',
     });
-    bestByInternalLinks = normalizeRows(response).map((row) => ({
+    bestByInternalLinks = ahrefsRows(response, 'pages').map((row) => ({
       url: row.url_to || row.url_to_plain || '',
       title: row.title_target || '',
       urlRating: numberValue(row.url_rating_target),
@@ -105,10 +99,8 @@ async function main() {
       dofollowToTarget: numberValue(row.dofollow_to_target),
     }));
   } catch (error) {
-    warnings.push(`best-by-internal-links: ${error instanceof Error ? error.message : String(error)}`);
+    warnings.push(`pages-by-internal-links: ${error instanceof Error ? error.message : String(error)}`);
   }
-
-  // linked-domains endpoint unavailable at Standard tier at this path; skip silently.
 
   writeJson(path.join(outputDir, 'ahrefs-backlinks-deep.json'), {
     source: 'ahrefs-api-v3',

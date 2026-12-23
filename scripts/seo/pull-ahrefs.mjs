@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 import {
+  ahrefsRows,
   fetchAhrefsJson,
   getSeoOutputDir,
   numberValue,
@@ -23,12 +24,6 @@ async function requestAhrefs(endpointPath, params = {}) {
     output: 'json',
     ...params,
   });
-}
-
-function normalizeRows(response) {
-  if (Array.isArray(response?.rows)) return response.rows;
-  if (Array.isArray(response?.data)) return response.data;
-  return [];
 }
 
 function buildTopPagesFallback(keywordRows) {
@@ -78,7 +73,7 @@ async function main() {
     limit: 250,
     select: 'keyword,best_position,best_position_url,volume,sum_traffic',
   });
-  const organicKeywords = normalizeRows(organicKeywordsResponse).map((row) => ({
+  const organicKeywords = ahrefsRows(organicKeywordsResponse, 'keywords').map((row) => ({
     keyword: row.keyword || '',
     best_position: numberValue(row.best_position),
     best_position_diff: 0,
@@ -93,7 +88,7 @@ async function main() {
       limit: 250,
       select: 'url,sum_traffic,referring_domains,top_keyword,top_keyword_volume',
     });
-    topPages = normalizeRows(topPagesResponse).map((row) => ({
+    topPages = ahrefsRows(topPagesResponse, 'pages').map((row) => ({
       url: row.url || '',
       title: '',
       traffic: numberValue(row.sum_traffic),
@@ -112,7 +107,7 @@ async function main() {
       limit: 100,
       select: 'domain,domain_rating,links_to_target,first_seen,last_seen',
     });
-    referringDomains = normalizeRows(referringDomainsResponse).map((row) => ({
+    referringDomains = ahrefsRows(referringDomainsResponse, 'refdomains').map((row) => ({
       refdomain: row.domain || '',
       domain_rating: numberValue(row.domain_rating),
       links_to_target: numberValue(row.links_to_target),
@@ -130,7 +125,7 @@ async function main() {
       country: 'us',
       select: 'competitor_domain,keywords_common,traffic,domain_rating',
     });
-    organicCompetitors = normalizeRows(competitorsResponse).map((row) => ({
+    organicCompetitors = ahrefsRows(competitorsResponse, 'competitors').map((row) => ({
       domain: row.competitor_domain || '',
       keywords_matched: numberValue(row.keywords_common),
       traffic: numberValue(row.traffic),

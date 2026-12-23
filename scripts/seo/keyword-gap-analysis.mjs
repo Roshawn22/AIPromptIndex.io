@@ -10,30 +10,24 @@ import {
   uniqueBy,
   writeJson,
 } from './_shared.mjs';
-import { loadResearchCompetitors, loadResearchKeywords } from './seo-sources.mjs';
 
 const outputDir = getSeoOutputDir();
 const target = optionalEnv('OPENSEO_TARGET', optionalEnv('AHREFS_TARGET', 'aipromptindex.io'));
 
-const PROMPT_RELATED_TERMS = [
-  'prompt', 'prompts', 'ai', 'chatgpt', 'claude', 'midjourney',
-  'template', 'templates', 'gpt', 'openai', 'gemini', 'copilot',
-  'dall-e', 'stable diffusion', 'llm', 'generative', 'ai tool',
-  'ai tools', 'ai writing', 'ai image', 'ai art', 'ai assistant',
-];
-
-function readOptional(fileName) {
-  const filePath = path.join(outputDir, fileName);
-  if (!fs.existsSync(filePath)) {
-    console.warn(`Warning: ${fileName} not found in ${outputDir}, continuing with empty data.`);
-    return null;
-  }
-  return readJson(filePath);
+function rows(name) {
+  const file = path.join(outputDir, name + '.json');
+  if (!fs.existsSync(file)) return [];
+  const report = readJson(file);
+  if (report.target && report.target !== target) return [];
+  return Array.isArray(report.rows) ? report.rows : [];
 }
 
+// Generic AI queries on marketplaces often describe unrelated products or entertainment.
 function isPromptRelated(keyword) {
-  const normalized = normalizeText(keyword);
-  return PROMPT_RELATED_TERMS.some((term) => normalized.includes(term));
+  const term = normalizeText(keyword);
+  return /\b(?:prompts?|prompting)\b/.test(term) &&
+    !/\b(?:porn|nsfw|xxx|nude|naked|erotic|sex|hentai)\b/.test(term) &&
+    !/^(?:prompt (?:hero|base|vine)|prompts ai|prompt icon)$/.test(term);
 }
 
 function estimateCtrFromPosition(position) {
@@ -50,46 +44,32 @@ async function main() {
   const generatedAt = new Date().toISOString();
   const warnings = [];
 
-  const competitorsData = loadResearchCompetitors(outputDir);
-  const ownKeywordData = loadResearchKeywords(outputDir);
-  const cachedCompetitorKeywords = readOptional('openseo-competitor-keywords.json');
-
-  if (!competitorsData.rows.length) {
-    console.log(JSON.stringify({
-      ok: true,
-      outputDir,
-      message: 'No competitor data found. Run seo:pull:openseo first.',
-      warnings: ['competitor artifact not found or empty'],
-    }, null, 2));
+  // Use matched rankings by default. A manual comparison may explicitly supply another baseline.
+  const openRows = rows('openseo-competitor-keywords');
+  const provider = openRows.length ? 'openseo' : 'ahrefs';
+  const baseline = optionalEnv('SEO_GAP_BASELINE', provider);
+  if (!['ahrefs', 'openseo'].includes(baseline)) throw new Error('Unknown gap baseline');
+  const ownKeywords = new Set(rows(baseline + '-keywords')
+    .map(row => normalizeText(row.keyword)).filter(Boolean));
+  const domains = new Set(rows(provider + '-competitors')
+    .map(row => row.domain).filter(domain => domain && domain !== target && !domain.endsWith('.' + target)));
+  const cachedRows = uniqueBy((openRows.length ? openRows : rows('ahrefs-competitor-keywords'))
+    .filter(row => domains.has(row.domain) && normalizeText(row.keyword) && numberValue(row.best_position) > 0)
+    .sort((a, b) => a.best_position - b.best_position),
+    row => row.domain + ' ' + normalizeText(row.keyword));
+  const competitorsAnalyzed = [...new Set(cachedRows.map(row => row.domain))];
+  if (!ownKeywords.size) warnings.push('Own keyword sample unavailable');
+  if (!cachedRows.length) warnings.push('Competitor keyword sample unavailable');
+  if (warnings.length) {
     writeJson(path.join(outputDir, 'keyword-gaps.json'), {
-      source: 'keyword-gap-analysis',
-      generatedAt,
-      warnings: ['No competitor data available'],
-      summary: null,
-      gaps: [],
+      source: 'keyword-gap-analysis', generatedAt, target, status: 'unavailable',
+      warnings, summary: null, gaps: [],
     });
     return;
   }
-
-  const ownKeywords = new Set();
-  const ownKeywordPositions = new Map();
-  for (const row of ownKeywordData.rows) {
-    const key = normalizeText(row.keyword);
-    if (key) {
-      ownKeywords.add(key);
-      ownKeywordPositions.set(key, numberValue(row.best_position));
-    }
-  }
-
-  const competitors = competitorsData.rows
-    .sort((a, b) => numberValue(b.traffic) - numberValue(a.traffic))
-    .slice(0, 5);
-
+  if (baseline !== provider) warnings.push('Cross-provider sample, verify rankings before acting');
+  if (competitorsAnalyzed.length < domains.size) warnings.push('Partial competitor coverage');
   const competitorKeywords = new Map();
-  const cachedRows = cachedCompetitorKeywords?.rows || [];
-  if (cachedRows.length === 0) {
-    warnings.push('openseo-competitor-keywords.json missing. Run seo:pull:openseo:weekly to fill competitor keyword gaps.');
-  }
 
   for (const row of cachedRows) {
     const key = normalizeText(row.keyword);
@@ -123,13 +103,13 @@ async function main() {
     }
   }
 
-  // Find gaps: competitor keywords where we don't rank
+  // Find gaps: competitor keywords absent from the own-site sample
   const gaps = [];
   for (const [key, data] of competitorKeywords) {
-    // Skip if we already rank for this keyword
+    // Skip keywords seen in our own sample
     if (ownKeywords.has(key)) continue;
 
-    // Filter to prompt-related keywords with volume > 50
+    // Filter to prompt-related keywords with volume >= 50
     if (!isPromptRelated(data.keyword)) continue;
     if (data.volume < 50) continue;
 
@@ -159,7 +139,9 @@ async function main() {
     source: 'keyword-gap-analysis',
     generatedAt,
     target,
-    competitorsAnalyzed: competitors.map((c) => c.domain),
+    provider, baseline, competitorsAnalyzed,
+    status: warnings.length ? 'partial' : 'ok',
+    scope: 'Potential gaps absent from the sampled rankings. Traffic estimates use a position-based CTR model.',
     warnings,
     summary: {
       totalCompetitorKeywords: competitorKeywords.size,
