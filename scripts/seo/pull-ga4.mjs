@@ -332,7 +332,7 @@ async function main() {
   });
 
   const retention = await retentionReport(buildDateWindow, window =>
-    conversionReport(propertyId, window, ['eventName'], ['totalUsers'], ['page_view', 'prompt_copied']));
+    conversionReport(propertyId, window, ['eventName'], ['totalUsers'], ['page_view', 'prompt_copied', 'starter_copied']));
   writeJson(path.join(outputDir, 'ga4-retention.json'), {
     source: 'ga4-data-api', generatedAt,
     definition: 'Estimated users performing the same event in consecutive periods, divided by prior-period users.',

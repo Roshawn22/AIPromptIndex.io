@@ -18,6 +18,10 @@ function runPull(t, script, { env = {}, args = [], respond }) {
     globalThis.fetch = async (input, options) => {
       const url = new URL(input);
       fs.appendFileSync('requests.txt', url.pathname + '\\n');
+      if (url.hostname === 'app.openseo.so') {
+        const { method, params } = JSON.parse(options.body);
+        fs.appendFileSync('tools.txt', (params?.name || method) + '\\n');
+      }
       return respond(url, options);
     };
     await import(${JSON.stringify(entry.href)});
@@ -29,6 +33,8 @@ function runPull(t, script, { env = {}, args = [], respond }) {
   const log = path.join(cwd, 'requests.txt');
   return {
     ...result,
+    tools: fs.existsSync(path.join(cwd, 'tools.txt'))
+      ? fs.readFileSync(path.join(cwd, 'tools.txt'), 'utf8').trim().split('\n') : [],
     requests: fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : [],
     report: (name) => JSON.parse(fs.readFileSync(path.join(cwd, 'output/seo/fixture', name + '.json'), 'utf8')),
   };
@@ -268,6 +274,8 @@ test('deep backlink tables use the current endpoints and allow genuine empty res
 test('OpenSEO weekly CLI sends real seed objects, reads nested domains and writes usable competitor rankings', t => {
   const weekly = runPull(t, 'pull-openseo-weekly', {
     env: { OPENSEO_API_KEY: 'oseo_fixture', OPENSEO_PROJECT_ID: 'fixture',
+      OPENSEO_ENABLE_RESEARCH: 'true',
+      OPENSEO_CREDIT_GUARD: JSON.stringify({ reserve: 500, balance: 5000, expires: new Date(Date.now() + 3600000) }),
       SEO_SEED_KEYWORDS_PATH: path.resolve(import.meta.dirname, '../../config/seed-keywords.json') },
     respond: (_url, options) => {
       const { method, params } = JSON.parse(options.body);
@@ -276,6 +284,7 @@ test('OpenSEO weekly CLI sends real seed objects, reads nested domains and write
       ] } });
       const { name, arguments: args } = params;
       const ok = structuredContent => Response.json({ result: { structuredContent } });
+      if (name === 'whoami') return ok({ mode: 'hosted', creditsRemaining: 4500 });
       if (name === 'get_backlinks_overview') return ok({ referringDomains: { rows: [{ domain: 'ref.test' }] } });
       if (name === 'research_keywords' && args.resultLimit === 150 && args.seeds.length <= 5) {
         return ok({ results: args.seeds.map(({ seed, locationCode }) => ({
@@ -293,7 +302,12 @@ test('OpenSEO weekly CLI sends real seed objects, reads nested domains and write
     },
   });
   assert.equal(weekly.status, 0, weekly.stderr);
-  assert.equal(weekly.requests.length, 6);
+  assert.deepEqual(weekly.tools, [
+    'tools/list', 'whoami', 'get_backlinks_overview',
+    'whoami', 'research_keywords', 'whoami', 'research_keywords',
+    'whoami', 'find_serp_competitors', 'whoami', 'get_ranked_keywords',
+  ]);
+  assert.equal(weekly.requests.length, weekly.tools.length);
   const ideas = weekly.report('openseo-keyword-ideas');
   assert.deepEqual(ideas.warnings, []);
   assert.equal(ideas.rows.length, 1);
@@ -314,4 +328,16 @@ test('disabled OpenSEO research sends no keyword or competitor requests', t => {
   assert.equal(weekly.status, 0, weekly.stderr);
   assert.equal(weekly.requests.length, 1);
   assert.ok(weekly.report('openseo-competitor-keywords').warnings.includes('Metered keyword research disabled'));
+});
+
+test('Actions blocks baseline spending with no guard and refuses direct billing fallback', t => {
+  for (const credentials of [{ OPENSEO_API_KEY: 'oseo_fixture' }, { DATAFORSEO_API_KEY: 'fixture:password' }]) {
+    const run = runPull(t, 'pull-openseo', {
+      env: { ...credentials, GITHUB_ACTIONS: 'true', OPENSEO_PROJECT_ID: 'p' },
+      respond: () => { throw Error('Unexpected network request'); },
+    });
+    assert.equal(run.status, 0, run.stderr);
+    assert.deepEqual(run.requests, []);
+    assert.match(run.report('openseo-overview').warnings.join(), /budget check blocked|fallback disabled/);
+  }
 });

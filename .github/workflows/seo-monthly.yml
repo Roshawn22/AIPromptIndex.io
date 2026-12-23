@@ -103,6 +103,7 @@ jobs:
         env:
           DATAFORSEO_API_KEY: ${{ secrets.DATAFORSEO_API_KEY }}
           OPENSEO_API_KEY: ${{ secrets.OPENSEO_API_KEY }}
+          OPENSEO_CREDIT_GUARD: ${{ secrets.OPENSEO_CREDIT_GUARD }}
         shell: bash scripts/seo/private-step.sh {0}
         run: npm run seo:pull:openseo
 

@@ -1,3 +1,4 @@
+import { budgetedCalls } from './openseo-budget.mjs';
 import { rankedKeywords as parseRankedKeywords } from './openseo-research.mjs';
 import path from 'node:path';
 
@@ -98,12 +99,13 @@ async function resolveOpenSeoProjectId() {
 }
 
 async function pullViaOpenSeoMcp(generatedAt, warnings) {
+  const metered = budgetedCalls(callOpenSeoMcp, optionalEnv('OPENSEO_CREDIT_GUARD'));
   const projectId = await resolveOpenSeoProjectId();
   const costs = [];
 
   let rankedPayload = { keywords: [] };
   try {
-    rankedPayload = await callOpenSeoMcp('get_ranked_keywords', {
+    rankedPayload = await metered('get_ranked_keywords', {
       projectId,
       target,
       scope: 'domain',
@@ -118,7 +120,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
 
   let overviewPayload = {};
   try {
-    overviewPayload = await callOpenSeoMcp('get_domain_overview', {
+    overviewPayload = await metered('get_domain_overview', {
       projectId,
       domain: target,
       scope: 'domain',
@@ -201,6 +203,12 @@ async function main() {
     return;
   }
 
+  if (process.env.GITHUB_ACTIONS === 'true' && getDataForSeoAuthHeader()) {
+    writeJson(path.join(outputDir, 'openseo-overview.json'), {
+      generatedAt, skipped: true, warnings: ['Direct billing fallback disabled in Actions'],
+    });
+    return;
+  }
   if (!getDataForSeoAuthHeader()) {
     writeJson(path.join(outputDir, 'openseo-overview.json'), {
       source: 'openseo-dataforseo',

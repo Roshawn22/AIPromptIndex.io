@@ -51,6 +51,8 @@ test('starter previews, task switching, successful copies and first-click attrib
   const box = page.locator('.quick-start');
   const copy = box.locator('.actions-row .btn');
   const secret = 'Private example $& [TEAM]';
+  await box.locator('textarea').fill('  ');
+  assert.ok(!(await events(page)).includes('starter_edit_started'));
   await box.locator('textarea').fill(secret);
   await box.getByText('Plan a meeting').click();
   await box.getByLabel('Team', { exact: true }).fill('Research');
@@ -63,6 +65,9 @@ test('starter previews, task switching, successful copies and first-click attrib
   });
   await copy.click();
   await box.getByText('Select text').waitFor();
+  await box.getByRole('status').filter({ hasText: 'Clipboard blocked' }).waitFor();
+  assert.equal(await page.evaluate(() => getSelection().toString()), await box.locator('p').textContent());
+  assert.ok(!(await events(page)).includes('starter_copied'));
   assert.equal((await events(page)).filter((x) => x.startsWith('post_copy')).length, 0);
   await page.evaluate(() => {
     window.fail = false;
@@ -77,7 +82,11 @@ test('starter previews, task switching, successful copies and first-click attrib
   await copy.click();
   assert.equal(await page.locator('.copy-offer').count(), 0);
   const result = await events(page);
+  assert.equal(result.filter((name) => name === 'starter_copied').length, 2);
   for (const name of [
+    'starter_visible',
+    'starter_edit_started',
+    'starter_copy_failed',
     'starter_customized_copy',
     'starter_template_copy',
     'post_copy_offer',
@@ -182,4 +191,22 @@ test('blocked storage and the end of the trial leave copy usable', async (t) => 
   await page.locator('.quick-start .copied').waitFor();
   assert.ok(!(await events(page)).some((x) => x.startsWith('post_copy')));
   assert.equal(await page.locator('.copy-offer').count(), 0);
+});
+
+test('guide actions and multiline copies record only the relevant tool', async (t) => {
+  const page = await setup(t, '/guides/remove-ai-slop-from-writing/', 'control', true);
+  for (const tool of ['detector', 'remover']) {
+    await page.locator('a[href="/prompts/ai-slop-' + tool + '/"]').first().click();
+    assert.equal((await events(page)).filter(x => x === 'slop_guide_' + tool + '_click').length, 1);
+  }
+  for (const tool of ['detector', 'remover']) {
+    await page.goto(origin + '/prompts/ai-slop-' + tool + '/');
+    await page.locator('astro-island:has(.parameters):not([ssr])').waitFor({ state: 'attached' });
+    const draft = 'Private sentence.\n\nSecond paragraph.';
+    await page.locator('.parameters textarea').fill(draft);
+    await page.locator('[data-custom] button').click();
+    assert.ok((await page.evaluate(() => window.copied)).includes(draft));
+    assert.deepEqual((await events(page)).filter(x => x.startsWith('slop_')), ['slop_' + tool + '_copy']);
+    assert.ok(!(await page.evaluate(() => JSON.stringify(window.dataLayer).includes('Private sentence'))));
+  }
 });

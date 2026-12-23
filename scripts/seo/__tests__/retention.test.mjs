@@ -52,3 +52,15 @@ test('absent, restricted or incomplete numbers are never reported as zero retent
   assert.equal(result.ranges[28].events.prompt_copied, null);
   assert.equal(result.warnings.length, 4);
 });
+
+test('starter repeat estimates require three observed windows', async () => {
+  for (const missing of [true, false]) {
+    const { ranges, warnings } = await retentionReport(buildDateWindow, async w => ({
+      rows: ['page_view', 'prompt_copied', 'starter_copied']
+        .filter(name => !(missing && name === 'starter_copied' && w.label === 'previous'))
+        .map(eventName => ({ eventName, totalUsers: w.label ? 3 : 5 })),
+    }));
+    assert.deepEqual(warnings, []);
+    assert.equal(ranges[7].events.starter_copied?.repeat ?? null, missing ? null : 1);
+  }
+});

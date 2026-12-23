@@ -29,6 +29,8 @@ export async function retentionReport(windowFor, fetchTotals) {
           throw new Error('Incomplete counts');
         totals.push(new Map(block.rows.map((r) => [r.eventName, r.totalUsers])));
       }
+      // This series begins at rollout. Missing windows cannot establish repeat use.
+      result.events.starter_copied = overlap(...totals.map((group) => group.get('starter_copied')));
       for (const event of ['page_view', 'prompt_copied']) {
         const counts = overlap(...totals.map((group) => group.get(event)));
         result.events[event] = counts;

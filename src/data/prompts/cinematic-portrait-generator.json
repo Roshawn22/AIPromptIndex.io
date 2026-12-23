@@ -1,4 +1,8 @@
 {
+  "relatedGuide": {
+    "title": "Compare lighting and framing in the Midjourney prompt guide",
+    "url": "/guides/midjourney-prompt-guide/"
+  },
   "title": "Cinematic Portrait Generator",
   "slug": "cinematic-portrait-generator",
   "promptText": "A cinematic portrait of [SUBJECT_DESCRIPTION], shot on a 85mm lens with shallow depth of field. [LIGHTING_STYLE] lighting creating dramatic shadows across the face. The subject is positioned using the rule of thirds against a [BACKGROUND] background. Color grading inspired by [FILM_REFERENCE] with [COLOR_PALETTE] tones. Film grain texture, 8K resolution, photorealistic. The expression conveys [EMOTION]. Shot from a [CAMERA_ANGLE] angle.",

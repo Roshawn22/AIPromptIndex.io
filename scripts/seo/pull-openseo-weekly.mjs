@@ -1,3 +1,4 @@
+import { budgetedCalls } from './openseo-budget.mjs';
 import { research } from './openseo-research.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,6 +88,7 @@ function extractRows(payload, candidateKeys) {
 }
 
 async function pullViaOpenSeoMcp(generatedAt, warnings) {
+  const metered = budgetedCalls(callOpenSeoMcp, optionalEnv('OPENSEO_CREDIT_GUARD'));
   const tools = await listOpenSeoMcpTools();
   const projectId = await resolveOpenSeoProjectId();
 
@@ -137,7 +139,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
 
   if (backlinksSummaryTool) {
     try {
-      backlinksSummary = await callOpenSeoMcp(
+      backlinksSummary = await metered(
         backlinksSummaryTool.name,
         buildToolArgs(backlinksSummaryTool, baseValues),
       );
@@ -148,7 +150,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
 
   if (backlinksListTool && backlinksListTool.name !== backlinksSummaryTool?.name) {
     try {
-      const payload = await callOpenSeoMcp(
+      const payload = await metered(
         backlinksListTool.name,
         buildToolArgs(backlinksListTool, { ...baseValues, page: 1, pageSize: 50, hideSpam: false }),
       );
@@ -164,7 +166,7 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
 
   if (refDomainsTool) {
     try {
-      const payload = await callOpenSeoMcp(
+      const payload = await metered(
         refDomainsTool.name,
         buildToolArgs(refDomainsTool, { ...baseValues, limit: 50 }),
       );
@@ -185,9 +187,9 @@ async function pullViaOpenSeoMcp(generatedAt, warnings) {
     referringDomains = extractRows(backlinksSummary?.referringDomains, ['domains']);
   }
   let result = { suggestions: [], competitors: [], competitorKeywords: [] };
-  if (optionalEnv('OPENSEO_ENABLE_RESEARCH', 'true') === 'true') {
+  if (optionalEnv('OPENSEO_ENABLE_RESEARCH', 'false') === 'true') {
     result = await research({
-      call: callOpenSeoMcp, projectId, target, locationCode, languageCode, seeds,
+      call: metered, projectId, target, locationCode, languageCode, seeds,
       suggestionLimit, competitorCap, competitorKeywordLimit, warnings,
     });
   } else {
@@ -251,6 +253,12 @@ async function main() {
     return;
   }
 
+  if (process.env.GITHUB_ACTIONS === 'true' && getDataForSeoAuthHeader()) {
+    writeJson(path.join(outputDir, 'openseo-backlinks.json'), {
+      generatedAt, skipped: true, warnings: ['Direct billing fallback disabled in Actions'],
+    });
+    return;
+  }
   if (!getDataForSeoAuthHeader()) {
     console.log(JSON.stringify({
       ok: true,

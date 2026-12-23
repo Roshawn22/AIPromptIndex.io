@@ -1,4 +1,8 @@
 {
+  "relatedGuide": {
+    "title": "Compare lighting and framing in the Midjourney prompt guide",
+    "url": "/guides/midjourney-prompt-guide/"
+  },
   "title": "MJ Architecture Visualizer",
   "slug": "mj-architecture-visualizer",
   "promptText": "Architectural visualization of a [BUILDING_TYPE], [ARCHITECTURAL_STYLE] style, located in [SETTING], [TIME_OF_DAY] lighting conditions, featuring [KEY_FEATURES]. Materials include [MATERIALS]. Surrounded by [LANDSCAPING]. Photorealistic exterior rendering, shot from a [CAMERA_ANGLE] perspective, professional architectural photography quality, dramatic sky, people for scale, environmental context showing the building in its neighborhood, high dynamic range lighting, crisp details on material textures, reflections in glass surfaces, 16:9 cinematic composition --ar 16:9 --s 800 --q 2",

@@ -92,7 +92,7 @@ export default function PromptEditor({
         </div>
       )}
       {p.variables.map((v) => {
-        const draft = remover && v.name === 'DRAFT';
+        const draft = (remover && v.name === 'DRAFT') || (p.slug === 'ai-slop-detector' && v.name === 'TEXT');
         const props = {
           name: v.name,
           placeholder: '[' + v.name + ']',

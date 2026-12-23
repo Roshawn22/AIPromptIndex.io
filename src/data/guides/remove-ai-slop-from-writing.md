@@ -5,7 +5,7 @@ metaTitle: "AI Slop: 19 ChatGPT Writing Patterns to Fix"
 metaDescription: "See AI slop examples before and after editing. Learn to fix 19 common ChatGPT writing patterns, keep your voice and check each change against the facts."
 author: "Roshawn Franklin"
 pubDate: 2026-07-23
-updatedDate: 2026-12-19
+updatedDate: 2026-12-23
 difficulty: "beginner"
 tags:
   - ai-slop
@@ -36,6 +36,8 @@ Imagine a product team has confirmed just two facts. You can now save a draft of
 
 The original leaves a reader on a train guessing whether they can work without Wi-Fi. The edit names the action and explains when the draft reaches the server.
 
+**Try it on one paragraph.** Use the [AI Slop Detector](/prompts/ai-slop-detector/) to flag vague lines or the [AI Slop Remover](/prompts/ai-slop-remover/) to rewrite them. Paste your paragraph into the template, copy the filled prompt into your chat and check each new claim against your original.
+
 **A support email**
 
 > “Rest assured, our robust solution ensures that you’ll never lose a single word again.”
@@ -52,7 +54,7 @@ The draft promised a guarantee the team never made. The rewrite gives the custom
 
 Use that last version only if it happened to you. Otherwise, start with the reader’s question, “Can I save a draft without Wi-Fi?”
 
-For help with your own text, use the [AI Slop Detector](/prompts/ai-slop-detector/) to highlight lines or the [AI Slop Remover](/prompts/ai-slop-remover/) to suggest edits. The 19 patterns below are adapted from [Peter Yang’s no-ai-slop](https://github.com/petergyang/no-ai-slop). They can help you revise a draft regardless of who wrote it.
+The 19 patterns below are adapted from [Peter Yang’s no-ai-slop](https://github.com/petergyang/no-ai-slop). They can help you revise a draft regardless of who wrote it.
 
 ## Why AI writing sounds like AI
 

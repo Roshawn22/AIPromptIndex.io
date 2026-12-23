@@ -1,4 +1,8 @@
 {
+  "relatedGuide": {
+    "title": "Compare lighting and framing in the Midjourney prompt guide",
+    "url": "/guides/midjourney-prompt-guide/"
+  },
   "title": "Logo Concept Generator",
   "slug": "logo-concept-generator",
   "promptText": "Create a professional logo concept for a brand with the following specifications.\n\nBrand name: [BRAND_NAME]\nIndustry and brand personality: [BRAND_PERSONALITY]\nPreferred style direction: [STYLE_DIRECTION]\nColor preferences: [COLOR_PREFERENCES]\n\nGenerate a logo design that embodies these characteristics:\n- The logo should work at multiple scales from favicon (16x16px) to billboard size without losing legibility or impact\n- Incorporate a distinctive symbol or icon element that can stand alone as a brand mark separate from the wordmark\n- The design should feel contemporary and timeless rather than following trends that will age quickly\n- Consider negative space, geometric balance, and visual weight distribution\n- The symbol should subtly reference the brand's industry or values without being too literal or clip-art-like\n- Use clean lines and intentional whitespace for a premium, professional feel\n- The composition should be balanced whether displayed horizontally, stacked vertically, or as an icon only\n- Style: vector illustration, flat design with subtle depth, professional brand identity, clean minimalist aesthetic, high contrast, centered composition --ar 1:1 --s 750",

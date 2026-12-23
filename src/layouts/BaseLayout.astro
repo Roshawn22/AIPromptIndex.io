@@ -389,6 +389,14 @@ const allJsonLd = [
             const target = event.target;
             if (!(target instanceof Element)) return;
 
+            if (location.pathname === '/guides/remove-ai-slop-from-writing/') {
+              const link = target.closest<HTMLAnchorElement>('a[href]');
+              if (link?.origin === location.origin) {
+                if (link.pathname === '/prompts/ai-slop-detector/') trackEvent('slop_guide_detector_click');
+                if (link.pathname === '/prompts/ai-slop-remover/') trackEvent('slop_guide_remover_click');
+              }
+            }
+
             const extension = target.closest<HTMLAnchorElement>('a[data-extension-placement]');
             if (extension) {
               const store = extension.hostname === 'chromewebstore.google.com';

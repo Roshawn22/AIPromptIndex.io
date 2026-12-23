@@ -5,6 +5,8 @@ import { growthEvents } from '../../../src/lib/growth-events.mjs';
 
 test('referral filter includes campaign tags, specific publishers and the previous sources', () => {
   for (const source of [
+    'cte.ku.edu',
+    'guides.library.ttu.edu',
     'github',
     'GitHub.com',
     'www.find-extensions.com',

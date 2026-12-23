@@ -1,4 +1,9 @@
 {
+  "ai-slop-detector": {
+    "href": "/prompts/ai-slop-remover/",
+    "lead": "Once you’ve picked a passage to revise, try the",
+    "label": "AI Slop Remover"
+  },
   "ab-test-design-analyzer": {
     "href": "/prompts/data-dashboard-layout-planner/",
     "lead": "To show the primary metric alongside guardrails, try the",
@@ -43,6 +48,11 @@
     "href": "/prompts/seo-keyword-research-strategy/",
     "lead": "Check search intent before assigning the next batch of topics with a",
     "label": "keyword research plan"
+  },
+  "copilot-code-comment-generator": {
+    "href": "/best/copilot-prompts/",
+    "lead": "Turn the behavior in your comment into a test case with these",
+    "label": "GitHub Copilot prompts for coding and testing"
   },
   "copilot-error-handler-generator": {
     "href": "/prompts/cursor-api-client-generator/",

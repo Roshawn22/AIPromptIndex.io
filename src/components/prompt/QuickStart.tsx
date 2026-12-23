@@ -38,17 +38,47 @@ export default function QuickStart() {
   const [index, select] = useState(0);
   const { copied, offer } = useCopyOffer();
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const section = useRef<HTMLElement>(null);
+  const started = useRef(false);
+  const [manual, setManual] = useState(false);
   const preview = useRef<HTMLParagraphElement>(null);
   const first = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     const draft = first.current?.value;
     if (draft) setAnswers((current) => ({ DRAFT: draft, ...current }));
   }, []);
+  useEffect(() => {
+    if (!section.current || !window.IntersectionObserver) return;
+    let visible = false;
+    function check() {
+      if (!visible || document.visibilityState !== 'visible') return;
+      cleanup();
+      trackEvent('starter_visible');
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.25;
+      check();
+    }, { threshold: 0.25 });
+    function cleanup() {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', check);
+    }
+    document.addEventListener('visibilitychange', check);
+    observer.observe(section.current);
+    return cleanup;
+  }, []);
+  useEffect(() => {
+    if (!started.current && Object.values(answers).some((value) => value.trim())) {
+      started.current = true;
+      trackEvent('starter_edit_started');
+    }
+  }, [answers]);
   const task = tasks[index];
   const text = task.promptText.replace(/\[([A-Z]+)\]/g, (slot, name) => answers[name]?.trim() || slot);
+  useEffect(() => setManual(false), [text]);
   const customized = task.fields.some(([name]) => answers[name]?.trim());
   return (
-    <section className="quick-start" aria-label="Quick start">
+    <section ref={section} className="quick-start" aria-label="Quick start">
       <div className="tasks sm" role="group" aria-label="Choose a task">
         {tasks.map(({ title }, i) => (
           <button type="button" key={title} aria-pressed={index === i} onClick={() => select(i)}>
@@ -79,18 +109,29 @@ export default function QuickStart() {
           );
         })}
       </div>
+      <div className="sm muted">Preview · Copy this prompt and paste it into your chat.</div>
       <p ref={preview} className="starter-preview" tabIndex={0} aria-label="Prompt preview">
         <Highlight text={text} />
       </p>
+      {manual && (
+        <div role="status" className="sm">
+          Clipboard blocked. Use your device’s Copy command on the preview above.
+        </div>
+      )}
       <div className="actions-row sm">
         <Copy
           key={task.slug}
           p={{ ...task, tool: 'chatgpt' }}
           text={text}
           onFailure={() => {
+            trackEvent('starter_copy_failed');
+            setManual(true);
+            preview.current?.focus({ preventScroll: true });
             if (preview.current) window.getSelection()?.selectAllChildren(preview.current);
           }}
           onSuccess={() => {
+            setManual(false);
+            trackEvent('starter_copied');
             trackEvent(customized ? 'starter_customized_copy' : 'starter_template_copy');
             copied(task.slug);
           }}

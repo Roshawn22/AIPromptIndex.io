@@ -46,6 +46,8 @@ export function trackEvent(type: EventType, payload?: EventPayload) {
 }
 
 export function trackPromptCopy(promptSlug: string, tool?: string, category?: string) {
+  if (promptSlug === 'ai-slop-detector') trackEvent('slop_detector_copy');
+  if (promptSlug === 'ai-slop-remover') trackEvent('slop_remover_copy');
   trackEvent('prompt_copied', { prompt_slug: promptSlug, tool, category });
 }
 
