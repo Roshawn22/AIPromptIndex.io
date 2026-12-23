@@ -1,6 +1,22 @@
 # AI Prompt Index
 
-Eight copy-ready prompts from [AI Prompt Index](https://aipromptindex.io/), one for each category. Each example includes the full template, a way to check the result, and a link to the original prompt.
+[Add to Chrome](https://chromewebstore.google.com/detail/ai-prompt-index/fllepjkecegcojnodiinfckancijblmp) · [Try the demo](https://aipromptindex.io/extension/?utm_source=github&utm_medium=referral&utm_campaign=chrome_launch#demo) · [Browse all prompts](https://aipromptindex.io/)
+
+## Keep the next prompt beside your chat
+
+Open **Workflows → Turn meeting notes into a follow-up** in the Chrome side panel. Start with a summary, then ask your chat to quote the line that supports each owner and deadline. Once you’ve checked the answers, copy the final prompt to draft an email.
+
+The free library includes 177 templates and three guided workflows for meetings, writing and studying. You can search offline without an account. The extension never reads your conversation. You choose what to paste and send. Optional Pro features include private prompts and sync.
+
+## Inside 177 AI prompt templates
+
+How many templates ask about the audience? An exact match for `AUDIENCE` finds **10**. Counting `TARGET_AUDIENCE`, `AUDIENCE_TYPE` and `AUDIENCE_DESCRIPTION` too brings the count to **18**. The [Python notebook](docs/prompt-fields.ipynb) shows all eight additional cases so you can decide which ones belong together.
+
+Our December 19, 2026 catalog snapshot contains 857 fields. Of 602 distinct field names, 491 occur in just one template. These counts describe the templates themselves. The study includes no user entries or model ratings.
+
+[Read the study](https://aipromptindex.io/research/prompt-fields/?utm_source=github&utm_medium=referral&utm_campaign=prompt_fields) · [Run in Colab](https://colab.research.google.com/github/Roshawn22/AIPromptIndex.io/blob/main/docs/prompt-fields.ipynb) · [Download CSV](https://aipromptindex.io/research/prompt-fields/2026-12-19.csv) · [Download JSON](https://aipromptindex.io/research/prompt-fields/2026-12-19.json)
+
+## Eight copy-ready prompts
 
 Pick a task below. Open **Customize** to fill in the fields in your browser, or copy the code block and replace the listed fields yourself. Leave other bracketed examples intact. In the flashcard template, for instance, `[X]` and `[Y]` show the model how to phrase a comparison.
 
@@ -54,14 +70,18 @@ Try a 900-word guide to reading a water bill for first-time renters. Check that 
 **Fields**  `[LANGUAGE]`, `[TEST_FRAMEWORK]`, `[FUNCTIONALITY]`, `[PROJECT_TYPE]`, `[CODE_BLOCK]`, `[COVERAGE_TARGET]`
 
 ```text
-You are a test engineering specialist. Write comprehensive tests for the following [LANGUAGE] code using [TEST_FRAMEWORK]. The code implements [FUNCTIONALITY] in a [PROJECT_TYPE] project.
+Write a regression test in [TEST_FRAMEWORK] for this [LANGUAGE] code in a [PROJECT_TYPE] project.
 
+Expected behavior: [FUNCTIONALITY]
+Current code:
 [CODE_BLOCK]
 
-Generate tests covering these categories: Happy Path tests (expected inputs producing expected outputs), Edge Cases (boundary values, empty inputs, null/undefined values, maximum limits), Error Handling (invalid inputs, network failures, timeout scenarios), Integration Points (how this code interacts with dependencies), and Regression Guards (tests that would catch common bugs in this type of code). For each test, include a descriptive test name following the pattern 'should [expected behavior] when [condition]', arrange-act-assert structure with clear separation, meaningful assertion messages, and appropriate use of mocks, stubs, or fixtures for external dependencies. Group related tests in describe blocks. Include setup and teardown helpers where needed. Aim for at least [COVERAGE_TARGET] code coverage across all branches.
+First show a minimal test that distinguishes the expected behavior from the current one. Include the run command, expected value and actual value you predict. Wait for me to confirm the failure before changing the implementation. If the code already matches the requirement, say so.
+
+After confirmation, propose the smallest fix and tests on both sides of the boundary. Keep the original assertion. Treat [COVERAGE_TARGET] as a goal and only report coverage or test results you actually measured.
 ```
 
-Use a small function you can run locally. Run the tests, then deliberately change one boundary condition and confirm a test fails.
+Try a free shipping threshold of 5,000 cents with a function that checks `cents > 5000`. Confirm the failure at exactly 5,000 before accepting a fix. Then check 4,999 and 5,001.
 
 <a id="customer-survey-analyzer"></a>
 

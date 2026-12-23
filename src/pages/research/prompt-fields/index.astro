@@ -21,6 +21,8 @@ const peak = Math.max(...histogram);
 const frequency = new Map<string, number>();
 for (const name of rows.flatMap(r => r.fields)) frequency.set(name, (frequency.get(name) ?? 0) + 1);
 const once = [...frequency.values()].filter(n => n === 1).length;
+const audienceLabels = new Set(['AUDIENCE', 'TARGET_AUDIENCE', 'AUDIENCE_TYPE', 'AUDIENCE_DESCRIPTION']);
+const groupedAudience = rows.filter(row => row.fields.some(name => audienceLabels.has(name))).length;
 const example = rows.find(r => r.url.endsWith('/portfolio-case-study/'))!;
 const groups = [
   { label: 'Category', data: groupBy(rows, 'category') },
@@ -90,7 +92,8 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
       <div class="finding">
         <h2>{once} of {frequency.size} field names appear just once</h2>
         <p>Most names are specific to a single template. Even the most common label, <code>[LANGUAGE]</code>, appears in only {frequency.get('LANGUAGE')} templates.</p>
-        <p>Exact wording matters here. We count <code>[TARGET_CLIENTS]</code> and <code>[AUDIENCE]</code> separately, even when both describe who will read the result.</p>
+        <p>How many templates ask about the audience? An exact match for <code>AUDIENCE</code> finds {frequency.get('AUDIENCE')}. Include <code>TARGET_AUDIENCE</code>, <code>AUDIENCE_TYPE</code> and <code>AUDIENCE_DESCRIPTION</code> and the count rises to {groupedAudience}.</p>
+        <p><a class="text-link" href="https://github.com/Roshawn22/AIPromptIndex.io/blob/main/docs/prompt-fields.ipynb">Explore the Python notebook</a> to see which templates the broader definition adds. You can change the grouping and run the comparison yourself.</p>
       </div>
     </section>
     <section class="study-section">
