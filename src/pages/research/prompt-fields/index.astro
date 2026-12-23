@@ -10,6 +10,7 @@ const url = new URL(path, Astro.site).href;
 const date = '2026-12-19';
 const title = 'Inside 177 AI prompt templates';
 const description = 'Explore 857 fill-in fields across 177 AI prompt templates. Compare categories, tools and difficulty levels, then download the field names and counts.';
+const graphic = '/images/prompt-fields-2026-12-19.png';
 const downloads = [
   { label: 'CSV', type: 'text/csv', href: path + date + '.csv' },
   { label: 'JSON', type: 'application/json', href: path + date + '.json' },
@@ -34,12 +35,14 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
 <BaseLayout
   title={title}
   description={description}
+  ogImage={graphic}
   loadMonoFont
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Prompt research', url: path }]}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: title,
+    image: new URL(graphic, url).href,
     description,
     url,
     datePublished: date,
@@ -60,10 +63,13 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
         <p class="lead">We counted {stats.total} fill-in fields across our library. The median template asks for {stats.median} details, but some ask for as many as {histogram.length}.</p>
         <div class="downloads">
           {downloads.map((d, i) => (
-            <a class:list={['btn', { secondary: i === 1 }]} href={d.href} download>Download {d.label}</a>
+            <a class:list={['btn', { secondary: i === 1 }]} href={d.href} data-study={d.label} download>Download {d.label}</a>
           ))}
         </div>
-        <a class="text-link sm" href="#method">How we counted fields</a>
+        <div class="inline sm study-links">
+          <a class="text-link" href={graphic} data-study="graphic" download>Download chart (PNG)</a>
+          <a class="text-link" href="#method">How we counted fields</a>
+        </div>
       </div>
       <figure>
         <figcaption class="heading">How many fields per template?</figcaption>
@@ -93,7 +99,7 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
         <h2>{once} of {frequency.size} field names appear just once</h2>
         <p>Most names are specific to a single template. Even the most common label, <code>[LANGUAGE]</code>, appears in only {frequency.get('LANGUAGE')} templates.</p>
         <p>How many templates ask about the audience? An exact match for <code>AUDIENCE</code> finds {frequency.get('AUDIENCE')}. Include <code>TARGET_AUDIENCE</code>, <code>AUDIENCE_TYPE</code> and <code>AUDIENCE_DESCRIPTION</code> and the count rises to {groupedAudience}.</p>
-        <p><a class="text-link" href="https://github.com/Roshawn22/AIPromptIndex.io/blob/main/docs/prompt-fields.ipynb">Explore the Python notebook</a> to see which templates the broader definition adds. You can change the grouping and run the comparison yourself.</p>
+        <p><a class="text-link" data-study="notebook" href="https://github.com/Roshawn22/AIPromptIndex.io/blob/main/docs/prompt-fields.ipynb">Explore the Python notebook</a> to see which templates the broader definition adds. You can change the grouping and run the comparison yourself.</p>
       </div>
     </section>
     <section class="study-section">
@@ -142,7 +148,22 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
   <Footer slot="footer" />
 </BaseLayout>
 
+<script>
+  import { trackEvent } from '../../../lib/analytics';
+  const events = {
+    CSV: 'research_csv_click',
+    JSON: 'research_json_click',
+    graphic: 'research_graphic_click',
+    notebook: 'research_notebook_click',
+  } as const;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-study]')) {
+    const event = events[link.dataset.study as keyof typeof events];
+    if (event) link.addEventListener('click', () => trackEvent(event));
+  }
+</script>
+
 <style>
+  .study-links { flex-wrap: wrap; gap: 8px 16px; }
   .study { padding: 24px 0 48px; line-height: 1.55; }
   .intro, .study-section { display: grid; grid-template-columns: 1fr 1.18fr; gap: clamp(32px, 6vw, 96px); padding: 48px 0; }
   .intro { align-items: center; }

@@ -371,6 +371,7 @@ const allJsonLd = [
         trackNewsletterCtaClick,
         trackOutboundToolClick,
       } from '../lib/analytics';
+      import { trackPostCopyOutcome } from '../lib/post-copy';
       import { registerWebMcpTools } from '../lib/webmcp';
 
       registerWebMcpTools();
@@ -390,6 +391,9 @@ const allJsonLd = [
 
             const extension = target.closest<HTMLAnchorElement>('a[data-extension-placement]');
             if (extension) {
+              const store = extension.hostname === 'chromewebstore.google.com';
+              if (store) trackEvent('extension_store_click', { placement: extension.dataset.extensionPlacement });
+              trackPostCopyOutcome(store);
               trackEvent('extension_cta_click', {
                 placement: extension.dataset.extensionPlacement,
                 destination_type: extension.origin === location.origin ? 'extension-landing' : 'chrome-web-store',

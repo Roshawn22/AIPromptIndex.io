@@ -17,6 +17,8 @@ jobs:
     name: Check, Test, Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PUBLIC_PROMPT_EXTENSION_ID: fllepjkecegcojnodiinfckancijblmp
 
     steps:
       - name: Checkout
@@ -40,7 +42,7 @@ jobs:
       - name: Test the Chrome package and Pro workflows
         run: |
           npx playwright install --with-deps chromium
-          node --test scripts/newsletter.test.mjs scripts/prompt-editor.test.mjs
+          node --test scripts/newsletter.test.mjs scripts/prompt-editor.test.mjs scripts/growth.test.mjs
           node scripts/build-extension.mjs
           node --test scripts/extension.test.mjs
           npm run test:pro

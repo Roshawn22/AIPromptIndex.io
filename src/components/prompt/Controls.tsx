@@ -73,8 +73,9 @@ type CopyProps = {
   text?: string;
   small?: boolean;
   onFailure?: () => void;
+  onSuccess?: () => void;
 };
-export function Copy({ p, text = p.promptText, small, onFailure }: CopyProps) {
+export function Copy({ p, text = p.promptText, small, onFailure, onSuccess }: CopyProps) {
   const [status, setStatus] = useState('');
   const timer = useRef<number>(0);
   useEffect(() => {
@@ -83,8 +84,10 @@ export function Copy({ p, text = p.promptText, small, onFailure }: CopyProps) {
   }, [text]);
   async function copy() {
     const ok = await copyTextToClipboard(text);
-    if (ok) trackPromptCopy(p.slug, p.tool, p.category);
-    else onFailure?.();
+    if (ok) {
+      trackPromptCopy(p.slug, p.tool, p.category);
+      onSuccess?.();
+    } else onFailure?.();
     setStatus(ok ? 'Copied!' : 'Select text');
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setStatus(''), 2000);
@@ -106,11 +109,13 @@ export function PromptBox({
   p,
   text = p.promptText,
   title = 'Prompt',
+  onSuccess,
   children,
 }: {
   p: Template;
   text?: string;
   title?: string;
+  onSuccess?: () => void;
   children: ReactNode;
 }) {
   const pre = useRef<HTMLPreElement>(null);
@@ -124,6 +129,7 @@ export function PromptBox({
         <Copy
           p={p}
           text={text}
+          onSuccess={onSuccess}
           onFailure={() => {
             if (pre.current) window.getSelection()?.selectAllChildren(pre.current);
           }}

@@ -41,6 +41,7 @@ const fields = [
 </section>
 
 <script>
+  import { trackEvent } from '../../lib/analytics';
   for (const sample of document.querySelectorAll<HTMLElement>('.prompt-sample')) {
     const output = sample.querySelector<HTMLElement>('[data-prompt]')!;
     const templates: string[] = JSON.parse(output.dataset.templates!);
@@ -57,6 +58,12 @@ const fields = [
       'Paste this into the same chat to check your draft and flag claims to verify.',
     ];
     let step = 0;
+    let started = false;
+    function startDemo() {
+      if (started) return;
+      started = true;
+      trackEvent('extension_demo_started');
+    }
     let timer = 0;
     let revision = 0;
     sample.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
@@ -87,10 +94,11 @@ const fields = [
       setExpanded(false);
     }
     stages.forEach((button, index) => button.onclick = () => {
+      startDemo();
       step = index;
       update();
     });
-    fields.forEach(field => field.oninput = update);
+    fields.forEach(field => field.oninput = () => { startDemo(); update(); });
     reset.onclick = () => {
       fields.forEach(field => field.value = field.defaultValue);
       step = 0;
@@ -105,11 +113,13 @@ const fields = [
       });
     });
     copy.onclick = async () => {
+      startDemo();
       const current = revision;
       window.clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(output.textContent!);
         if (current !== revision) return;
+        trackEvent('extension_demo_copied', { step: step + 1 });
         status.textContent = 'Copied';
         timer = window.setTimeout(() => { status.textContent = ''; }, 2500);
       } catch {

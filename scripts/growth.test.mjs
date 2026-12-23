@@ -1,0 +1,185 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { chromium } from 'playwright';
+
+const origin = 'https://aipromptindex.io';
+const storeId = 'fllepjkecegcojnodiinfckancijblmp';
+const events = (page) =>
+  page.evaluate(() => (window.dataLayer || []).filter((e) => e[0] === 'event').map((e) => e[1]));
+
+async function setup(t, path, arm = 'offer', mobile = false) {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({
+    viewport: { width: mobile ? 360 : 1366, height: 850 },
+    userAgent: mobile ? 'Android Chrome/133.0 Mobile' : 'X11 Linux Chrome/133.0 Safari/537.36',
+  });
+  page.setDefaultTimeout(6500);
+  await page.clock.setFixedTime(new Date('2026-12-24T00:00:00Z'));
+  await page.route('**/*', (route) => {
+    const u = new URL(route.request().url());
+    if (u.origin !== origin) return route.abort();
+    if (u.pathname === '/api/extension-status/') return route.fulfill({ json: { id: storeId } });
+    if (u.pathname.startsWith('/api/')) return route.abort();
+    const file = 'dist' + u.pathname + (u.pathname.endsWith('/') ? 'index.html' : '');
+    return route.fulfill({ path: file }).catch(() => route.abort());
+  });
+  await page.addInitScript((arm) => {
+    window.dataLayer = [];
+    Math.random = () => (arm === 'control' ? 0.1 : 0.9);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          if (window.fail) throw Error('denied');
+          window.copied = text;
+        },
+      },
+    });
+    document.execCommand = () => false;
+    window.addEventListener('click', (e) => {
+      if (e.target.closest('a')) e.preventDefault();
+    });
+  }, arm);
+  await page.goto(origin + path);
+  if (path === '/')
+    await page.locator('astro-island:has(.quick-start):not([ssr])').waitFor({ state: 'attached' });
+  return page;
+}
+
+test('starter previews, task switching, successful copies and first-click attribution', async (t) => {
+  const page = await setup(t, '/');
+  const box = page.locator('.quick-start');
+  const copy = box.locator('.actions-row .btn');
+  const secret = 'Private example $& [TEAM]';
+  await box.locator('textarea').fill(secret);
+  await box.getByText('Plan a meeting').click();
+  await box.getByLabel('Team', { exact: true }).fill('Research');
+  await box.getByLabel('Decision').fill('Launch?');
+  assert.match(await box.locator('p').innerText(), /Research to decide Launch\?/);
+  await box.getByText('Edit a draft').click();
+  assert.equal(await box.locator('textarea').inputValue(), secret);
+  await page.evaluate(() => {
+    window.fail = true;
+  });
+  await copy.click();
+  await box.getByText('Select text').waitFor();
+  assert.equal((await events(page)).filter((x) => x.startsWith('post_copy')).length, 0);
+  await page.evaluate(() => {
+    window.fail = false;
+  });
+  await copy.click();
+  await box.locator('[data-extension-placement="after-copy"]').waitFor();
+  assert.equal(await page.evaluate(() => window.copied), await box.locator('p').textContent());
+  assert.equal(await page.evaluate(() => window.copied.endsWith('Private example $& [TEAM]')), true);
+  await box.locator('a[data-extension-placement]').click();
+  await box.getByText('Dismiss').click();
+  await box.getByText('Clear fields').click();
+  await copy.click();
+  assert.equal(await page.locator('.copy-offer').count(), 0);
+  const result = await events(page);
+  for (const name of [
+    'starter_customized_copy',
+    'starter_template_copy',
+    'post_copy_offer',
+    'post_copy_offer_click',
+  ]) {
+    assert.equal(result.filter((x) => x === name).length, 1, name);
+  }
+  assert.ok(!(await page.evaluate(() => JSON.stringify(window.dataLayer).includes('Private example'))));
+});
+
+test('control retains existing links and counts first click once', async (t) => {
+  const page = await setup(t, '/', 'control');
+  await page.locator('.result .copy-action').first().click();
+  await page.locator('.result .copied').first().waitFor();
+  assert.equal(await page.locator('.copy-offer').count(), 0);
+  await page.locator('.library-extension').click({ clickCount: 2 });
+  assert.deepEqual(
+    (await events(page)).filter((x) => x.startsWith('post_copy')),
+    ['post_copy_control', 'post_copy_control_click'],
+  );
+});
+
+test('mobile clipboard works without promotion or horizontal overflow', async (t) => {
+  const page = await setup(t, '/', 'offer', true);
+  await page.locator('.starter-fields textarea').fill('a'.repeat(500));
+  await page.locator('.quick-start .actions-row .btn').click();
+  await page.locator('.quick-start .copied').waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.equal(await page.locator('.copy-offer').count(), 0);
+  assert.ok(!(await events(page)).some((x) => x.startsWith('post_copy')));
+});
+
+test('study clicks are recorded separately by resource', async (t) => {
+  const page = await setup(t, '/research/prompt-fields/');
+  for (const name of ['CSV', 'JSON', 'graphic', 'notebook']) {
+    await page.locator('[data-study="' + name + '"]').click();
+    assert.ok((await events(page)).includes('research_' + name.toLowerCase() + '_click'));
+  }
+  assert.match(
+    await page.locator('meta[property="og:image"]').getAttribute('content'),
+    /prompt-fields-2026-12-19.png$/,
+  );
+});
+
+test('demo counts one start and only successful copies without recording answers', async (t) => {
+  const page = await setup(t, '/extension/');
+  await page.locator('#demo input').first().fill('Private sample');
+  await page.locator('#demo .stages button').nth(1).click();
+  await page.evaluate(() => {
+    window.fail = true;
+  });
+  const button = page.locator('#demo .sample-actions button');
+  await button.click();
+  await page.evaluate(() => {
+    window.fail = false;
+  });
+  await button.click();
+  assert.deepEqual(
+    (await events(page)).filter((x) => x.startsWith('extension_demo')),
+    ['extension_demo_started', 'extension_demo_copied'],
+  );
+  assert.ok(!(await page.evaluate(() => JSON.stringify(window.dataLayer).includes('Private sample'))));
+});
+
+test('the first Chrome store click is counted separately from a demo visit', async (t) => {
+  const page = await setup(t, '/prompts/interactive-quiz-creator/');
+  await page.waitForSelector('astro-island:not([ssr]) .prompt-box');
+  await page.locator('.prompt-box .btn').first().click();
+  await page.locator('[data-extension-placement="after-copy"]').click();
+  assert.ok((await events(page)).includes('post_copy_offer_click'));
+  await page.goto(origin + '/extension/#demo');
+  const link = page.locator('[data-extension-placement="extension-page"]');
+  if (!process.env.PUBLIC_PROMPT_EXTENSION_ID && !(await link.count())) {
+    t.skip('Preview build without a public Chrome listing');
+    return;
+  }
+  await link.waitFor();
+  assert.equal(await link.getAttribute('href'), 'https://chromewebstore.google.com/detail/' + storeId);
+  await link.click({ clickCount: 2 });
+  const result = await events(page);
+  assert.equal(result.filter((x) => x === 'post_copy_offer_store').length, 1);
+  assert.equal(result.filter((x) => x === 'extension_store_click').length, 2);
+  assert.equal(result.filter((x) => x === 'post_copy_offer_click').length, 0);
+});
+
+test('blocked storage and the end of the trial leave copy usable', async (t) => {
+  const page = await setup(t, '/');
+  await page.evaluate(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      configurable: true,
+      get() {
+        throw Error('blocked');
+      },
+    });
+  });
+  await page.locator('.quick-start .actions-row .btn').click();
+  await page.locator('.quick-start .copied').waitFor();
+  await page.clock.setFixedTime(new Date('2027-01-22T08:00:00Z'));
+  await page.reload();
+  await page.waitForSelector('astro-island:not([ssr]) .quick-start');
+  await page.locator('.quick-start .actions-row .btn').click();
+  await page.locator('.quick-start .copied').waitFor();
+  assert.ok(!(await events(page)).some((x) => x.startsWith('post_copy')));
+  assert.equal(await page.locator('.copy-offer').count(), 0);
+});

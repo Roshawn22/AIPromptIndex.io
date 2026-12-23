@@ -418,3 +418,13 @@ html:has(.index-ui dialog[open]) {
 @container page (width < 720px) {
   .index-ui .overview .library-extension { min-height: 44px; margin-top: 2px; }
 }
+
+.index-ui .copy-offer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-block: 8px;
+  line-height: 1.5;
+}
+.index-ui .copy-offer a { text-decoration: underline; text-underline-offset: 3px; }
+.index-ui .copy-offer button { min-height: 32px; }

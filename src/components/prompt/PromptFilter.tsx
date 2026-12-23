@@ -1,3 +1,4 @@
+import { useCopyOffer } from './useCopyOffer';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { TOOL_DISPLAY_NAMES as tools, CATEGORY_DISPLAY_NAMES as cats } from '../../lib/constants';
 import { dailyPrompt, type Entry } from '../../lib/library';
@@ -27,6 +28,7 @@ const initial = { q: '', tool: '', category: '', difficulty: '', sort: '', saved
 type State = typeof initial;
 
 function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () => void }) {
+  const { copied, offer } = useCopyOffer();
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = modal.current!;
@@ -74,11 +76,13 @@ function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () 
         <More href={'/prompts/' + p.slug + '/'}>View full prompt details</More>
         <Copy
           p={p}
+          onSuccess={() => copied(p.slug)}
           onFailure={() =>
             window.getSelection()?.selectAllChildren(modal.current!.querySelector('pre')!)
           }
         />
       </div>
+      {offer(p.slug)}
     </dialog>
   );
 }
@@ -96,6 +100,7 @@ function CollectionLinks({ expanded = false }: { expanded?: boolean }) {
   );
 }
 function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel }: Props) {
+  const { copied, offer } = useCopyOffer();
   const [state, setState] = useState(initial),
     [ready, setReady] = useState(false);
   const [panel, setPanel] = useState(''),
@@ -306,7 +311,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
         <div className="overview between">
           <div>
             <h1 className="display">The AI Prompt Library</h1>
-            <p>Choose a task or search the library. Replace the brackets and paste the prompt into your AI tool.</p>
+            <p>Try a starter below or search the library. Copy your prompt and paste it into your AI chat.</p>
             <a className="library-extension inline link sm" href="/extension/" data-extension-placement="library-search">
               <Icon name="panel" /> Try the Chrome extension <Icon name="arrow" />
             </a>
@@ -346,7 +351,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
                   {select('sort')}
                 </div>
               </div>
-              {!active && page === 1 && !sort && <QuickStart />}
+              <div hidden={active || page !== 1 || !!sort}><QuickStart /></div>
               {active && (
                 <div className="filter-info between sm">
                   <span>
@@ -409,7 +414,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
           )}
           <div className="results" aria-live="polite">
             {matches.slice(start, start + 8).map((p) => {
-              const copy = <Copy small p={p} onFailure={() => setPreview({ p, daily: false })} />;
+              const copy = <Copy small p={p} onSuccess={() => copied(p.slug)} onFailure={() => setPreview({ p, daily: false })} />;
               return (
                 <article className="result" key={p.slug}>
                   <div className="prompt-summary">
@@ -433,6 +438,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
                         ? p.description.slice(0, 150).trimEnd() + '...'
                         : p.description}
                     </p>
+                    {offer(p.slug)}
                   </div>
                   <div className="meta">
                     <span className="tool sm">{tools[p.tool]}</span>

@@ -1,4 +1,6 @@
 import path from 'node:path';
+import { growthEvents } from '../../src/lib/growth-events.mjs';
+import { referralSources } from './referrals.mjs';
 
 import {
   buildDateWindow,
@@ -203,8 +205,6 @@ async function fetchLocaleDemandWindow(propertyId, window, dimensionFilter) {
   };
 }
 
-const referralSources = /^(.*\.)?(bing(\.com)?|chatgpt(\.com)?|openai\.com|gemini(\.google\.com)?|bard\.google\.com|perplexity(\.ai)?|claude\.ai|copilot\.microsoft\.com|aitoolindex\.io|smartbiztools\.io|curatahub\.com|nosignuptools\.com|findaitools\.app|duososo\.com)$/i;
-
 async function fetchReferrals(propertyId, window) {
   const response = await runReport(propertyId, {
     dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
@@ -234,14 +234,17 @@ async function fetchReferrals(propertyId, window) {
 
 // All traffic, separately from the organic-only landing page report. Event counts
 // include repeat actions; the sessions metric is deduplicated within each row.
-async function conversionReport(propertyId, window, dimensions, metrics) {
+// Keep the organic key-event total comparable. Experiment assignments and
+// the secondary breakdowns of copies are counted only in the conversion export.
+const conversionEvents = [...keyEventNames, ...growthEvents, 'page_view'];
+async function conversionReport(propertyId, window, dimensions, metrics, events = conversionEvents) {
   const response = await runReport(propertyId, {
     dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
     dimensions: dimensions.map(name => ({ name })),
     metrics: metrics.map(name => ({ name })),
     ...(dimensions.includes('eventName') && {
       dimensionFilter: {
-        filter: { fieldName: 'eventName', inListFilter: { values: [...keyEventNames, 'page_view'] } },
+        filter: { fieldName: 'eventName', inListFilter: { values: events } },
       },
     }),
     limit: '30000',
@@ -300,14 +303,15 @@ async function main() {
   for (const window of windows.filter(({ label }) => ['last28', 'previous28'].includes(label))) {
     const range = { ...window };
     conversions[window.label] = range;
-    for (const [name, dimensions, metrics] of [
+    for (const [name, dimensions, metrics, events] of [
       ['events', ['eventName'], ['eventCount', 'sessions', 'totalUsers']],
       ['pages', ['pagePath', 'eventName'], ['eventCount', 'totalUsers']],
       ['actions', ['landingPage', 'eventName'], ['eventCount', 'sessions']],
+      ['growth', ['sessionSource', 'sessionMedium', 'landingPage', 'eventName'], ['eventCount', 'sessions'], growthEvents],
       ['visits', ['landingPage', 'newVsReturning'], ['sessions', 'engagedSessions']],
     ]) {
       try {
-        range[name] = await conversionReport(propertyId, window, dimensions, metrics);
+        range[name] = await conversionReport(propertyId, window, dimensions, metrics, events);
       } catch {
         conversionWarnings.push(`${name} unavailable for ${window.label}`);
       }

@@ -20,6 +20,7 @@ test('Indexed inline form, retry, pending confirmation and accessible hosted fal
   await context.route('**/*', async route => {
     const request = route.request();
     const url = new URL(request.url());
+    if (url.href === origin + '/api/extension-status/') return route.fulfill({ json: {} });
     if (url.origin === origin) {
       const path = 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
       return route.fulfill({ path, headers: { 'Content-Security-Policy': headers.value } });

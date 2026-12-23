@@ -160,7 +160,8 @@ function buildRouteLastmodMap() {
   const latestBlogDate = maxDate(blogPosts.map((p) => p.lastUpdatedDate));
   const latestGuideDate = maxDate(guides.map((g) => g.lastUpdatedDate));
 
-  addRouteDate('/', latestPromptDate);
+  addRouteDate('/', maxDate([latestPromptDate, parseDate('2026-12-22')]));
+  addRouteDate('/research/prompt-fields', parseDate('2026-12-22'));
   addRouteDate('/prompts', latestPromptDate);
   addRouteDate('/blog', latestBlogDate);
   addRouteDate('/guides', latestGuideDate);

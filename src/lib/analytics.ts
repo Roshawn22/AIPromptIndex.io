@@ -1,5 +1,7 @@
+import type { growthEvents } from './growth-events.mjs';
+
 type EventType =
-  | 'extension_cta_click'
+  | (typeof growthEvents)[number]
   | 'newsletter_cta_clicked'
   | 'newsletter_signup_success'
   | 'newsletter_signup_existing'

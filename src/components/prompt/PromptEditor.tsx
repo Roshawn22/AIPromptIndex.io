@@ -1,3 +1,4 @@
+import { useCopyOffer } from './useCopyOffer';
 import { useEffect, useRef, useState } from 'react';
 import { promptParts, type Template } from '../../lib/library';
 import { checkVariableFit } from '../../lib/assist';
@@ -14,6 +15,7 @@ export default function PromptEditor({
   builder?: boolean;
   toolUrl?: string;
 }) {
+  const { copied, offer } = useCopyOffer();
   const [values, setValues] = useState<Record<string, string>>({});
   const [hints, setHints] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState('');
@@ -24,7 +26,7 @@ export default function PromptEditor({
     for (const [name, input] of fields.current) {
       if (input.value) early[name] = input.value;
     }
-    if (Object.keys(early).length) setValues(current => ({ ...early, ...current }));
+    if (Object.keys(early).length) setValues((current) => ({ ...early, ...current }));
   }, []);
   const parts = promptParts(p, values);
   const text = parts.map((part) => part.text).join('');
@@ -74,7 +76,7 @@ export default function PromptEditor({
             value={values[v.name] ?? ''}
             onChange={(e) => {
               const value = e.currentTarget.value;
-              setValues(current => ({ ...current, [v.name]: value }));
+              setValues((current) => ({ ...current, [v.name]: value }));
             }}
             onFocus={() => setEditing(v.name)}
             onBlur={(e) => {
@@ -101,12 +103,13 @@ export default function PromptEditor({
         </button>
         {count > 0 && (
           <span data-custom>
-            <Copy p={p} text={text} />
+            <Copy p={p} text={text} onSuccess={() => copied(p.slug)} />
           </span>
         )}
       </div>
     </section>
   );
+  const suggestion = offer(p.slug);
   const output = (
     <div className="output">
       {!builder && p.variables.length > 0 && (
@@ -120,7 +123,12 @@ export default function PromptEditor({
           <Icon name="down" />
         </button>
       )}
-      <PromptBox p={p} text={text} title={builder ? 'Preview & Copy' : 'Prompt'}>
+      <PromptBox
+        onSuccess={() => copied(p.slug)}
+        p={p}
+        text={text}
+        title={builder ? 'Preview & Copy' : 'Prompt'}
+      >
         {parts.map(({ name, text }, i) =>
           name ? (
             <button
@@ -137,18 +145,21 @@ export default function PromptEditor({
           ),
         )}
       </PromptBox>
+      {suggestion}
       <div className="between actions">
         <More href={builder ? '/prompts/' + p.slug + '/' : '/prompt-builder/?prompt=' + p.slug}>
           {builder ? 'View full prompt page' : 'Prompt Builder'}
         </More>
-        <a
-          className="inline sm link"
-          href="/extension/"
-          data-extension-placement={builder ? 'prompt-builder' : 'prompt-detail'}
-        >
-          <Icon name="panel" />
-          AI Prompt Index for Chrome
-        </a>
+        {!suggestion && (
+          <a
+            className="inline sm link"
+            href="/extension/"
+            data-extension-placement={builder ? 'prompt-builder' : 'prompt-detail'}
+          >
+            <Icon name="panel" />
+            AI Prompt Index for Chrome
+          </a>
+        )}
         {toolUrl && (
           <a
             className="inline sm link"
