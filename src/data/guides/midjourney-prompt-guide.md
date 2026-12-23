@@ -5,7 +5,7 @@ metaDescription: "Learn how to write Midjourney prompts with 10 examples, a ligh
 description: "Write a Midjourney prompt from scratch, compare two lighting setups and adapt older prompt examples to V9."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
-updatedDate: 2026-12-19
+updatedDate: 2026-12-23
 difficulty: "intermediate"
 tags:
   - midjourney
@@ -39,6 +39,8 @@ Blue enamel mug on a plain oak desk, direct afternoon sun from the left, eye-lev
 ```
 
 Compare the edge of the shadow under the handle. Does the second image have a sharper edge? Keep the wording for the lighting you prefer. To adapt the shot for a vertical poster, remove “square crop” and change `--ar 1:1` to `--ar 4:5`. Leave space above the mug for the headline.
+
+To practice reading the direction of light, [compare two mug shadows side by side](/best/image-generation-prompts/#lighting). We used OpenAI image generation for that example. Try the same setup in Midjourney and check whether the handle stays on the right.
 
 Midjourney made V9 the default on December 9, 2026. An older prompt can still contain unsupported parameters. Check the [official model compatibility table](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version) if a job fails. For a different starting image, browse the [Midjourney prompt templates](/tools/midjourney/).
 

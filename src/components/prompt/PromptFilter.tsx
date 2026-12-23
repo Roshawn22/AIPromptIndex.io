@@ -6,7 +6,7 @@ import { TOOL_DISPLAY_NAMES as tools, CATEGORY_DISPLAY_NAMES as cats } from '../
 import { dailyPrompt, type Entry } from '../../lib/library';
 import { trackEvent, trackPromptView, trackSearchResults } from '../../lib/analytics';
 import Icon from '../ui/Icon';
-import { Bookmark, Favorites, useFavorites } from './Favorites';
+import { Bookmark, BrowserLibrary, Favorites, useFavorites } from './Favorites';
 import { Select, Search, Tag, Copy, Highlight, More } from './Controls';
 import QuickStart from './QuickStart';
 
@@ -123,6 +123,10 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
     if (!ready || !library || view === 'all') return;
     trackEvent(view === 'saved' ? 'saved_library_opened' : 'recent_library_opened');
   }, [ready, library, view]);
+  const emptyLibrary = (saved && favorites.ready && !favorites.items.length) ||
+    (recent && !favorites.recent.length);
+  const showSaved = favorites.ready && favorites.items.length > 0;
+  const showRecent = !favorites.paused && favorites.recent.length > 0;
   const choices = {
     tool: { '': 'All Tools', ...tools },
     category: { '': 'All Categories', ...cats },
@@ -329,7 +333,14 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
         <div className="overview between">
           <div>
             <h1 className="display">The AI Prompt Library</h1>
-            <p>Try a starter below or search the library. Copy your prompt and paste it into your AI chat.</p>
+            {showSaved || showRecent ? (
+              <nav className="return-links inline sm" aria-label="Return to your prompts">
+                {showSaved && <a className="link" href="/prompts/?saved=1">Saved prompts</a>}
+                {showRecent && <a className="link" href="/prompts/?recent=1">Recently viewed</a>}
+              </nav>
+            ) : (
+              <p>Choose a prompt and paste it into your chat.</p>
+            )}
             <a className="library-extension inline link sm" href="/extension/" data-extension-placement="library-search">
               <Icon name="panel" /> Try the Chrome extension <Icon name="arrow" />
             </a>
@@ -477,7 +488,12 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
                       : 'No matching prompts'}
                 </h2>
                 <div>
-                  {active ? (
+                  {emptyLibrary ? (
+                    <>
+                      {saved && <p>Choose the bookmark beside a prompt to find it here next time.</p>}
+                      <button className="btn secondary" onClick={() => setState(initial)}>Browse all prompts</button>
+                    </>
+                  ) : active ? (
                     <button className="btn secondary" onClick={reset}>Clear filters</button>
                   ) : (
                     <button className="btn secondary" onClick={() => setState(initial)}>Browse all prompts</button>
@@ -517,7 +533,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
 }
 export default function PromptFilter(props: Props) {
   return props.home ? (
-    <Filters {...props} />
+    <BrowserLibrary><Filters {...props} /></BrowserLibrary>
   ) : (
     <Favorites>
       <Filters {...props} />

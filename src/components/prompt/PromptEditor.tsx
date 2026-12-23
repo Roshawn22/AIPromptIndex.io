@@ -1,3 +1,4 @@
+import { chromeExamples } from '../../lib/chrome-workflows';
 import example from './remover-example.json';
 import { useCopyOffer } from './useCopyOffer';
 import { useEffect, useRef, useState } from 'react';
@@ -6,6 +7,12 @@ import { checkVariableFit } from '../../lib/assist';
 import { TOOL_DISPLAY_NAMES as tools } from '../../lib/constants';
 import Icon from '../ui/Icon';
 import { Copy, More, PromptBox } from './Controls';
+
+const guideExample = {
+  AUDIENCE: 'People who write on the go',
+  FORMAT: 'Product update',
+  DRAFT: 'Our latest innovation empowers creators to unlock seamless productivity wherever inspiration strikes. You can save a draft offline. It syncs when you reconnect.',
+};
 
 export default function PromptEditor({
   p,
@@ -20,6 +27,7 @@ export default function PromptEditor({
   const [values, setValues] = useState<Record<string, string>>({});
   const [hints, setHints] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState('');
+  const chromeExample = chromeExamples.find(item => item.slug === p.slug);
   const remover = p.slug === 'ai-slop-remover';
   type Field = HTMLInputElement | HTMLTextAreaElement;
   const fields = useRef(new Map<string, Field>());
@@ -29,8 +37,12 @@ export default function PromptEditor({
     for (const [name, input] of fields.current) {
       if (input.value) early[name] = input.value;
     }
-    if (Object.keys(early).length) setValues((current) => ({ ...early, ...current }));
-  }, []);
+    if (Object.keys(early).length) {
+      setValues((current) => ({ ...early, ...current }));
+    } else if (remover && !builder && location.hash === '#guide-example') {
+      setValues(guideExample);
+    }
+  }, [remover, builder]);
   const parts = promptParts(p, values);
   const text = parts.map((part) => part.text).join('');
   const filled = (name: string) => Boolean(values[name]?.trim());
@@ -88,11 +100,12 @@ export default function PromptEditor({
         </div>
       )}
       {remover && (
-        <div className="draft-guide sm">
-          <p>
-            Paste the full draft, including paragraph breaks. Copy the filled prompt into your chat, then
-            check names, figures and quotes against your original.
-          </p>
+        <div className="draft-guide sm" id={builder ? undefined : 'guide-example'}>
+          {values.DRAFT === guideExample.DRAFT ? (
+            <p role="status">Example ready. Copy the prompt into your chat. Check that the edit keeps both offline saving and syncing on reconnect.</p>
+          ) : (
+            <p>Paste your draft with paragraph breaks. Copy the filled prompt into your chat, then check names, figures and quotes against your original.</p>
+          )}
           <button
             type="button"
             className="link"
@@ -105,7 +118,7 @@ export default function PromptEditor({
             Try a sample draft
           </button>
           <details>
-            <summary>See a worked edit</summary>
+            <summary>See a separate email example</summary>
             <strong>Original</strong>
             <p>{example.fields.DRAFT}</p>
             <strong>Revision</strong>
@@ -212,11 +225,11 @@ export default function PromptEditor({
         {!suggestion && (
           <a
             className="inline sm link"
-            href="/extension/"
+            href={chromeExample ? `/extension/#${chromeExample.anchor}` : '/extension/'}
             data-extension-placement={builder ? 'prompt-builder' : 'prompt-detail'}
           >
             <Icon name="panel" />
-            AI Prompt Index for Chrome
+            {chromeExample?.link ?? 'AI Prompt Index for Chrome'}
           </a>
         )}
         {toolUrl && (

@@ -28,7 +28,7 @@ interface FavoritesState {
 const empty = { guest: [] as string[], recent: [] as string[], paused: false, unavailable: false };
 const Context = createContext<FavoritesState>({ ...empty, items: [], ready: false });
 
-function BrowserLibrary({
+export function BrowserLibrary({
   children,
   cloud,
   signIn,

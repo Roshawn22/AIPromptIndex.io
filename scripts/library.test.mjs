@@ -200,3 +200,48 @@ test('library openings and successful row and preview copies are scoped to their
   const extras = await page.evaluate(() => window.dataLayer.filter(e => e[0] === 'event' && e[1].includes('_library_')).map(e => Object.keys(e[2])));
   for (const row of extras) assert.deepEqual(row.sort(), ['localization_pilot','site_locale']);
 });
+
+test('return shortcuts respect stored activity, paused history and empty lists', async (t) => {
+  const page = await setup(t);
+  const home = async () => {
+    await page.goto(site + '/');
+    await page.locator('astro-island:not([ssr]) .quick-start').waitFor();
+  };
+  await home();
+  assert.equal(await page.locator('.return-links').count(), 0);
+  await page.goto(site + detail);
+  await page.locator('.detail-head .save').click();
+  await page.waitForSelector('.detail-head .save[aria-pressed=true]');
+  await home();
+  await page.locator('.return-links a[href="/prompts/?recent=1"]').click();
+  await page.getByText('Pause history').click();
+  await page.getByText('Resume history').waitFor();
+  await home();
+  await page.locator('.return-links a[href="/prompts/?saved=1"]').waitFor();
+  assert.equal(await page.locator('.return-links a').count(), 1);
+  await page.locator('.return-links a').click();
+  await page.locator('.result .save[aria-pressed=true]').first().click();
+  await page.getByText('No saved prompts').waitFor();
+  await page.locator('.empty button').click();
+  await page.locator('.result').first().waitFor();
+  assert.ok(!new URL(page.url()).searchParams.has('saved'));
+});
+
+test('the guide opens a filled, editable example and the blank route stays blank', async (t) => {
+  const page = await setup(t);
+  await page.goto(site + '/guides/remove-ai-slop-from-writing/');
+  await page.locator('a[href="/prompts/ai-slop-remover/#guide-example"]').click();
+  await page.getByText(/Example ready/).waitFor();
+  await page.locator('[data-custom] button').click();
+  const text = await page.evaluate(() => window.clip);
+  assert.match(text, /save a draft offline. It syncs when you reconnect/);
+  assert.doesNotMatch(text, /\[(AUDIENCE|DRAFT|FORMAT)\]/);
+  await page.locator('textarea[name=DRAFT]').fill('Private revision');
+  await page.locator('[data-custom] button').click();
+  assert.match(await page.evaluate(() => window.clip), /Private revision/);
+  assert.ok(!await page.evaluate(() => JSON.stringify([localStorage,sessionStorage,window.dataLayer]).includes('Private revision')));
+  await page.goto(site + '/guides/remove-ai-slop-from-writing/');
+  await page.locator('a[href="/prompts/ai-slop-remover/"]').first().click();
+  await page.locator('astro-island:not([ssr]) .parameters').waitFor();
+  assert.equal(await page.locator('textarea[name=DRAFT]').inputValue(), '');
+});

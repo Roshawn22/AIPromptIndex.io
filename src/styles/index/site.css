@@ -428,3 +428,19 @@ html:has(.index-ui dialog[open]) {
 }
 .index-ui .copy-offer a { text-decoration: underline; text-underline-offset: 3px; }
 .index-ui .copy-offer button { min-height: 32px; }
+
+.index-ui .overview .return-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-weight: 600;
+}
+.index-ui .return-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@container page (width < 720px) {
+  .index-ui .catalog .overview { padding: 14px 0 8px; }
+  .index-ui .overview .quick-links { margin-top: 0; }
+  .index-ui .catalog .library { row-gap: 6px; }
+  .index-ui .catalog .category-strip { margin-top: 6px; padding-bottom: 6px; }
+  .index-ui .library .quick-start { margin-top: 6px; }
+  .index-ui .library .starter-preview { margin: 8px 0 12px; line-height: 1.42; }
+}

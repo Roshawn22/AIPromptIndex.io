@@ -36,7 +36,9 @@ Imagine a product team has confirmed just two facts. You can now save a draft of
 
 The original leaves a reader on a train guessing whether they can work without Wi-Fi. The edit names the action and explains when the draft reaches the server.
 
-**Try it on one paragraph.** Use the [AI Slop Detector](/prompts/ai-slop-detector/) to flag vague lines or the [AI Slop Remover](/prompts/ai-slop-remover/) to rewrite them. Paste your paragraph into the template, copy the filled prompt into your chat and check each new claim against your original.
+**Try it on one paragraph.** [Open this example in AI Slop Remover](/prompts/ai-slop-remover/#guide-example). The draft includes both confirmed facts. Copy the filled prompt into your chat and check whether the edit keeps the offline save and the sync when you reconnect.
+
+For your own text, [start with a blank draft](/prompts/ai-slop-remover/) or [use the AI Slop Detector](/prompts/ai-slop-detector/) to flag vague lines before editing.
 
 **A support email**
 

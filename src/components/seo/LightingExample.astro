@@ -1,0 +1,50 @@
+---
+import mug from '../../assets/research/mug-lighting.png';
+import { Image, getImage } from 'astro:assets';
+import { Copy } from '../prompt/Controls';
+
+const full = await getImage({ src: mug, format: 'webp', width: mug.width });
+const example = {
+  title: 'Mug lighting comparison',
+  category: 'image-generation',
+  tool: 'chatgpt',
+  slug: 'image-generation-prompts-mug-lighting',
+  promptText: 'Create a single wide landscape diptych, two equal square photographs touching edge to edge, no border or gutters, no text or labels. Both panels show the same plain matte teal ceramic mug centered on a pale gray tabletop against a seamless light gray background. The handle is on the right. Eye-level product photo, fixed camera, the entire mug visible with space on each side. Keep the mug, framing and background identical across panels. Change only the direction of a single hard light. Left panel: light from upper left, distinct cast shadow on tabletop to the right. Right panel: light from upper right, distinct cast shadow on tabletop to the left.',
+};
+---
+<section class="lighting" id="lighting" aria-labelledby="lighting-title">
+  <p class="sm">Product photography · Lighting exercise</p>
+  <h2 class="heading" id="lighting-title">Can you tell where the light is?</h2>
+  <p>Look at the shadow touching the base of each mug. Predict which way the light travels before checking the answer.</p>
+  <figure>
+    <a href={full.src} aria-label="Open the full-size mug comparison">
+      <Image src={mug} alt="Two teal mugs with handles facing right. The left mug casts a shadow to the right and the right mug casts one to the left." widths={[640, 1080, 1774]} sizes="(max-width: 720px) 100vw, 900px" format="webp" />
+    </a>
+    <figcaption class="sm">AI Prompt Index · One AI-generated image, December 23, 2026. Select the image to inspect both panels.</figcaption>
+  </figure>
+  <details>
+    <summary>Check the lighting and framing</summary>
+    <p><strong>Left panel.</strong> The bright edge is on the left. The tabletop shadow extends to the right, consistent with a light above and to the left.</p>
+    <p><strong>Right panel.</strong> The shadow reverses and the handle catches more light. Both handles still point right, so this goes beyond a simple mirror flip.</p>
+    <p><strong>What drifted?</strong> The second handle sits closer to the outer edge. Asking for a fixed camera did not keep the framing identical.</p>
+  </details>
+  <h3>Repeat the comparison</h3>
+  <p>Use the exact prompt below with a wide canvas. Record your image tool, model and settings. Try three runs. For each, check whether the shadows switch sides, both handles stay on the right and the margins match.</p>
+  <div class="prompt-box">
+    <div class="between">
+      <span class="sm">Original prompt</span>
+      <Copy client:load p={example} />
+    </div>
+    <pre class="code">{example.promptText}</pre>
+  </div>
+  <p class="sm">We generated both panels together using OpenAI image generation. A model version and seed were unavailable. This example shows how to inspect one result. It cannot estimate how often a model follows the instructions.</p>
+</section>
+<style>
+  .lighting { margin-bottom: var(--s6); scroll-margin-top: 6rem; }
+  .lighting p, figure, details, .prompt-box { margin: 14px 0; }
+  .lighting h3 { margin-top: 24px; font-size: 21px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: var(--panel); }
+  figcaption { margin-top: 8px; color: var(--body); }
+  .prompt-box .between { margin-inline: 14px; flex-wrap: wrap; gap: 8px; }
+  .code { padding: 16px; white-space: pre-wrap; }
+</style>

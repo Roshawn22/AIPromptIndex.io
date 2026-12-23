@@ -165,6 +165,8 @@ test('the first Chrome store click is counted separately from a demo visit', asy
   }
   await link.waitFor();
   assert.equal(await link.getAttribute('href'), 'https://chromewebstore.google.com/detail/' + storeId);
+  const workflowStore = page.getByRole('link', { name: 'View on Chrome Web Store' });
+  assert.equal(await workflowStore.getAttribute('href'), 'https://chromewebstore.google.com/detail/' + storeId);
   await link.click({ clickCount: 2 });
   const result = await events(page);
   assert.equal(result.filter((x) => x === 'post_copy_offer_store').length, 1);
@@ -279,4 +281,51 @@ test('teaching kit groups labels, counts distinct pairs and resets on mobile', a
   await check(10,640);
   assert.equal(await kit.locator('[download]').count(),6);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('starter copy fits the initial phone screen with and without return links', async t => {
+  const page = await setup(t, '/', 'control', true);
+  for (const width of [360, 390, 414]) {
+    await page.setViewportSize({width, height:800});
+    for (const returning of [false,true]) {
+      await page.evaluate(show => {
+        for (const key of ['aipi:recent:v1','aipi:saved:v1']) {
+          if (show) localStorage.setItem(key, JSON.stringify(['ai-slop-remover']));
+          else localStorage.removeItem(key);
+        }
+        window.dispatchEvent(new Event('aipi:library-change'));
+      }, returning);
+      await page.locator('.return-links').waitFor({state: returning ? 'visible' : 'hidden'});
+      await page.evaluate(() => document.fonts.ready);
+      const button = await page.locator('.quick-start .actions-row .btn').boundingBox();
+      assert.ok(button && button.y + button.height <= 800, String(width));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+});
+
+test('the lighting exercise copies the original prompt and serves an accessible comparison', async t => {
+  const page = await setup(t, '/best/image-generation-prompts/#lighting', 'control', true);
+  const exercise = page.locator('#lighting');
+  const img = exercise.locator('img');
+  await img.scrollIntoViewIfNeeded();
+  await img.evaluate(el => el.decode());
+  assert.match(await img.getAttribute('alt'), /shadow/);
+  await exercise.locator('summary').click();
+  await exercise.locator('astro-island:not([ssr]) button').click();
+  assert.equal(await page.evaluate(() => window.copied), await exercise.locator('pre').textContent());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('the three workflow links lead to the right Chrome examples', async t => {
+  const page = await setup(t, '/extension/', 'control', true);
+  for (const [slug, hash] of [['meeting-notes-summarizer','meetings'],['flashcard-generator','study'],['blog-post-outline-generator','demo']]) {
+    await page.goto(origin + '/prompts/' + slug + '/');
+    const href = await page.locator('[data-extension-placement="prompt-detail"]').getAttribute('href');
+    assert.equal(href, '/extension/#' + hash);
+    await page.goto(origin + href);
+    await page.locator('#' + hash).waitFor();
+    if (hash !== 'demo') assert.equal(await page.locator('#'+hash+' a').getAttribute('href'), '/prompt-builder/?prompt='+slug);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
 });

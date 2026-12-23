@@ -6,6 +6,8 @@ import Footer from '../components/global/Footer.astro';
 import ExtensionGallery from '../components/extension/ExtensionGallery.astro';
 import PromptSample from '../components/extension/PromptSample.astro';
 import Icon from '../components/ui/Icon';
+import { chromeExamples } from '../lib/chrome-workflows';
+import { workflows } from '../../extension/workflows.js';
 import { extensionStoreUrl } from '../lib/extension';
 
 // Match the submitted Chrome package even when the web catalog grows between releases.
@@ -75,15 +77,29 @@ const faq = {
     </div>
     <PromptSample />
   </section>
-  <ExtensionGallery />
-  <section class="band setup">
-    <h2 class="heading">From outline to final draft</h2>
-    <div>
-      <p>Enter a topic, audience and word count once. Copy the outline prompt into your AI chat. After the reply, choose Draft, then repeat with Review in the same chat.</p>
-      <p>You decide what to send. The extension never reads your conversation.</p>
-      <a class="sm link inline" href="/prompt-builder/?prompt=blog-post-outline-generator">Open Prompt Builder <Icon name="arrow" /></a>
+  <section class="band" aria-labelledby="workflows">
+    <h2 class="heading" id="workflows">Three ways to use the side panel</h2>
+    <p>Choose a workflow in Chrome. Paste each step into the same chat and wait for its reply. You decide what to send.</p>
+    <div class="workflow-grid">
+      {chromeExamples.map(({ slug, anchor, example }) => (
+        <article id={anchor === 'demo' ? 'writing' : anchor}>
+          <h3>{workflows[slug].title}</h3>
+          <p class="sm sequence">{workflows[slug].steps.join(' → ')}</p>
+          <p>{example}</p>
+          <a class="sm link inline" href={anchor === 'demo' ? '#demo' : '/prompt-builder/?prompt=' + slug}>
+            {anchor === 'demo' ? 'Try the writing demo' : anchor === 'meetings' ? 'Customize meeting notes' : 'Make flashcards'} <Icon name="arrow" />
+          </a>
+        </article>
+      ))}
+    </div>
+    <div class="workflow-next inline">
+      {store && <template data-store-live>
+        <a class="btn" href={store} data-extension-placement="extension-workflows">View on Chrome Web Store <Icon name="arrow" /></a>
+      </template>}
+      <a class="sm link" href="/prompt-builder/?prompt=blog-post-outline-generator">Open Prompt Builder</a>
     </div>
   </section>
+  <ExtensionGallery />
   <section class="band setup" id="help">
     <div>
       <h2 class="heading">Extension help</h2>
@@ -103,6 +119,15 @@ const faq = {
 </BaseLayout>
 
 <style>
+  .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); gap: 16px; margin-block: 22px; }
+  .workflow-grid article { display: flex; flex-direction: column; padding: 20px; border-radius: var(--panel); background: var(--wash); scroll-margin-top: 6rem; }
+  .workflow-grid article:target { outline: 2px solid var(--teal); }
+  .workflow-grid h3 { line-height: 1.25; font-size: 20px; }
+  .workflow-grid .sequence { font-weight: 600; color: var(--teal); }
+  .workflow-grid p { line-height: 1.55; margin: 10px 0; }
+  .workflow-grid a { margin-top: auto; min-height: 44px; }
+  .workflow-next { gap: 12px 22px; flex-wrap: wrap; }
+
   .extension-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);

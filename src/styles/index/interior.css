@@ -1762,3 +1762,5 @@
 .index-ui .draft-guide summary { cursor: pointer; color: var(--teal); }
 .index-ui .draft-guide strong { display: block; margin: 14px 0 4px; }
 .index-ui .draft-guide details p { white-space: pre-line; }
+
+#guide-example { scroll-margin-top: 5rem; }

@@ -1,4 +1,5 @@
 ---
+import LightingExample from './LightingExample.astro';
 import { Copy, Highlight } from '../prompt/Controls';
 import lessons from '../../data/seo/collection-lessons.json';
 import type { CollectionEntry } from 'astro:content';
@@ -33,6 +34,7 @@ const entries = lesson.examples.map(example => {
   ))}
   <a class="link sm" href={lesson.link}>{lesson.linkLabel} →</a>
 </section>
+{slug === 'image-generation-prompts' && <LightingExample />}
 <h2 class="heading" id="full-library">{lesson.more}</h2>
 <style>
   .lesson { margin-bottom: var(--s6); }
