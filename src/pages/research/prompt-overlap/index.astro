@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TeachingKit from '../../../components/seo/TeachingKit.astro';
 import Header from '../../../components/global/Header.astro';
 import Footer from '../../../components/global/Footer.astro';
 import rows from '../../../data/research/prompt-fields-2026-12-19.json';
@@ -35,6 +36,7 @@ const results = [1,2,3,4].map(min => groups.map(([name, group]) => {
         <h1>{title}</h1>
         <p class="lead">We compared every pair of templates in our 177-prompt catalog. Only <strong>640 of {fmt(pairs.length)} pairs</strong> share even one exact field name. That’s 4.1%.</p>
         <p>A saved answer under <code>AUDIENCE</code> might also work for <code>TARGET_AUDIENCE</code>. A tool that relies on exact spelling would miss that connection.</p>
+        <p><a href="#teaching-kit">Try the classroom exercise and download the kit</a></p>
       </div>
       <figure>
         <figcaption>Pairs with matching field names</figcaption>
@@ -85,6 +87,7 @@ const results = [1,2,3,4].map(min => groups.map(([name, group]) => {
         <p>Try this in class. Group the audience labels from the <a href="/research/prompt-fields/">original field study</a>. Which new matches would you trust with a saved answer?</p>
       </div>
     </section>
+    <TeachingKit />
     <p>Suggested citation · AI Prompt Index. <cite>{title}</cite> December 22, 2026. <a href={url}>{url}</a></p>
   </article>
   <Footer slot="footer" />

@@ -258,3 +258,25 @@ test('new collections have working copy examples and editable destinations on mo
   assert.match(await page.evaluate(() => window.copied), /Spoke Works/);
   assert.doesNotMatch(await page.evaluate(() => window.copied), /\[[A-Z_]+\]/);
 });
+
+test('teaching kit groups labels, counts distinct pairs and resets on mobile', async t => {
+  const page = await setup(t, '/research/prompt-overlap/', 'control', true);
+  const kit = page.locator('#teaching-kit');
+  const boxes = kit.locator('input');
+  const check = async (templates, pairs) => {
+    assert.equal(await kit.locator('[data-templates]').textContent(), String(templates));
+    assert.equal(await kit.locator('[data-pairs]').textContent(), String(pairs));
+    assert.equal(await kit.locator('[data-label]:visible').count(), templates);
+  };
+  await check(10,640);
+  await boxes.nth(0).check();
+  await check(16,695);
+  await boxes.nth(1).check();
+  await check(17,710);
+  await boxes.nth(2).check();
+  await check(18,725);
+  await kit.getByRole('button', { name: 'Reset to exact matches' }).click();
+  await check(10,640);
+  assert.equal(await kit.locator('[download]').count(),6);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});

@@ -4,7 +4,7 @@ import { useCopyOffer } from './useCopyOffer';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { TOOL_DISPLAY_NAMES as tools, CATEGORY_DISPLAY_NAMES as cats } from '../../lib/constants';
 import { dailyPrompt, type Entry } from '../../lib/library';
-import { trackPromptView, trackSearchResults } from '../../lib/analytics';
+import { trackEvent, trackPromptView, trackSearchResults } from '../../lib/analytics';
 import Icon from '../ui/Icon';
 import { Bookmark, Favorites, useFavorites } from './Favorites';
 import { Select, Search, Tag, Copy, Highlight, More } from './Controls';
@@ -29,7 +29,12 @@ const levels = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: '
 const initial = { q: '', tool: '', category: '', difficulty: '', sort: '', saved: false, recent: false, page: 1 };
 type State = typeof initial;
 
-function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () => void }) {
+type LibraryView = 'saved' | 'recent' | 'all';
+function recordLibraryCopy(view: LibraryView) {
+  if (view !== 'all') trackEvent(view === 'saved' ? 'saved_library_copied' : 'recent_library_copied');
+}
+
+function Preview({ p, daily, view, onClose }: { p: Entry; daily: boolean; view: LibraryView; onClose: () => void }) {
   const { copied, offer } = useCopyOffer();
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -80,7 +85,7 @@ function Preview({ p, daily, onClose }: { p: Entry; daily: boolean; onClose: () 
         <More href={'/prompts/' + p.slug + '/'}>View full prompt details</More>
         <Copy
           p={p}
-          onSuccess={() => copied(p.slug)}
+          onSuccess={() => { recordLibraryCopy(view); copied(p.slug); }}
           onFailure={() =>
             window.getSelection()?.selectAllChildren(modal.current!.querySelector('pre')!)
           }
@@ -113,6 +118,11 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
     rail = useRef<HTMLElement>(null);
   const favorites = useFavorites();
   const { q, tool, category, difficulty, sort, saved, recent } = state;
+  const view = saved ? 'saved' : recent ? 'recent' : 'all';
+  useEffect(() => {
+    if (!ready || !library || view === 'all') return;
+    trackEvent(view === 'saved' ? 'saved_library_opened' : 'recent_library_opened');
+  }, [ready, library, view]);
   const choices = {
     tool: { '': 'All Tools', ...tools },
     category: { '': 'All Categories', ...cats },
@@ -250,7 +260,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
       />
     );
   }
-  const dialog = preview && <Preview {...preview} onClose={() => setPreview(undefined)} />;
+  const dialog = preview && <Preview {...preview} view={view} onClose={() => setPreview(undefined)} />;
   const search = <Search value={q} onChange={(q) => update({ q })} />;
   const filterToggle = (
     <button
@@ -374,7 +384,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
           ) : (
             <>
               {library && (
-                <LibraryTools prompts={prompts} view={saved ? 'saved' : recent ? 'recent' : 'all'}
+                <LibraryTools prompts={prompts} view={view}
                   select={(view) => update({ saved: view === 'saved', recent: view === 'recent', sort: '' })} />
               )}
               <div className="listing-controls">
@@ -414,7 +424,7 @@ function Filters({ prompts, home, library, fixedTool, fixedCategory, countLabel 
           )}
           <div className="results" aria-live="polite">
             {matches.slice(start, start + 8).map((p) => {
-              const copy = <Copy small p={p} onSuccess={() => copied(p.slug)} onFailure={() => setPreview({ p, daily: false })} />;
+              const copy = <Copy small p={p} onSuccess={() => { recordLibraryCopy(view); copied(p.slug); }} onFailure={() => setPreview({ p, daily: false })} />;
               return (
                 <article className="result" key={p.slug}>
                   <div className="prompt-summary">

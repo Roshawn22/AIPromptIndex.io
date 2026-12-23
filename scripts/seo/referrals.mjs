@@ -4,7 +4,7 @@ const sources = [
   'bard.google.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'copilot.microsoft.com',
   'aitoolindex.io', 'smartbiztools.io', 'curatahub.com', 'nosignuptools.com', 'findaitools.app',
   'duososo.com', 'authoraz.com', 'aifreelist.com', 'futuretools.io', 'toolocate.com', 'qwenai.site',
-  'ku.edu', 'ttu.edu',
+  'ku.edu', 'ttu.edu', 'udel.edu', 'duke.edu', 'upenn.edu',
   'github', 'github.com', 'colab.research.google.com', 'extpose.com', 'find-extensions.com',
   'datascienceweekly.org', 'datascienceweekly.substack.com', 'data-is-plural.com',
   'flowingdata.com', 'techradar.com', 'content-technologist.com',

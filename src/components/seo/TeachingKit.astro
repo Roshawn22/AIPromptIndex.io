@@ -1,0 +1,107 @@
+---
+import rows from '../../data/research/prompt-fields-2026-12-19.json';
+import { compareFields } from '../../lib/prompt-research';
+
+const base = '/research/prompt-overlap/';
+const labels = ['AUDIENCE', 'TARGET_AUDIENCE', 'AUDIENCE_TYPE', 'AUDIENCE_DESCRIPTION'];
+const examples = rows.filter(r => r.fields.some(name => labels.includes(name)));
+const counts = Array.from({length:8}, (_, mask) => {
+  const selected = labels.filter((_, i) => !i || (mask & (1 << (i - 1))));
+  const grouped = rows.map(r => ({
+    ...r, fields: r.fields.map(field => selected.includes(field) ? 'AUDIENCE' : field),
+  }));
+  return compareFields(grouped).filter(p => p.shared.length).length;
+});
+---
+<section class="kit" id="teaching-kit" aria-labelledby="kit-title">
+  <div>
+    <p class="eyebrow">Classroom activity · 15 minutes</p>
+    <h2 id="kit-title">Would you reuse this answer?</h2>
+    <p>Both the <a href="/prompts/homework-mistake-finder/">Homework Mistake Finder</a> and the <a href="/prompts/storytelling-brand-narrative/">Brand Storytelling Narrative Creator</a> ask for <code>PROBLEM</code>. Try “Solve 3x + 2 = 11” in each. What information does the second task need instead?</p>
+    <p>Now test the reverse. Can different names ask for the same information? Predict how many more templates you’ll find if you group all four audience labels.</p>
+    <h3>Take this to class</h3>
+    <div class="files">
+      <a href={base+'student.pdf'} download>Student worksheet (PDF)</a>
+      <a href={base+'instructor.pdf'} download>Instructor key (PDF)</a>
+      <a href={base+'pairs.csv'} download>15,576 pairs (CSV)</a>
+      <a href="/research/prompt-fields/2026-12-19.csv" download>177 templates (CSV)</a>
+    </div>
+    <p class="sm">No account or AI service needed. For a spreadsheet exercise, filter <code>shared_count</code> to 1 or more. Compare the fraction of matches for <code>same_category</code> values 1 and 0, using each group’s own total.</p>
+    <details>
+      <summary>Cite this study</summary>
+      <p>AI Prompt Index. (2026, December 22). <cite>How often do prompts share a field?</cite> https://aipromptindex.io/research/prompt-overlap/</p>
+      <p><a href={base+'study.bib'} download>BibTeX</a> · <a href={base+'study.ris'} download>RIS</a></p>
+    </details>
+  </div>
+  <div class="lab" data-counts={JSON.stringify(counts)}>
+    <h3>Change the matching rule</h3>
+    <p>Start with <code>AUDIENCE</code>. Choose other labels to treat as equivalent throughout the catalog.</p>
+    <fieldset>
+      <legend class="sr-only">Include related field names</legend>
+      {labels.slice(1).map((name,i) => <label>
+        <input type="checkbox" value={name} data-bit={1 << i} />
+        <code>{name}</code>
+      </label>)}
+    </fieldset>
+    <div class="totals" aria-live="polite" aria-atomic="true">
+      <div><strong data-templates>{examples.filter(r => r.fields.includes('AUDIENCE')).length}</strong> audience templates</div>
+      <div><strong data-pairs>{counts[0]}</strong> matching pairs</div>
+    </div>
+    <p class="sm">A pair counts once if it shares any name after grouping. All other labels still use exact matches.</p>
+    <ul>
+      {examples.map(row => {
+        const label = row.fields.find(field => labels.includes(field))!;
+        return <li data-label={label} hidden={label !== 'AUDIENCE'}>
+          <a href={row.url}>{row.title}</a>
+          <code>{label}</code>
+        </li>;
+      })}
+    </ul>
+    <button type="button" class="link">Reset to exact matches</button>
+    <noscript>Download the worksheet and CSV files to complete this activity without JavaScript.</noscript>
+  </div>
+</section>
+<script>
+  const lab = document.querySelector<HTMLElement>('#teaching-kit .lab')!;
+  const boxes = [...lab.querySelectorAll<HTMLInputElement>('input')];
+  const counts = JSON.parse(lab.dataset.counts!);
+  function refresh() {
+    const selected = boxes.filter(box => box.checked);
+    const allowed = new Set(['AUDIENCE', ...selected.map(box => box.value)]);
+    const mask = selected.reduce((n, box) => n | Number(box.dataset.bit), 0);
+    const items = [...lab.querySelectorAll<HTMLElement>('[data-label]')];
+    for (const item of items) item.hidden = !allowed.has(item.dataset.label!);
+    lab.querySelector('[data-templates]')!.textContent = String(items.filter(item => !item.hidden).length);
+    lab.querySelector('[data-pairs]')!.textContent = String(counts[mask]);
+  }
+  lab.addEventListener('change', refresh);
+  lab.querySelector('button')!.addEventListener('click', () => {
+    for (const box of boxes) box.checked = false;
+    refresh();
+    boxes[0].focus();
+  });
+  refresh();
+</script>
+<style>
+  .kit { display:grid; grid-template-columns:1fr 1fr; gap:clamp(25px,6vw,92px); padding:48px 0; border-bottom:1px solid var(--line); scroll-margin-top:6rem; }
+  .kit>div { min-width:0 }
+  .eyebrow { margin:0 0 12px; font:500 12px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--teal) }
+  h2,h3 { font:600 29px/1.18 var(--display);letter-spacing:-.035em }
+  h3 { font-size:22px }
+  p+h3 { margin-top:28px }
+  p,details { margin-top:14px; color:var(--body) }
+  a,button,summary { color:var(--teal); font-weight:600; cursor:pointer }
+  a,button { text-decoration:underline; text-underline-offset:3px }
+  .files { display:grid; margin-top:14px; gap:10px }
+  .lab { background:var(--wash); padding:clamp(16px,3vw,32px); border-radius:18px }
+  fieldset { border:0; padding:0; margin:12px 0; min-width:0 }
+  label { display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer }
+  code { font:500 13px var(--mono) }
+  input { appearance:auto; width:18px;height:18px;accent-color:var(--teal);flex-shrink:0 }
+  .totals { display:grid; grid-template-columns:1fr 1fr;gap:12px;font-size:14px }
+  strong { display:block;font:600 36px/1.1 var(--display);color:var(--deep) }
+  ul { list-style:none; padding:0; margin:14px 0;max-height:15rem;overflow:auto }
+  li { padding:10px 4px;border-top:1px solid var(--line) }
+  li code { display:block;margin-top:5px;color:var(--body) }
+  @media(max-width:780px){.kit{grid-template-columns:minmax(0,1fr)}}
+</style>

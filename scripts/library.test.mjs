@@ -176,3 +176,27 @@ test('the homepage preview can save a template without interrupting the copy exp
   await dialog.locator('.copied').waitFor();
   assert.ok((await events(page)).includes('prompt_copied'));
 });
+
+test('library openings and successful row and preview copies are scoped to their view', async t => {
+  const page = await setup(t);
+  await page.goto(site + detail);
+  await page.locator('.detail-head .save').click();
+  await page.waitForSelector('.detail-head .save[aria-pressed=true]');
+  await page.goto(site + library + '?saved=1');
+  const result = page.locator('.result').first();
+  await page.locator('.personal-library [data-saved-only][aria-pressed=true]').waitFor();
+  await result.locator('.copy-action').click();
+  await page.getByRole('button', { name: /^Recent / }).click();
+  await result.locator('.title').click();
+  const copy = page.getByRole('dialog').locator('.dialog-foot .btn');
+  await page.evaluate(() => { window.denyCopy = true; });
+  await copy.click();
+  assert.ok(!(await events(page)).includes('recent_library_copied'));
+  await page.evaluate(() => { window.denyCopy = false; });
+  await copy.click();
+  assert.deepEqual((await events(page)).filter(name => name.includes('_library_')), [
+    'saved_library_opened', 'saved_library_copied', 'recent_library_opened', 'recent_library_copied',
+  ]);
+  const extras = await page.evaluate(() => window.dataLayer.filter(e => e[0] === 'event' && e[1].includes('_library_')).map(e => Object.keys(e[2])));
+  for (const row of extras) assert.deepEqual(row.sort(), ['localization_pilot','site_locale']);
+});
