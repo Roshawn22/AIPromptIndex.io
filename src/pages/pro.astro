@@ -12,6 +12,10 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
 <BaseLayout
   title="AI Prompt Index Pro for Chrome"
   description="Build custom workflows, reuse client profiles and sync private prompts with version history across your connected Chrome devices."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Pro', url: '/pro/' },
+  ]}
 >
   <StoreAvailability />
   <Header slot="header" accountInPage={enabled} />

@@ -23,10 +23,10 @@ const results = [1,2,3,4].map(min => groups.map(([name, group]) => {
   return { name, count, total: group.length, percent: count / group.length * 100 };
 }));
 ---
-<BaseLayout title={title} description={description} loadMonoFont
+<BaseLayout title={title} description={description} loadMonoFont publishedTime="2026-12-22"
   breadcrumbs={[{name:'Home',url:'/'},{name:'Prompt research',url:'/research/prompt-fields/'},{name:'Field overlap',url:path}]}
   jsonLd={{'@context':'https://schema.org','@type':'Article', headline:title,description,url,
-    datePublished:'2026-12-22',author:{'@type':'Organization',name:'AI Prompt Index',url:Astro.site?.href},
+    datePublished:'2026-12-22',author:{'@id':new URL('/#organization',url).href},
     isBasedOn:new URL('/research/prompt-fields/2026-12-19.json',url).href}}>
   <Header slot="header" />
   <article class="overlap">

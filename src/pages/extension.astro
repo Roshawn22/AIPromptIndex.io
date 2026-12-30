@@ -50,6 +50,10 @@ const faq = {
   title="AI Prompt Index for Chrome"
   description="Preview AI Prompt Index for Chrome. Find a template, fill in your details, and follow guided prompts for writing, meetings, and studying."
   jsonLd={faq}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Chrome Extension', url: '/extension/' },
+  ]}
 >
   <StoreAvailability />
   <Header slot="header" />

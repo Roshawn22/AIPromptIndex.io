@@ -37,6 +37,7 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
   description={description}
   ogImage={graphic}
   loadMonoFont
+  publishedTime={date}
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Prompt research', url: path }]}
   jsonLd={{
     '@context': 'https://schema.org',
@@ -46,7 +47,7 @@ const maxMedian = Math.max(...groups.flatMap(g => g.data.map(d => d.median)));
     description,
     url,
     datePublished: date,
-    creator: { '@type': 'Organization', name: 'AI Prompt Index', url: Astro.site?.href },
+    creator: { '@id': new URL('/#organization', url).href },
     isBasedOn: new URL('/catalog.json', url).href,
     variableMeasured: ['Field count per template', 'Field names'],
     distribution: downloads.map(d => ({

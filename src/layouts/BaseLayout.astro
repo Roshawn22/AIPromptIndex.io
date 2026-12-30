@@ -188,7 +188,7 @@ const allJsonLd = [
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
-    {localeAlternates ? (
+    {!noindex && (localeAlternates ? (
       <>
         <link rel="alternate" hreflang="en" href={new URL(localeAlternates.en, siteOrigin).toString()} />
         {localeAlternates.alternates.map((alternate) => (
@@ -201,7 +201,7 @@ const allJsonLd = [
         <link rel="alternate" hreflang="en" href={canonical} />
         <link rel="alternate" hreflang="x-default" href={canonical} />
       </>
-    ) : null}
+    ) : null)}
     {googleSiteVerification && (
       <meta name="google-site-verification" content={googleSiteVerification} />
     )}
