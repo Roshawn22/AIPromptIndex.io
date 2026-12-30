@@ -10,7 +10,7 @@ Per the audit rules, **no paid AI APIs were called and no credits were spent** d
 
 1. **Already-Paid AI Visibility Data (Ahrefs Brand Radar, pulled Dec 29, 2026 at 07:06 AM PT):** Real AI assistant citation/mention tracking already running under the existing Ahrefs Standard subscription (`brand-radar.json`), covering **5 custom non-branded prompts** across **ChatGPT, Perplexity, and Gemini** (monthly frequency; Claude, Copilot, Google AI Overviews, and Google AI Mode are currently toggled `off` in Brand Radar).
 2. **Rough Web-Search Indications (Ordinary Web Search, Dec 30, 2026 — NOT AI Answers):** Free Google-grounded web searches run solely to inspect which third-party lists, Reddit threads, directories, and competitors surface for buyer queries and branded searches. **These are explicitly labeled as web-search proxies and are NOT presented as ChatGPT/Claude/Perplexity answers.**
-3. **Full 3-Run × 3-Engine Multi-Prompt Baseline (Not Yet Run — Awaiting Approval):** The full method (sending all 12 money prompts to ChatGPT, Claude, and Perplexity **3 times each = 108 total runs**) has **not** been run yet. Section 5 provides the exact logging table and cost estimate so Roshawn can approve either a free manual run or a low-cost API run.
+3. **Approved manual baseline, 0 of 108 runs completed.** No connected tool provides the three consumer chat sessions with verifiable free access. The available API alternatives are outside the approved budget. The [run sheet](ai-visibility-template.csv) contains every question and repetition. Blank results mean unknown. Use a private copy for answers, label search use unknown when the interface gives no evidence, and capture all citations. Count the exact product separately from The Prompt Index. Report completed denominators separately by engine and intent (30 non-branded and 6 branded per engine when complete). A retrieval without a citation does not count.
 
 ---
 
@@ -45,20 +45,22 @@ Per the audit rules, **no paid AI APIs were called and no credits were spent** d
 
 ---
 
-## 3. Biggest-Gaps List (Ranked Where Brand Appears Least vs. Business Value)
+## 3. Questions to investigate first
 
-| Priority | Money Prompt ID | Question | Current Visibility | Why We Lose Today | Primary Fix Lever |
+These priorities use commercial relevance, site coverage and the limited external sample. Mention and citation rates for all twelve questions remain unknown.
+
+| Priority | Money Prompt ID | Question | Related evidence | Possible explanation | Candidate action |
 |---:|---|---|---|---|---|
-| **1** | **Q3** | Best prompt to remove generic AI phrasing ("AI slop") from writing | 0% cited (Perplexity retrieved 1× uncited); GSC clicks dropped 27→15 & 29→10 | Page starts with editor UI rather than a tight, directly quotable anti-slop ruleset + comparison; zero third-party links to the guide or prompt | On-site AEO rewrite (`04-proposed-copy-drafts.md`) + third-party listicle/Reddit/newsletter mentions |
-| **2** | **Q1** | Free high-quality AI prompt templates for work without signing up | 0% cited (Brand Radar & web proxy) | DR 0.8; absent from every "best free prompt libraries" listicle, directory, and Reddit mega-thread; `/`, `/best/free-ai-prompts/`, and `/best/best-ai-prompts/` compete with each other | Directory listings + listicle outreach + consolidate homepage/collection intent |
-| **3** | **Q6** | Best Chrome extension for AI prompt library across ChatGPT, Claude & Gemini (privacy-first) | 0% visibility; **no-JS HTML says "Coming soon"** | Pre-launch `StoreAvailability` hides live Chrome Web Store link from crawlers; zero extension roundups or AlternativeTo/SaaSHub listings; `0.1153` desktop CLS | Retire pre-launch banner + list on AlternativeTo/SaaSHub/Product Hunt + pitch extension comparison articles |
-| **4** | **Q5** | Free tool to check and improve an AI prompt without signing up | 0% cited (Brand Radar) | `/prompt-checker/` has only 11 internal in-links (absent from Header/Footer) and 1 external link; competitors (`coursiv.io`, `promptsera.com`) rank with richer checklist copy | Add `/prompt-checker/` to site nav/footer + expand answer-ready explanation + pitch prompt-tool roundups |
-| **5** | **Q7** | Free alternatives to AIPRM, PromptBase, and FlowGPT | 0% visibility (**no dedicated page**) | No on-site comparison page exists; not listed on AlternativeTo or SaaSHub as an alternative to AIPRM/PromptBase | Create honest comparison page (with approval) + submit to AlternativeTo & SaaSHub |
-| **6** | **Q2** | Best free ChatGPT prompts for writing, emails, and business | 0% AI citations; GSC pos 9–17 on free ChatGPT terms | 100% duplicate between `/tools/chatgpt/` and `/best/chatgpt-prompts/`; low CTR (`1.85%` on 703 imp) | Consolidate duplicate tool/best-of pair + tighten title/meta + answer-first examples |
-| **7** | **Q9** | Reusable AI prompts for unit tests & code reviews (Cursor/Copilot) | 0% cited (Brand Radar) | 3-way duplicate across `/tools/cursor/`, `/best/cursor-ai-prompts/`, `/prompts/cursor/coding/` (and same for Copilot); ChatGPT/Gemini cite GitHub repos (`prompts.chat`, `dev-prompts`, `vibe-coding-prompts`) and `r/ChatGPTCoding` | Consolidate triplicates + strengthen GitHub repo README/developer examples + dev community outreach |
-| **8** | **Q8** | Image generation prompts with aspect ratios, lighting & negative prompts | 0% cited (Brand Radar); GSC pos 14–19 (`stable diffusion`, `dall-e`) | 3-way duplicate across `/tools/*`, `/best/*`, `/prompts/{tool}/image-generation/`; AI engines cite visual guides (`openart.ai`, `fal.ai`, `getimg.ai`, `getpromptlibrary.com`) | Consolidate triplicates + add visual/lighting parameter examples |
+| **1** | **Q3** | Best prompt to remove generic AI phrasing ("AI slop") from writing | One uncited retrieval; GSC clicks dropped 27→15 & 29→10 | Page starts with editor UI rather than a tight, directly quotable anti-slop ruleset + comparison; zero third-party links to the guide or prompt | On-site AEO rewrite (`04-proposed-copy-drafts.md`) + third-party listicle/Reddit/newsletter mentions |
+| **2** | **Q1** | Free high-quality AI prompt templates for work without signing up | No citations in the related Brand Radar sample | DR 0.8; absent from sampled free-library roundups; `/`, `/best/free-ai-prompts/`, and `/best/best-ai-prompts/` compete with each other | Directory listings + listicle outreach + consolidate homepage/collection intent |
+| **3** | **Q6** | Best Chrome extension for AI prompt library across ChatGPT, Claude & Gemini (privacy-first) | Unknown; **no-JS HTML says "Coming soon"** | Pre-launch `StoreAvailability` hides live Chrome Web Store link from crawlers; zero extension roundups or AlternativeTo/SaaSHub listings; `0.1153` desktop CLS | Retire pre-launch banner + list on AlternativeTo/SaaSHub/Product Hunt + pitch extension comparison articles |
+| **4** | **Q5** | Free tool to check and improve an AI prompt without signing up | No citations in related sample | `/prompt-checker/` has only 11 internal in-links (absent from Header/Footer) and 1 external link; competitors (`coursiv.io`, `promptsera.com`) rank with richer checklist copy | Add `/prompt-checker/` to site nav/footer + expand answer-ready explanation + pitch prompt-tool roundups |
+| **5** | **Q7** | Free alternatives to AIPRM, PromptBase, and FlowGPT | Unknown (**no dedicated page**) | No on-site comparison page exists; not listed on AlternativeTo or SaaSHub as an alternative to AIPRM/PromptBase | Create honest comparison page (with approval) + submit to AlternativeTo & SaaSHub |
+| **6** | **Q2** | Best free ChatGPT prompts for writing, emails, and business | Unknown; GSC pos 9–17 on free ChatGPT terms | Same prompt set on `/tools/chatgpt/` and `/best/chatgpt-prompts/`; low CTR (`1.85%` on 703 imp) | Consolidate duplicate tool/best-of pair + tighten title/meta + answer-first examples |
+| **7** | **Q9** | Reusable AI prompts for unit tests & code reviews (Cursor/Copilot) | No citations in related sample | Same prompt set across `/tools/cursor/`, `/best/cursor-ai-prompts/`, `/prompts/cursor/coding/` (and same for Copilot); ChatGPT/Gemini cite GitHub repos (`prompts.chat`, `dev-prompts`, `vibe-coding-prompts`) and `r/ChatGPTCoding` | Consolidate triplicates + strengthen GitHub repo README/developer examples + dev community outreach |
+| **8** | **Q8** | Image generation prompts with aspect ratios, lighting & negative prompts | No citations in related sample; GSC pos 14–19 (`stable diffusion`, `dall-e`) | Same prompt set across `/tools/*`, `/best/*`, `/prompts/{tool}/image-generation/`; AI engines cite visual guides (`openart.ai`, `fal.ai`, `getimg.ai`, `getpromptlibrary.com`) | Consolidate triplicates + add visual/lighting parameter examples |
 | **9** | **B2** | What is AI Prompt Index vs. The Prompt Index & privacy check | Entity conflated in web search | Split brand naming (`AI Prompt Index` vs. `AIPromptIndex`), thin `/about/`, wrong `sameAs` (`aitoolindex.io`) | Standardize brand name + enrich `/about/` + fix `Organization` schema `sameAs` & `founder` |
-| **10** | **Q4 / Q10** | Claude prompting guide & Gemini productivity prompts | 0% AI citations; GSC pos 17–25 | Anthropic official docs + specialist 2026 Claude guides dominate; Gemini split across `/tools/gemini/` & `/best/gemini-prompts/` | Refresh Claude vs. ChatGPT guide for 2026 Claude practices + consolidate Gemini duplicate |
+| **10** | **Q4 / Q10** | Claude prompting guide & Gemini productivity prompts | Unknown; GSC pos 17–25 | Anthropic official docs + specialist 2026 Claude guides dominate; Gemini split across `/tools/gemini/` & `/best/gemini-prompts/` | Refresh Claude vs. ChatGPT guide for 2026 Claude practices + consolidate Gemini duplicate |
 
 ---
 
@@ -113,12 +115,12 @@ Pages that already mention competitors without mentioning AI Prompt Index are ra
 
 ## 5. Unrun Full 3×3 AI Visibility Baseline Plan & Cost Estimate
 
-To establish a rigorous statistical baseline across all 12 money prompts (`Q1–Q10`, `B1–B2`):
+To establish a repeatable directional baseline across all 12 money prompts (`Q1–Q10`, `B1–B2`):
 - **Scope:** `12 questions × 3 runs each × 3 engines (ChatGPT, Claude, Perplexity) = 108 runs` (plus optional Gemini & Copilot expansion).
 - **Option A — Zero-Cost Manual Baseline (using existing free/already-paid web chats):**
   - Run each of the 12 questions 3 times in fresh temporary/incognito sessions (with web search enabled where supported) in ChatGPT, Claude, and Perplexity.
-  - Time estimate: ~45–60 minutes for 108 runs; **$0 API spend**.
-- **Option B — Automated API Baseline (requires Roshawn's approval before enabling):**
+  - No API spend. Total time depends on session access, response length and free-plan rate limits.
+- **Option B — Automated API baseline deferred.** The following early planning estimates are unverified. Check model availability, token usage, search fees and provider rates before requesting a budget.
   - OpenAI Responses API with web search (`gpt-4o-mini` / `gpt-5-mini` + web_search tool): ~$0.01–$0.03 per search-enabled call → ~$0.36–$1.08 for 36 runs.
   - Anthropic Messages API with web search (`claude-haiku` / `claude-sonnet` + web search tool): ~$0.015–$0.03 per search-enabled call → ~$0.54–$1.08 for 36 runs.
   - Perplexity Sonar API (`sonar`): ~$0.005–$0.01 per call → ~$0.18–$0.36 for 36 runs.

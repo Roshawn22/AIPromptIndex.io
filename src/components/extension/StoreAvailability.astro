@@ -1,13 +1,15 @@
 <script>
   import { storeAvailable } from '../../lib/extension';
 
+  // The published listing is already in the HTML. Only change the UI on failure.
+  // ProAccount independently requires a positive response before enabling checkout.
   void storeAvailable().then(available => {
-    if (!available) return;
-    document.querySelectorAll('template[data-store-live]').forEach(template => {
-      if (template instanceof HTMLTemplateElement) {
-        template.replaceWith(template.content.cloneNode(true));
-      }
+    if (available) return;
+    document.querySelectorAll('a[data-store-link]').forEach(link => {
+      const status = document.createElement('span');
+      status.className = 'sm muted';
+      status.textContent = 'Store link unavailable';
+      link.replaceWith(status);
     });
-    document.querySelectorAll('[data-store-preview]').forEach(element => element.remove());
   });
 </script>

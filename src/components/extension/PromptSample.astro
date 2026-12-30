@@ -14,9 +14,9 @@ const fields = [
 <section class="prompt-sample" id="demo" aria-label="Interactive writing demo">
   <div class="between">
     <h2 class="inline"><img src="/favicon.svg" width="25" height="25" alt="" />{flow.title}</h2>
-    <button type="button" class="link sm reset-example" aria-label="Reset example" hidden>Reset</button>
+    <button type="button" class="link sm reset-example" aria-label="Reset example" inert>Reset</button>
   </div>
-  <div class="sample-fields" hidden>
+  <div class="sample-fields" inert>
     {fields.map(([name, label, value]) => (
       <label class="sm">{label}
         <input data-field={name} value={value} placeholder={value} autocomplete="off"
@@ -24,16 +24,16 @@ const fields = [
       </label>
     ))}
   </div>
-  <div class="stages" role="group" aria-label="Workflow step" hidden>
+  <div class="stages" role="group" aria-label="Workflow step" inert>
     {flow.steps.map((step, i) => (
       <button type="button" class="sm" aria-pressed={i === 0 ? 'true' : 'false'}>{i+1}. {step}</button>
     ))}
   </div>
   <div class="demo-output">
     <p class="sm" data-prompt id="sample-prompt" tabindex="-1" data-templates={JSON.stringify(prompts)}>{prompt.promptText}</p>
-    <button type="button" class="sm link expand" aria-controls="sample-prompt" aria-expanded="false" hidden>Show full prompt</button>
+    <button type="button" class="sm link expand" aria-controls="sample-prompt" aria-expanded="false" inert>Show full prompt</button>
   </div>
-  <div class="sample-actions between" hidden>
+  <div class="sample-actions between" inert>
     <button type="button" class="btn"><Icon name="copy" /><span>Copy prompt</span></button>
     <span class="sm" role="status"></span>
   </div>
@@ -69,7 +69,7 @@ const fields = [
     }
     let timer = 0;
     let revision = 0;
-    sample.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
+    sample.querySelectorAll<HTMLElement>('[inert]').forEach(el => el.inert = false);
 
     function setExpanded(open: boolean) {
       output.classList.toggle('collapsed', !open);
@@ -159,6 +159,19 @@ const fields = [
     box-shadow: 0 14px 44px #063f3510, 0 3px 9px #063f3508;
     scroll-margin-top: 20px;
     container-type: inline-size;
+  }
+  /* Keep the same four-line preview and controls before and after hydration.
+     No-script visitors get the full template without inactive controls. */
+  @media (scripting: none) {
+    .prompt-sample [inert] { display: none; }
+  }
+  @media (scripting: enabled) {
+    .prompt-sample:has(.sample-fields[inert]) [data-prompt] {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   }
   .prompt-sample .reset-example { min-width: 44px; }
   .prompt-sample .between { gap: 6px; flex-wrap: wrap; }

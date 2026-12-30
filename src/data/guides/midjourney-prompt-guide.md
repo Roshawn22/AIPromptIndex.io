@@ -19,7 +19,7 @@ faqs:
   - q: "Which Midjourney parameters matter most for beginners?"
     a: "Start with --ar (aspect ratio, like --ar 16:9 or --ar 4:5), --stylize / --s (controls how artistic the output is), --no (excludes unwanted elements), and --chaos (varies how different the four grid images are)."
   - q: "Where can I copy free Midjourney prompt templates?"
-    a: "Browse copy-ready Midjourney prompts with customizable variables on AIPromptIndex at /tools/midjourney/ or /best/midjourney-prompts/ — free with no login required."
+    a: "Browse copy-ready Midjourney prompts with customizable variables on AI Prompt Index at /tools/midjourney/ or /best/midjourney-prompts/ — free with no login required."
 ---
 
 Start with a subject you can picture. Add the setting, light and framing, then put Midjourney parameters at the end. Here are two versions of the same product shot you can try in the Imagine bar.

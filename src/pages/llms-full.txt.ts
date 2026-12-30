@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
   );
 
   const sections: string[] = [
-    '# AIPromptIndex — Full Prompt Catalog (llms-full.txt)',
+    '# AI Prompt Index — Full Prompt Catalog (llms-full.txt)',
     '',
     `> Canonical source: ${siteUrl}/`,
     `> Total prompts: ${prompts.length}`,

@@ -16,6 +16,8 @@ const enDir = path.join(process.cwd(), 'src/data/i18n/en');
 const read = (name) => JSON.parse(fs.readFileSync(path.join(enDir, name), 'utf8'));
 
 test('the rendered title appends the site name once, and the budget leaves room for it', () => {
+  assert.equal(renderedSeoTitle('AI Prompt Index Pro'), 'AI Prompt Index Pro');
+  assert.equal(renderedSeoTitle('Free templates | AI Prompt Index'), 'Free templates | AI Prompt Index');
   assert.equal(renderedSeoTitle('Prompts'), 'Prompts | AIPromptIndex');
   assert.equal(renderedSeoTitle('AIPromptIndex Library'), 'AIPromptIndex Library');
   assert.equal(renderedSeoTitle('x'.repeat(SEO_TITLE_BUDGET)).length, SEO_TITLE_MAX);

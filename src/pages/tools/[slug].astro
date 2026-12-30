@@ -73,14 +73,19 @@ const audienceMatches = audiencePages
 
 const currentYear = new Date().getFullYear();
 const topCategorySummary = topCategories.slice(0, 3).map((category) => category.name).join(', ');
-const seoTitle = tool.data.slug === 'claude' ? 'Claude Prompts for Study and Research' : `${prompts.length} Best Free ${tool.data.name} Prompts (${currentYear})`;
+const titles: Record<string, string> = {
+  claude: 'Claude Prompts for Study and Research',
+  chatgpt: `${prompts.length} Free ChatGPT Prompts & Templates | AI Prompt Index`,
+  'dall-e': `${prompts.length} DALL-E Prompts for Image Generation | AI Prompt Index`,
+};
+const seoTitle = titles[tool.data.slug] ?? `${prompts.length} Best Free ${tool.data.name} Prompts (${currentYear})`;
 const starters: Record<string, { description: string; intro: string }> = {
   claude: {
     description: 'Copy Claude prompts for studying from notes, checking claims and comparing drafts. Follow a source check, then adapt a template for your own project.',
     intro: 'Start with a short passage you can verify. Ask Claude to quote its evidence, check what the passage leaves open and revise any claim that goes too far.',
   },
   chatgpt: {
-    description: 'Copy free ChatGPT prompts for writing, planning and email. Fill in the blanks, then compare your draft with a worked example. No signup required.',
+    description: 'Copy free ChatGPT templates for writing, email, coding and business planning. Fill in the blanks in your browser without signing up.',
     intro: 'Try this free ChatGPT prompt with a few meeting notes. “Write a follow-up email in 100 words. List each decision, owner and due date. Mark missing details as unknown. Notes: [paste notes].” Check the names and dates before sending.',
   },
   gemini: {
@@ -206,6 +211,14 @@ const editorialResources = (editorialResourceMap[tool.data.slug] || [])
     <Fragment slot="beforeResults">
       {tool.data.slug === 'claude' && <PromptWorkshop slug="claude" />}
     </Fragment>
+    {tool.data.slug === 'dall-e' && (
+      <section class="band">
+        <h2 class="heading">How do you keep a series of images consistent?</h2>
+        <p class="editorial">Start with the subject, framing and light. For a bookshop poster, try “Watercolor of a corner bookshop at sunrise, viewed from across the street. Leave the upper third empty for a headline.”</p>
+        <p class="editorial">For the next poster, replace the bookshop with a bakery. Keep the viewpoint, lighting and blank space the same. Compare the two images before changing the palette or adding texture.</p>
+        <a class="link" href="/best/dall-e-art-prompts/">Choose an art style for your series</a>
+      </section>
+    )}
     <Fragment slot="related">
       <Links
         title={`Popular ${tool.data.name} Collections`}

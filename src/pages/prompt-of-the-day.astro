@@ -38,7 +38,7 @@ const formattedDate = today.toLocaleDateString('en-US', {
   title="Prompt of the Day"
   description={`Today's featured AI prompt: ${data.title}. Discover a new curated prompt every day.`}
   loadMonoFont={true}
-  noindex={true}
+  noindex="follow"
 >
   <Header slot="header" />
   <script is:inline set:html={dailyRedirectScript} />

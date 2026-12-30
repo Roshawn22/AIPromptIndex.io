@@ -11,10 +11,10 @@
 This playbook translates Nate Herk's AI-search workflow (*crawlability → measure buyer questions → compare cited sources → close on-site and third-party gaps*) into repeatable operating rules for AI Prompt Index.
 
 ### Core Principles (Initial Rules — Update Only After 2-Run Confirmed Wins)
-1. **One canonical URL per search intent.** Never maintain two or three URLs showing the exact same prompt list (e.g., `/tools/{tool}/`, `/best/{tool}-prompts/`, `/prompts/{tool}/{category}/`). Consolidate duplicates so internal links, backlinks, and click signals compound on one page.
+1. **Check search intent before consolidating.** Matching prompt sets trigger review. Compare queries, useful examples, external links and conversions before choosing a destination. Only the DALL-E pilot is approved.
 2. **Initial HTML must tell the complete truth.** Every prompt template, explanation, price (`$0` free vs. `$4.99/mo` Pro), and live Chrome Web Store CTA must appear in server-rendered/static HTML without JavaScript. Avoid client-swapped pre-launch banners that mislead crawlers and cause CLS.
-3. **Answer first, then customize.** AI engines retrieve passages from the top of a page before extracting deeper blocks. Priority pages should open with 2–3 self-contained sentences directly answering the buyer question (including honest "not a good fit for" caveats) before dropping users into interactive widgets.
-4. **One consistent brand entity everywhere.** Use one primary name (`AI Prompt Index`, pending approval) across visible copy, schema, GitHub, Chrome Web Store, and third-party directories, and keep `sameAs` strictly limited to official profiles of AI Prompt Index (not sister brands like AIToolIndex.io) to avoid conflation with similarly named competitors (`The Prompt Index`).
+3. **Answer first, then customize.** Priority pages should open with 2–3 self-contained sentences directly answering the buyer question (including honest "not a good fit for" caveats) before dropping users into interactive widgets.
+4. **One consistent brand entity everywhere.** Use one primary name (`AI Prompt Index`) across visible copy, schema, GitHub, Chrome Web Store, and third-party directories, and keep `sameAs` strictly limited to official profiles of AI Prompt Index (not sister brands like AIToolIndex.io) to avoid conflation with similarly named competitors (`The Prompt Index`).
 5. **Win third-party citations, not just on-page tweaks.** AI assistants answer most buyer questions by reading third-party lists, comparisons, directories, GitHub repositories, Reddit threads, and YouTube reviews. Pair every on-site improvement with legitimate distribution: open research datasets (`/research/prompt-fields/`, `/research/prompt-overlap/`), accurate directory/alternative listings, verifiable interactive demos, and honest community participation.
 6. **Keep dates, metrics, and reviews 100% honest.** Never fabricate reviews, quotes, or claims; never bump `lastmod` dates on rebuilds without a real content edit; request Chrome Web Store reviews only from all recent users neutrally with zero incentives.
 
@@ -36,7 +36,7 @@ This playbook translates Nate Herk's AI-search workflow (*crawlability → measu
 ### Step-by-Step Weekly Run Checklist (~30–45 Minutes Manual)
 
 1. **Recover latest encrypted automated reports (read-only, $0 extra cost):**
-   Follow `docs/seo/private-reports.md` to decrypt Monday's `seo-data-pull-<run>` and `seo-weekly-pull-<run>` artifacts into a private local temp directory (never commit decrypted reports to git).
+   Follow `docs/seo/private-reports.md` to decrypt Monday's `seo-data-pull-<run>` and `seo-weekly-<run>` artifacts into a private local temp directory (never commit decrypted reports to git).
 2. **Record Search & Traffic Scorecard (compare vs. prior Monday):**
    - **GSC (`gsc-pages.json`, `gsc-queries.json`, `gsc-page-queries.json`):** 28d clicks, impressions, CTR, weighted avg position; position 4–20 movers; cannibalization pairs check; branded query clicks/impressions.
    - **GA4 (`ga4-landing-pages.json`, `ga4-referrals.json`, `ga4-conversions.json`):** 28d organic sessions, engaged session rate, `(not set)` organic share, AI referral sessions by source (`chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com`), `prompt_copied`, `extension_cta_click`, `newsletter_signup_success`.
@@ -69,5 +69,5 @@ No automated AI-visibility polling workflow has been created or enabled. If Rosh
 
 | Week Ending (PT) | GSC 28d Clicks | GSC 28d Imp | GSC Avg Pos | GA4 Org Sess | GA4 AI Ref Sess | Ahrefs DR | Brand Radar Cited | Non-Branded AI Mention % | Branded AI Accuracy % | Active Experiments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **2026-12-28 (Baseline)** | 101 | 9,725 | 28.64 | 106 | 1 | 0.8 | 0 (1 uncited) | 0% *(Brand Radar 5 Qs; 3×3 unrun)* | Unknown *(web proxy conflated w/ The Prompt Index)* | EXP-001 (Draft PR #60) |
+| **2026-12-28 (Baseline)** | 101 | 9,725 | 28.64 | 106 | 1 | 0.8 | 0 (1 uncited) | Unknown (manual baseline unrun) | Unknown *(web proxy conflated w/ The Prompt Index)* | EXP-001 (Draft PR #60) |
 | *(Next week: 2027-01-04)* | — | — | — | — | — | — | — | — | — | — |

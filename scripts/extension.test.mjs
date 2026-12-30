@@ -263,7 +263,8 @@ test('Chrome discovery, screenshots, help and phone layout', async t => {
   await page.locator('[data-extension-placement=library-search]').click();
   await page.locator('.stages button').first().waitFor();
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://aipromptindex.io/extension/');
-  assert.match(await page.locator('.availability').innerText(), /Coming soon to the Chrome Web Store/);
+  assert.equal(await page.locator('.availability').innerText(), 'Free without an account.');
+  if (process.env.PUBLIC_PROMPT_EXTENSION_ID) await page.getByText('Store link unavailable').first().waitFor();
   assert.equal(await page.getByText(/Add to Chrome/).count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok((await page.locator('.stages').boundingBox()).y < 800);

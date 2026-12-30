@@ -257,34 +257,6 @@
     ]
   },
   {
-    "tool": "dall-e",
-    "category": "image-generation",
-    "title": "Best DALL-E Prompts for Image Generation",
-    "metaTitle": "Best DALL-E Image Prompts (2026)",
-    "metaDescription": "Curated DALL-E prompts for AI art, illustrations, product visuals, and graphic design. Ready to copy and paste.",
-    "keyword": "dall-e prompts for image generation",
-    "intro": "DALL-E by OpenAI delivers impressive image generation capabilities with a natural language interface that makes it accessible to everyone. Whether you need product mockups, social media graphics, or artistic illustrations, DALL-E can produce high-quality visuals from text descriptions alone. These curated DALL-E image generation prompts are optimized for the latest model and cover a variety of use cases including marketing assets, concept art, and photorealistic scenes. Each prompt includes style and composition details to help you get polished results quickly.",
-    "tips": [
-      "Be specific about composition, perspective, and lighting — DALL-E responds well to detailed spatial descriptions.",
-      "Include the intended use case in your prompt (social media post, website hero image) to get appropriately sized and styled results.",
-      "Use iterative prompting — start with a basic concept, then add details like textures, colors, and mood in follow-up generations."
-    ],
-    "faqs": [
-      {
-        "q": "What are the best DALL-E prompts for image generation?",
-        "a": "The best DALL-E prompts describe the subject, setting, style, mood, and technical details like lighting and perspective. Structured prompts like 'a watercolor painting of a cozy bookshop interior, warm lighting, afternoon sun through windows' produce the best results."
-      },
-      {
-        "q": "How do I get consistent images from DALL-E?",
-        "a": "Use detailed style descriptions and reference specific art movements or techniques in every prompt. Maintaining the same descriptive language across prompts helps produce a cohesive visual series."
-      },
-      {
-        "q": "Can DALL-E create images for commercial use?",
-        "a": "Yes, OpenAI grants full usage rights for images generated with DALL-E, including commercial use. Always review the current terms of service to stay compliant with any updates to their policy."
-      }
-    ]
-  },
-  {
     "tool": "claude",
     "category": "business",
     "title": "Best Claude Prompts for Business",

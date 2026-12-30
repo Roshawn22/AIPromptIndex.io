@@ -4,7 +4,7 @@ export const GET: APIRoute = async ({ site }) => {
   const siteUrl = (site?.toString() || 'https://aipromptindex.io').replace(/\/$/, '');
 
   const card = {
-    name: 'AIPromptIndex',
+    name: 'AI Prompt Index',
     description:
       'Curated library of free, copy-ready AI prompt templates with variable customization and canonical source links.',
     url: `${siteUrl}/`,
@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
         tools: [
           {
             name: 'search_prompts',
-            description: 'Search and filter AIPromptIndex prompts by query, tool, category, or difficulty.',
+            description: 'Search and filter AI Prompt Index prompts by query, tool, category, or difficulty.',
           },
           {
             name: 'get_prompt',

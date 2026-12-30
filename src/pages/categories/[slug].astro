@@ -80,8 +80,11 @@ const audienceMatches = audiencePages
 
 const topToolSummary = topTools.slice(0, 3).map((tool) => tool.name).join(', ');
 const lesson = category.data.slug === 'marketing' ? lessons.marketing : undefined;
-const seoTitle = lesson?.title ?? `AI Prompts for ${category.data.name}`;
-const seoDescription = lesson?.description ?? `Copy ${prompts.length} free AI prompts for ${category.data.name.toLowerCase()} across ${topToolSummary || 'leading AI tools'}. Customize variables and paste into your AI tool in seconds.`;
+const writing = category.data.slug === 'writing';
+const seoTitle = writing ? 'AI Writing Prompts for Drafts and Editing | AI Prompt Index' : lesson?.title ?? `AI Prompts for ${category.data.name}`;
+const seoDescription = writing
+  ? 'Find free AI writing prompts for outlines, first drafts and revisions. Choose a template, add your audience and check your draft against the original.'
+  : lesson?.description ?? `Copy ${prompts.length} free AI prompts for ${category.data.name.toLowerCase()} across ${topToolSummary || 'leading AI tools'}. Customize variables and paste into your AI tool in seconds.`;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptindex.io';
 
@@ -181,7 +184,9 @@ const editorialResources = (editorialResourceMap[category.data.slug] || [])
   <Header slot="header" />
   <Listing
     title={lesson?.title ?? `Best AI Prompts for ${category.data.name}`}
-    intro={lesson?.intro ?? category.data.description}
+    intro={writing
+      ? 'Starting with notes? Choose an outline prompt and name your reader. If you already have a draft, ask for a revision that keeps names, numbers and quotes intact. Check those details against the original.'
+      : lesson?.intro ?? category.data.description}
     primaryLink={lesson ? { href: '#full-library', label: 'Browse templates' } : undefined}
     prompts={prompts}
     category
@@ -191,6 +196,11 @@ const editorialResources = (editorialResourceMap[category.data.slug] || [])
       {lesson && <CollectionLesson slug="marketing" prompts={prompts} />}
     </Fragment>
     <Fragment slot="related">
+      {writing && <Links title="Draft and revise" links={[
+        { href: '/prompts/blog-post-outline-generator/', title: 'Outline a blog post' },
+        { href: '/guides/remove-ai-slop-from-writing/', title: 'Spot generic phrasing in a draft' },
+        { href: '/prompts/ai-slop-remover/', title: 'Copy the AI Slop Remover prompt' },
+      ]} />}
       <Links
         title={`Top ${category.data.name} Collections by Tool`}
         links={categoryCollections.map((p) => ({

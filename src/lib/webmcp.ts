@@ -72,7 +72,7 @@ export function registerWebMcpTools() {
     {
       name: 'search_prompts',
       description:
-        'Search free, copy-ready AI prompts on AIPromptIndex.io by keyword, tool, category, or difficulty.',
+        'Search free, copy-ready AI prompts on AI Prompt Index by keyword, tool, category, or difficulty.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -123,7 +123,7 @@ export function registerWebMcpTools() {
     },
     {
       name: 'get_prompt',
-      description: 'Retrieve a full AIPromptIndex prompt by slug, including verbatim promptText, variables, and canonical URL.',
+      description: 'Retrieve a full AI Prompt Index prompt by slug, including verbatim promptText, variables, and canonical URL.',
       inputSchema: {
         type: 'object',
         required: ['slug'],
@@ -143,7 +143,7 @@ export function registerWebMcpTools() {
     },
     {
       name: 'render_prompt_template',
-      description: 'Substitute [VARIABLE] placeholders in an AIPromptIndex prompt template with provided values.',
+      description: 'Substitute [VARIABLE] placeholders in an AI Prompt Index prompt template with provided values.',
       inputSchema: {
         type: 'object',
         required: ['slug'],
@@ -187,7 +187,7 @@ export function registerWebMcpTools() {
     },
     {
       name: 'list_prompt_facets',
-      description: 'List available AI tools, categories, collections, and catalog counts on AIPromptIndex.io.',
+      description: 'List available AI tools, categories, collections, and catalog counts on AI Prompt Index.',
       inputSchema: { type: 'object', properties: {} },
       async execute() {
         const catalog = await loadCatalog();

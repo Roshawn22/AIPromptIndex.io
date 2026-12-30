@@ -10,8 +10,8 @@ const store = extensionStoreUrl(import.meta.env.PUBLIC_PROMPT_EXTENSION_ID);
 const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
 ---
 <BaseLayout
-  title="AI Prompt Index Pro for Chrome"
-  description="Build custom workflows, reuse client profiles and sync private prompts with version history across your connected Chrome devices."
+  title="AI Prompt Index Pricing — Free vs. Pro"
+  description="Compare the free Chrome prompt library with Pro at $4.99 USD per month. Pro adds private prompts, reusable profiles, custom workflows and device sync."
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Pro', url: '/pro/' },
@@ -30,7 +30,7 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
       <p>Stars stay in your Chrome profile until you choose to import them.</p>
       <div class="actions">
         <a class="btn secondary" href="/extension/#demo">Try a workflow</a>
-        {store && <template data-store-live><a class="link" data-extension-placement="pro" href={store}>Add to Chrome — Free</a></template>}
+        {store && <a class="link" data-extension-placement="pro" href={store} data-store-link>Add to Chrome — Free</a>}
       </div>
     </section>
     <section class="paid">
@@ -43,12 +43,11 @@ const enabled = import.meta.env.PUBLIC_PROMPT_PRO_ENABLED === 'true';
       </ul>
       {enabled ? (
         <>
-          <p data-store-preview>Coming soon to the Chrome Web Store. <a class="link" href="/extension/#demo">Try the free demo</a>.</p>
-          <template data-store-live><p class="sm">Renews monthly until canceled. Manage your plan here after signing in.</p></template>
+          <p class="sm">Renews monthly until canceled. Manage your plan here after signing in.</p>
           <ProAccount client:only="react"><p slot="fallback">Loading your account…</p></ProAccount>
         </>
       ) : (
-        <p>Coming soon to the Chrome Web Store. <a class="link" href="/extension/#demo">Try the free demo</a>.</p>
+        <p>Pro signup is unavailable here. <a class="link" href="/extension/#demo">Try the free demo</a>.</p>
       )}
     </section>
   </div>

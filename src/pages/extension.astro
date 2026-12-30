@@ -48,7 +48,7 @@ const faq = {
 
 <BaseLayout
   title="AI Prompt Index for Chrome"
-  description="Preview AI Prompt Index for Chrome. Find a template, fill in your details, and follow guided prompts for writing, meetings, and studying."
+  description="Search free prompt templates offline in a desktop Chrome side panel. Try guided workflows for writing, meetings and studying without an account."
   jsonLd={faq}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -62,14 +62,12 @@ const faq = {
       <div class="inline sm link"><Icon name="panel" />AI Prompt Index for desktop Chrome</div>
       <h1 id="extension-title">Your favorite AI prompts, <span>always one click away.</span></h1>
       <p>Search {bundledPrompts} prompts beside ChatGPT, Claude or Gemini. Enter your details once and reuse them at every step.</p>
-      <p class="sm availability"><span data-store-preview>Coming soon to the Chrome Web Store. </span>Free without an account.</p>
+      <p class="sm availability">Free without an account.</p>
       <div class="hero-buttons inline">
         {store && (
-          <template data-store-live>
-            <a class="btn" href={store} data-extension-placement="extension-page">
-              Add to Chrome — Free <Icon name="arrow" />
-            </a>
-          </template>
+          <a class="btn" href={store} data-store-link data-extension-placement="extension-page">
+            Add to Chrome — Free <Icon name="arrow" />
+          </a>
         )}
         <a class="btn try-demo" href="#demo">Try interactive demo <Icon name="down" /></a>
         <a class="link sm" href="#tour">Screenshots</a>
@@ -97,9 +95,9 @@ const faq = {
       ))}
     </div>
     <div class="workflow-next inline">
-      {store && <template data-store-live>
-        <a class="btn" href={store} data-extension-placement="extension-workflows">View on Chrome Web Store <Icon name="arrow" /></a>
-      </template>}
+      {store && (
+        <a class="btn" href={store} data-store-link data-extension-placement="extension-workflows">View on Chrome Web Store <Icon name="arrow" /></a>
+      )}
       <a class="sm link" href="/prompt-builder/?prompt=blog-post-outline-generator">Open Prompt Builder</a>
     </div>
   </section>

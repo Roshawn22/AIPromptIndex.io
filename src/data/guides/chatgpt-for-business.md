@@ -316,7 +316,7 @@ Save the prompts that work well and share them with your team. When everyone use
 
 ## Get More Business Prompts Every Week
 
-These 20 should move the needle, but we're adding new prompts to the library every week — all of them stress-tested on real business problems, not theoretical ones. Head to [AIPromptIndex.io/prompts](/prompts/) and filter by category to find the ones that fit your role.
+These 20 should move the needle, but we're adding new prompts to the library every week — all of them stress-tested on real business problems, not theoretical ones. Head to [AI Prompt Index/prompts](/prompts/) and filter by category to find the ones that fit your role.
 
 **Want them in your inbox on Tuesdays?** The newsletter drops 5 fresh business prompts each week, with real examples and customization notes. Free.
 

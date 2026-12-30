@@ -1,7 +1,6 @@
 # Proposed Customer-Facing Copy — DRAFT — needs Roshawn's review
 
-> **STATUS: DRAFT — needs Roshawn's review.**
-> None of the customer-facing copy in this document has been applied to live-facing pages. Every title, meta description, heading, intro block, FAQ, comparison block, and social snippet below is a draft for Roshawn's review and approval. All numbers match verified repository data (`177` prompts, `8` tools, `8` categories, `$4.99 USD/month` Pro price in `src/pages/pro.astro`). No guarantees, discounts, trials, or unverified claims are introduced.
+> **DRAFT — needs Roshawn’s review.** This is the Phase 1 proposal library. The [Phase 2 record](07-phase-2.md) identifies the smaller selection implemented in the draft PR. Review the actual diff for exact wording. Nothing has been published. Do not reuse the remaining proposals as verified claims. In particular, verify any comparative, security, referral, pricing or product availability claims first.
 
 ---
 

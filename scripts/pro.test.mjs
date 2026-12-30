@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
@@ -103,6 +104,8 @@ test('Only a valid subscription and signed-in account can issue a single-use cod
   billing.item = active;
   assert.equal((await call(token, { op: 'read' })).error, 'expired');
   assert.throws(() => extensionStoreUrl('ibdoedfejahgdchlhfhglhddenoomcno'));
+  assert.throws(() => extensionStoreUrl('a'.repeat(32)));
+  assert.equal(extensionStoreUrl(''), undefined);
 });
 
 test('An expired code and an expired device cannot be used', async t => {
@@ -165,6 +168,16 @@ async function checkout(t, alice, billing, errors) {
   billing.item = { ...active, plan_id: 'free' };
   const browser = await chromium.launch();
   t.after(() => browser.close());
+  const noJS = await browser.newPage({ javaScriptEnabled: false });
+  await noJS.route('**/*', route => route.abort());
+  for (const path of ['/', '/extension/', '/pro/']) {
+    await noJS.setContent(readFileSync(site + path + 'index.html', 'utf8'));
+    const install = noJS.getByRole('link', { name: 'Add to Chrome — Free', exact: true });
+    assert.ok(await install.isVisible(), path);
+    assert.equal(await install.getAttribute('href'), extensionStoreUrl(listing));
+    assert.doesNotMatch(await noJS.locator('body').innerText(), /Coming soon to the Chrome Web Store/);
+  }
+  await noJS.close();
   const page = await browser.newPage({ viewport: { width: 375, height: 740 } });
   page.setDefaultTimeout(5000);
   page.on('pageerror', err => errors.push(err.message));
@@ -216,7 +229,8 @@ async function checkout(t, alice, billing, errors) {
     return route.fulfill({ path: site + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   await page.goto(origin + '/pro/');
-  assert.match(await page.locator('.paid').innerText(), /Coming soon to the Chrome Web Store/);
+  await page.getByText('Store link unavailable').waitFor();
+  assert.doesNotMatch(await page.locator('.paid').innerText(), /Coming soon/);
   await page.getByText('Sign in to manage your account').click();
   await page.getByText('Refresh plan').waitFor();
   assert.equal(await page.getByText('Upgrade to Pro').count(), 0);
@@ -227,7 +241,7 @@ async function checkout(t, alice, billing, errors) {
     const link = page.getByRole('link', { name: 'Add to Chrome — Free', exact: true });
     await link.waitFor();
     assert.equal(await link.getAttribute('href'), extensionStoreUrl(listing));
-    assert.equal(await page.locator('[data-store-preview]').count(), 0);
+    assert.doesNotMatch(await page.locator('body').innerText(), /Coming soon to the Chrome Web Store/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
     if (path === '/extension/') {
       await page.getByText('Try interactive demo').click();

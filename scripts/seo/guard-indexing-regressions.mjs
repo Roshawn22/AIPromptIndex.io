@@ -80,13 +80,16 @@ function findPatternIssues(files, patterns, label) {
   return issues;
 }
 
-function findTitleIssues(files) {
+function findPageIssues(files) {
   const issues = [];
   const seen = new Map();
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8');
+    if (html.includes('href="/prompts/dall-e/image-generation/"')) {
+      issues.push({ label: 'link to retired collection', file: relative(file), line: 1, text: 'link directly to /tools/dall-e/' });
+    }
     const title = decodeHTML(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '').trim();
-    const label = !title.includes('AIPromptIndex') ? 'missing title or site name'
+    const label = !/AI Prompt Index|AIPromptIndex/.test(title) ? 'missing title or site name'
       : title.length > SEO_TITLE_MAX ? 'title too long'
       : seen.has(title) ? `duplicate title with ${seen.get(title)}` : null;
     if (label) issues.push({ label, file: relative(file), line: 1, text: title });
@@ -170,6 +173,31 @@ function findEditorialIssues() {
   return issues;
 }
 
+// A retired collection must disappear from discovery while its prompts stay available.
+function findDiscoveryIssues() {
+  const issues = [];
+  const report = (file, text) => issues.push({ label: 'discovery', file, line: 1, text });
+  const retired = '/prompts/dall-e/image-generation/';
+  const hub = '/tools/dall-e/';
+  const { redirects } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'vercel.json'), 'utf8'));
+  if (!redirects.some(r => r.source === retired && r.destination === hub && r.permanent)) {
+    report('vercel.json', 'missing permanent redirect for ' + retired);
+  }
+  const sitemap = distFiles.filter(f => /sitemap.*\.xml$/.test(f)).map(f => fs.readFileSync(f, 'utf8')).join('');
+  const search = fs.readFileSync(path.join(distRoot, 'search-index.json'), 'utf8');
+  if (sitemap.includes(retired) || search.includes(retired) || fs.existsSync(path.join(distRoot, retired, 'index.html'))) {
+    report('dist', 'retired collection remains discoverable');
+  }
+  if (!sitemap.includes('https://aipromptindex.io' + hub + '</loc>')) report('dist', 'missing DALL-E hub');
+  for (const route of ['/compare/', '/prompt-of-the-day/']) {
+    const html = fs.readFileSync(path.join(distRoot, route, 'index.html'), 'utf8');
+    if (!html.includes('content="noindex, follow"') || html.includes('hreflang=') || sitemap.includes(route + '</loc>')) {
+      report(route, 'utility must remain noindex, follow without locale alternates or sitemap entries');
+    }
+  }
+  return issues;
+}
+
 const sourceFiles = sourceRoots.flatMap(walkFiles);
 const distFiles = walkFiles(distRoot);
 const htmlFiles = distFiles.filter((filePath) => path.extname(filePath) === '.html');
@@ -178,7 +206,8 @@ const issues = [
   ...findPatternIssues(sourceFiles, blockedSourcePatterns, 'source prompt query link'),
   ...findPatternIssues(htmlFiles, blockedSourcePatterns, 'built prompt query link'),
   ...findSitemapQueryUrls(),
-  ...findTitleIssues(htmlFiles),
+  ...findDiscoveryIssues(),
+  ...findPageIssues(htmlFiles),
   ...findEditorialIssues(),
 ];
 

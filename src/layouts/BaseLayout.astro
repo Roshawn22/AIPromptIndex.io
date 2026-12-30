@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { renderedSeoTitle, SEO_DESCRIPTION_MAX } from '../../scripts/localization/seo-limits.mjs';
 import ScrollReveal from '../components/global/ScrollReveal.astro';
 import SearchWrapper from '../components/global/SearchWrapper.astro';
+import displayFont from '@fontsource/sora/files/sora-latin-600-normal.woff2?url';
 import monoFontStylesHref from '../styles/mono-font.css?url';
 import {
   DEFAULT_LOCALE,
@@ -19,7 +20,7 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   canonicalUrl?: string;
-  noindex?: boolean;
+  noindex?: boolean | 'follow';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   articleModifiedTime?: string;
   publishedTime?: string;
@@ -84,8 +85,8 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
-  name: 'AIPromptIndex',
-  alternateName: 'AI Prompt Index',
+  name: 'AI Prompt Index',
+  alternateName: ['AIPromptIndex', 'AIPromptIndex.io'],
   url: siteUrl,
   description:
     'A free, curated library of copy-ready AI prompts for ChatGPT, Claude, Gemini, Midjourney, and other AI tools.',
@@ -97,7 +98,6 @@ const organizationJsonLd = {
   image: `${siteUrl}/og-default.png`,
   sameAs: [
     'https://github.com/Roshawn22/AIPromptIndex.io',
-    'https://aitoolindex.io',
   ],
   knowsAbout: [
     'AI Prompts',
@@ -120,8 +120,8 @@ const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${siteUrl}/#website`,
-  name: 'AIPromptIndex',
-  alternateName: 'AI Prompt Index',
+  name: 'AI Prompt Index',
+  alternateName: ['AIPromptIndex', 'AIPromptIndex.io'],
   url: siteUrl,
   inLanguage: 'en',
   publisher: { '@id': `${siteUrl}/#organization` },
@@ -180,6 +180,9 @@ const allJsonLd = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
+    {canonicalPath === '/extension/' && (
+      <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin="anonymous" />
+    )}
     {loadMonoFont && (
       <link rel="stylesheet" href={monoFontStylesHref} />
     )}
@@ -215,7 +218,7 @@ const allJsonLd = [
     <!-- Favicons & Machine-Readable Discovery -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0f766e" />
-    <link rel="alternate" type="application/rss+xml" title="AIPromptIndex RSS Feed" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="AI Prompt Index RSS Feed" href="/rss.xml" />
     <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
     <link rel="api-catalog" href="/.well-known/api-catalog" />
 
@@ -228,7 +231,7 @@ const allJsonLd = [
     <meta property="og:image:height" content="630" />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="AIPromptIndex" />
+    <meta property="og:site_name" content="AI Prompt Index" />
     <meta property="og:locale" content={getOgLocale(locale)} />
 
     <!-- Twitter / X -->
@@ -240,7 +243,7 @@ const allJsonLd = [
 
     <!-- Robots -->
     {noindex ? (
-      <meta name="robots" content="noindex, nofollow" />
+      <meta name="robots" content={noindex === 'follow' ? 'noindex, follow' : 'noindex, nofollow'} />
     ) : (
       <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     )}
@@ -315,7 +318,7 @@ const allJsonLd = [
   window.addEventListener('keydown', scheduleAnalyticsLoad, { capture: true, once: true });
   window.addEventListener('scroll', scheduleAnalyticsLoad, { capture: true, once: true, passive: true });
   window.addEventListener('focusin', scheduleAnalyticsLoad, { capture: true, once: true });
-  fallbackTimer = window.setTimeout(scheduleAnalyticsLoad, 10000);
+  fallbackTimer = window.setTimeout(loadAnalytics, 2500);
 })();`}
       />
     )}

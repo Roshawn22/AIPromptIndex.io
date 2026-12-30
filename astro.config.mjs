@@ -160,7 +160,10 @@ function buildRouteLastmodMap() {
   const latestBlogDate = maxDate(blogPosts.map((p) => p.lastUpdatedDate));
   const latestGuideDate = maxDate(guides.map((g) => g.lastUpdatedDate));
 
-  addRouteDate('/', maxDate([latestPromptDate, parseDate('2026-12-22')]));
+  addRouteDate('/', maxDate([latestPromptDate, parseDate('2026-12-30')]));
+  for (const route of ['/about', '/extension', '/pro', '/categories/writing', '/tools/dall-e']) {
+    addRouteDate(route, parseDate('2026-12-30'));
+  }
   addRouteDate('/research/prompt-fields', parseDate('2026-12-22'));
   addRouteDate('/research/prompt-overlap', parseDate('2026-12-22'));
   addRouteDate('/prompts', latestPromptDate);

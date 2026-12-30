@@ -123,7 +123,7 @@ write('src/data/i18n/en/common.json', {
   languageName: 'English',
   skipToContent: 'Skip to main content',
   header: {
-    homeLabel: 'AIPromptIndex home',
+    homeLabel: 'AI Prompt Index home',
     mainNavigation: 'Main navigation',
     mobileNavigation: 'Mobile navigation',
     search: 'Search',
@@ -153,6 +153,7 @@ write('src/data/i18n/en/common.json', {
     joining: 'Joining…',
     success: 'You’re subscribed to Indexed.',
     pending: 'Check your inbox to confirm your Indexed subscription.',
+    review: 'Indexed received your request. Your subscription is awaiting review.',
     existing: 'You’re already on the Indexed list. Check your subscription settings or approval status before trying again.',
     limited: 'Please wait a minute before trying again.',
     unavailable: 'We couldn’t confirm your signup. Try again or use the signup page.',

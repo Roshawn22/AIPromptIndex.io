@@ -49,6 +49,15 @@
   min-width: 0;
 }
 
+/* Header moves these controls into the collapsed menu at the same breakpoints.
+   Keep them from wrapping onto a second row while the module loads. */
+@media (scripting: enabled) and (width < 1180px) {
+  .index-ui .mast .account > [data-language-switcher] { display: none; }
+}
+@media (scripting: enabled) and (width < 720px) {
+  .index-ui .mast .account > :is(.auth, a.btn) { display: none; }
+}
+
 @container page (width < 1180px) {
   .index-ui .wrap {
     width: calc(100% - 2 * var(--s8));

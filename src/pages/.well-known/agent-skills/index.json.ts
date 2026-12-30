@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
         name: 'find-and-customize-prompt',
         type: 'skill-md',
         description:
-          'Search AIPromptIndex.io for a curated AI prompt, customize its [VARIABLE] placeholders, and return the copy-ready prompt with canonical attribution.',
+          'Search AI Prompt Index for a curated AI prompt, customize its [VARIABLE] placeholders, and return the copy-ready prompt with canonical attribution.',
         url: `${siteUrl}/agent-skills/find-and-customize-prompt/SKILL.md`,
         digest: sha256Digest(skillMarkdown),
       },
