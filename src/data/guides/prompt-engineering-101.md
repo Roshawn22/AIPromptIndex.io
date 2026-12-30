@@ -142,9 +142,9 @@ Our [field overlap study](/research/prompt-overlap/) found an exact field name m
 
 Variables turn a one-time prompt into a **reusable system**. Instead of writing a new prompt from scratch every time, you build a template once and reuse it hundreds of times.
 
-This is exactly what you will find throughout the AI Prompt Index library. Take the [Sales Outreach Email Sequence](/prompts/sales-outreach-email-sequence/) prompt. It uses variables like `[PROSPECT_NAME]`, `[COMPANY]`, `[PAIN_POINT]`, and `[VALUE_PROP]` so you can generate personalized outreach for any prospect without rewriting the prompt.
+In the [Meeting Notes Summarizer](/prompts/meeting-notes-summarizer/), put your notes in `[MEETING_CONTENT]` and the decisions you need in `[AGENDA_ITEMS]`. For a recurring meeting, check whether `[PARTICIPANTS]` has changed before reusing the list.
 
-Or look at the [LinkedIn Post Generator](/prompts/linkedin-post-generator/). It uses variables for `[TOPIC]`, `[KEY_INSIGHT]`, and `[CALL_TO_ACTION]` so you can quickly produce post after post that follows a proven structure.
+Or look at the [LinkedIn Post Generator](/prompts/linkedin-post-generator/). Keep `[TOPIC]` the same and change `[ROLE]` or `[TONE]` to see how the perspective changes.
 
 ### Building Your Own Templates
 

@@ -5,6 +5,7 @@ metaDescription: "Use 20 tested ChatGPT business prompts across marketing, sales
 description: "Discover 20 battle-tested ChatGPT prompts organized by department — marketing, sales, operations, HR, and finance — that will automate repetitive tasks and free up hours in your workweek."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
+updatedDate: 2026-12-30
 difficulty: "intermediate"
 tags:
   - chatgpt
@@ -314,10 +315,6 @@ Save the prompts that work well and share them with your team. When everyone use
 
 ---
 
-## Get More Business Prompts Every Week
+## Find more business prompts
 
-These 20 should move the needle, but we're adding new prompts to the library every week — all of them stress-tested on real business problems, not theoretical ones. Head to [AI Prompt Index/prompts](/prompts/) and filter by category to find the ones that fit your role.
-
-**Want them in your inbox on Tuesdays?** The newsletter drops 5 fresh business prompts each week, with real examples and customization notes. Free.
-
-[Browse All Business Prompts](/prompts/) | [Browse by Category](/categories/)
+Browse [business prompts](/categories/business/) for tasks such as planning a project or preparing for a meeting. You can also [filter the full library](/prompts/) by tool or category.
