@@ -1,5 +1,7 @@
 # AI Prompt Index — SEO, AEO & GEO Audit Report
 
+> [Phase 3 verification and guest AI results](08-phase-3.md) supersede the original overlap and access notes.
+
 > **Phase 1 record.** See [Phase 2 decisions and verification](07-phase-2.md) for the newer December 30 evidence, one approved consolidation and the actual changes in this draft. The original proposals below are historical. The causes of the search decline remain unproven.
 
 - **Audit date:** December 29–30, 2026 (completed December 30, 2026 at ~01:15 AM PT)

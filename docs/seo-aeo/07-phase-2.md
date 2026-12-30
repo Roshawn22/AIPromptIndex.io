@@ -1,5 +1,7 @@
 # Phase 2 decisions and verification
 
+> [Phase 3](08-phase-3.md) records the subsequent rebase, copy review, preview checks and guest AI results.
+
 December 30, 2026 PT · [Draft PR #60](https://github.com/Roshawn22/AIPromptIndex.io/pull/60) · No production release
 
 > **DRAFT — needs Roshawn's review.** All customer-facing changes in this branch are for review, including the metadata, examples, navigation labels and research summaries. This record supersedes the broad proposals in the original audit. No measurement below represents an outcome of the draft.
@@ -63,7 +65,7 @@ These are prospective editorial fits, separate from the [observed citation sampl
 
 ## AI baseline
 
-The [manual worksheet](ai-visibility-template.csv) is ready. **0 of 108 runs completed** because no connected free consumer chat access was available. Do not turn missing answers into negative results. Brand Radar monitors a separate five-question set monthly on ChatGPT, Perplexity and Gemini. It cannot establish Claude performance or branded accuracy. No paid API estimate has been accepted and no monitoring settings were changed.
+At the close of Phase 2, the [manual worksheet](ai-visibility-template.csv) had no completed runs. See [Phase 3](08-phase-3.md) for the later guest sample. Do not turn missing answers into negative results. Brand Radar monitors a separate five-question set monthly on ChatGPT, Perplexity and Gemini. It cannot establish Claude performance or branded accuracy. No paid API estimate has been accepted and no monitoring settings were changed.
 
 ## Local checks on December 30 PT
 

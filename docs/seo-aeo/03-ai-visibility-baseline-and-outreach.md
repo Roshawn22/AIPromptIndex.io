@@ -6,11 +6,11 @@
 
 ## 1. Transparency & Baseline Methodology Status
 
-Per the audit rules, **no paid AI APIs were called and no credits were spent** during this audit. This report clearly separates three distinct data sources:
+Per the audit rules, **no paid AI APIs were called and no credits were spent** during this audit. This report clearly separates the following data sources:
 
 1. **Already-Paid AI Visibility Data (Ahrefs Brand Radar, pulled Dec 29, 2026 at 07:06 AM PT):** Real AI assistant citation/mention tracking already running under the existing Ahrefs Standard subscription (`brand-radar.json`), covering **5 custom non-branded prompts** across **ChatGPT, Perplexity, and Gemini** (monthly frequency; Claude, Copilot, Google AI Overviews, and Google AI Mode are currently toggled `off` in Brand Radar).
 2. **Rough Web-Search Indications (Ordinary Web Search, Dec 30, 2026 — NOT AI Answers):** Free Google-grounded web searches run solely to inspect which third-party lists, Reddit threads, directories, and competitors surface for buyer queries and branded searches. **These are explicitly labeled as web-search proxies and are NOT presented as ChatGPT/Claude/Perplexity answers.**
-3. **Approved manual baseline, 0 of 108 runs completed.** No connected tool provides the three consumer chat sessions with verifiable free access. The available API alternatives are outside the approved budget. The [run sheet](ai-visibility-template.csv) contains every question and repetition. Blank results mean unknown. Use a private copy for answers, label search use unknown when the interface gives no evidence, and capture all citations. Count the exact product separately from The Prompt Index. Report completed denominators separately by engine and intent (30 non-branded and 6 branded per engine when complete). A retrieval without a citation does not count.
+3. **Guest baseline, December 30 PT.** See [Phase 3 results and verified editorial targets](08-phase-3.md) and the [sanitized run log](ai-visibility-2026-12-30.csv). The [blank template](ai-visibility-template.csv) is for future runs. Exclude blocked and unrun answers from rates. Retain separate branded and non-branded denominators. No paid APIs or sign-ups.
 
 ---
 
