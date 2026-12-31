@@ -2,12 +2,12 @@
 
 December 30, 2026 PT · [Draft PR #60](https://github.com/Roshawn22/AIPromptIndex.io/pull/60) against `main` at `aa6f2ab` · [Phase 5 review](11-phase-5.md) · [Claims to review](13-claims-register.md)
 
-**The branch is ready for your copy review. It is not approved for release.** Nothing was merged, deployed, submitted or sent.
+**Roshawn approved the Phase 6 wording and the automatic IndexNow submission on December 30, 2026 PT.** The merge itself still needs a separate yes. Nothing was merged, deployed, submitted or sent.
 
 ## Decisions for you
 
-1. **Do you accept that merging also submits about 290 URLs to IndexNow?** It runs automatically and cannot be undone. Earlier releases did the same (the last one sent 291 URLs). I recommend accepting it as part of the merge. The alternative is a condition on that workflow step, which I have not added.
-2. **Is the wording in this branch approved?** The Phase 6 changes are listed under [draft copy](#draft--needs-roshawns-review).
+1. **IndexNow: approved.** Merging also submits about 290 URLs. It runs automatically and cannot be undone. Earlier releases did the same (the last one sent 291 URLs).
+2. **Phase 6 wording: approved.** See the [approved copy](#approved-copy). The approval covers that list. Wording from Phases 2 to 5 is described in [Phase 2](07-phase-2.md#what-to-review) and [Phase 3](08-phase-3.md#review-outcome), and a merge publishes it too.
 3. **Which claims in the [register](13-claims-register.md) should change?** It has 47 rows with proposed wording. Start with row 1: a post titled “25 Best ChatGPT Prompts” lists 17. I recommend correcting the title to 17.
 4. **Where should privacy and support requests go?** The privacy policy and Pro page send people to Contact, which offers only a Skool community, YouTube and prompt submission. A subscriber asking for data removal has no private channel on the site. I recommend adding a support email address. I did not choose one for you.
 5. **Can search and analytics totals stay in this public repository?** [Document 01](01-audit-report.md) and [document 07](07-phase-2.md) contain Search Console, GA4, Bing and Ahrefs figures. They include no personal data. [Private reports](../seo/private-reports.md) says to keep downloaded data out of version control. Removing them now would not remove them from the pushed branch history.
@@ -27,7 +27,7 @@ A run can therefore finish green with a missing install link or a broken redirec
 
 ### Before merging
 
-- Settle decisions 1 and 2.
+- Get a yes for the merge itself.
 - Note the current production deployment in Vercel. On December 30 it was `dpl_65z8HN5BbGhsqLWEqgvvNJn75fNB`, built from `aa6f2ab`.
 - Record the 28-day Search Console and GA4 figures as the [experiment baseline](05-experiment-log.md).
 
@@ -69,9 +69,9 @@ Before the release, 8 of 22 checks passed. The other 14 are all changes in this 
 
 An independent review of the branch covered claims, code, the release path and consistency. A second pass tried to disprove each finding. The remaining claims are in the [register](13-claims-register.md).
 
-## DRAFT — needs Roshawn's review
+## Approved copy
 
-All of this is in the branch and none of it is live.
+Approved December 30, 2026 PT. All of this is in the branch and none of it is live.
 
 - **Business guide** — the title, description and meta description proposed in [Phase 5](11-phase-5.md#draft--needs-roshawns-review). All 20 time-saved estimates are gone, along with “No. 1 AI Tool”, “proven prompts” and the 30–60 minutes claim. New heading: “Why use ChatGPT for business tasks”.
 - **Introductory guide** — the weekly promise is gone and the Phase 5 closing is in. DALL-E is no longer named as ChatGPT's image tool.
