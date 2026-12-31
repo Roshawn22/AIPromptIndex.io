@@ -1,14 +1,14 @@
 # Phase 6 · Release preparation
 
-December 30, 2026 PT · [Draft PR #60](https://github.com/Roshawn22/AIPromptIndex.io/pull/60) against `main` at `aa6f2ab` · [Phase 5 review](11-phase-5.md) · [Claims to review](13-claims-register.md)
+December 30, 2026 PT · [Draft PR #60](https://github.com/Roshawn22/AIPromptIndex.io/pull/60) against `main` at `aa6f2ab` · [Phase 5 review](11-phase-5.md) · [Claims register](13-claims-register.md)
 
-**Roshawn approved the Phase 6 wording and the automatic IndexNow submission on December 30, 2026 PT.** The merge itself still needs a separate yes. Nothing was merged, deployed, submitted or sent.
+**On December 30, 2026 PT, Roshawn approved the Phase 6 wording, the automatic IndexNow submission, the merge and release, and the recommendations in the [claims register](13-claims-register.md).** This page was written before the merge. Nothing had been merged, deployed, submitted or sent at that point.
 
 ## Decisions for you
 
 1. **IndexNow: approved.** Merging also submits about 290 URLs. It runs automatically and cannot be undone. Earlier releases did the same (the last one sent 291 URLs).
 2. **Phase 6 wording: approved.** See the [approved copy](#approved-copy). The approval covers that list. Wording from Phases 2 to 5 is described in [Phase 2](07-phase-2.md#what-to-review) and [Phase 3](08-phase-3.md#review-outcome), and a merge publishes it too.
-3. **Which claims in the [register](13-claims-register.md) should change?** It has 47 rows with proposed wording. Start with row 1: a post titled “25 Best ChatGPT Prompts” lists 17. I recommend correcting the title to 17.
+3. **Claims register: approved.** 43 of 47 rows are applied. Four are [held for a Portuguese reader](13-claims-register.md#held-for-a-portuguese-reader). **50 more claims of the same kinds [need your decision](13-claims-register.md#still-to-review).** They are unchanged and already live.
 4. **Where should privacy and support requests go?** The privacy policy and Pro page send people to Contact, which offers only a Skool community, YouTube and prompt submission. A subscriber asking for data removal has no private channel on the site. I recommend adding a support email address. I did not choose one for you.
 5. **Can search and analytics totals stay in this public repository?** [Document 01](01-audit-report.md) and [document 07](07-phase-2.md) contain Search Console, GA4, Bing and Ahrefs figures. They include no personal data. [Private reports](../seo/private-reports.md) says to keep downloaded data out of version control. Removing them now would not remove them from the pushed branch history.
 6. **Are the Chrome listing details right?** It shows the developer as “slight edge ai”, a name used on no site page. Its data disclosure lists “Website content”, while the site says chats are not read. The package has no content scripts. Only you can check those answers in the developer dashboard.
@@ -27,7 +27,6 @@ A run can therefore finish green with a missing install link or a broken redirec
 
 ### Before merging
 
-- Get a yes for the merge itself.
 - Note the current production deployment in Vercel. On December 30 it was `dpl_65z8HN5BbGhsqLWEqgvvNJn75fNB`, built from `aa6f2ab`.
 - Record the 28-day Search Console and GA4 figures as the [experiment baseline](05-experiment-log.md).
 
@@ -67,7 +66,9 @@ Before the release, 8 of 22 checks passed. The other 14 are all changes in this 
 | The business guide's old title, “Save Hours Every Week”, was also stored in 23 prompt files. | [Prompt pages](../../src/components/prompt/PromptDetail.astro) read that title from the guide. Editing the files would have invalidated a Portuguese approval. | No built page contains the old title. |
 | Two DALL-E pages rewritten in this PR presented it as a current tool. | They now say OpenAI retired it. [OpenAI lists](https://developers.openai.com/api/docs/deprecations) both models with a May 12, 2026 shutdown date. None of the nine templates names DALL-E, so they still work elsewhere. | Release check |
 
-An independent review of the branch covered claims, code, the release path and consistency. A second pass tried to disprove each finding. The remaining claims are in the [register](13-claims-register.md).
+An independent review of the branch covered claims, code, the release path and consistency. A second pass tried to disprove each finding.
+
+The claims edits had their own review: fidelity to the approval, accuracy against the templates, how each edit reads in place, technical effects and leftovers. It confirmed nine separate problems, all fixed. The main one was in my own proposal. Row 38 said the landing page prompt drafts headline variations, but the template asks for one headline.
 
 ## Approved copy
 
@@ -81,6 +82,7 @@ Approved December 30, 2026 PT. All of this is in the branch and none of it is li
 - **DALL-E art page** — the same notice. Meta description: “Art prompts written for DALL-E, for posters, icons, mascots and backgrounds. OpenAI retired DALL-E in May 2026, so paste them into a current image tool.”
 - **DALL-E entry on the tools list** — “OpenAI's earlier image generation models, retired in May 2026”
 - **Pro, when the store check fails** — “Pro signup is unavailable right now. Select Refresh plan to try again.”
+- **Claims register** — 43 rows, listed with the old and new text in the [register](13-claims-register.md#applied). Two Midjourney templates lost `--q 2`, so the Chrome package version is now 1.2.1. The new package still has to be uploaded to the Chrome Web Store.
 
 ## Test results
 
