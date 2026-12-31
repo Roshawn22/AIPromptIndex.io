@@ -83,7 +83,7 @@ A great video starts with a great script. This prompt structures your video with
 
 ## Marketing
 
-### 8. High-Converting Landing Page Copy
+### 8. Landing Page Copy Generator
 
 This prompt drafts a headline, a hero section, feature blocks and calls to action for you to edit.
 

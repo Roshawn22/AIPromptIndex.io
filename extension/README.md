@@ -67,7 +67,7 @@ For a local Chrome test, open `chrome://extensions`, turn on Developer mode, cho
 
 ## Store listing answers
 
-Checked against version 1.2.2 and [Google's user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) on December 30, 2026 PT. The account owner certifies these in the developer dashboard, so they are recommendations.
+Version 1.2.3 updates one catalog title from 1.2.2. Permissions and data handling are unchanged. Checked against version 1.2.2 and [Google's user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) on December 30, 2026 PT. The account owner certifies these in the developer dashboard, so they are recommendations.
 
 | Data type | Answer | Reason |
 | --- | --- | --- |

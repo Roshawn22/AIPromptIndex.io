@@ -308,6 +308,11 @@
     gap: 0;
     margin-right: -8px;
   }
+  /* Without JavaScript the language switcher and submit link stay in the header. */
+  html:not([data-modules-pending]) .index-ui .mast:not([data-menu-ready]) .account {
+    flex-wrap: wrap;
+    row-gap: var(--s2);
+  }
   .index-ui .mast .nav.expanded,
   html:not([data-modules-pending]) .index-ui .mast:not([data-menu-ready]) .nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));

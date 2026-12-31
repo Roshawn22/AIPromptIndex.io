@@ -2,7 +2,7 @@
   "title": "LinkedIn Post Generator for Thought Leadership",
   "slug": "linkedin-post-generator",
   "promptText": "You are a LinkedIn content strategist who helps professionals build authority. Write a LinkedIn post about [TOPIC] from the perspective of a [ROLE] with [EXPERIENCE_LEVEL] experience. Use the [POST_FORMAT] format. Open with a bold hook in the first line that stops the scroll (no hashtags in the first line). Structure the post with short paragraphs (1-2 sentences each), strategic line breaks for mobile readability, and a mix of insights, personal anecdotes, and data points. End with a thought-provoking question that encourages comments. Include 3-5 relevant hashtags at the very end. Keep it under 1,300 characters. The tone should be [TONE] and avoid corporate jargon.",
-  "description": "This prompt generates posts optimized for mobile reading: short paragraphs, scroll-stopping hooks, and engagement-driving questions. The character limit constraint ensures your post displays fully without the 'see more' truncation that kills engagement. The personal anecdote requirement adds authenticity that resonates with LinkedIn audiences who are tired of generic business wisdom. Use it to build a consistent posting cadence that establishes you as a thought leader in your industry.",
+  "description": "This prompt generates posts optimized for mobile reading: short paragraphs, scroll-stopping hooks, and engagement-driving questions. It asks for a post under 1,300 characters. The personal anecdote requirement adds authenticity that resonates with LinkedIn audiences who are tired of generic business wisdom. Use it to build a consistent posting cadence that establishes you as a thought leader in your industry.",
   "tool": "chatgpt",
   "category": "writing",
   "tags": [
@@ -53,6 +53,7 @@
   },
   "exampleOutput": "I just watched a Fortune 500 company spend $2M on AI tools their employees actively avoid using.\n\nAfter 15 years building tech teams, I have seen this pattern kill more AI initiatives than budget cuts ever did.\n\nHere are 3 lessons from companies actually getting AI right:\n\n1. They started with the workflow, not the tool.\nThe companies winning at AI asked 'where do our people waste the most time?' before ever evaluating vendors.\n\n2. They let individual contributors choose their tools.\nTop-down AI mandates have a 23% adoption rate. Bottom-up tool selection? 78%.\n\n3. They measured time saved, not 'AI usage.'\nNobody cares how many prompts your team ran. They care that sprint velocity went up 40%.\n\nWhat is the biggest AI implementation mistake you have seen at your company?\n\n#AI #Leadership #TechStrategy #StartupLife",
   "isFeatured": false,
+  "lastUpdated": "2026-12-30",
   "dateAdded": "2026-04-01",
   "metaTitle": "LinkedIn Thought Leadership Post Generator",
   "metaDescription": "Write scroll-stopping LinkedIn posts that build professional authority. Try this free ChatGPT prompt for thought leadership content."

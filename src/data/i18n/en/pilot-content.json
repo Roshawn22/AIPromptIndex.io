@@ -16,9 +16,9 @@
     "/best/gemini-prompts/": {
       "title": "Best Gemini Prompts",
       "metaTitle": "Best Gemini Prompts",
-      "description": "Top Google Gemini prompts that leverage its multimodal capabilities, real-time web access, and Google Workspace integration.",
-      "metaDescription": "Curated Google Gemini prompts for research, analysis, writing, and productivity. Leverage web access and Google Workspace integration.",
-      "intro": "Google Gemini in 2026 is the prompt surface that already sits in Gmail, Docs, Sheets, and Drive. The prompts here are written for that stack: live web research, Workspace file context, and long-context reasoning. If you paste a ChatGPT prompt into Gemini unchanged, you are leaving Drive context and live search unused."
+      "description": "Google Gemini prompts for business, education, writing, marketing and data analysis.",
+      "metaDescription": "Google Gemini prompts for business, education, writing, marketing and data analysis.",
+      "intro": "Google Gemini prompts for business, education, writing, marketing and data analysis."
     },
     "/best/best-ai-prompts/": {
       "title": "Best AI Prompts",

@@ -228,15 +228,15 @@ The [Meeting Agenda Facilitator](/prompts/meeting-agenda-facilitator/) shows how
 
 ### Example 8: Social Media Content Calendar
 
-The [Social Media Content Calendar](/prompts/social-media-content-calendar/) prompt demonstrates the power of format specifications. It outputs a structured calendar with dates, platforms, post types, copy, hashtags, and engagement hooks, all ready to execute.
+The [Social Media Content Calendar](/prompts/social-media-content-calendar/) prompt demonstrates the power of format specifications. It asks for a table with the platform, content type, hook, brief description, hashtags and posting time for each day.
 
 ### Example 9: Persuasive Email Copywriter
 
-The [Persuasive Email Copywriter](/prompts/persuasive-email-copywriter/) uses role assignment brilliantly. By specifying a direct-response copywriter role, the output naturally includes persuasion techniques, emotional hooks, and strong calls to action.
+The [Persuasive Email Copywriter](/prompts/persuasive-email-copywriter/) uses role assignment brilliantly. It sets the role of an email copywriter, then asks for the PAS framework, one call to action and a P.S. line.
 
 ### Example 10: Landing Page Copy Generator
 
-The [Landing Page Copy Generator](/prompts/landing-page-copy-generator/) is a complex prompt that combines multiple pillars. It specifies the page structure (hero, benefits, social proof, CTA sections), the tone, the target audience, and the conversion goal, producing copy that is ready to drop into a page builder.
+The [Landing Page Copy Generator](/prompts/landing-page-copy-generator/) is a complex prompt that combines multiple pillars. It specifies the page structure (hero, benefits, social proof, CTA sections), the tone, the target audience, and the conversion goal.
 
 ## Common Mistakes and How to Avoid Them
 

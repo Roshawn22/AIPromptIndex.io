@@ -572,13 +572,13 @@
   {
     "slug": "gemini-prompts",
     "title": "Best Gemini Prompts",
-    "description": "Top Google Gemini prompts that leverage its multimodal capabilities, real-time web access, and Google Workspace integration.",
+    "description": "Google Gemini prompts for business, education, writing, marketing and data analysis.",
     "filter": { "tool": "gemini" },
     "metaTitle": "Best Gemini Prompts (2026)",
-    "metaDescription": "Curated Google Gemini prompts for research, analysis, writing, and productivity. Leverage web access and Google Workspace integration.",
+    "metaDescription": "Google Gemini prompts for business, education, writing, marketing and data analysis.",
     "keyword": "gemini prompts",
-    "intro": "Google Gemini in 2026 is the prompt surface that already sits in Gmail, Docs, Sheets, and Drive. The prompts here are written for that stack: live web research, Workspace file context, and long-context reasoning. If you paste a ChatGPT prompt into Gemini unchanged, you are leaving Drive context and live search unused.",
-    "lastReviewed": "2026-09-02",
+    "intro": "Google Gemini prompts for business, education, writing, marketing and data analysis.",
+    "lastReviewed": "2026-12-30",
     "exampleSlugs": [
       "competitor-analysis-framework",
       "keyword-clustering-assistant",
@@ -591,7 +591,7 @@
       },
       {
         "heading": "When to use Gemini instead of ChatGPT or Claude",
-        "body": "Pick Gemini when the work already lives in Google: keyword clustering from a Sheet, meeting notes from a Doc, competitor tables you will keep in Drive. Pick ChatGPT when you want a custom-GPT workflow. Pick Claude when you are dumping a long PDF or code repo and need careful extraction. The prompts on this page assume you will attach or @-mention a Workspace file when one exists."
+        "body": "Pick Gemini when the work already lives in Google: keyword clustering from a Sheet, meeting notes from a Doc, competitor tables you will keep in Drive. Pick ChatGPT when you want a custom-GPT workflow. Pick Claude when you are dumping a long PDF or code repo and need careful extraction."
       },
       {
         "heading": "Multimodal prompts that do more than 'describe this image'",
