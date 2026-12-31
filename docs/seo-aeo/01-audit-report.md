@@ -1,6 +1,6 @@
 # AI Prompt Index — SEO, AEO & GEO Audit Report
 
-> Start with the [Phase 5 pre-release review](11-phase-5.md) for fixes, test results and open decisions.
+> Start with [Phase 6](12-phase-6.md) for the release steps, open decisions and latest test results.
 
 > [Phase 3 verification and guest AI results](08-phase-3.md) supersede the original overlap and access notes.
 
@@ -14,7 +14,7 @@
   - Bing Webmaster Tools API: `https://aipromptindex.io/` (pulled Dec 29, 2026 at 07:05 AM PT)
   - Ahrefs API v3 & Brand Radar: project `9646940` (daily Dec 29, 2026; weekly Dec 28, 2026)
   - OpenSEO MCP: `aipromptindex.io` (Dec 29, 2026)
-- **Open PR overlap check:** PR #59 (`chore/skool-rebrand-roshawnbuildstech`, draft) modifies `src/components/global/Footer.astro` and `src/pages/contact.astro` for the Skool rebrand ("AI Freedom Lab" → "Roshawn Builds Tech"). This audit and PR leave both files untouched to avoid conflicts.
+- **Open PR overlap check:** PR #59 (`chore/skool-rebrand-roshawnbuildstech`, merged December 30, 2026) modified `src/components/global/Footer.astro` and `src/pages/contact.astro` for the Skool rebrand ("AI Freedom Lab" → "Roshawn Builds Tech"). This branch is based on that merge. It leaves the footer alone and changes only the title and description of the contact page.
 
 ---
 
@@ -228,7 +228,7 @@ Priority ranks reflect expected combined SEO + AEO/GEO impact. **Confirmed** fin
 | **GSC URL Inspection API & Generative AI Reporting** | **Could Not Complete** | `GOOGLE_SERVICE_ACCOUNT_JSON` lives only in GitHub Actions secrets, and `pull-gsc.mjs` queries Search Analytics (`webmasters.readonly`), not the URL Inspection API. Inspect priority URLs (`/`, `/prompts/ai-slop-remover/`, `/tools/chatgpt/`, `/extension/`, `/research/prompt-fields/`, `/research/prompt-overlap/`) and check any AI Overviews/AI Mode reporting directly in the Google Search Console UI. |
 | **Bing Webmaster Tools AI Performance Report** | **Unverified** | The Bing Webmaster API (`pull-bing.mjs`) is connected and healthy, but Microsoft does not expose the Bing AI Performance Report through that API. Check manually in the Bing Webmaster Tools web UI. |
 | **Preview-Domain Indexing Check (`*.vercel.app`)** | **Platform-Controlled / Partially Verified** | Vercel automatically injects `X-Robots-Tag: noindex` on `*.vercel.app` preview deployments by default; production `aipromptindex.io` has no `X-Robots-Tag` header. Confirm in Vercel project settings that preview indexing protection remains enabled. |
-| **Full 3×3 Multi-Engine AI Visibility Baseline (ChatGPT, Claude, Perplexity)** | **Not run (access unavailable)** | Running 12 money prompts × 3 runs × 3 engines (108 AI runs) requires either manual free-tier execution or paid API credits. Per audit rules, no paid AI APIs were called. Already-paid Ahrefs Brand Radar data (Dec 29, 2026) and labeled web-search proxies are documented in `03-ai-visibility-baseline-and-outreach.md`, along with a full cost estimate. |
+| **Full 3×3 Multi-Engine AI Visibility Baseline (ChatGPT, Claude, Perplexity)** | **Partly run: 36 of 108** | The 36 ChatGPT guest answers are in [Phase 3](08-phase-3.md#guest-ai-baseline). Claude and Perplexity required an account. Original note: Running 12 money prompts × 3 runs × 3 engines (108 AI runs) requires either manual free-tier execution or paid API credits. Per audit rules, no paid AI APIs were called. Already-paid Ahrefs Brand Radar data (Dec 29, 2026) and labeled web-search proxies are documented in `03-ai-visibility-baseline-and-outreach.md`, along with a full cost estimate. |
 | **CrUX Field Core Web Vitals** | **Unavailable (Low Traffic)** | Site organic volume (`~106` organic sessions/28d) is below Chrome User Experience Report (CrUX) origin/URL thresholds; lab Playwright measurements were used instead. |
 | **Ahrefs Site Audit Warning/Notice Detail List** | **Partially Available** | Weekly `ahrefs-site-audit.json` ran in `overview` mode (0 errors, 217 URLs with warnings, 643 URLs with notices) without pulling per-issue rows to conserve API units. Inspect issue breakdown inside the Ahrefs Site Audit UI (`project 9646940`) for free. |
 | **GA4 Data Stream → Property Mapping Verification** | **Partially Verified** | Live HTML serves `G-53KTDLTK3L` and GA4 property `531127884` records matching custom site events (`prompt_copied`, `slop_remover_copy`, `extension_cta_click`, etc.), strongly confirming alignment; direct GA4 Admin API stream lookup was not queried. |

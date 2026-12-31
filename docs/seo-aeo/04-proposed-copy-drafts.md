@@ -35,7 +35,7 @@ For desktop Chrome users, the free [AI Prompt Index Chrome extension](/extension
 
 ## Who Maintains AI Prompt Index
 
-AI Prompt Index is built and maintained by **Roshawn Franklin** as part of the **AI Heavy** ecosystem, alongside [AIToolIndex.io](https://aitoolindex.io) (AI tools directory), the [AI Heavy YouTube channel](https://youtube.com/@AIHeavyOfficial), and the Indexed newsletter.
+AI Prompt Index is built and maintained by **Roshawn Franklin** as part of the **AI Heavy** ecosystem, alongside [AIToolIndex.io](https://aitoolindex.io) (AI tools directory), the AI Heavy YouTube channel (since renamed [Roshawn Builds Tech](https://www.youtube.com/@RoshawnBuildsTech)), and the Indexed newsletter.
 
 ## How Prompts Are Curated & Updated
 

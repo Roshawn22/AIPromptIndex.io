@@ -1,5 +1,7 @@
 # AI Prompt Index — AI Visibility Baseline, Gaps & Outreach Targets
 
+> **Phase 1 record.** Site observations here describe production before draft PR #60. See [Phase 2](07-phase-2.md) and [Phase 6](12-phase-6.md) for what the branch changes.
+
 *Updated: December 30, 2026 (PT)*
 
 ---
@@ -47,20 +49,20 @@ Per the audit rules, **no paid AI APIs were called and no credits were spent** d
 
 ## 3. Questions to investigate first
 
-These priorities use commercial relevance, site coverage and the limited external sample. Mention and citation rates for all twelve questions remain unknown.
+These priorities use commercial relevance, site coverage and the limited external sample. ChatGPT guest counts for all twelve questions are in [Phase 3](08-phase-3.md#guest-ai-baseline). Claude and Perplexity rates remain unknown.
 
 | Priority | Money Prompt ID | Question | Related evidence | Possible explanation | Candidate action |
 |---:|---|---|---|---|---|
 | **1** | **Q3** | Best prompt to remove generic AI phrasing ("AI slop") from writing | One uncited retrieval; GSC clicks dropped 27→15 & 29→10 | Page starts with editor UI rather than a tight, directly quotable anti-slop ruleset + comparison; zero third-party links to the guide or prompt | On-site AEO rewrite (`04-proposed-copy-drafts.md`) + third-party listicle/Reddit/newsletter mentions |
 | **2** | **Q1** | Free high-quality AI prompt templates for work without signing up | No citations in the related Brand Radar sample | DR 0.8; absent from sampled free-library roundups; `/`, `/best/free-ai-prompts/`, and `/best/best-ai-prompts/` compete with each other | Directory listings + listicle outreach + consolidate homepage/collection intent |
-| **3** | **Q6** | Best Chrome extension for AI prompt library across ChatGPT, Claude & Gemini (privacy-first) | Unknown; **no-JS HTML says "Coming soon"** | Pre-launch `StoreAvailability` hides live Chrome Web Store link from crawlers; zero extension roundups or AlternativeTo/SaaSHub listings; `0.1153` desktop CLS | Retire pre-launch banner + list on AlternativeTo/SaaSHub/Product Hunt + pitch extension comparison articles |
+| **3** | **Q6** | Best Chrome extension for AI prompt library across ChatGPT, Claude & Gemini (privacy-first) | ChatGPT guest 0/3 named, 0/3 cited (Dec 30); **no-JS HTML says "Coming soon"** | Pre-launch `StoreAvailability` hides live Chrome Web Store link from crawlers; zero extension roundups or AlternativeTo/SaaSHub listings; `0.1153` desktop CLS | Retire pre-launch banner + list on AlternativeTo/SaaSHub/Product Hunt + pitch extension comparison articles |
 | **4** | **Q5** | Free tool to check and improve an AI prompt without signing up | No citations in related sample | `/prompt-checker/` has only 11 internal in-links (absent from Header/Footer) and 1 external link; competitors (`coursiv.io`, `promptsera.com`) rank with richer checklist copy | Add `/prompt-checker/` to site nav/footer + expand answer-ready explanation + pitch prompt-tool roundups |
-| **5** | **Q7** | Free alternatives to AIPRM, PromptBase, and FlowGPT | Unknown (**no dedicated page**) | No on-site comparison page exists; not listed on AlternativeTo or SaaSHub as an alternative to AIPRM/PromptBase | Create honest comparison page (with approval) + submit to AlternativeTo & SaaSHub |
-| **6** | **Q2** | Best free ChatGPT prompts for writing, emails, and business | Unknown; GSC pos 9–17 on free ChatGPT terms | Same prompt set on `/tools/chatgpt/` and `/best/chatgpt-prompts/`; low CTR (`1.85%` on 703 imp) | Consolidate duplicate tool/best-of pair + tighten title/meta + answer-first examples |
+| **5** | **Q7** | Free alternatives to AIPRM, PromptBase, and FlowGPT | ChatGPT guest 0/3 named, 0/3 cited (Dec 30) (**no dedicated page**) | No on-site comparison page exists; not listed on AlternativeTo or SaaSHub as an alternative to AIPRM/PromptBase | Create honest comparison page (with approval) + submit to AlternativeTo & SaaSHub |
+| **6** | **Q2** | Best free ChatGPT prompts for writing, emails, and business | ChatGPT guest 0/3 named, 0/3 cited (Dec 30); GSC pos 9–17 on free ChatGPT terms | Same prompt set on `/tools/chatgpt/` and `/best/chatgpt-prompts/`; low CTR (`1.85%` on 703 imp) | Consolidate duplicate tool/best-of pair + tighten title/meta + answer-first examples |
 | **7** | **Q9** | Reusable AI prompts for unit tests & code reviews (Cursor/Copilot) | No citations in related sample | Same prompt set across `/tools/cursor/`, `/best/cursor-ai-prompts/`, `/prompts/cursor/coding/` (and same for Copilot); ChatGPT/Gemini cite GitHub repos (`prompts.chat`, `dev-prompts`, `vibe-coding-prompts`) and `r/ChatGPTCoding` | Consolidate triplicates + strengthen GitHub repo README/developer examples + dev community outreach |
 | **8** | **Q8** | Image generation prompts with aspect ratios, lighting & negative prompts | No citations in related sample; GSC pos 14–19 (`stable diffusion`, `dall-e`) | Same prompt set across `/tools/*`, `/best/*`, `/prompts/{tool}/image-generation/`; AI engines cite visual guides (`openart.ai`, `fal.ai`, `getimg.ai`, `getpromptlibrary.com`) | Consolidate triplicates + add visual/lighting parameter examples |
 | **9** | **B2** | What is AI Prompt Index vs. The Prompt Index & privacy check | Entity conflated in web search | Split brand naming (`AI Prompt Index` vs. `AIPromptIndex`), thin `/about/`, wrong `sameAs` (`aitoolindex.io`) | Standardize brand name + enrich `/about/` + fix `Organization` schema `sameAs` & `founder` |
-| **10** | **Q4 / Q10** | Claude prompting guide & Gemini productivity prompts | Unknown; GSC pos 17–25 | Anthropic official docs + specialist 2026 Claude guides dominate; Gemini split across `/tools/gemini/` & `/best/gemini-prompts/` | Refresh Claude vs. ChatGPT guide for 2026 Claude practices + consolidate Gemini duplicate |
+| **10** | **Q4 / Q10** | Claude prompting guide & Gemini productivity prompts | ChatGPT guest 0/3 named, 0/3 cited for each (Dec 30); GSC pos 17–25 | Anthropic official docs + specialist 2026 Claude guides dominate; Gemini split across `/tools/gemini/` & `/best/gemini-prompts/` | Refresh Claude vs. ChatGPT guide for 2026 Claude practices + consolidate Gemini duplicate |
 
 ---
 
@@ -80,7 +82,7 @@ Pages that already mention competitors without mentioning AI Prompt Index are ra
 | **8** | **OpenArt / Fal.ai / GetImg / GetPromptLibrary** (`openart.ai/blog/midjourney-prompts-for-lighting/`, `fal.ai/learn/tools/ai-lighting-prompts`, `getpromptlibrary.com/image-prompts/`) | Guide / Directory | **Brand Radar (ChatGPT, Perplexity & Gemini cited)** | Yes (image prompt libraries) | Lower direct-inclusion likelihood on direct-competitor blogs; study their visual side-by-side parameter format (seed/lighting/aspect ratio) to upgrade our own `/tools/stable-diffusion/` and `/best/image-generation-prompts/` pages. |
 | **9** | **Reddit communities** (`r/PromptEngineering`, `r/ChatGPTCoding`, `r/ChatGPT`, `r/ClaudeAI`, `r/SideProject`) | Reddit Thread | **Brand Radar (Gemini cited 2 threads!) + Web proxy** | Yes (PromptCreek, FlowGPT, `prompts.chat`, The Prompt Index) | Share genuinely helpful, non-promotional original data posts (e.g., the 177-template / 15,576-pair field-naming study with Python notebook + CSV, or the 19 AI slop patterns) following each subreddit's self-promotion rules. Never use fake accounts or astroturfing. |
 | **10** | **Data & AI Newsletters / Tool Directories** (Data Is Plural, FlowingData, TAAFT, Futurepedia, Toolify.ai, Product Hunt) | Directory / Newsletter | Existing repo referral targets (`scripts/seo/referrals.mjs`) | Yes (AI tools & open datasets) | Submit the public dated CSV/JSON prompt-fields dataset to open-data roundups (Data Is Plural) and submit the live Chrome extension + free library to TAAFT, Futurepedia, Toolify, and Product Hunt. |
-| **11** | **YouTube Creators (Prompt Engineering & Chrome Extension Reviews)** | YouTube Video | Web proxy (Claude prompting & AI tools) | Yes (AIPRM, Claude guides, PromptBase) | Publish a short walkthrough on the existing AI Heavy YouTube channel (`@AIHeavyOfficial`) comparing side-panel workflows + privacy, and offer creator reviewers a transparent demo link (no paid/hidden sponsorships). |
+| **11** | **YouTube Creators (Prompt Engineering & Chrome Extension Reviews)** | YouTube Video | Web proxy (Claude prompting & AI tools) | Yes (AIPRM, Claude guides, PromptBase) | Publish a short walkthrough on the Roshawn Builds Tech YouTube channel (`@RoshawnBuildsTech`) comparing side-panel workflows + privacy, and offer creator reviewers a transparent demo link (no paid/hidden sponsorships). |
 | **12** | **Chrome Web Store Reviews (Own Listing)** | Review Site / Extension Store | Live listing (`fllepjkecegcojnodiinfckancijblmp`) | N/A (owned listing) | Once approved by Roshawn, add a neutral, non-incentivized feedback/review invitation to **all** recent extension users (never gated by satisfaction and never incentivized). |
 
 ### Draft Non-Cold Editorial/Listing Note Templates (DRAFT — needs Roshawn's review; never sent)
@@ -113,7 +115,7 @@ Pages that already mention competitors without mentioning AI Prompt Index are ra
 
 ---
 
-## 5. Unrun Full 3×3 AI Visibility Baseline Plan & Cost Estimate
+## 5. Remaining 3×3 Baseline (72 of 108 runs, Claude and Perplexity) & Cost Estimate
 
 To establish a repeatable directional baseline across all 12 money prompts (`Q1–Q10`, `B1–B2`):
 - **Scope:** `12 questions × 3 runs each × 3 engines (ChatGPT, Claude, Perplexity) = 108 runs` (plus optional Gemini & Copilot expansion).
@@ -127,4 +129,4 @@ To establish a repeatable directional baseline across all 12 money prompts (`Q1�
   - **Estimated total per full 108-run weekly snapshot:** **~$1.10 – $2.55/week** (~$4.50 – $10.20/month).
 - **Option C — Expand existing Ahrefs Brand Radar (already paid):**
   - Check within the Ahrefs Standard UI whether switching `claude`, `copilot`, and `google_ai_overviews` from `off` to `monthly` (and expanding from 5 prompts to include branded prompts `B1`/`B2`) is included in the existing Brand Radar add-on allowance at `$0` incremental cost before spending on separate APIs.
-- **Required capture fields per run:** `date_pt`, `engine`, `run_number (1-3)`, `question_id`, `question_type (branded|non-branded)`, `question_text`, `brand_mentioned (yes|no)`, `brand_url_cited (yes|no)`, `cited_brand_urls`, `competitors_named`, `all_cited_urls`, `search_or_memory (web_search|memory|unknown)`, `brand_description_accurate (yes|no|n/a)`, `notes`.
+- **Required capture fields per run:** use the columns in [ai-visibility-template.csv](ai-visibility-template.csv).

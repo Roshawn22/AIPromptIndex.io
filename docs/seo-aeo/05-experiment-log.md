@@ -55,4 +55,6 @@ All implementation rows are **draft only**. Release date, results and weekly ver
 | 009 | Analytics fallback at 2.5 seconds · all | Check page view coverage, missing landing pages, duplicate events and performance. Treat a measurement change as a break in the GA4 series. |
 | 010 | Utility pages remain excluded with follow enabled · all | Verify sitemap exclusion, no locale alternates, and no unexpected indexing. |
 
+**Known confounder.** A release also submits every sitemap URL to IndexNow. Bing and other IndexNow engines may recrawl all pages at once, so log that time and do not credit a Bing change to one row alone.
+
 For each row, log release time in PT, the prior 28 days, week 1, week 2, changes versus the previous run, sample size, possible confounders and a decision. A sustained improvement in both weekly comparisons is required. A low-volume or mixed result remains inconclusive.

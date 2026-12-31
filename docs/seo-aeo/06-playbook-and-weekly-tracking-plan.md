@@ -44,7 +44,7 @@ This playbook translates Nate Herk's AI-search workflow (*crawlability → measu
    - **Ahrefs (`ahrefs-overview.json`, `ahrefs-site-audit.json`, `ahrefs-rank-tracker.json`, `brand-radar.json`):** DR, legitimate (non-`.shop`) referring domains, Site Audit warnings/notices, Rank Tracker top-100 count, and Brand Radar mentions/citations/retrieved-uncited URLs.
 3. **Run Money-Prompt AI Visibility Check (12 questions from `02-business-profile-and-money-prompts.md`):**
    - **Manual zero-cost mode (default until API budget approved):** Send the 12 money prompts (`Q1–Q10` non-branded, `B1–B2` branded) to **ChatGPT, Claude, and Perplexity** 3 times each in fresh temporary/incognito chats (`108` runs; or rotate 4 priority prompts/week = `36` runs/week if time-constrained, running all 12 monthly).
-   - Log per-run fields in a private tracking sheet (outside git): `date_pt`, `engine`, `run_number`, `question_id`, `question_type`, `brand_mentioned`, `brand_url_cited`, `cited_brand_urls`, `competitors_named`, `all_cited_urls`, `search_or_memory`, `brand_description_accurate`.
+   - Log each run in a private copy of [ai-visibility-template.csv](ai-visibility-template.csv). Its columns are the field list. The committed December 30 log holds public answers only.
    - **Report branded (`B1–B2`) and non-branded (`Q1–Q10`) mention & citation rates separately.**
 4. **Update Experiment Log & Outreach Queue:**
    - Update active experiments in `05-experiment-log.md`.
@@ -69,5 +69,5 @@ No automated AI-visibility polling workflow has been created or enabled. If Rosh
 
 | Week Ending (PT) | GSC 28d Clicks | GSC 28d Imp | GSC Avg Pos | GA4 Org Sess | GA4 AI Ref Sess | Ahrefs DR | Brand Radar Cited | Non-Branded AI Mention % | Branded AI Accuracy % | Active Experiments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **2026-12-28 (Baseline)** | 101 | 9,725 | 28.64 | 106 | 1 | 0.8 | 0 (1 uncited) | Unknown (manual baseline unrun) | Unknown *(web proxy conflated w/ The Prompt Index)* | EXP-001 (Draft PR #60) |
+| **2026-12-28 (Baseline)** | 101 | 9,725 | 28.64 | 106 | 1 | 0.8 | 0 (1 uncited) | 0% (0/30, ChatGPT guest, Dec 30; Claude and Perplexity unknown) | 5 of 6 without a recorded error (ChatGPT guest, Dec 30; one wrong policy date) | None. 001–010 are draft only |
 | *(Next week: 2027-01-04)* | — | — | — | — | — | — | — | — | — | — |

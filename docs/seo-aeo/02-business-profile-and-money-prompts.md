@@ -1,5 +1,7 @@
 # AI Prompt Index — Business Profile & Money Prompts
 
+> **Phase 1 record.** Site observations here describe production before draft PR #60. See [Phase 2](07-phase-2.md) and [Phase 6](12-phase-6.md) for what the branch changes.
+
 *Updated: December 30, 2026 (PT)*
 
 ---
@@ -20,7 +22,7 @@
   - *Inside 177 AI prompt templates* (`/research/prompt-fields/`, Dec 19, 2026) — 857 fields / 602 unique field names with CSV, JSON, PNG chart, and Colab notebook.
   - *How often do prompts share a field?* (`/research/prompt-overlap/`, Dec 22, 2026) — 15,576-pair exact-match study with Python script, classroom worksheet/instructor key PDFs, and BibTeX/RIS citations.
   - Public `/catalog.json`, `/llms.txt`, `/llms-full.txt`, `/openapi.json`, WebMCP card, and RFC 9727 API catalog.
-- **Ecosystem & ownership:** Maintained by **Roshawn Franklin** as part of the **AI Heavy** ecosystem alongside **AIToolIndex.io** (AI tools directory), the **AI Heavy YouTube channel** (`@AIHeavyOfficial`), the **Indexed** newsletter (`indexednewsletter.com`), and the Skool community (currently transitioning from "AI Freedom Lab" to "Roshawn Builds Tech" in draft PR #59).
+- **Ecosystem & ownership:** Maintained by **Roshawn Franklin** alongside **AIToolIndex.io** (AI tools directory), the **Roshawn Builds Tech YouTube channel** (`@RoshawnBuildsTech`), the **Indexed** newsletter (`indexednewsletter.com`), and the **Roshawn Builds Tech** Skool community (renamed in PR #59, merged December 30, 2026).
 - **Localization:** English primary (`en`); Brazilian Portuguese (`/pt-BR/`, 8 approved indexable pages) live; German (`/de/`) pilot exists in repo as unapproved/disabled.
 
 ### Who It Is For (and Who It Is Not For)
@@ -38,7 +40,7 @@
 
 ### Where Real Reviews & Third-Party Listings Exist Today
 - **Confirmed live third-party profiles (verified Dec 30, 2026):**
-  - Chrome Web Store (`chromewebstore.google.com/detail/ai-prompt-index/fllepjkecegcojnodiinfckancijblmp`) — live listing; public star rating/review count: **unknown / none visible in static fetch** (recently launched Dec 2026).
+  - Chrome Web Store (`chromewebstore.google.com/detail/ai-prompt-index/fllepjkecegcojnodiinfckancijblmp`) — live listing; **no ratings** as of December 30, 2026 (recently launched Dec 2026).
   - GitHub (`github.com/Roshawn22/AIPromptIndex.io`) — public repository.
   - AIToolIndex.io (`aitoolindex.io`) — sister-site footer link.
   - SmartBizTools (`smartbiztools.io/ai-tools/ai-prompt-index/`).
