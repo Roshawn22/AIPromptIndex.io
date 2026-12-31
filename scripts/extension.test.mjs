@@ -195,7 +195,7 @@ async function website(t, javaScriptEnabled = true) {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
     // Exercise the preview state even when the build has a public store ID.
-    if (url.pathname === '/api/extension-status/') return route.fulfill({ json: {} });
+    if (url.pathname === '/api/extension-status/') return route.fulfill({ json: { id: null } });
     return route.fulfill({ path: 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   const page = await context.newPage();

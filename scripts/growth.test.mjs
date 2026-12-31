@@ -157,7 +157,9 @@ test('the first Chrome store click is counted separately from a demo visit', asy
   await page.locator('.prompt-box .btn').first().click();
   await page.locator('[data-extension-placement="after-copy"]').click();
   assert.ok((await events(page)).includes('post_copy_offer_click'));
+  const status = process.env.PUBLIC_PROMPT_EXTENSION_ID && page.waitForResponse(origin + '/api/extension-status/');
   await page.goto(origin + '/extension/#demo');
+  await (await status)?.finished();
   const link = page.locator('[data-extension-placement="extension-page"]');
   if (!process.env.PUBLIC_PROMPT_EXTENSION_ID && !(await link.count())) {
     t.skip('Preview build without a public Chrome listing');
