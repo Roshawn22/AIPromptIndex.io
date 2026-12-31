@@ -185,17 +185,17 @@ test('Chrome loads the ZIP contents and runs the panel offline', async t => {
   assert.deepEqual(errors, []);
 });
 
-async function website(t) {
+async function website(t, javaScriptEnabled = true) {
   const browser = await chromium.launch();
   t.after(() => browser.close());
-  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const context = await browser.newContext({ javaScriptEnabled, permissions: ['clipboard-read', 'clipboard-write'] });
   context.setDefaultTimeout(6000);
   const origin = 'http://127.0.0.1:4321';
   await context.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
     // Exercise the preview state even when the build has a public store ID.
-    if (url.pathname === '/api/extension-status/') return route.fulfill({ json: {} });
+    if (url.pathname === '/api/extension-status/') return route.fulfill({ json: { id: null } });
     return route.fulfill({ path: 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   const page = await context.newPage();
@@ -203,6 +203,29 @@ async function website(t) {
   page.on('pageerror', error => errors.push(error.message));
   t.after(() => assert.deepEqual(errors, []));
   return { origin, page };
+}
+
+for (const javaScriptEnabled of [false, true]) {
+  const mode = javaScriptEnabled ? 'script downloads fail' : 'JavaScript is disabled';
+  test(`mobile navigation and the full sample remain readable when ${mode}`, async t => {
+    const { origin, page } = await website(t, javaScriptEnabled);
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.route('**/*.js', route => route.abort());
+    const template = catalog.find(p => p.slug === 'blog-post-outline-generator').promptText;
+    for (const path of ['/', '/extension/']) {
+      await page.goto(origin + path);
+      // Astro can inline the menu handler even when external JS fails.
+      const menu = page.locator('.menu-toggle');
+      if (await menu.isVisible()) await menu.click();
+      assert.ok(await page.locator('#main-links a[href="/prompts/"]').isVisible());
+      assert.ok(await page.locator('header a[href="/submit/"]').isVisible());
+      assert.equal(await page.locator('.prompt-sample :is(button, input):visible').count(), 0);
+      const prompt = page.locator('.prompt-sample [data-prompt]');
+      assert.equal(await prompt.textContent(), template);
+      assert.ok(await prompt.evaluate(el => el.clientHeight > 0 && el.scrollHeight <= el.clientHeight + 1));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
+    }
+  });
 }
 
 test('the homepage and Chrome demo fill and copy the exact packaged workflow', async t => {
@@ -263,7 +286,8 @@ test('Chrome discovery, screenshots, help and phone layout', async t => {
   await page.locator('[data-extension-placement=library-search]').click();
   await page.locator('.stages button').first().waitFor();
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://aipromptindex.io/extension/');
-  assert.match(await page.locator('.availability').innerText(), /Coming soon to the Chrome Web Store/);
+  assert.equal(await page.locator('.availability').innerText(), 'Free without an account.');
+  if (process.env.PUBLIC_PROMPT_EXTENSION_ID) await page.getByText('Store link unavailable').first().waitFor();
   assert.equal(await page.getByText(/Add to Chrome/).count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok((await page.locator('.stages').boundingBox()).y < 800);

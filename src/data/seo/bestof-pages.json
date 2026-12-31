@@ -33,7 +33,7 @@
       "category": "data-analysis"
     },
     "metaTitle": "Best AI Data Analysis Prompts",
-    "metaDescription": "Eleven prompts for data analysis: CSV reports, survey and A/B test analysis, cohort interpretation, dashboard design, and spreadsheet formulas.",
+    "metaDescription": "Analyze CSV files, surveys, A/B tests and cohorts with free AI prompt templates. Plan dashboards and write spreadsheet formulas.",
     "keyword": "data analysis prompts",
     "intro": "These prompts cover the analysis work that fills a working week: turning a CSV into a report, reading survey and A/B test results, interpreting cohorts, picking the right chart, planning a KPI dashboard, and writing the spreadsheet formula you keep forgetting. Each one asks for the inputs the model actually needs, such as the columns, the metric definition, and who will read the result, so the output is something you can check rather than a confident guess.",
     "tips": [
@@ -530,30 +530,42 @@
   },
   {
     "slug": "dall-e-art-prompts",
-    "title": "Best DALL-E Art Prompts",
-    "description": "Creative DALL-E prompts for digital art, illustrations, concept art, and professional visual design projects.",
-    "filter": { "tool": "dall-e", "category": "image-generation" },
-    "metaTitle": "Best DALL-E Art Prompts (2026)",
-    "metaDescription": "Creative DALL-E art prompts for illustrations, concept art, product visuals, and graphic design. Copy and paste into ChatGPT or the API.",
+    "title": "DALL-E Art Prompts for Posters and Illustration",
+    "description": "A selection of prompts for posters, illustrated characters, icons and abstract backgrounds.",
+    "filter": {
+      "tool": "dall-e",
+      "category": "image-generation",
+      "promptSlugs": [
+        "dalle-event-poster-designer",
+        "dalle-brand-mascot-creator",
+        "isometric-icon-set-generator",
+        "abstract-art-wallpaper"
+      ]
+    },
+    "metaTitle": "DALL-E Art Prompts for Posters and Icons",
+    "metaDescription": "Art prompts written for DALL-E, for posters, icons, mascots and backgrounds. OpenAI retired DALL-E in May 2026, so paste them into a current image tool.",
     "keyword": "dall-e art prompts",
-    "intro": "DALL-E makes AI art creation accessible to everyone through natural language prompting, whether you access it through ChatGPT or the OpenAI API. Its strength lies in understanding complex scene descriptions and producing polished, commercially usable images. These curated DALL-E art prompts cover digital illustration, concept art, product visualization, abstract art, and graphic design. Each prompt uses the descriptive techniques that DALL-E responds to best, including composition direction, lighting descriptions, and style references that produce gallery-worthy results.",
+    "intro": "OpenAI retired DALL-E 2 and DALL-E 3 in May 2026. These templates are plain descriptions, so you can paste them into the image tool you use now. Choose a poster for a single bold shape, a mascot for a recurring character or an icon set for a group of related objects. These four templates give you a starting point for each style, plus a background for your design.",
     "tips": [
-      "Describe the scene in layers — start with the main subject, then add background, lighting, mood, and artistic style for comprehensive results.",
-      "Reference specific art movements and techniques (Art Nouveau, film noir, watercolor wash) to guide DALL-E's visual interpretation.",
-      "Use ChatGPT to iterate on DALL-E prompts — describe what you liked and disliked about each generation to refine the next attempt."
+      "Start with one subject, such as a red bicycle leaning against a cream wall.",
+      "For a screen print, ask for two solid inks, flat shapes and crisp edges. For a watercolor, keep the scene and ask for translucent washes and visible paper grain.",
+      "Compare both images at thumbnail size. Which one keeps the bicycle easy to recognize?"
     ],
     "faqs": [
       {
-        "q": "What are the best DALL-E art prompts?",
-        "a": "The best DALL-E art prompts combine a clear subject with style references, mood descriptors, and technical details. Prompts like 'an Art Deco poster of a futuristic cityscape, gold and teal color palette, geometric shapes, vintage grain texture' produce distinctive results."
+        "q": "How do I make a set of icons look related?",
+        "a": "Specify the same viewing angle, line weight, palette and padding for every icon. Test three objects together before expanding the set."
       },
       {
-        "q": "Can I use DALL-E images commercially?",
-        "a": "Yes. OpenAI grants full commercial usage rights for images generated with DALL-E. You own the images you create and can use them for products, marketing, publications, and client work."
-      },
+        "q": "How can I leave room for a poster title?",
+        "a": "Place the subject in the lower third and request a plain background above it. Add the lettering in your layout editor after checking the crop."
+      }
+    ],
+    "lastReviewed": "2026-12-30",
+    "relatedLinks": [
       {
-        "q": "How do I get consistent art styles with DALL-E?",
-        "a": "Use the same style descriptors, color palette references, and artistic technique keywords across all prompts in a series. Creating a style template with your preferred parameters ensures visual cohesion across multiple generations."
+        "href": "/tools/dall-e/",
+        "label": "Browse all DALL-E image prompts"
       }
     ]
   },

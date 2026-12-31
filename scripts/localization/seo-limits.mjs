@@ -8,7 +8,7 @@ export const SEO_DESCRIPTION_MAX = 155;
 export const SEO_TITLE_BUDGET = SEO_TITLE_MAX - SEO_TITLE_SUFFIX.length;
 
 export function renderedSeoTitle(title) {
-  return title.includes('AIPromptIndex') ? title : `${title}${SEO_TITLE_SUFFIX}`;
+  return /AI Prompt Index|AIPromptIndex/.test(title) ? title : `${title}${SEO_TITLE_SUFFIX}`;
 }
 
 // Prompt metadata also feeds the catalog. In search titles, drop an optional

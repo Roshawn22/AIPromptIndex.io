@@ -4,12 +4,12 @@ import { CheckoutButton, SubscriptionDetailsButton } from '@clerk/clerk-react/ex
 import { ConvexHttpClient } from 'convex/browser';
 import { getClerkPublishableKey, isClerkSupportedOnThisOrigin } from '../../lib/clerkEnv';
 import { getConvexUrl } from '../../lib/convex';
-import { storeAvailable } from '../../lib/extension';
+import { storeListed } from '../../lib/extension';
 import { api } from '../../lib/convexApi';
 
 type Membership = { active: boolean; plan: string };
 
-function Account({ url, available }: { url: string; available: boolean }) {
+function Account({ url, available, recheck }: { url: string; available?: boolean; recheck: () => void }) {
   const { getToken } = useAuth();
   const [membership, setMembership] = useState<Membership>();
   const [busy, setBusy] = useState(true);
@@ -92,7 +92,8 @@ function Account({ url, available }: { url: string; available: boolean }) {
           onSubscriptionComplete={() => { setPurchased(true); void refresh(); }}>
           <button className="btn">Upgrade to Pro</button>
         </CheckoutButton>
-      ) : purchased ? <p>Checkout completed. Refresh your plan once the subscription is active.</p> : null}
+      ) : purchased ? <p>Checkout completed. Refresh your plan once the subscription is active.</p>
+        : membership && available === false ? <p>Pro signup is unavailable right now. Select Refresh plan to try again.</p> : null}
       {!busy && (
         <>
           {membership && (available || membership.active) && (
@@ -100,7 +101,7 @@ function Account({ url, available }: { url: string; available: boolean }) {
               <button className="link">Manage subscription</button>
             </SubscriptionDetailsButton>
           )}
-          <button className="link" onClick={() => void refresh()}>Refresh plan</button>
+          <button className="link" onClick={() => { recheck(); void refresh(); }}>Refresh plan</button>
           <button className="link" onClick={() => link(true)}>Disconnect all devices</button>
         </>
       )}
@@ -110,8 +111,9 @@ function Account({ url, available }: { url: string; available: boolean }) {
 }
 
 function Session({ url }: { url: string }) {
-  const [available, setAvailable] = useState(false);
-  useEffect(() => { void storeAvailable().then(setAvailable); }, []);
+  const [available, setAvailable] = useState<boolean>(); // Undefined until the first check ends.
+  const recheck = useCallback(() => { void storeListed().then(listed => setAvailable(listed === true)); }, []);
+  useEffect(recheck, [recheck]);
   const { userId, isLoaded } = useAuth();
   if (!isLoaded) return <p>Loading sign-in…</p>;
   return (
@@ -123,7 +125,7 @@ function Session({ url }: { url: string }) {
       </SignedOut>
       <SignedIn>
         <div className="actions"><UserButton /> Your account</div>
-        <Account key={userId} url={url} available={available} />
+        <Account key={userId} url={url} available={available} recheck={recheck} />
       </SignedIn>
     </>
   );

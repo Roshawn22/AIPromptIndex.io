@@ -4,9 +4,9 @@
     "slug": "teachers",
     "title": "AI Prompts for Teachers",
     "metaTitle": "Best AI Prompts for Teachers (2026)",
-    "metaDescription": "Curated AI prompts for educators to create lesson plans, quizzes, rubrics, and differentiated instruction materials. Save hours of prep time.",
+    "metaDescription": "Curated AI prompts for educators to create lesson plans, quizzes, rubrics, and differentiated instruction materials.",
     "keyword": "ai prompts for teachers",
-    "intro": "AI is transforming how teachers plan lessons, create assessments, and differentiate instruction for diverse learners. The right prompts can help you generate entire lesson plans in minutes, create quizzes aligned to standards, and build rubrics that give students clear expectations. These curated AI prompts for teachers cover every stage of the teaching workflow — from curriculum mapping and lesson design to student feedback and parent communication. Save hours of prep time and focus on what matters most: your students.",
+    "intro": "AI is transforming how teachers plan lessons, create assessments, and differentiate instruction for diverse learners. The right prompts can help you draft lesson plans, create quizzes aligned to standards, and build rubrics that give students clear expectations. These curated AI prompts for teachers cover every stage of the teaching workflow — from curriculum mapping and lesson design to student feedback and parent communication.",
     "tips": [
       "Always specify grade level, subject, and learning standards when prompting AI for educational materials.",
       "Ask the AI to create tiered versions of assignments for differentiated instruction at multiple reading levels.",
@@ -227,7 +227,7 @@
     "metaTitle": "Best AI Prompts for SEO (2026)",
     "metaDescription": "Curated AI prompts for SEO professionals covering keyword research, content optimization, technical audits, and link building strategies.",
     "keyword": "ai prompts for seo",
-    "intro": "AI tools have become indispensable for SEO professionals who need to scale content production, analyze competitors, and stay ahead of algorithm changes. The right prompts can help you conduct keyword research, optimize existing content, write meta descriptions at scale, and identify technical SEO issues. These curated AI prompts for SEO cover on-page optimization, content strategy, technical audits, and competitive analysis. Each prompt is designed by SEO practitioners to produce outputs that directly improve your search rankings and organic traffic.",
+    "intro": "These prompts help you group keywords, outline articles and draft meta descriptions. Check their suggestions against your own search data.",
     "tips": [
       "Provide your target keyword, search intent, and top-ranking competitor URLs when asking AI to create content briefs.",
       "Use AI to generate schema markup, meta descriptions, and title tags at scale for large sites with hundreds of pages.",
@@ -255,7 +255,7 @@
     "metaTitle": "Best AI Prompts for Developers (2026)",
     "metaDescription": "Curated AI prompts for software developers covering code generation, debugging, architecture, testing, and documentation.",
     "keyword": "ai prompts for developers",
-    "intro": "AI coding assistants are redefining how developers build software, from generating boilerplate and writing tests to explaining complex codebases and debugging production issues. The most effective developers use AI as a force multiplier rather than a replacement — pairing their domain expertise with AI's speed and breadth. These curated AI prompts for developers cover code generation, debugging, code review, architecture decisions, and documentation. Each prompt is crafted for real development workflows and tested across multiple AI tools.",
+    "intro": "AI coding assistants are redefining how developers build software, from generating boilerplate and writing tests to explaining complex codebases and debugging production issues. The most effective developers use AI as a force multiplier rather than a replacement — pairing their domain expertise with AI's speed and breadth. These curated AI prompts for developers cover code generation, debugging, code review, architecture decisions, and documentation.",
     "tips": [
       "Always specify the programming language, framework version, and coding conventions when prompting AI for code generation.",
       "Ask AI to explain existing code before modifying it — this catches misunderstandings before they become bugs.",

@@ -14,7 +14,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://aipromptin
 const webAppJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'AIPromptIndex Prompt Comparison Tool',
+  name: 'AI Prompt Index Prompt Comparison Tool',
   url: `${siteUrl}/compare/`,
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
@@ -33,7 +33,7 @@ const webAppJsonLd = {
 <BaseLayout
   title="Compare AI Prompts Side by Side"
   description={webAppJsonLd.description}
-  noindex={true}
+  noindex="follow"
   jsonLd={webAppJsonLd}
   breadcrumbs={[
     { name: 'Home', url: '/' },

@@ -16,7 +16,7 @@ async function setup(t, blocked = false) {
   await context.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== site || route.request().method() !== 'GET') return route.abort();
-    if (url.pathname === '/api/extension-status/') return route.fulfill({ json: {} });
+    if (url.pathname === '/api/extension-status/') return route.fulfill({ json: { id: null } });
     if (url.pathname.startsWith('/api/')) return route.abort();
     return route.fulfill({
       path: 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''),

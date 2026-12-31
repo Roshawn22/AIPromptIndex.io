@@ -1,10 +1,11 @@
 ---
-title: "25 Best ChatGPT Prompts for 2026 — Tried, Tested & Ready to Copy"
-description: "Discover the 25 best ChatGPT prompts for 2026, organized by use case. Each prompt is battle-tested and ready to copy into your next conversation."
-metaTitle: "25 Best Free ChatGPT Prompts for 2026"
-metaDescription: "Discover 25 of the best ChatGPT prompts for 2026 across writing, business, coding, and productivity. Free, tested prompts you can copy and use today."
+title: "17 ChatGPT Prompts for Work, Study and Creative Projects"
+description: "Seventeen ChatGPT prompts from our library, grouped by use case."
+metaTitle: "17 Free ChatGPT Prompts for 2026"
+metaDescription: "Copy 17 free ChatGPT prompts for writing, business, coding, study and creative work. Fill in the bracketed details with your own."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
+updatedDate: 2026-12-30
 category: "prompts"
 tags: ["chatgpt", "prompts", "productivity", "ai-tools"]
 draft: false
@@ -12,7 +13,7 @@ draft: false
 
 If you've ever typed something into ChatGPT and gotten back a polite, confident, completely useless paragraph — same. That's not the AI being bad. That's a prompt that didn't ask for anything specific.
 
-We spent the last year stress-testing prompts across business stuff, writing, coding, lesson plans, even D&D backstories. Some worked once and flopped on repeat. The ones below kept landing, project after project, with different inputs. Every one lives in our [free AI prompt library](/) with customizable variables, sample outputs, and a "try it" button. Want more than this shortlist? Dig into all [ChatGPT prompt examples](/best/chatgpt-prompt-examples/) or our [AI prompt templates](/best/prompt-templates/) collection for reusable frameworks.
+These 17 prompts cover business, writing, marketing, education, coding, creative work and data analysis. Every one lives in our [free AI prompt library](/) with customizable variables, sample outputs, and a "try it" button. Want more than this shortlist? Dig into all [ChatGPT prompt examples](/best/chatgpt-prompt-examples/) or our [AI prompt templates](/best/prompt-templates/) collection for reusable frameworks.
 
 ---
 
@@ -40,7 +41,7 @@ Writing a pitch deck is hard enough without also writing the talk track. This pr
 
 ### 3. Blog Post Outline Generator
 
-This is the prompt that started our library. It produces a full article outline with headline options, section summaries, internal linking suggestions, and SEO structure baked in. You give it a topic, audience, and word count, and it gives you a roadmap.
+This prompt produces a full article outline with headline options, section summaries, internal linking suggestions, and SEO structure baked in. You give it a topic, audience, and word count, and it gives you a roadmap.
 
 **When to use it:** Before you write any long-form content. Period.
 
@@ -56,7 +57,7 @@ Consistently shipping a newsletter is one of the hardest content habits to maint
 
 ### 5. ATS-Optimized Resume Rewriter
 
-Most resumes get rejected by applicant tracking systems before a human ever sees them. This prompt rewrites your resume with keyword optimization, quantified achievements, and formatting that passes ATS filters.
+This prompt rewrites resume bullets around a job description and your target keywords. Check the exported text before you apply.
 
 **When to use it:** When applying for jobs, especially at larger companies that rely on automated screening.
 
@@ -84,7 +85,7 @@ A great video starts with a great script. This prompt structures your video with
 
 ### 8. High-Converting Landing Page Copy
 
-Good landing page copy is the difference between a 1% and a 5% conversion rate. This prompt generates headline variations, hero section copy, feature blocks, social proof suggestions, and CTAs that are ready to drop into your builder.
+This prompt drafts a headline, a hero section, feature blocks and calls to action for you to edit.
 
 **When to use it:** When launching a new product, service, or lead magnet.
 
@@ -197,7 +198,5 @@ These prompts work fine as-is, but a few small habits push them from "good outpu
 ---
 
 ## Keep Your Prompt Library Growing
-
-New prompts drop every week, each one stress-tested against the current ChatGPT releases on actual projects — not synthetic benchmarks. If you want them in your inbox before they hit the library, the newsletter's free.
 
 **[Browse the full prompt library](/prompts/)** and grab whatever fits your next project.

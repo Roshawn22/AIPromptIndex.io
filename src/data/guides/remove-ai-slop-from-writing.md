@@ -5,7 +5,7 @@ metaTitle: "AI Slop: 19 ChatGPT Writing Patterns to Fix"
 metaDescription: "See AI slop examples before and after editing. Learn to fix 19 common ChatGPT writing patterns, keep your voice and check each change against the facts."
 author: "Roshawn Franklin"
 pubDate: 2026-07-23
-updatedDate: 2026-12-23
+updatedDate: 2026-12-30
 difficulty: "beginner"
 tags:
   - ai-slop
@@ -190,4 +190,4 @@ If you want this whole process done in one shot, paste your draft into the [AI S
 
 For the writing-quality fundamentals underneath all of this — active voice, concrete detail, front-loading the point — my [Prompt Engineering 101 guide](/guides/prompt-engineering-101/) covers how to get better first drafts out of the model in the first place, which means less slop to remove later.
 
-Credit where due: the pattern taxonomy in this guide comes from [Peter Yang's no-ai-slop project](https://github.com/petergyang/no-ai-slop), released under the MIT license. The examples and commentary here are my own. If you use Claude Code or another agent harness, his repo installs directly as a skill and is worth having.
+Credit where due: the pattern taxonomy in this guide comes from [Peter Yang's no-ai-slop project](https://github.com/petergyang/no-ai-slop), released under the MIT license. Some examples are taken or adapted from that project. If you use Claude Code or another agent harness, his repo installs directly as a skill and is worth having.

@@ -37,7 +37,7 @@ export const GET: APIRoute = async () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>AIPromptIndex — AI Prompt Library</title>
+    <title>AI Prompt Index — AI Prompt Library</title>
     <link>https://aipromptindex.io</link>
     <description>Curated AI prompts for ChatGPT, Claude, Midjourney, and more. Discover, copy, and use prompts for writing, coding, marketing, image generation, and beyond.</description>
     <language>en-us</language>

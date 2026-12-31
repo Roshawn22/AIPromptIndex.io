@@ -2,10 +2,10 @@
   "best-ai-prompts": {
     "title": "Best AI Prompts for Everyday Tasks",
     "description": "Pick a ready-to-copy AI prompt for meeting notes, study or writing. See what a useful answer looks like and how to check it against your source.",
-    "intro": "Start with the result you need. These three picks each give you a way to check the answer. Browse the full library below for more tasks.",
+    "intro": "For meeting notes, ask for decisions and owners. For study, ask for a quiz with evidence from your notes. For editing, ask for a revision that preserves the facts. Try a prompt below and check the answer against your source.",
     "heading": "Three prompts to try first",
     "more": "Browse all prompts",
-    "date": "2026-12-22",
+    "date": "2026-12-30",
     "examples": [
       {
         "id": "decisions",

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
@@ -24,18 +25,33 @@ test('Install and checkout require a public AI Prompt Index listing, not an empt
   });
   process.env.PUBLIC_PROMPT_EXTENSION_ID = listing;
   const fetch = t.mock.method(globalThis, 'fetch');
-  const check = async (result, expected) => {
-    fetch.mock.mockImplementation(async () => result);
-    let body;
+  const request = async result => {
+    fetch.mock.mockImplementation(async () => { if (result instanceof Error) throw result; return result; });
+    const reply = {};
     await extensionStatus({}, {
-      setHeader() {}, status(code) { assert.equal(code, 200); return this; }, json(data) { body = data; },
+      setHeader(name, value) { reply[name] = value; }, status(code) { reply.code = code; return this; },
+      json(data) { reply.body = data; },
     });
+    return reply;
+  };
+  const check = async (result, expected) => {
+    const { code, body } = await request(result);
+    assert.equal(code, 200);
     assert.deepEqual(body, { id: expected });
   };
   await check({ ...success, url: url.replace('ai-prompt-index', 'empty-title') }, null);
   await check({ ...success, text: async () => '<title>Chrome Web Store</title>' }, null);
   await check({ ...success, url: url + 'a' }, null);
-  await check({ ...success, ok: false }, null);
+  // An unfinished check says nothing about the listing and must not be cached.
+  for (const result of [
+    { ...success, ok: false }, { ...success, url: 'https://consent.google.com/' }, new Error('timeout'),
+    { ...success, text: async () => { throw Error('aborted'); } },
+  ]) {
+    const { code, body, 'Cache-Control': cache } = await request(result);
+    assert.equal(code, 503);
+    assert.equal('id' in body, false);
+    assert.equal(cache, 'no-store');
+  }
   await check(success, listing);
   process.env.PUBLIC_PROMPT_EXTENSION_ID = 'ibdoedfejahgdchlhfhglhddenoomcno';
   await check(success, null);
@@ -103,6 +119,8 @@ test('Only a valid subscription and signed-in account can issue a single-use cod
   billing.item = active;
   assert.equal((await call(token, { op: 'read' })).error, 'expired');
   assert.throws(() => extensionStoreUrl('ibdoedfejahgdchlhfhglhddenoomcno'));
+  assert.throws(() => extensionStoreUrl('a'.repeat(32)));
+  assert.equal(extensionStoreUrl(''), undefined);
 });
 
 test('An expired code and an expired device cannot be used', async t => {
@@ -165,6 +183,16 @@ async function checkout(t, alice, billing, errors) {
   billing.item = { ...active, plan_id: 'free' };
   const browser = await chromium.launch();
   t.after(() => browser.close());
+  const noJS = await browser.newPage({ javaScriptEnabled: false });
+  await noJS.route('**/*', route => route.abort());
+  for (const path of ['/', '/extension/', '/pro/']) {
+    await noJS.setContent(readFileSync(site + path + 'index.html', 'utf8'));
+    const install = noJS.getByRole('link', { name: 'Add to Chrome — Free', exact: true });
+    assert.ok(await install.isVisible(), path);
+    assert.equal(await install.getAttribute('href'), extensionStoreUrl(listing));
+    assert.doesNotMatch(await noJS.locator('body').innerText(), /Coming soon to the Chrome Web Store/);
+  }
+  await noJS.close();
   const page = await browser.newPage({ viewport: { width: 375, height: 740 } });
   page.setDefaultTimeout(5000);
   page.on('pageerror', err => errors.push(err.message));
@@ -197,12 +225,13 @@ async function checkout(t, alice, billing, errors) {
     };
   });
   let listed = false;
+  let down = false;
   const origin = 'http://127.0.0.1:4321';
   await page.route('**/*', async route => {
     const req = route.request();
     const url = new URL(req.url());
     if (url.origin === origin && url.pathname === '/api/extension-status/') {
-      return route.fulfill({ json: { id: listed ? listing : null } });
+      return down ? route.fulfill({ status: 503, json: {} }) : route.fulfill({ json: { id: listed ? listing : null } });
     }
     if (url.host === 'pro-test.convex.cloud') {
       assert.equal(req.headers().authorization, 'Bearer mock-token');
@@ -216,18 +245,36 @@ async function checkout(t, alice, billing, errors) {
     return route.fulfill({ path: site + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   await page.goto(origin + '/pro/');
-  assert.match(await page.locator('.paid').innerText(), /Coming soon to the Chrome Web Store/);
+  await page.getByText('Store link unavailable').waitFor();
+  assert.doesNotMatch(await page.locator('.paid').innerText(), /Coming soon/);
   await page.getByText('Sign in to manage your account').click();
-  await page.getByText('Refresh plan').waitFor();
+  await page.getByRole('button', { name: 'Refresh plan' }).waitFor();
   assert.equal(await page.getByText('Upgrade to Pro').count(), 0);
+  await page.getByText(/Pro signup is unavailable right now/).waitFor();
   assert.equal(await page.getByText(/Add to Chrome/).count(), 0);
-  listed = true;
-  for (const path of ['/', '/extension/', '/pro/']) {
+  const visit = async path => {
+    const status = page.waitForResponse(origin + '/api/extension-status/');
     await page.goto(origin + path);
+    await (await status).finished();
     const link = page.getByRole('link', { name: 'Add to Chrome — Free', exact: true });
     await link.waitFor();
     assert.equal(await link.getAttribute('href'), extensionStoreUrl(listing));
-    assert.equal(await page.locator('[data-store-preview]').count(), 0);
+    assert.equal(await page.getByText('Store link unavailable').count(), 0);
+  };
+  // A failed check keeps the install links but never opens checkout.
+  down = true;
+  for (const path of ['/', '/extension/', '/pro/']) await visit(path);
+  await page.getByText('Sign in to manage your account').click();
+  await page.getByText(/Pro signup is unavailable right now/).waitFor();
+  assert.equal(await page.getByText('Upgrade to Pro').count(), 0);
+  down = false;
+  listed = true;
+  await page.getByRole('button', { name: 'Refresh plan' }).click();
+  await page.getByText('Upgrade to Pro').waitFor();
+  assert.equal(await page.getByText(/Pro signup is unavailable/).count(), 0);
+  for (const path of ['/', '/extension/', '/pro/']) {
+    await visit(path);
+    assert.doesNotMatch(await page.locator('body').innerText(), /Coming soon to the Chrome Web Store/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
     if (path === '/extension/') {
       await page.getByText('Try interactive demo').click();
@@ -243,7 +290,7 @@ async function checkout(t, alice, billing, errors) {
   await page.getByText(/Checkout completed/).waitFor();
   assert.equal(await page.getByText('Get connection code').count(), 0);
   billing.item = active;
-  await page.getByText('Refresh plan').click();
+  await page.getByRole('button', { name: 'Refresh plan' }).click();
   await page.getByText('Pro is active').waitFor();
   await page.getByText('Manage subscription').click();
   assert.ok(await page.evaluate(() => window.managed));

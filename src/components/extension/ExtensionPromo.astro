@@ -14,17 +14,15 @@ const store = extensionStoreUrl(import.meta.env.PUBLIC_PROMPT_EXTENSION_ID);
     <p>Keep your chat open while you find a prompt, customize it and copy the next step. Try it here with a topic of your own.</p>
     <div class="install inline">
       {store && (
-        <template data-store-live>
-          <a class="btn" href={store} target="_blank" rel="noopener noreferrer" data-extension-placement="extension-promo">
-            Add to Chrome — Free <Icon name="arrow" />
-          </a>
-        </template>
+        <a class="btn" href={store} data-store-link target="_blank" rel="noopener noreferrer" data-extension-placement="extension-promo">
+          Add to Chrome — Free <Icon name="arrow" />
+        </a>
       )}
       <a class="btn secondary" href="/extension/" data-extension-placement="home-setup">
         See the Chrome extension <Icon name="arrow" />
       </a>
     </div>
-    <p class="sm"><span data-store-preview>Coming soon to the Chrome Web Store. </span>Free on desktop Chrome. No account needed.</p>
+    <p class="sm">Free on desktop Chrome. No account needed.</p>
     <a class="sm link" href="/pro/">Compare Free and Pro</a>
   </div>
   <PromptSample />

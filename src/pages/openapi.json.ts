@@ -6,13 +6,13 @@ export const GET: APIRoute = async ({ site }) => {
   const spec = {
     openapi: '3.1.0',
     info: {
-      title: 'AIPromptIndex Public Prompt Catalog API',
+      title: 'AI Prompt Index Public Prompt Catalog API',
       version: '1.0.0',
-      summary: 'Read-only machine-readable prompt catalog and discovery endpoints for AIPromptIndex.io',
+      summary: 'Read-only machine-readable prompt catalog and discovery endpoints for AI Prompt Index',
       description:
         'Public, unauthenticated, free ($0) read-only endpoints exposing curated AI prompt templates, variables, tools, categories, collections, and LLM context documents.',
       contact: {
-        name: 'AIPromptIndex',
+        name: 'AI Prompt Index',
         url: `${siteUrl}/contact/`,
       },
     },

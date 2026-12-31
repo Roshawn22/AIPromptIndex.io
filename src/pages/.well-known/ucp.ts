@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ site }) => {
       ],
     },
     merchant: {
-      name: 'AIPromptIndex',
+      name: 'AI Prompt Index',
       url: `${siteUrl}/`,
       description:
         'Free, curated AI prompt library for ChatGPT, Claude, Gemini, Midjourney, DALL-E, Stable Diffusion, Cursor, and GitHub Copilot.',

@@ -182,10 +182,10 @@ const breadcrumbs = [
     {page.faqs?.length > 0 && (
       <section class="band">
         <h2 class="heading">Frequently Asked Questions</h2>
-        {page.faqs.map((faq: { q: string; a: string }) => (
+        {page.faqs.map((faq: { q: string; a: string; link?: { href: string; label: string } }) => (
           <details>
             <summary>{faq.q}</summary>
-            <p>{faq.a}</p>
+            <p>{faq.a}{faq.link && <> See the <a class="link" href={faq.link.href}>{faq.link.label}</a>.</>}</p>
           </details>
         ))}
       </section>

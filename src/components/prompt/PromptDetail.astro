@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import Icon from '../ui/Icon';
 import { Info, More } from './Controls';
 import PromptEditor from './PromptEditor';
@@ -25,6 +25,12 @@ const nextStep = !daily && Astro.url.pathname === `/prompts/${p.slug}/`
   ? nextSteps[p.slug as keyof typeof nextSteps]
   : undefined;
 const tool = tools.find((t) => t.slug === p.tool);
+// The business guide's title is copied into 23 prompt files. One is hashed for the approved
+// Portuguese translation, so editing it would drop every pt-BR page from the index.
+// Read the current title from the guide. Other guides use their own link text.
+const guideTitle = data.relatedGuide?.url === '/guides/chatgpt-for-business/'
+  ? (await getEntry('guides', 'chatgpt-for-business'))?.data.title ?? data.relatedGuide.title
+  : data.relatedGuide?.title;
 ---
 
 <div class="detail-head">
@@ -90,7 +96,7 @@ const tool = tools.find((t) => t.slug === p.tool);
     {data.tags.length > 0 && <p class="sm muted actions">{data.tags.join(' · ')}</p>}
     {data.relatedGuide && (
       <div class="actions">
-        <More href={data.relatedGuide.url}>{data.relatedGuide.title}</More>
+        <More href={data.relatedGuide.url}>{guideTitle}</More>
       </div>
     )}
     <div class="between actions">

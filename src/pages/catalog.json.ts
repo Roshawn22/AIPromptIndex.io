@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     schemaVersion: '1.0.0',
     generatedAt: new Date().toISOString(),
     provider: {
-      name: 'AIPromptIndex',
+      name: 'AI Prompt Index',
       url: `${siteUrl}/`,
       description:
         'A free, curated catalog of copy-ready AI prompts with customizable variables for ChatGPT, Claude, Gemini, Midjourney, DALL-E, Stable Diffusion, Cursor, and GitHub Copilot.',

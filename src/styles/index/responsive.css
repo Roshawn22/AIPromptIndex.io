@@ -49,6 +49,15 @@
   min-width: 0;
 }
 
+/* Header moves these controls into the collapsed menu at the same breakpoints.
+   Keep them from wrapping onto a second row while the module loads. */
+@media (width < 1180px) {
+  html[data-modules-pending] .index-ui .mast .account > [data-language-switcher] { display: none; }
+}
+@media (width < 720px) {
+  html[data-modules-pending] .index-ui .mast .account > :is(.auth, a.btn) { display: none; }
+}
+
 @container page (width < 1180px) {
   .index-ui .wrap {
     width: calc(100% - 2 * var(--s8));
@@ -85,6 +94,10 @@
   .index-ui .menu-toggle {
     display: inline-flex;
   }
+  /* Without the menu handler, expose the links instead of a dead toggle. */
+  html:not([data-modules-pending]) .index-ui .mast:not([data-menu-ready]) .menu-toggle {
+    display: none;
+  }
   .index-ui .menu-toggle svg {
     width: 22px;
     height: 22px;
@@ -92,7 +105,8 @@
   .index-ui .mast .nav {
     display: none;
   }
-  .index-ui .mast .nav.expanded {
+  .index-ui .mast .nav.expanded,
+  html:not([data-modules-pending]) .index-ui .mast:not([data-menu-ready]) .nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
@@ -294,7 +308,8 @@
     gap: 0;
     margin-right: -8px;
   }
-  .index-ui .mast .nav.expanded {
+  .index-ui .mast .nav.expanded,
+  html:not([data-modules-pending]) .index-ui .mast:not([data-menu-ready]) .nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px 12px;
   }

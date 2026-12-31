@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { getLocaleAlternates } from '../lib/localization';
 import bestofPages from '../data/seo/bestof-pages.json';
 import audiencePages from '../data/seo/audience-pages.json';
 
@@ -20,14 +21,17 @@ export const GET: APIRoute = async ({ site }) => {
     .sort((a, b) => b.data.dateAdded.localeCompare(a.data.dateAdded))
     .slice(0, 15);
 
+  const portugueseHome = getLocaleAlternates('/')?.alternates.find(({ locale }) => locale === 'pt-BR');
   const lines = [
-    '# AIPromptIndex',
+    '# AI Prompt Index',
     '',
     `> Free, curated library of ${prompts.length} copy-ready AI prompts with customizable variables, usage tips, and example outputs across ${tools.length} AI tools and ${categories.length} categories. No login or paywall required to browse, customize, or copy prompts.`,
     '',
     '## Core Pages',
     `- [Prompt field research](${siteUrl}/research/prompt-fields/): Field counts and labels across 177 templates, with dated CSV and JSON downloads`,
     `- [Prompt field overlap](${siteUrl}/research/prompt-overlap/): Exact label matches across 15,576 pairs, with a reproducible Python analysis`,
+    `- [Chrome side panel](${siteUrl}/extension/): Search the free library offline and use guided workflows for writing, meetings and studying in desktop Chrome without an account`,
+    `- [Free and Pro plans](${siteUrl}/pro/): Compare the free library with optional private prompts, custom workflows, saved profiles and device sync`,
     `- [Homepage & Prompt Library](${siteUrl}/): Search, filter, preview, and copy all ${prompts.length} prompts`,
     `- [Full Prompt Library](${siteUrl}/prompts/): Browse and filter all prompts by tool, category, and difficulty`,
     `- [AI Prompt Checker](${siteUrl}/prompt-checker/): Check a draft for task, context, audience, format and limits in the browser`,
@@ -35,7 +39,9 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Best-Of Prompt Collections](${siteUrl}/best/): ${bestofPages.length} curated prompt roundups`,
     `- [Prompt of the Day](${siteUrl}/prompt-of-the-day/): Daily featured copy-ready prompt`,
     `- [Compare Prompts](${siteUrl}/compare/): Side-by-side prompt comparison tool`,
-    `- [Portuguese (pt-BR) Prompt Library](${siteUrl}/pt-BR/): Localized Brazilian Portuguese prompt hub`,
+    ...(portugueseHome
+      ? [`- [Portuguese (pt-BR) Prompt Library](${siteUrl}${portugueseHome.path}): Localized Brazilian Portuguese prompt hub`]
+      : []),
     '',
     '## Prompts by AI Tool',
     ...tools.map((t) => {

@@ -20,6 +20,12 @@
       "permanent": true
     },
     {
+      "source": "/:path+/",
+      "has": [{ "type": "host", "value": "www.aipromptindex.io" }],
+      "destination": "https://aipromptindex.io/:path+/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -28,6 +34,11 @@
         }
       ],
       "destination": "https://aipromptindex.io/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/prompts/dall-e/image-generation/",
+      "destination": "/tools/dall-e/",
       "permanent": true
     }
   ],

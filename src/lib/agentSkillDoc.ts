@@ -5,10 +5,10 @@ export function buildFindAndCustomizeSkillMarkdown(siteUrl: string): string {
   return [
     '---',
     'name: find-and-customize-prompt',
-    'description: Search AIPromptIndex.io for a curated AI prompt, fill in its [VARIABLE] placeholders, and return the ready-to-use prompt with canonical source attribution.',
+    'description: Search AI Prompt Index for a curated AI prompt, fill in its [VARIABLE] placeholders, and return the ready-to-use prompt with canonical source attribution.',
     '---',
     '',
-    '# Find and Customize a Prompt from AIPromptIndex',
+    '# Find and Customize a Prompt from AI Prompt Index',
     '',
     'Use this skill when a user asks for an AI prompt template for ChatGPT, Claude, Gemini, Midjourney, DALL-E, Stable Diffusion, Cursor, or GitHub Copilot.',
     '',

@@ -20,7 +20,7 @@ const homeJsonLd = [
     '@context': 'https://schema.org',
     '@type': 'DataCatalog',
     '@id': `${siteUrl}/#catalog`,
-    name: 'AIPromptIndex Prompt Catalog',
+    name: 'AI Prompt Index Prompt Catalog',
     description: `A free, searchable library of ${prompts.length} copy-ready AI prompts with customizable variables for ChatGPT, Claude, Gemini, Midjourney, DALL-E, Stable Diffusion, Cursor, and GitHub Copilot.`,
     url: `${siteUrl}/`,
     inLanguage: 'en',
@@ -34,7 +34,7 @@ const homeJsonLd = [
     },
     dataset: {
       '@type': 'Dataset',
-      name: 'AIPromptIndex Curated AI Prompts',
+      name: 'AI Prompt Index Curated AI Prompts',
       description: `Machine-readable catalog of ${prompts.length} copy-ready AI prompts with variables, usage tips, and example outputs.`,
       url: `${siteUrl}/prompts/`,
       isAccessibleForFree: true,
@@ -69,7 +69,7 @@ const startHereResources = [
   {
     title: 'AI Prompt Templates',
     description:
-      'Sixteen fill-in-the-blank prompts with the most reusable structure, one or two per category.',
+      'Sixteen fill-in-the-blank prompts across all eight categories.',
     href: '/best/prompt-templates/',
     label: 'Templates',
   },
@@ -82,7 +82,7 @@ const startHereResources = [
   },
   {
     title: 'Best Stable Diffusion Prompts',
-    description: 'Portraits, fantasy scenes, product shots, and photorealistic images.',
+    description: 'Food photos, fantasy landscapes, character sheets, interiors and pixel art.',
     href: '/best/stable-diffusion-prompts/',
     label: 'Images',
   },
@@ -112,7 +112,7 @@ const editorialResources = [
   {
     title: 'Best ChatGPT Prompts for 2026',
     description:
-      'A curated list of tested prompts for writing, business, coding, and productivity workflows.',
+      'ChatGPT prompts for writing, business, coding and study, grouped by task.',
     href: '/blog/best-chatgpt-prompts-2026/',
     label: 'Blog',
   },
@@ -174,6 +174,14 @@ const editorialResources = [
       </a>
     </div>
     <Cards items={editorialResources.slice(0, 3)} />
+  </section>
+  <section class="band">
+    <h2 class="heading">What we found in 177 prompt templates</h2>
+    <p class="editorial">
+      In our December 2026 catalog, <a class="link" href="/research/prompt-fields/">491 of 602 field names</a>{' '}
+      appeared in just one template. See <a class="link" href="/research/prompt-overlap/">which templates share fields</a>{' '}
+      and try the comparison with the downloadable data.
+    </p>
   </section>
   <NewsletterSignup />
   <Footer slot="footer" />
