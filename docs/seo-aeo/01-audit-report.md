@@ -1,5 +1,7 @@
 # AI Prompt Index — SEO, AEO & GEO Audit Report
 
+> Start with the [Phase 5 pre-release review](11-phase-5.md) for fixes, test results and open decisions.
+
 > [Phase 3 verification and guest AI results](08-phase-3.md) supersede the original overlap and access notes.
 
 > **Phase 1 record.** See [Phase 2 decisions and verification](07-phase-2.md) for the newer December 30 evidence, one approved consolidation and the actual changes in this draft. The original proposals below are historical. The causes of the search decline remain unproven.

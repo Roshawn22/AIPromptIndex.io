@@ -25,6 +25,8 @@ const reviewLocales = (process.env.PUBLIC_LOCALIZATION_REVIEW_LOCALES || '')
 const isReviewLocale = (locale) => reviewLocales.includes('*') || reviewLocales.includes(locale);
 const allowedStatuses = new Set(['needs-human-review', 'approved']);
 
+const llmsPath = path.join(distPath, 'llms.txt');
+const llms = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, 'utf8') : '';
 const errors = [];
 const warnings = [];
 const summary = [];
@@ -98,6 +100,15 @@ for (const locale of locales) {
   const localeEnabled = enabled && (approved || isReviewLocale(locale));
   const indexable = localeEnabled && requestedIndexing && approved;
   const buildChecked = localeEnabled && fs.existsSync(distPath);
+
+  // The existing Portuguese entry is a discovery link, unlike the language
+  // switcher which can also point to noindex review builds.
+  if (locale === 'pt-BR' && fs.existsSync(distPath)) {
+    const advertised = llms.includes('(https://aipromptindex.io/pt-BR/)');
+    if (advertised !== (indexable && Boolean(pilot.pages['/']))) {
+      errors.push('llms.txt must list the Portuguese homepage exactly when it is indexable.');
+    }
+  }
 
   if (buildChecked) {
     for (const [sourcePath] of entries) {

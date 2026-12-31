@@ -336,6 +336,14 @@ const allJsonLd = [
       })();
     </script>
 
+    <!-- Reserve space during module startup. Restore static fallbacks if a bundle fails. -->
+    <script is:inline>
+      document.documentElement.setAttribute('data-modules-pending', '');
+      document.addEventListener('DOMContentLoaded', function () {
+        document.documentElement.removeAttribute('data-modules-pending');
+      }, { once: true });
+    </script>
+
     <!-- Theme: light-first, prevent flash -->
     <script is:inline>
       (function() {

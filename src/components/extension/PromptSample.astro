@@ -37,7 +37,7 @@ const fields = [
     <button type="button" class="btn"><Icon name="copy" /><span>Copy prompt</span></button>
     <span class="sm" role="status"></span>
   </div>
-  <p class="sm guidance" aria-live="polite">Paste into your chat. Wait for a reply before moving to Draft.</p>
+  <p class="sm guidance" aria-live="polite" inert>Paste into your chat. Wait for a reply before moving to Draft.</p>
 </section>
 
 <script>
@@ -160,18 +160,15 @@ const fields = [
     scroll-margin-top: 20px;
     container-type: inline-size;
   }
-  /* Keep the same four-line preview and controls before and after hydration.
-     No-script visitors get the full template without inactive controls. */
-  @media (scripting: none) {
-    .prompt-sample [inert] { display: none; }
+  /* Only reserve the interactive layout while the module is loading. */
+  :global(html:not([data-modules-pending])) .prompt-sample [inert] {
+    display: none;
   }
-  @media (scripting: enabled) {
-    .prompt-sample:has(.sample-fields[inert]) [data-prompt] {
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+  :global(html[data-modules-pending]) .prompt-sample:has(.sample-fields[inert]) [data-prompt] {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .prompt-sample .reset-example { min-width: 44px; }
   .prompt-sample .between { gap: 6px; flex-wrap: wrap; }

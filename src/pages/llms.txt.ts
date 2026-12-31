@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { getLocaleAlternates } from '../lib/localization';
 import bestofPages from '../data/seo/bestof-pages.json';
 import audiencePages from '../data/seo/audience-pages.json';
 
@@ -20,6 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
     .sort((a, b) => b.data.dateAdded.localeCompare(a.data.dateAdded))
     .slice(0, 15);
 
+  const portugueseHome = getLocaleAlternates('/')?.alternates.find(({ locale }) => locale === 'pt-BR');
   const lines = [
     '# AI Prompt Index',
     '',
@@ -37,7 +39,9 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Best-Of Prompt Collections](${siteUrl}/best/): ${bestofPages.length} curated prompt roundups`,
     `- [Prompt of the Day](${siteUrl}/prompt-of-the-day/): Daily featured copy-ready prompt`,
     `- [Compare Prompts](${siteUrl}/compare/): Side-by-side prompt comparison tool`,
-    `- [Portuguese (pt-BR) Prompt Library](${siteUrl}/pt-BR/): Localized Brazilian Portuguese prompt hub`,
+    ...(portugueseHome
+      ? [`- [Portuguese (pt-BR) Prompt Library](${siteUrl}${portugueseHome.path}): Localized Brazilian Portuguese prompt hub`]
+      : []),
     '',
     '## Prompts by AI Tool',
     ...tools.map((t) => {

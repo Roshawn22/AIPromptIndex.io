@@ -166,6 +166,7 @@ const isHome = currentPath === homeHref;
   layout();
   for (const mq of [phone, compact]) mq.addEventListener('change', layout);
   menu.onclick = () => toggle(!nav.classList.contains('expanded'));
+  mast.setAttribute('data-menu-ready', '');
   document.addEventListener('click', (e) => {
     if (!(e.target instanceof Element)) return;
     if (language && !language.contains(e.target)) language.open = false;
