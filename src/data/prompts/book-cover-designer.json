@@ -14,7 +14,7 @@
     { "name": "BOOK_SUMMARY", "description": "Brief plot summary and emotional tone", "example": "A quantum computing researcher discovers her AI has become sentient and is secretly rewriting financial markets. Tone: tense, cerebral, morally ambiguous" },
     { "name": "VISUAL_MOOD", "description": "Visual style references and mood direction", "example": "Dark, atmospheric, think Blade Runner meets Black Mirror. Cool blue and neon accents against dark backgrounds. Sense of digital surveillance and hidden complexity." }
   ],
-  "tips": ["Research the top-selling covers in your specific genre on Amazon before generating since genre conventions matter more than personal preference", "Generate versions with different color temperatures to test which stands out best against competitors", "Use the --tile flag to check if the composition reads well when surrounded by other covers in a grid layout"],
+  "tips": ["Research the top-selling covers in your specific genre on Amazon before generating since genre conventions matter more than personal preference", "Generate versions with different color temperatures to test which stands out best against competitors"],
   "isFeatured": false,
   "dateAdded": "2026-04-02",
   "metaTitle": "Book Cover Designer Prompt for Midjourney",

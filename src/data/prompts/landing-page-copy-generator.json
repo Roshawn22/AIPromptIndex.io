@@ -2,7 +2,7 @@
   "title": "High-Converting Landing Page Copy",
   "slug": "landing-page-copy-generator",
   "promptText": "You are a conversion rate optimization specialist and direct response copywriter. Write the complete copy for a landing page that converts visitors into [CONVERSION_GOAL] for [PRODUCT_NAME], which [PRODUCT_DESCRIPTION]. Target audience: [AUDIENCE]. Include: a headline using the 4U formula (Urgent, Unique, Ultra-specific, Useful), a subheadline that expands on the promise, a hero section with a primary CTA, three benefit blocks with icons (write the benefit headline and supporting copy for each), a social proof section with placeholder testimonial structure, an objection-handling FAQ section with 5 entries, a features-vs-benefits comparison section, a risk-reversal statement (guarantee), and a final CTA section with urgency. Write in [TONE] tone.",
-  "description": "Landing page copy is where marketing strategy meets conversion psychology. This prompt generates complete page copy following direct response frameworks. The 4U headline formula ensures your above-the-fold content stops scrollers. The benefit blocks, social proof, and FAQ sections address the full buyer psychology journey from awareness to trust to action. Use this as a complete copy brief for your designer or as a starting point for iterative testing.",
+  "description": "Landing page copy is where marketing strategy meets conversion psychology. This prompt generates complete page copy following direct response frameworks. The benefit blocks, social proof, and FAQ sections address the full buyer psychology journey from awareness to trust to action. Use this as a complete copy brief for your designer or as a starting point for iterative testing.",
   "tool": "chatgpt",
   "category": "marketing",
   "tags": [
@@ -54,5 +54,5 @@
   "isFeatured": false,
   "dateAdded": "2026-04-01",
   "metaTitle": "Landing Page Copy Generator Prompt for ChatGPT",
-  "metaDescription": "Write high-converting landing page copy. Try this ChatGPT prompt for headlines, benefits, and CTAs that drive sign-ups."
+  "metaDescription": "Write landing page copy. Try this ChatGPT prompt for headlines, benefits, and CTAs."
 }

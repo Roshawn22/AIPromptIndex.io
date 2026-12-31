@@ -14,9 +14,9 @@
   {
     "slug": "midjourney-prompts",
     "title": "Best Midjourney AI Prompts",
-    "description": "Browse copy-ready Midjourney prompts for photorealistic images, fantasy art, product concepts, editorial visuals, and professional visual design workflows.",
+    "description": "Browse copy-ready Midjourney prompts for photorealistic images, editorial visuals, and professional visual design workflows.",
     "metaTitle": "Best Midjourney AI Prompts (2026)",
-    "metaDescription": "Browse copy-ready Midjourney prompts for photorealistic images, fantasy scenes, product concepts, editorial visuals, and professional AI art workflows.",
+    "metaDescription": "Browse copy-ready Midjourney prompts for photorealistic images, editorial visuals, and professional AI art workflows.",
     "filter": { "tool": "midjourney" }
   },
   {
@@ -77,7 +77,7 @@
   {
     "slug": "marketing-prompts",
     "title": "Best AI Marketing Prompts",
-    "description": "High-converting AI marketing prompts for social media, email campaigns, ad copy, SEO content, campaign briefs, and content strategy.",
+    "description": "AI marketing prompts for social media, email campaigns, ad copy, SEO content, campaign briefs, and content strategy.",
     "filter": { "category": "marketing" },
     "metaTitle": "Best AI Marketing Prompts (2026)",
     "metaDescription": "Use AI marketing prompts for social media, email campaigns, ad copy, SEO content, campaign briefs, and practical content strategy workflows."
@@ -171,7 +171,7 @@
     "metaTitle": "Best AI Prompt Templates (2026)",
     "metaDescription": "Reusable AI prompt templates for ChatGPT, Claude, and Gemini. Fill-in-the-blank structures for writing, coding, marketing, and more.",
     "keyword": "ai prompt templates",
-    "intro": "Prompt templates are the fastest way to get consistent, high-quality results from any AI tool. Instead of crafting prompts from scratch every time, these templates give you proven structures with blank fields you can customize for your specific needs. Whether you need a marketing email, code review, or data analysis, these AI prompt templates have been tested across ChatGPT, Claude, and Gemini to deliver reliable outputs. Save them to your prompt library and use them as starting points for any project.",
+    "intro": "Prompt templates are the fastest way to get consistent, high-quality results from any AI tool. Instead of crafting prompts from scratch every time, these templates give you structures with blank fields you can customize for your specific needs. Save them to your prompt library and use them as starting points for any project.",
     "tips": [
       "Save your best-performing templates in a personal prompt library so you can reuse and refine them over time.",
       "Customize the tone, audience, and context fields in each template to match your specific project requirements.",
@@ -317,18 +317,18 @@
     "description": "Every prompt in the library on one page, with our editors' picks first. Start here if you don't yet know what you need.",
     "filter": { "sort": "top-rated" },
     "metaTitle": "Best AI Prompts (2026) for Every AI Tool",
-    "metaDescription": "The best AI prompts for ChatGPT, Claude, Gemini, Midjourney, and more. Community-curated and copy-paste ready for any task.",
+    "metaDescription": "The best AI prompts for ChatGPT, Claude, Gemini, Midjourney, and more. Copy-paste ready for any task.",
     "keyword": "best ai prompts",
     "intro": "This is the full library on one page: every prompt for writing, coding, marketing, image generation, business, data analysis, education, and creative work, with our editors' picks first. Each entry states what it produces, lists the variables you fill in, and links to the full prompt with tips. Skim by tool or category, open anything that fits your task, and adapt the variables to your own context.",
     "tips": [
       "Bookmark your favorites and build a personal prompt library organized by task type for quick access during your workflow.",
-      "Test top-rated prompts across different AI tools — a prompt that excels in ChatGPT may produce even better results in Claude or vice versa.",
-      "Adapt highly-rated prompts to your specific needs by swapping the topic, audience, and format while keeping the proven structure."
+      "Try a prompt in more than one AI tool.",
+      "Adapt prompts to your specific needs by swapping the topic, audience, and format while keeping the structure."
     ],
     "faqs": [
       {
         "q": "What makes an AI prompt the 'best'?",
-        "a": "The best AI prompts are specific (clear audience, format, constraints), contextual (provide enough background), and actionable (produce ready-to-use outputs). Every prompt in this library is written to that standard and reviewed by our editors before it is published."
+        "a": "The best AI prompts are specific (clear audience, format, constraints), contextual (provide enough background), and actionable (produce ready-to-use outputs)."
       },
       {
         "q": "Do the best prompts work across all AI tools?",
@@ -336,14 +336,14 @@
       },
       {
         "q": "How often are the best AI prompts updated?",
-        "a": "We add and revise prompts as new AI models and features ship, and reader submissions go through the same editorial review before they are published."
+        "a": "We add and revise prompts as new AI models and features ship."
       }
     ]
   },
   {
     "slug": "free-ai-prompts",
     "title": "Free AI Prompts",
-    "description": "High-quality AI prompts that work with free tiers of ChatGPT, Claude, Gemini, and other AI tools. No subscription required.",
+    "description": "AI prompts for ChatGPT, Claude, Gemini, and other AI tools. Free to copy, no account required.",
     "filter": {
       "promptSlugs": [
         "blog-post-outline-generator",
@@ -361,9 +361,9 @@
       ]
     },
     "metaTitle": "Free AI Prompts (2026)",
-    "metaDescription": "Free AI prompts that work with ChatGPT Free, Claude Free, and Gemini. Get professional results without paying for premium AI subscriptions.",
+    "metaDescription": "Free AI prompts for ChatGPT, Claude, and Gemini. Copy one without an account and paste it into the AI tool you already use.",
     "keyword": "free ai prompts",
-    "intro": "You do not need a paid AI subscription to get professional-quality results. These free AI prompts are specifically optimized to work within the limitations of free-tier AI tools like ChatGPT Free, Claude Free, and Gemini. Every prompt in this collection has been tested on free plans to ensure it produces useful outputs without hitting context limits or requiring premium features. Whether you are a student, hobbyist, or budget-conscious professional, these prompts prove that effective AI usage is about prompt quality, not subscription tier.",
+    "intro": "These templates are free to copy without an account. Paste them into the AI tool you already use. Free plans have their own limits, so start with a short input.",
     "tips": [
       "Free-tier models have shorter context windows, so keep your prompts concise and focused on one task at a time.",
       "Break complex tasks into smaller steps — instead of asking for a full blog post, generate an outline first, then expand each section.",
@@ -372,11 +372,11 @@
     "faqs": [
       {
         "q": "Can I get good AI results without paying?",
-        "a": "Absolutely. Free tiers of ChatGPT, Claude, and Gemini are powerful enough for most tasks. The quality of your prompts matters more than the model version. Well-crafted prompts on free plans often outperform vague prompts on paid plans."
+        "a": "Yes, for many tasks. Start with a short, specific prompt and check the result."
       },
       {
         "q": "What are the limitations of free AI tools?",
-        "a": "Free tiers typically have usage limits (messages per day), shorter context windows, and may use slightly older models. These prompts are designed to work within those constraints while still delivering high-quality outputs."
+        "a": "Free tiers typically have usage limits (messages per day), shorter context windows, and may use slightly older models."
       },
       {
         "q": "Which free AI tool is the best?",
@@ -468,7 +468,7 @@
       "tool": "stable-diffusion"
     },
     "metaTitle": "Stable Diffusion Prompts & Negative Prompts",
-    "metaDescription": "Browse the best Stable Diffusion prompts and negative prompts for portraits, anime, photorealism, and concept art. Copy settings for 2026.",
+    "metaDescription": "Browse the best Stable Diffusion prompts for anime, photorealism, and concept art.",
     "keyword": "stable diffusion prompts",
     "intro": "Use the same scene for two runs. Change one detail, then judge the result against the original brief.",
     "lastReviewed": "2026-12-22",
@@ -577,7 +577,7 @@
     "metaTitle": "Best Gemini Prompts (2026)",
     "metaDescription": "Curated Google Gemini prompts for research, analysis, writing, and productivity. Leverage web access and Google Workspace integration.",
     "keyword": "gemini prompts",
-    "intro": "Google Gemini in 2026 is the prompt surface that already sits in Gmail, Docs, Sheets, Drive, and Gemini 2.5 in AI Studio. The prompts here are written for that stack: live web research, Workspace file context, and long-context reasoning. If you paste a ChatGPT prompt into Gemini unchanged, you are leaving Drive context and live search unused.",
+    "intro": "Google Gemini in 2026 is the prompt surface that already sits in Gmail, Docs, Sheets, and Drive. The prompts here are written for that stack: live web research, Workspace file context, and long-context reasoning. If you paste a ChatGPT prompt into Gemini unchanged, you are leaving Drive context and live search unused.",
     "lastReviewed": "2026-09-02",
     "exampleSlugs": [
       "competitor-analysis-framework",
@@ -586,12 +586,12 @@
     ],
     "sections": [
       {
-        "heading": "Prompt Gemini 2.5 like Workspace, not like a chatbot",
-        "body": "Gemini 2.5 is strongest when the prompt names the Google artifact it should use: a Sheet tab, a Doc outline, a Drive folder, or a Gmail thread. Ask it to cite the file and the live web result separately so you can tell model memory from retrieved facts. For research, force a 'as of [date]' clause and a source list. For writing, paste the brand voice from a Doc instead of restating tone adjectives."
+        "heading": "Prompt Gemini like Workspace, not like a chatbot",
+        "body": "Gemini is strongest when the prompt names the Google artifact it should use: a Sheet tab, a Doc outline, a Drive folder, or a Gmail thread. Ask it to cite the file and the live web result separately so you can tell model memory from retrieved facts. For research, force a 'as of [date]' clause and a source list. For writing, paste the brand voice from a Doc instead of restating tone adjectives."
       },
       {
         "heading": "When to use Gemini instead of ChatGPT or Claude",
-        "body": "Pick Gemini when the work already lives in Google: keyword clustering from a Sheet, meeting notes from a Doc, competitor tables you will keep in Drive. Pick ChatGPT when you want a plugin or custom-GPT workflow. Pick Claude when you are dumping a long PDF or code repo and need careful extraction. The prompts on this page assume you will attach or @-mention a Workspace file when one exists."
+        "body": "Pick Gemini when the work already lives in Google: keyword clustering from a Sheet, meeting notes from a Doc, competitor tables you will keep in Drive. Pick ChatGPT when you want a custom-GPT workflow. Pick Claude when you are dumping a long PDF or code repo and need careful extraction. The prompts on this page assume you will attach or @-mention a Workspace file when one exists."
       },
       {
         "heading": "Multimodal prompts that do more than 'describe this image'",
@@ -618,7 +618,7 @@
     "tips": [
       "Name the Workspace file in the prompt (Sheet, Doc, Drive folder) instead of pasting a wall of cells when Gemini can see the file.",
       "Separate 'from the attached file' and 'from live web search' so you can catch stale or invented sources.",
-      "For Gemini 2.5, give the output shape first (table, brief, email) and the research question second."
+      "For Gemini, give the output shape first (table, brief, email) and the research question second."
     ],
     "faqs": [
       {
@@ -627,15 +627,15 @@
       },
       {
         "q": "How is Gemini different from ChatGPT?",
-        "a": "Gemini's advantage is Google Workspace plus live web. ChatGPT still wins for custom GPTs and many plugin workflows. If your source of truth is a Sheet or Doc, prompt Gemini against that file. If it is a custom GPT or a non-Google stack, start with ChatGPT."
+        "a": "Gemini's advantage is Google Workspace plus live web. ChatGPT still wins for custom GPTs. If your source of truth is a Sheet or Doc, prompt Gemini against that file. If it is a custom GPT or a non-Google stack, start with ChatGPT."
       },
       {
-        "q": "Does Gemini 2.5 change how I should prompt?",
-        "a": "Yes. Gemini 2.5 handles longer context, so dump the source material and spend the prompt on constraints, citations, and the deliverable. Short clever one-liners waste the model. Ask it to show which lines came from the file versus the web."
+        "q": "Does Gemini change how I should prompt?",
+        "a": "Yes. Gemini handles long context, so dump the source material and spend the prompt on constraints, citations, and the deliverable. Short clever one-liners waste the model. Ask it to show which lines came from the file versus the web."
       },
       {
         "q": "Is Gemini still free?",
-        "a": "Gemini's consumer tier still includes web access and Workspace connections. The most capable 2.5 models and the longest context sit on paid Google AI / Gemini Advanced plans. Use the free tier for drafts; move the same prompt to 2.5 when the file is large or the research has to be current."
+        "a": "Google offers a free tier and paid plans. Check Google's current plan page for models and limits."
       }
     ]
   },

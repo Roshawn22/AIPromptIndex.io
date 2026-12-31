@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
+import SupportEmail from '../components/ui/SupportEmail.astro';
 ---
 
 <BaseLayout
@@ -19,7 +20,7 @@ import Footer from '../components/global/Footer.astro';
     <div class="overview">
       <div>
         <h1 class="display">Privacy Policy</h1>
-        <p>Last updated: December 22, 2026</p>
+        <p>Last updated: December 30, 2026</p>
       </div>
       <a class="inline sm link return" href="/">
         <Icon name="back" />
@@ -35,6 +36,10 @@ import Footer from '../components/global/Footer.astro';
       <h2>Information We Collect</h2>
       <ul>
         <li>Usage data via Google Analytics (anonymized IP, page views, referrers)</li>
+        <li>
+          Visit and error reports via Sentry. Each page you open sends your browser and device type. An error report adds the page address,
+          including any search in it, the page you came from, your language and time zone, and recent actions such as clicks and searches.
+        </li>
         <li>Your email address and signup source if you subscribe to Indexed, the newsletter shared with AI Tool Index</li>
         <li>Information you provide when submitting prompts</li>
         <li>Your account email if you sign in to save prompts (handled by Clerk)</li>
@@ -80,13 +85,13 @@ import Footer from '../components/global/Footer.astro';
       </p>
       <h2>Third-Party Services</h2>
       <p>
-        We use Google Analytics and Ahrefs Analytics (traffic measurement), Indexed and Beehiiv (newsletter signup and delivery), Convex
+        We use Google Analytics, Ahrefs Analytics and Cloudflare (traffic measurement), Sentry (visit and error reports), Indexed and Beehiiv (newsletter signup and delivery), Convex
         (votes, saved prompts, and submissions), and Clerk (sign-in). Each has its own privacy policy.
       </p>
 
       <h2>Contact</h2>
       <p>
-        For privacy questions, contact us at <a href="/contact/">our contact page</a>.
+        For privacy questions or to ask us to remove your data, email <SupportEmail />. AI Tool Index uses the same inbox.
       </p>
     </article>
   </div>

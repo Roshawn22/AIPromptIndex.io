@@ -2,7 +2,7 @@
   "title": "Persuasive Email Copywriter",
   "slug": "persuasive-email-copywriter",
   "promptText": "Act as a world-class email copywriter. Write a persuasive [EMAIL_TYPE] email for [BRAND_NAME] that promotes [OFFER]. The target audience is [AUDIENCE]. Use the PAS (Problem-Agitate-Solution) framework. Include a compelling subject line, preview text, body copy with a clear value proposition, and a single strong call-to-action button text. Keep the tone [TONE] and the email under 250 words. End with a P.S. line that adds urgency or a bonus incentive.",
-  "description": "This prompt transforms your email marketing by generating conversion-focused copy using proven persuasion frameworks. The PAS structure ensures every email hits the reader's pain point, amplifies the urgency, and positions your product or service as the ideal solution. Whether you are launching a product, running a flash sale, or nurturing leads through a drip sequence, this prompt produces ready-to-send email copy complete with subject lines and CTAs.",
+  "description": "This prompt transforms your email marketing by generating conversion-focused copy using the PAS (Problem-Agitate-Solution) framework. Whether you are launching a product, running a flash sale, or nurturing leads through a drip sequence, this prompt produces ready-to-send email copy complete with subject lines and CTAs.",
   "tool": "claude",
   "category": "writing",
   "tags": [
@@ -54,5 +54,5 @@
   "isFeatured": false,
   "dateAdded": "2026-04-01",
   "metaTitle": "Persuasive Email Copywriter Prompt for Claude",
-  "metaDescription": "Write high-converting marketing emails with this Claude prompt. Uses PAS framework for subject lines, body copy, and CTAs that drive clicks."
+  "metaDescription": "Write marketing emails with this Claude prompt. Uses PAS framework for subject lines, body copy, and CTAs."
 }

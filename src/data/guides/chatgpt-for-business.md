@@ -26,7 +26,6 @@ A few reasons it suits this kind of work:
 - **Zero setup.** Anyone on your team can start using it today. No IT ticket.
 - **Department-agnostic.** Marketing copy, financial modeling, HR policy drafts, sales outreach, ops planning — it handles all of it competently.
 - **Real-time iteration.** You can nudge the output conversationally until it's right. That loop matters a lot in practice.
-- **Plugins, browsing, uploads.** The ecosystem wraps around your existing workflow instead of replacing it.
 
 These prompts were written for ChatGPT. You can also try them in Claude or Gemini.
 

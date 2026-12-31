@@ -2,17 +2,19 @@
 
 December 30, 2026 PT · [Draft PR #60](https://github.com/Roshawn22/AIPromptIndex.io/pull/60) against `main` at `aa6f2ab` · [Phase 5 review](11-phase-5.md) · [Claims register](13-claims-register.md)
 
-**On December 30, 2026 PT, Roshawn approved the Phase 6 wording, the automatic IndexNow submission, the merge and release, and the recommendations in the [claims register](13-claims-register.md).** This page was written before the merge. Nothing had been merged, deployed, submitted or sent at that point.
+**Released December 30, 2026 at 6:54 PM PT.** PR #60 merged as `82c7d6f`. All 22 [release checks](verify-release.mjs) passed on the live site and IndexNow accepted 290 URLs. Everything below “What a merge does” was written before the merge.
 
-## Decisions for you
+## Decisions
 
-1. **IndexNow: approved.** Merging also submits about 290 URLs. It runs automatically and cannot be undone. Earlier releases did the same (the last one sent 291 URLs).
-2. **Phase 6 wording: approved.** See the [approved copy](#approved-copy). The approval covers that list. Wording from Phases 2 to 5 is described in [Phase 2](07-phase-2.md#what-to-review) and [Phase 3](08-phase-3.md#review-outcome), and a merge publishes it too.
-3. **Claims register: approved.** 43 of 47 rows are applied. Four are [held for a Portuguese reader](13-claims-register.md#held-for-a-portuguese-reader). **50 more claims of the same kinds [need your decision](13-claims-register.md#still-to-review).** They are unchanged and already live.
-4. **Where should privacy and support requests go?** The privacy policy and Pro page send people to Contact, which offers only a Skool community, YouTube and prompt submission. A subscriber asking for data removal has no private channel on the site. I recommend adding a support email address. I did not choose one for you.
-5. **Can search and analytics totals stay in this public repository?** [Document 01](01-audit-report.md) and [document 07](07-phase-2.md) contain Search Console, GA4, Bing and Ahrefs figures. They include no personal data. [Private reports](../seo/private-reports.md) says to keep downloaded data out of version control. Removing them now would not remove them from the pushed branch history.
-6. **Are the Chrome listing details right?** It shows the developer as “slight edge ai”, a name used on no site page. Its data disclosure lists “Website content”, while the site says chats are not read. The package has no content scripts. Only you can check those answers in the developer dashboard.
-7. **Can the privacy policy name Sentry?** The live site loads Sentry for browser error reports. The policy does not list it.
+Roshawn answered these on December 30, 2026 PT. Items 3 to 7 are applied in the follow-up branch, `fix/claims-privacy-and-portuguese`, and are not live until it merges.
+
+1. **IndexNow: approved** for PR #60. It runs on every merge and cannot be undone.
+2. **Phase 6 wording: approved.** See the [approved copy](#approved-copy).
+3. **Claims: approve all.** Rows up to 97 are [applied](13-claims-register.md). The review found 17 more, which [need your review](13-claims-register.md#still-to-review). The four Portuguese rows were reviewed by AI at Roshawn's direction. No human reader has checked them.
+4. **Support address:** `hello@aitoolindex.io`, on Contact and in the privacy policy. Roshawn said the project already has a “hello” address. This is the only one found: AI Tool Index publishes it and its domain receives mail. `aipromptindex.io` has no mail records, so an address there would not work today. No test message was sent.
+5. **Search and analytics totals may stay public.** The rule is in [private reports](../seo/private-reports.md#what-may-be-committed).
+6. **Chrome listing:** the [recommended answers](../../extension/README.md#store-listing-answers) are ready. They have to be saved in the developer dashboard, and the publisher name still needs a choice.
+7. **Sentry: approved.** The policy now names it and says what it receives. It also names Cloudflare, which measures visits on the live site and was missing for the same reason.
 
 ## What a merge does
 
@@ -82,7 +84,7 @@ Approved December 30, 2026 PT. All of this is in the branch and none of it is li
 - **DALL-E art page** — the same notice. Meta description: “Art prompts written for DALL-E, for posters, icons, mascots and backgrounds. OpenAI retired DALL-E in May 2026, so paste them into a current image tool.”
 - **DALL-E entry on the tools list** — “OpenAI's earlier image generation models, retired in May 2026”
 - **Pro, when the store check fails** — “Pro signup is unavailable right now. Select Refresh plan to try again.”
-- **Claims register** — 43 rows, listed with the old and new text in the [register](13-claims-register.md#applied). Two Midjourney templates lost `--q 2`, so the Chrome package version is now 1.2.1. The new package still has to be uploaded to the Chrome Web Store.
+- **Claims register** — 43 rows, listed with the old and new text in the [register](13-claims-register.md#rows-1-to-47). Two Midjourney templates lost `--q 2`, so the Chrome package version is now 1.2.1. The new package still has to be uploaded to the Chrome Web Store.
 
 ## Test results
 

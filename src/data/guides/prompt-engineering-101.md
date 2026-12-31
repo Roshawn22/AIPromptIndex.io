@@ -1,6 +1,6 @@
 ---
 title: "Prompt Engineering 101: The Complete Beginner's Guide"
-description: "Learn the fundamentals of prompt engineering from scratch. Master the 5 pillars of great prompts, understand variables and templates, and start getting dramatically better results from ChatGPT, Claude, and Gemini."
+description: "Learn the fundamentals of prompt engineering from scratch. Master the 5 pillars of great prompts, understand variables and templates, and start getting better results from ChatGPT, Claude, and Gemini."
 metaTitle: "Prompt Engineering 101: Beginner Guide"
 metaDescription: "Learn prompt engineering from scratch: master the 5 pillars, reusable variables, and templates to get better results from ChatGPT, Claude, and Gemini."
 author: "Roshawn Franklin"
@@ -50,7 +50,7 @@ Tell the AI **who it should be**. When you assign a role, you are activating a s
 **With a role:**
 > You are a senior direct-response copywriter with 15 years of experience writing for B2B SaaS companies. Write marketing copy for a project management tool.
 
-The difference is dramatic. The second prompt produces copy that sounds like it came from someone who actually understands SaaS marketing, because the AI is drawing on patterns from that domain.
+The second prompt produces copy that sounds like it came from someone who actually understands SaaS marketing, because the AI is drawing on patterns from that domain.
 
 > **Tip:** Be specific with roles. "You are a writer" is weak. "You are a conversion-focused copywriter who specializes in email sequences for e-commerce brands" is powerful.
 
@@ -64,7 +64,7 @@ Context includes things like:
 - **What constraints exist** (budget, timeline, platform limitations)
 - **What your goals are** (increase conversions, educate, entertain)
 
-The [Customer Persona Builder](/prompts/customer-persona-builder/) prompt on our site is an excellent example of a context-heavy prompt. It asks you to provide your industry, product details, and target market so the AI has everything it needs to generate accurate buyer personas.
+The [Customer Persona Builder](/prompts/customer-persona-builder/) prompt on our site is an excellent example of a context-heavy prompt. It asks for the product name, a description and the market segment.
 
 ### Pillar 3: Task
 
@@ -204,7 +204,7 @@ The [Blog Post Outline Generator](/prompts/blog-post-outline-generator/) works b
 
 ### Example 2: Customer Persona Builder
 
-The [Customer Persona Builder](/prompts/customer-persona-builder/) prompt is a masterclass in context-gathering. It asks you to provide your industry, product, existing customer data, and goals before generating the persona. This ensures the output is specific to your business rather than generic.
+The [Customer Persona Builder](/prompts/customer-persona-builder/) prompt is a masterclass in context-gathering. It asks for the product name, a description and the market segment.
 
 ### Example 3: SWOT Analysis Generator
 
@@ -212,15 +212,15 @@ The [SWOT Analysis Generator](/prompts/swot-analysis-generator/) combines a role
 
 ### Example 4: Email Newsletter Writer
 
-The [Email Newsletter Writer](/prompts/email-newsletter-writer/) demonstrates how format instructions dramatically improve output. It asks for three subject lines, three story summaries, a deep-dive section, quick tips and a sign-off question.
+The [Email Newsletter Writer](/prompts/email-newsletter-writer/) demonstrates how format instructions improve output. It asks for three subject lines, three story summaries, a deep-dive section, quick tips and a sign-off question.
 
 ### Example 5: Resume Rewriter (ATS Optimized)
 
-The [Resume Rewriter ATS Optimized](/prompts/resume-rewriter-ats-optimized/) prompt shows how constraints create specialized output. By specifying ATS optimization as a constraint, the prompt ensures the output uses the right keywords, formatting, and structure to pass automated screening systems.
+The [Resume Rewriter ATS Optimized](/prompts/resume-rewriter-ats-optimized/) prompt shows how constraints create specialized output.
 
 ### Example 6: SEO Keyword Research Strategy
 
-The [SEO Keyword Research Strategy](/prompts/seo-keyword-research-strategy/) prompt is an excellent example of using role and context together. By telling the AI to act as an SEO specialist and providing your domain, niche, and competitors, you get keyword recommendations that actually make sense for your specific situation.
+The [SEO Keyword Research Strategy](/prompts/seo-keyword-research-strategy/) prompt shows how context and constraints work together. It asks for your website, business type and audience, and tells the model to leave missing search figures blank.
 
 ### Example 7: Meeting Agenda Facilitator
 
@@ -257,7 +257,7 @@ If you do not tell the AI how to format the output, it will guess. Sometimes it 
 
 ### Mistake 4: Ignoring the Role Pillar
 
-Skipping the role assignment is like hiring a generalist when you need a specialist. Even a one-line role instruction dramatically changes the quality and relevance of the output.
+Skipping the role assignment is like hiring a generalist when you need a specialist. Even a one-line role instruction changes the quality and relevance of the output.
 
 ### Mistake 5: Not Iterating
 
@@ -293,19 +293,6 @@ Claude's large context window makes it particularly strong for tasks that involv
 
 Gemini's deep integration with Google's ecosystem makes it powerful for tasks that involve current information, data analysis, and workflows that touch Google Docs, Sheets, or Gmail.
 
-### When to Use Which
-
-| Task | Best Tool |
-|------|-----------|
-| Blog posts and long-form content | Claude or ChatGPT |
-| Quick brainstorming | ChatGPT |
-| Analyzing a 50-page document | Claude |
-| Research with current data | Gemini |
-| Code generation and debugging | Claude or ChatGPT |
-| Image generation | ChatGPT or Midjourney |
-| Google Workspace integration | Gemini |
-| Complex multi-step instructions | Claude |
-
 > **Tip:** The best prompt engineers are not loyal to one tool. They match the tool to the task. Keep accounts on all three platforms and learn the strengths of each.
 
 ## Next Steps and Resources
@@ -318,7 +305,7 @@ Browse our [full prompt library](/prompts/) and start using templates for your a
 
 ### Build Your Own Prompt Library
 
-Start saving prompts that work well for you. Create templates with variables for your most common tasks. Over time, you will build a personal library that makes you dramatically more productive.
+Start saving prompts that work well for you. Create templates with variables for your most common tasks. Over time, you will build a personal library that makes you more productive.
 
 ### Learn Advanced Techniques
 

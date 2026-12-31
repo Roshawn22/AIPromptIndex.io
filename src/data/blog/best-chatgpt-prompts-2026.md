@@ -41,7 +41,7 @@ Writing a pitch deck is hard enough without also writing the talk track. This pr
 
 ### 3. Blog Post Outline Generator
 
-This prompt produces a full article outline with headline options, section summaries, internal linking suggestions, and SEO structure baked in. You give it a topic, audience, and word count, and it gives you a roadmap.
+This prompt produces a full article outline with a headline, section summaries, internal linking suggestions, and SEO structure baked in. You give it a topic, audience, and word count, and it gives you a roadmap.
 
 **When to use it:** Before you write any long-form content. Period.
 
@@ -49,7 +49,7 @@ This prompt produces a full article outline with headline options, section summa
 
 ### 4. Weekly Email Newsletter Writer
 
-Consistently shipping a newsletter is one of the hardest content habits to maintain. This prompt takes your topic and audience and returns a complete draft with a subject line, intro hook, body sections, and call to action.
+Consistently shipping a newsletter is one of the hardest content habits to maintain. This prompt takes your topic and audience and returns a complete draft with a subject line, intro hook, and body sections.
 
 **When to use it:** Every week when your newsletter deadline is an hour away.
 
@@ -93,7 +93,7 @@ This prompt drafts a headline, a hero section, feature blocks and calls to actio
 
 ### 9. LinkedIn Post Generator for Thought Leadership
 
-LinkedIn rewards a specific type of writing: personal, opinionated, and structured for mobile reading. This prompt nails the format with a hook, short paragraphs, and a closing insight that drives comments.
+This prompt asks for a hook, short paragraphs for mobile reading and a closing question.
 
 **When to use it:** When you want to build authority on LinkedIn without spending an hour per post.
 

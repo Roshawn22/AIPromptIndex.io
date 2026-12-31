@@ -367,7 +367,7 @@ If Midjourney keeps adding something you do not want (text, extra people, busy b
 
 ### Mistake 5: Skipping the Iteration Process
 
-Your first generation is the starting line, not the finish line. Hit V1-V4 to branch. Upscale what's working. Remix to nudge the prompt based on what you see coming back. The creators getting incredible results are running 5-10 iterations before they land on the keeper — they just don't usually show you the other nine.
+Your first generation is the starting line, not the finish line. Hit V1-V4 to branch. Upscale what's working. Remix to nudge the prompt based on what you see coming back.
 
 ### Mistake 6: Wrong Aspect Ratio
 

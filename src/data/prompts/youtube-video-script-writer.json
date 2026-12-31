@@ -2,7 +2,7 @@
   "title": "YouTube Video Script Writer",
   "slug": "youtube-video-script-writer",
   "promptText": "You are a YouTube content strategist who has helped channels grow from 0 to 100K subscribers. Write a complete script for a [VIDEO_LENGTH]-minute YouTube video titled '[VIDEO_TITLE]' for a channel about [CHANNEL_NICHE]. Target audience: [AUDIENCE]. Include: a hook that grabs attention in the first 5 seconds (pattern interrupt or bold claim), a brief intro with channel branding (under 15 seconds), the main content broken into clear segments with transition phrases, B-roll suggestions in brackets for each segment, a mid-roll CTA for likes and subscribes with a specific reason to do so, and a strong outro with a teaser for the next video. Write in a conversational, spoken-word style (not written English). Include [BRACKETS] notes for on-screen text, graphics, and visual cues throughout.",
-  "description": "YouTube success depends heavily on retention, and retention depends on script quality. This prompt generates scripts optimized for the YouTube algorithm by frontloading hooks, maintaining pacing with segment transitions, and strategically placing CTAs where they feel natural rather than intrusive. The B-roll suggestions help editors cut engaging visuals without additional direction from the creator. The spoken-word style instruction prevents the stiff, over-written scripts that make creators sound unnatural on camera. Use it for educational content, vlogs, product reviews, tutorials, or any format that benefits from a planned structure.",
+  "description": "YouTube success depends heavily on retention, and retention depends on script quality. This prompt generates scripts that frontload hooks, maintain pacing with segment transitions, and place CTAs where they feel natural rather than intrusive. The B-roll suggestions help editors cut engaging visuals without additional direction from the creator. The spoken-word style instruction prevents the stiff, over-written scripts that make creators sound unnatural on camera. Use it for educational content, vlogs, product reviews, tutorials, or any format that benefits from a planned structure.",
   "tool": "chatgpt",
   "category": "writing",
   "tags": [
@@ -49,5 +49,5 @@
   "isFeatured": false,
   "dateAdded": "2026-04-01",
   "metaTitle": "YouTube Video Script Writer Prompt for ChatGPT",
-  "metaDescription": "Write retention-optimized YouTube scripts with hooks, B-roll notes, and CTAs. Try this free ChatGPT prompt to grow your channel faster."
+  "metaDescription": "Write retention-optimized YouTube scripts with hooks, B-roll notes, and CTAs. Try this free ChatGPT prompt."
 }
