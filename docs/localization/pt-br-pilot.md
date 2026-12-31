@@ -27,6 +27,8 @@ Use `docs/localization/pt-br-review-checklist.md` for the required Brazilian Por
 
 **AI review, December 30, 2026 PT.** Roshawn asked AI to review the Portuguese changes on `/best/gemini-prompts/`, `/best/best-ai-prompts/`, `/best/free-ai-prompts/` and `/best/prompt-templates/`. Two AI reviewers worked separately. One edited as a Brazilian reader and the other translated the text back to English before seeing the source. No human reader has checked these changes. `reviewNote` in `pilot-pages.json` says the same. This applies to those four pages only. Other locales still need a human reviewer.
 
+**Gemini follow-up, December 30, 2026 PT.** AI reviewed the new introduction and description in [row 100](../seo-aeo/13-claims-register.md#rows-98-to-114). The 18 selected prompts cover the five categories named in Portuguese. The page still labels the linked prompts as English. The no-JavaScript check caught a mobile header overflow. Allowing the language and submission controls to wrap fixed it. The second check covered widths from 320 to 1280 pixels. This follow-up did not receive human review.
+
 For a local or preview review build:
 
 ```sh

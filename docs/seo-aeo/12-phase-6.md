@@ -6,11 +6,11 @@ December 30, 2026 PT · [Draft PR #60](https://github.com/Roshawn22/AIPromptInde
 
 ## Decisions
 
-Roshawn answered these on December 30, 2026 PT. Items 3 to 7 are applied in the follow-up branch, `fix/claims-privacy-and-portuguese`, and are not live until it merges.
+Roshawn answered these on December 30, 2026 PT. The site changes for items 3 to 7 shipped in [PR #62](https://github.com/Roshawn22/AIPromptIndex.io/pull/62) at 8:53 PM PT. Chrome Web Store settings are separate.
 
 1. **IndexNow: approved** for PR #60. It runs on every merge and cannot be undone.
 2. **Phase 6 wording: approved.** See the [approved copy](#approved-copy).
-3. **Claims: approve all.** Rows up to 97 are [applied](13-claims-register.md). The review found 17 more, which [need your review](13-claims-register.md#still-to-review). The four Portuguese rows were reviewed by AI at Roshawn's direction. No human reader has checked them.
+3. **Claims: approve all.** PR #62 completed rows 1 to 97. [PR #63](https://github.com/Roshawn22/AIPromptIndex.io/pull/63) applies the [remaining 17 corrections](13-claims-register.md#rows-98-to-114). AI reviewed the Portuguese changes at Roshawn’s direction. No human reader has checked them.
 4. **Support address:** `hello@aitoolindex.io`, on Contact and in the privacy policy. Roshawn said the project already has a “hello” address. This is the only one found: AI Tool Index publishes it and its domain receives mail. `aipromptindex.io` has no mail records, so an address there would not work today. No test message was sent.
 5. **Search and analytics totals may stay public.** The rule is in [private reports](../seo/private-reports.md#what-may-be-committed).
 6. **Chrome listing:** the [recommended answers](../../extension/README.md#store-listing-answers) are ready. They have to be saved in the developer dashboard, and the publisher name still needs a choice.

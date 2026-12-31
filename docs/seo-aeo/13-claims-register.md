@@ -2,7 +2,7 @@
 
 December 30, 2026 PT · Found during the [Phase 6 pre-release review](12-phase-6.md)
 
-**Rows 1 to 97 are done. Rows 98 to 114 [need your review](#still-to-review).** Roshawn approved rows 1 to 47 and then rows 48 to 97 on December 30, 2026 PT. Rows 1 to 47 went live with PR #60, except the four Portuguese rows. Those four and everything from row 48 are in the follow-up branch, `fix/claims-privacy-and-portuguese`.
+**All 114 rows have been addressed.** [PR #60](https://github.com/Roshawn22/AIPromptIndex.io/pull/60) shipped rows 1 to 47 except the four Portuguese rows. [PR #62](https://github.com/Roshawn22/AIPromptIndex.io/pull/62) shipped those four and rows 48 to 97. [PR #63](https://github.com/Roshawn22/AIPromptIndex.io/pull/63) covers [rows 98 to 114](#rows-98-to-114).
 
 About 50 weaker claims remain on the site and are not listed, mostly “dramatically”, “proven” and “optimized”. Three outreach drafts in `docs/` still call the ChatGPT post “tested”. Correct those before sending any.
 
@@ -73,7 +73,7 @@ About 50 weaker claims remain on the site and are not listed, mostly “dramatic
 
 | # | Where | Before | Now |
 |---:|---|---|---|
-| 43 | [mj-album-cover-designer.json](../../src/data/prompts/mj-album-cover-designer.json) | --q 2 | Removed `--q 2` here and in `mj-architecture-visualizer.json`. The Chrome package version is now 1.2.1. **Uploading it to the Chrome Web Store is still yours to do.** Midjourney’s documentation blocks automated reads, so I relied on the site’s own guide. The parameter is optional. |
+| 43 | [mj-album-cover-designer.json](../../src/data/prompts/mj-album-cover-designer.json) | --q 2 | Removed `--q 2` here and in `mj-architecture-visualizer.json`. These changes were included in Chrome package 1.2.1. Midjourney’s documentation blocks automated reads, so I relied on the site’s own guide. The parameter is optional. |
 | 44 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | --quality for detail level | Deleted the clause. The answer now ends with a link to the Midjourney guide. |
 | 45 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | The GPT-4o model is fast and capable for everyday work | Deleted the sentence, and “the most widely used AI tool” with the plugin claim beside it. |
 | 46 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | SDXL is the best general-purpose model. | “Start with the model you have installed.” |
@@ -187,30 +187,33 @@ Each of these removes or corrects a claim you approved, in a second place or wit
 - **91, 93:** three more sentences in the same post repeated these claims.
 - **97:** the page promised Google Ads copy and connected campaign data. Its three prompts are customer personas, keyword clustering and a social media calendar. The two sentences after it and one tip went. The meta description and one FAQ answer now name those three prompts.
 
-The first tip changed in two prompts (`linkedin-post-generator` and `resume-achievement-rewriter`), and so did one template, so the Chrome package version is now 1.2.2. **Uploading it to the Chrome Web Store is still yours to do.** Version 1.2.1 was never uploaded, so skip it.
+The first tip changed in two prompts (`linkedin-post-generator` and `resume-achievement-rewriter`), and so did one template. Chrome package 1.2.2 included these changes.
 
-## Still to review
+## Rows 98 to 114
 
-> **DRAFT — needs Roshawn's review.** Nothing below has been changed. All of it is live.
+Applied December 30, 2026 PT after the owner asked to finish the remaining corrections. The table records the reviewed wording. These details explain how it appears on the site.
 
-The review of this branch found 17 more claims that were not on the approved list. A second reviewer confirmed each one. I recommend approving all of them.
+- **98.** The new title also appears in Chrome package 1.2.3, which supersedes 1.2.1 and 1.2.2. Store upload remains a separate owner action. The December 19 research snapshot retains the title at the time of collection.
+- **100.** The description doubles as the introduction in both languages. The English page also dropped a repeated claim that the prompts assume an attached Workspace file. AI checked the Portuguese wording against the 18 prompts shown there. Those cover the same five categories as the 26 English prompts. No human language review was performed.
+- **104 and 105.** The meta description also dropped “statistically rigorous”. At 2,500 visitors a day, the example’s stated 24,800 visitors take 9.92 days, or 10 whole days. Two full weeks take 14 days. This corrects the duration only.
+- **111.** The unsupported comparison was deleted.
 
-| # | Where | Now | Proposed |
+| # | Where | Before | Correction |
 |---:|---|---|---|
 | 98 | [landing-page-copy-generator.json](../../src/data/prompts/landing-page-copy-generator.json) and its heading in [best-chatgpt-prompts-2026.md](../../src/data/blog/best-chatgpt-prompts-2026.md) | Title: “High-Converting Landing Page Copy” | “Landing Page Copy Generator” |
 | 99 | [chatgpt-vs-claude-prompting-differences.md](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md) | Title: “…How Prompting Differs Between the Two Best AI Models” | “ChatGPT vs Claude: How Prompting Differs” |
-| 100 | [Gemini prompts](../../src/data/seo/bestof-pages.json), English and Portuguese | “The prompts here are written for that stack: live web research, Workspace file context…”, with matching descriptions | None of the 26 Gemini templates asks for web research or a Workspace file. Delete the sentence. Description: “Google Gemini prompts for business, education, writing, marketing and data analysis.” Portuguese: “Prompts para o Google Gemini em negócios, educação, escrita, marketing e análise de dados.” |
+| 100 | [Gemini prompts](../../src/data/seo/bestof-pages.json), English and Portuguese | “The prompts here are written for that stack: live web research, Workspace file context…”, with matching descriptions | None of the 26 Gemini templates asks for web research or a Workspace file. Deleted the sentence. Description: “Google Gemini prompts for business, education, writing, marketing and data analysis.” Portuguese: “Prompts para o Google Gemini em negócios, educação, escrita, marketing e análise de dados.” |
 | 101 | [index.astro](../../src/pages/index.astro) | “…prompts that use Gemini's web access and Workspace tie-ins.” | “Research, analysis, and productivity prompts for Gemini.” |
 | 102 | [Claude writing page](../../src/data/seo/tool-category-pages.json) | “cover blog posts, newsletters, sales copy, technical writing, and creative nonfiction” | “These Claude writing prompts cover press releases, sales copy, podcast notes, book chapter outlines, speeches and dialogue.” Meta description to match. |
 | 103 | [Claude data analysis page](../../src/data/seo/tool-category-pages.json) | Meta description promises visualization and statistical modeling | “Curated Claude prompts for A/B tests, cohort analysis, survey results, and exit interviews. Ready to copy and paste.” |
 | 104 | [ab-test-design-analyzer.json](../../src/data/prompts/ab-test-design-analyzer.json) | “rigorous A/B test design that would satisfy a statistician while remaining practical” | “This prompt walks you through A/B test design for product and marketing teams.” |
-| 105 | [ab-test-design-analyzer.json](../../src/data/prompts/ab-test-design-analyzer.json) | Example says 24,800 visitors at 2,500 a day takes 20 days | It takes 10. Change to “10 days minimum (rounded up to 14 days to complete 2 full weeks)”. |
-| 106 | [linkedin-post-generator.json](../../src/data/prompts/linkedin-post-generator.json) | A 1,300-character limit “ensures your post displays fully” | “It asks for a post under 1,300 characters.” LinkedIn shortens posts well before that. |
+| 105 | [ab-test-design-analyzer.json](../../src/data/prompts/ab-test-design-analyzer.json) | Example says 24,800 visitors at 2,500 a day takes 20 days | “10 days minimum (rounded up to 14 days to complete 2 full weeks)”. |
+| 106 | [linkedin-post-generator.json](../../src/data/prompts/linkedin-post-generator.json) | A 1,300-character limit “ensures your post displays fully” | “It asks for a post under 1,300 characters.” The requested length does not guarantee that a reader sees the full post. |
 | 107 | [flashcard-generator.json](../../src/data/prompts/flashcard-generator.json) | “can be easily imported into Anki, Quizlet, or any other flashcard app” | “To import the cards into Anki or Quizlet, ask for a tab-separated version.” |
 | 108 | [content-gap-analyzer.json](../../src/data/prompts/content-gap-analyzer.json) | “identifies exactly where your content strategy falls short” | “This prompt suggests topics and content formats your competitors likely cover and you may be missing.” |
-| 109 | [dalle-infographic-designer.json](../../src/data/prompts/dalle-infographic-designer.json) | “one of the most shared content types on social media” | Delete the sentence. |
-| 110 | [book-cover-designer.json](../../src/data/prompts/book-cover-designer.json) | “most book discovery happens on small screens” | Delete the clause. |
-| 111 | [structured-interview-kit.json](../../src/data/prompts/structured-interview-kit.json) | “leave far less room for bias than unstructured conversations” | Delete the sentence, or link a source. |
+| 109 | [dalle-infographic-designer.json](../../src/data/prompts/dalle-infographic-designer.json) | “one of the most shared content types on social media” | Deleted the sentence. |
+| 110 | [book-cover-designer.json](../../src/data/prompts/book-cover-designer.json) | “most book discovery happens on small screens” | Deleted the clause. |
+| 111 | [structured-interview-kit.json](../../src/data/prompts/structured-interview-kit.json) | “leave far less room for bias than unstructured conversations” | Deleted the sentence. |
 | 112 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “dates, platforms, post types, copy, hashtags, and engagement hooks, all ready to execute” | “It asks for a table with the platform, content type, hook, brief description, hashtags and posting time for each day.” |
 | 113 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “By specifying a direct-response copywriter role, the output naturally includes persuasion techniques…” | “It sets the role of an email copywriter, then asks for the PAS framework, one call to action and a P.S. line.” |
-| 114 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “producing copy that is ready to drop into a page builder” | Delete the clause. The template leaves placeholders. |
+| 114 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “producing copy that is ready to drop into a page builder” | Deleted the clause. The template leaves placeholders. |

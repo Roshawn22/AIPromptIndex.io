@@ -3,7 +3,7 @@
   "sourceLocale": "en",
   "translationProvider": "local-draft",
   "reviewPolicy": "Every page must be changed to approved by a human reviewer, or by an AI review the site owner asks for, before PUBLIC_LOCALIZATION_PILOT_INDEXABLE can take effect.",
-  "reviewNote": "On 2026-12-30 the owner asked AI to review the changes to gemini-prompts, best-ai-prompts, free-ai-prompts and prompt-templates. No human reader has checked those changes.",
+  "reviewNote": "On 2026-12-30 the owner asked AI to review the changes to gemini-prompts, best-ai-prompts, free-ai-prompts and prompt-templates. AI also checked the revised Gemini description and introduction against the 18 prompts shown on the Portuguese page. No human reader has checked those changes.",
   "pages": {
     "/": {
       "type": "home",
@@ -25,13 +25,13 @@
     "/best/gemini-prompts/": {
       "type": "roundup",
       "reviewStatus": "approved",
-      "sourceFingerprint": "0f75602a14e3",
+      "sourceFingerprint": "38ad75a2067b",
       "sourcePath": "/best/gemini-prompts/",
       "sourceSlug": "gemini-prompts",
       "title": "Melhores prompts para Gemini",
       "metaTitle": "Melhores prompts para Gemini em 2026",
-      "description": "Os melhores prompts para o Google Gemini, aproveitando seus recursos multimodais, o acesso à web em tempo real e a integração com o Google Workspace.",
-      "intro": "Em 2026, o Google Gemini é a interface de prompts que já está no Gmail, no Docs, no Sheets e no Drive. Os prompts desta página foram escritos para esse conjunto: pesquisa na web em tempo real, contexto de arquivos do Workspace e raciocínio com contexto longo. Se você colar um prompt de ChatGPT no Gemini sem adaptar, está deixando de usar o contexto do Drive e a busca em tempo real."
+      "description": "Prompts para o Google Gemini em negócios, educação, escrita, marketing e análise de dados.",
+      "intro": "Prompts para o Google Gemini em negócios, educação, escrita, marketing e análise de dados."
     },
     "/best/best-ai-prompts/": {
       "type": "roundup",
