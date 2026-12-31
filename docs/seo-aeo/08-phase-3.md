@@ -38,7 +38,7 @@ Rebased the branch onto main at `aa6f2ab`, preserving the Skool and YouTube dest
 
 The same signed-out browser used fresh conversations and the exact worksheet wording. There were no follow-ups. The website chose the model and search mode. Count only the assistant's answer, excluding the question. Count links to aipromptindex.io separately from the store and thepromptindex.com. A mention of the other brand alone does not qualify. The CSV includes public URLs shown inline or in the source list, deduplicated within each answer and stripped of campaign tracking. Search is marked unknown without a search indicator or source panel. Do not infer model memory from a missing citation. No answer transcripts, session URLs or customer data are stored.
 
-Claude required sign-in. Perplexity returned a sign-up request on Q1. No account was created. Those two engines have zero completed answers and unknown visibility. ChatGPT Q10 run 1 stalled mid-answer and was excluded. A replacement fresh conversation filled that slot. There were 37 ChatGPT attempts for 36 usable answers.Missing rows never count as misses. This is a small pre-release sample from one browser. Do not combine it with [Brand Radar or ordinary searches](03-ai-visibility-baseline-and-outreach.md), or attribute results to this draft.
+Claude required sign-in. Perplexity returned a sign-up request on Q1. No account was created. Those two engines have zero completed answers and unknown visibility. ChatGPT Q10 run 1 stalled mid-answer and was excluded. A replacement fresh conversation filled that slot. There were 37 ChatGPT attempts for 36 usable answers. Missing rows never count as misses. This is a small pre-release sample from one browser. Do not combine it with [Brand Radar or ordinary searches](03-ai-visibility-baseline-and-outreach.md), or attribute results to this draft.
 
 | Question | Answered | Named | Cited | Any linked source |
 |---|---:|---:|---:|---:|
@@ -64,6 +64,8 @@ Claude required sign-in. Perplexity returned a sign-up request on Q1. No account
 - **Repeat consistently.** Use a fresh conversation for each slot. Compare the same engine, question and mode week over week. Leave Claude and Perplexity blank until authorized free sessions are available. Record changes in the [experiment log](05-experiment-log.md). This initial observation cannot establish a win.
 
 ## Cited pages to evaluate for editorial coverage
+
+See the [Phase 4 review order](09-phase-4.md) and [tested editorial examples](10-editorial-evidence.md) for the next decisions.
 
 ChatGPT surfaced these pages in Q1 and Q7. On December 30 PT each returned 200 in the browser. A check of rendered body text and destination hosts found competitor references and no AI Prompt Index mention or link. This establishes fit for a closer look. It tells us nothing about an author's intent or a future citation. No contact or submission was made.
 

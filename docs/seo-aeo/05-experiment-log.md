@@ -50,7 +50,7 @@ All implementation rows are **draft only**. Release date, results and weekly ver
 | 004 | One DALL-E route consolidated, art collection narrowed · Q8 | Track total cluster clicks, impressions, copies and distinct art queries for at least four weeks. Check the former route for errors. |
 | 005 | Writing category links · Q3 | Keep the guide and remover unchanged. Compare their combined clicks and copies to see whether demand recovers. |
 | 006 | Primary name, About, original studies · B1, B2, Q4 | Measure correct attribution, mentions, citation URLs, study visits and independent links. |
-| 007 | Editorial coverage · Q1, Q6, Q7 | Research only. No submissions, messages or review requests. Track independent coverage separately from owned listings. |
+| 007 | [Editorial coverage](09-phase-4.md#measure-experiment-007) · Q1, Q5, Q6, Q7 | December 30 PT baseline. Each question had 0/3 ChatGPT site citations. Research only. No submissions, messages or review requests. Track independent coverage separately from owned listings. |
 | 008 | ChatGPT, writing and best prompts discovery · Q1, Q2, Q3 | Compare CTR at similar positions and copies per organic landing. Check shifts between related URLs. |
 | 009 | Analytics fallback at 2.5 seconds · all | Check page view coverage, missing landing pages, duplicate events and performance. Treat a measurement change as a break in the GA4 series. |
 | 010 | Utility pages remain excluded with follow enabled · all | Verify sitemap exclusion, no locale alternates, and no unexpected indexing. |
