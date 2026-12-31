@@ -5,7 +5,7 @@ metaDescription: "Learn how to write Midjourney prompts with 10 examples, a ligh
 description: "Write a Midjourney prompt from scratch, compare two lighting setups and adapt older prompt examples to V9."
 author: "Roshawn Franklin"
 pubDate: 2026-04-02
-updatedDate: 2026-12-23
+updatedDate: 2026-12-30
 difficulty: "intermediate"
 tags:
   - midjourney
@@ -195,9 +195,9 @@ Uses a specific seed number to reproduce similar results. Useful when you find a
 
 Creates seamless tileable patterns. Great for backgrounds, textures, and wallpapers.
 
-## 10 Prompt Examples from the Library
+## 10 short prompt examples
 
-Let us walk through ten image generation prompts that demonstrate different techniques and use cases.
+These short examples are written for this guide. Each links to a longer template in the library, and some of those were written for other image tools.
 
 ### 1. Cinematic Portrait
 

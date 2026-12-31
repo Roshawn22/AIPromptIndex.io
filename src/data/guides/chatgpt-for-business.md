@@ -15,11 +15,9 @@ tags:
 draft: false
 ---
 
-Every business is basically a loop of communicating, analyzing, and deciding. In 2026, ChatGPT has quietly become the default tool for all three. But there's a huge gap between people who occasionally ask it a question and the folks who've rewired their week around it — and the second group is pulling away.
+Many business tasks involve communicating, analyzing and deciding. ChatGPT can help draft material for each.
 
-The difference isn't talent or technical chops. It's just having the right prompts ready when specific situations show up.
-
-What follows are **20 prompts I actually use**, organized by department. Copy one, replace the bracketed fields with your own details, and check the result before you use it.
+Here are 20 prompts, organized by department. Copy one, replace the bracketed fields with your own details, and check the result before you use it.
 
 ## Why use ChatGPT for business tasks
 
@@ -30,7 +28,7 @@ A few reasons it suits this kind of work:
 - **Real-time iteration.** You can nudge the output conversationally until it's right. That loop matters a lot in practice.
 - **Plugins, browsing, uploads.** The ecosystem wraps around your existing workflow instead of replacing it.
 
-Everything below is tuned for ChatGPT (GPT-4o or newer). Most of them also hold up fine in Claude or Gemini if you prefer those.
+These prompts were written for ChatGPT. You can also try them in Claude or Gemini.
 
 ---
 
@@ -244,7 +242,7 @@ Our [Startup Pitch Deck Script](/prompts/startup-pitch-deck-script/) prompt comp
 
 ## Tips for Getting Better Business Outputs from ChatGPT
 
-I've watched a lot of teams go from "dabbling with ChatGPT" to "can't imagine working without it." The ones that make the jump all do roughly the same handful of things:
+These habits make a business prompt easier to check and reuse:
 
 ### Give it real business context
 

@@ -6,7 +6,7 @@
     "metaTitle": "Best GitHub Copilot Coding Prompts (2026)",
     "metaDescription": "Curated GitHub Copilot coding prompts for autocomplete, refactoring, debugging, and test generation. Ready to copy and paste.",
     "keyword": "github copilot prompts for coding",
-    "intro": "GitHub Copilot has transformed the way developers write code, offering intelligent autocomplete and context-aware suggestions directly in your editor. Whether you are building a new feature from scratch, refactoring legacy code, or writing unit tests, the right prompts can dramatically improve Copilot's output quality. These curated GitHub Copilot coding prompts help you get more accurate completions, generate boilerplate faster, and debug tricky issues with minimal effort. Each prompt is tested and ready to paste into your IDE.",
+    "intro": "GitHub Copilot has transformed the way developers write code, offering intelligent autocomplete and context-aware suggestions directly in your editor. Whether you are building a new feature from scratch, refactoring legacy code, or writing unit tests, the right prompts can dramatically improve Copilot's output quality. These curated GitHub Copilot coding prompts help you get more accurate completions, generate boilerplate faster, and debug tricky issues with minimal effort.",
     "tips": [
       "Write a clear comment describing the function's purpose and expected inputs before letting Copilot generate the implementation.",
       "Use Copilot Chat to ask follow-up questions about generated code, such as edge cases or performance trade-offs.",
@@ -179,7 +179,7 @@
     "metaTitle": "Best Midjourney Image Prompts (2026)",
     "metaDescription": "Curated Midjourney prompts for stunning AI art, photography, illustrations, and graphic design. Ready to copy and paste.",
     "keyword": "midjourney prompts for image generation",
-    "intro": "Midjourney remains the gold standard for AI image generation, producing stunning visuals that rival professional photography and illustration. The secret to getting exceptional results lies in prompt engineering — knowing which keywords, styles, and parameters to use. These curated Midjourney image generation prompts cover photorealistic portraits, fantasy landscapes, product mockups, and abstract art. Each prompt includes recommended parameters and style modifiers so you can generate gallery-worthy images on your first try.",
+    "intro": "These Midjourney prompts cover portraits, book and album covers, logos, architecture, thumbnails and illustration. Expect to run a few versions and change one detail at a time.",
     "tips": [
       "Include specific art styles, lighting conditions, and camera angles in your prompts for more predictable and professional results.",
       "Use the --ar parameter to set aspect ratios (16:9 for landscapes, 9:16 for portraits) before generating.",
@@ -196,7 +196,8 @@
       },
       {
         "q": "What Midjourney parameters should I use?",
-        "a": "Key parameters include --ar for aspect ratio, --stylize (0-1000) to control artistic interpretation, --chaos for variation, and --quality for detail level. Start with default settings and adjust based on your results."
+        "a": "Key parameters include --ar for aspect ratio, --stylize (0-1000) to control artistic interpretation, and --chaos for variation. Start with default settings and adjust based on your results.",
+        "link": { "href": "/guides/midjourney-prompt-guide/", "label": "Midjourney prompt guide" }
       }
     ]
   },
@@ -319,7 +320,7 @@
     "metaTitle": "Best ChatGPT Marketing Prompts (2026)",
     "metaDescription": "Curated ChatGPT marketing prompts for social media, SEO, email campaigns, and ad copy. Ready to copy and paste.",
     "keyword": "chatgpt prompts for marketing",
-    "intro": "ChatGPT has become an essential tool in every marketer's toolkit, capable of generating everything from viral social media hooks to comprehensive content strategies. The right prompts turn ChatGPT into a marketing team member that can produce ad copy, email sequences, SEO content, and campaign ideas on demand. These curated ChatGPT marketing prompts are battle-tested across real campaigns and cover social media, content marketing, paid advertising, and email marketing. Each prompt includes the context ChatGPT needs to deliver results that convert.",
+    "intro": "These ChatGPT marketing prompts cover social media planning, content calendars, Google Ads, SEO and landing pages. Fill in your audience and offer, then check each claim before publishing.",
     "tips": [
       "Include your brand voice guidelines, target audience demographics, and campaign goals in every marketing prompt.",
       "Ask ChatGPT to generate multiple variations of headlines and CTAs so you can A/B test the best performers.",
@@ -431,7 +432,7 @@
     "metaTitle": "Best Stable Diffusion Image Prompts (2026)",
     "metaDescription": "Curated Stable Diffusion prompts for AI art, photorealism, concept art, and custom image generation. Ready to copy and paste.",
     "keyword": "stable diffusion prompts for image generation",
-    "intro": "Stable Diffusion gives you unmatched control over AI image generation with its open-source architecture, custom models, and extensive parameter tuning. Unlike cloud-based alternatives, you can run it locally, fine-tune on your own datasets, and use community-created models for specialized styles. These curated Stable Diffusion image generation prompts cover photorealistic portraits, fantasy art, product photography, and architectural visualization. Each prompt includes recommended negative prompts and sampler settings for optimal output quality.",
+    "intro": "Stable Diffusion gives you unmatched control over AI image generation with its open-source architecture, custom models, and extensive parameter tuning. Unlike cloud-based alternatives, you can run it locally, fine-tune on your own datasets, and use community-created models for specialized styles. These curated Stable Diffusion image generation prompts cover photorealistic portraits, fantasy art, product photography, and architectural visualization.",
     "tips": [
       "Always include negative prompts to exclude common artifacts like extra fingers, blurry backgrounds, and distorted faces.",
       "Experiment with different samplers (DPM++ 2M Karras, Euler a) and step counts to find the best balance of quality and speed.",
@@ -448,7 +449,7 @@
       },
       {
         "q": "What Stable Diffusion model should I use?",
-        "a": "SDXL is the best general-purpose model. For photorealism, try Realistic Vision or Juggernaut XL. For anime, use Anything V5 or Counterfeit. Community fine-tuned models on Civitai offer specialized styles."
+        "a": "Start with the model you have installed. For photorealism, try Realistic Vision or Juggernaut XL. For anime, use Anything V5 or Counterfeit. Community fine-tuned models on Civitai offer specialized styles."
       }
     ]
   },

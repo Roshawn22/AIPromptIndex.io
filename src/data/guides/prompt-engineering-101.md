@@ -208,11 +208,11 @@ The [Customer Persona Builder](/prompts/customer-persona-builder/) prompt is a m
 
 ### Example 3: SWOT Analysis Generator
 
-The [SWOT Analysis Generator](/prompts/swot-analysis-generator/) combines role (strategic business analyst), format (structured SWOT matrix), and constraints (data-driven, actionable recommendations) to produce analyses that rival what a consulting firm might deliver.
+The [SWOT Analysis Generator](/prompts/swot-analysis-generator/) combines a role (management consultant), a format (SWOT quadrants plus a TOWS matrix) and a request for the top three priorities.
 
 ### Example 4: Email Newsletter Writer
 
-The [Email Newsletter Writer](/prompts/email-newsletter-writer/) demonstrates how format instructions dramatically improve output. It specifies subject line, preview text, body sections, and CTA placement, so you get a complete newsletter structure, not just a block of text.
+The [Email Newsletter Writer](/prompts/email-newsletter-writer/) demonstrates how format instructions dramatically improve output. It asks for three subject lines, three story summaries, a deep-dive section, quick tips and a sign-off question.
 
 ### Example 5: Resume Rewriter (ATS Optimized)
 
@@ -240,7 +240,7 @@ The [Landing Page Copy Generator](/prompts/landing-page-copy-generator/) is a co
 
 ## Common Mistakes and How to Avoid Them
 
-After working with thousands of prompts, here are the mistakes I see most often:
+Check your draft for these common mistakes:
 
 ### Mistake 1: Being Too Vague
 
@@ -279,7 +279,7 @@ In 2026, you have multiple powerful AI models to choose from. Each has strengths
 
 **Best for:** General-purpose tasks, creative writing, brainstorming, coding assistance, image generation, and tasks that benefit from browsing the web.
 
-ChatGPT is the most widely used AI tool and has the largest ecosystem of plugins and integrations. It is a strong all-rounder that handles most tasks well. The GPT-4o model is fast and capable for everyday work.
+ChatGPT is a strong all-rounder that handles most tasks well.
 
 ### Claude (Anthropic)
 
