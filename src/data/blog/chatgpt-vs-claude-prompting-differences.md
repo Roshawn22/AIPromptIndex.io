@@ -133,8 +133,8 @@ Both prompts will give you something usable. But if you match the style to the m
 
 We build every prompt in our library for the model that suits it best. You can browse by tool to see which prompts are optimized for each:
 
-- **[ChatGPT Prompts](/tools/chatgpt/)** — 17 prompts across writing, marketing, business, education, coding, and creative categories
-- **[Claude Prompts](/tools/claude/)** — 19 prompts focused on analysis, long-form writing, business strategy, and education
+- **[ChatGPT Prompts](/tools/chatgpt/)** — prompts across writing, marketing, business, education, coding, and creative categories
+- **[Claude Prompts](/tools/claude/)** — prompts focused on analysis, long-form writing, business strategy, and education
 
 Want to go deeper on either tool? **[AIToolIndex.io](https://aitoolindex.io)** has comprehensive reviews, feature comparisons, and workflow guides for both ChatGPT and Claude alongside hundreds of other AI tools.
 
@@ -146,4 +146,4 @@ The people getting the most out of AI in 2026 aren't ride-or-die for one model. 
 
 Easiest way to internalize this? Pick one prompt from the library, run it in both tools side by side, and see what comes back. Ten minutes of that beats another blog post.
 
-**[Browse the full prompt library](/prompts/)** to find something to test, or grab the newsletter for weekly AI workflow tips.
+**[Browse the full prompt library](/prompts/)** to find something to test, or grab the newsletter for AI workflow tips.

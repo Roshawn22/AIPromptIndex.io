@@ -277,7 +277,7 @@ In 2026, you have multiple powerful AI models to choose from. Each has strengths
 
 ### ChatGPT (OpenAI)
 
-**Best for:** General-purpose tasks, creative writing, brainstorming, coding assistance, image generation with DALL-E, and tasks that benefit from browsing the web.
+**Best for:** General-purpose tasks, creative writing, brainstorming, coding assistance, image generation, and tasks that benefit from browsing the web.
 
 ChatGPT is the most widely used AI tool and has the largest ecosystem of plugins and integrations. It is a strong all-rounder that handles most tasks well. The GPT-4o model is fast and capable for everyday work.
 
@@ -302,7 +302,7 @@ Gemini's deep integration with Google's ecosystem makes it powerful for tasks th
 | Analyzing a 50-page document | Claude |
 | Research with current data | Gemini |
 | Code generation and debugging | Claude or ChatGPT |
-| Image generation | ChatGPT (DALL-E) or Midjourney |
+| Image generation | ChatGPT or Midjourney |
 | Google Workspace integration | Gemini |
 | Complex multi-step instructions | Claude |
 
@@ -328,14 +328,10 @@ Once you are comfortable with the basics, explore:
 - **System prompts:** Setting persistent instructions for an entire conversation
 - **Multi-prompt workflows:** Chaining multiple prompts to accomplish complex tasks
 
-### Join the Community
-
-Follow us for weekly prompt drops, tutorials, and tips. We are constantly adding new prompts to the library, and each one comes with explanations of why it works and how to customize it.
-
 ### Keep Experimenting
 
 Honestly, the fastest way to get good at this is just to use AI every day and stay curious about what worked. Did the output surprise you? Why? Was your prompt vague where you didn't realize? That noticing habit — not any single technique — is what builds the intuition.
 
 ---
 
-**Ready to put any of this to work?** Hop into the [AI Prompt Index library](/prompts/) and start with the prompts that fit what you're already doing this week. Every one of them is built on the same five pillars you just read about — clear variables, structured formats, and real role assignments. Just fill in the blanks and hit run.
+[Browse the prompt library](/prompts/) and choose a template for a task you do often. Try it with your own details and check the result before using it.

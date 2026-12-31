@@ -198,6 +198,4 @@ These prompts work fine as-is, but a few small habits push them from "good outpu
 
 ## Keep Your Prompt Library Growing
 
-New prompts drop every week, each one stress-tested against the current ChatGPT releases on actual projects — not synthetic benchmarks. If you want them in your inbox before they hit the library, the newsletter's free.
-
 **[Browse the full prompt library](/prompts/)** and grab whatever fits your next project.
