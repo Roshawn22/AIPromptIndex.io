@@ -2,6 +2,10 @@
 
 The daily, weekly and monthly jobs upload only an age-encrypted tar archive. [Repository readers can download GitHub Actions artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts). The public recipient in `scripts/seo/recipient.txt` is sufficient to encrypt. Store the private identity separately, outside the repository and GitHub Actions. Keep an independent secure backup of the identity. Losing it makes existing ciphertext unrecoverable.
 
+## What may be committed
+
+This repository is public. Roshawn decided on December 30, 2026 PT that search and analytics **totals** may stay in it, such as clicks, impressions, average position, sessions and event counts for a page, query, country or date range. Do not commit downloaded report files, or anything about one person: email addresses, account or client IDs, IP addresses, or a query that names a private person.
+
 ## Local recovery
 
 Use a trusted checkout, Node 22 and the dependencies installed by `npm ci`. The default identity is `~/.config/aipromptindex/seo.agekey` on the analyst's machine. To use a different local file, set `SEO_IDENTITY_FILE` to its path. Never paste its contents into a command or log.

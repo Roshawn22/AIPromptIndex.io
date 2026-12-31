@@ -65,6 +65,19 @@ The build reads the website's generated public catalog, checks the workflow fiel
 
 For a local Chrome test, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked**, and select `output/ai-prompt-index`. Pin AI Prompt Index. Click the toolbar icon on a supported HTTPS site and verify the matching tool suggestion. Repeat on an unrelated site to confirm the suggestion clears. Check a workflow in the same chat without sending any confidential information.
 
+## Store listing answers
+
+Checked against version 1.2.2 and [Google's user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) on December 30, 2026 PT. The account owner certifies these in the developer dashboard, so they are recommendations.
+
+| Data type | Answer | Reason |
+| --- | --- | --- |
+| Personally identifiable information | Yes | Pro profiles and private prompts can hold a name or contact details, and they sync to Convex. |
+| Authentication information | Yes | Pro stores a device credential and sends it with each request. |
+| Web history | Yes | Clicking the toolbar icon reads the open site's hostname to suggest a tool. Google counts domains as browsing activity and asks for disclosure even when the check stays on the device. |
+| Website content | No | There are no content scripts, and `activeTab` is used only for the hostname. The panel never reads a page or chat. |
+
+The listing currently has “Website content” selected and not “Web history”. The publisher name, now “slight edge ai”, is set once for the whole developer account, so it also shows on any other extension there. Google requires a physical address because the extension offers a paid subscription, and shows it publicly.
+
 ## Permissions and release
 
 - `sidePanel` displays the library. `activeTab` checks only the hostname when the user invokes the toolbar action. The matched tool name is held in session storage per window. No page content or URL is saved.

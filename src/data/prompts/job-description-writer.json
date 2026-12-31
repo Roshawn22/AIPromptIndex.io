@@ -40,7 +40,7 @@
   "tips": [
     "Run the output through a gender decoder tool to catch any remaining biased language",
     "Keep the required qualifications list to 5-7 items maximum to avoid discouraging qualified candidates",
-    "Include the salary range even if your company does not usually do so since it is the single biggest factor in application rates"
+    "Include the salary range even if your company does not usually do so"
   ],
   "relatedGuide": {
     "title": "ChatGPT for Business: 20 Prompts That Save Hours Every Week",

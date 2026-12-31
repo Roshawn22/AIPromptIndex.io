@@ -2,7 +2,8 @@
   "locale": "pt-BR",
   "sourceLocale": "en",
   "translationProvider": "local-draft",
-  "reviewPolicy": "Every page must be changed to approved by a human reviewer before PUBLIC_LOCALIZATION_PILOT_INDEXABLE can take effect.",
+  "reviewPolicy": "Every page must be changed to approved by a human reviewer, or by an AI review the site owner asks for, before PUBLIC_LOCALIZATION_PILOT_INDEXABLE can take effect.",
+  "reviewNote": "On 2026-12-30 the owner asked AI to review the changes to gemini-prompts, best-ai-prompts, free-ai-prompts and prompt-templates. No human reader has checked those changes.",
   "pages": {
     "/": {
       "type": "home",
@@ -24,46 +25,46 @@
     "/best/gemini-prompts/": {
       "type": "roundup",
       "reviewStatus": "approved",
-      "sourceFingerprint": "8cb496a00641",
+      "sourceFingerprint": "0f75602a14e3",
       "sourcePath": "/best/gemini-prompts/",
       "sourceSlug": "gemini-prompts",
       "title": "Melhores prompts para Gemini",
-      "metaTitle": "Prompts para Gemini: guia 2026",
+      "metaTitle": "Melhores prompts para Gemini em 2026",
       "description": "Os melhores prompts para o Google Gemini, aproveitando seus recursos multimodais, o acesso à web em tempo real e a integração com o Google Workspace.",
-      "intro": "Em 2026, o Google Gemini é a interface de prompts que já está no Gmail, no Docs, no Sheets, no Drive e no Gemini 2.5 do AI Studio. Os prompts desta página foram escritos para esse conjunto: pesquisa na web ao vivo, contexto de arquivos do Workspace e raciocínio com contexto longo. Se você colar um prompt de ChatGPT no Gemini sem adaptar, está deixando de usar o contexto do Drive e a busca ao vivo."
+      "intro": "Em 2026, o Google Gemini é a interface de prompts que já está no Gmail, no Docs, no Sheets e no Drive. Os prompts desta página foram escritos para esse conjunto: pesquisa na web em tempo real, contexto de arquivos do Workspace e raciocínio com contexto longo. Se você colar um prompt de ChatGPT no Gemini sem adaptar, está deixando de usar o contexto do Drive e a busca em tempo real."
     },
     "/best/best-ai-prompts/": {
       "type": "roundup",
       "reviewStatus": "approved",
-      "sourceFingerprint": "3f735965050a",
+      "sourceFingerprint": "99ecba8934ee",
       "sourcePath": "/best/best-ai-prompts/",
       "sourceSlug": "best-ai-prompts",
       "title": "Melhores prompts de IA",
       "metaTitle": "Melhores prompts de IA em 2026",
-      "description": "Todos os prompts da biblioteca em uma só página, com as escolhas dos editores primeiro. Comece por aqui se ainda não sabe o que precisa.",
-      "intro": "Esta é a biblioteca completa em uma só página: todos os prompts de escrita, programação, marketing, geração de imagens, negócios, análise de dados, educação e criatividade, com as escolhas dos editores primeiro. Cada item diz o que produz, lista as variáveis que você preenche e leva ao prompt completo com dicas. Percorra por ferramenta ou categoria, abra o que servir para a sua tarefa e adapte as variáveis ao seu contexto."
+      "description": "Uma seleção de prompts da biblioteca em uma só página, com as escolhas dos editores primeiro. Comece por aqui se ainda não sabe do que precisa.",
+      "intro": "Esta página reúne uma seleção de prompts de escrita, programação, marketing, geração de imagens, negócios, análise de dados, educação e criatividade, com as escolhas dos editores primeiro. Cada item diz o que produz e leva ao prompt completo, com a lista de variáveis e dicas. Abra o que servir para a sua tarefa e adapte as variáveis ao seu contexto."
     },
     "/best/free-ai-prompts/": {
       "type": "roundup",
       "reviewStatus": "approved",
-      "sourceFingerprint": "02cef09b44d2",
+      "sourceFingerprint": "67ad04e83730",
       "sourcePath": "/best/free-ai-prompts/",
       "sourceSlug": "free-ai-prompts",
       "title": "Prompts de IA grátis",
       "metaTitle": "Prompts de IA grátis em 2026",
-      "description": "Prompts de IA de alta qualidade que funcionam nos planos gratuitos do ChatGPT, Claude, Gemini e outras ferramentas de IA. Nenhuma assinatura é necessária.",
-      "intro": "Você não precisa de uma assinatura paga para obter resultados úteis com IA. Estes prompts foram escolhidos para funcionar dentro dos limites dos planos gratuitos, sem depender de recursos premium ou contextos enormes. A qualidade vem da clareza do objetivo, do contexto e das restrições — não apenas do plano contratado."
+      "description": "Prompts de IA para ChatGPT, Claude, Gemini e outras ferramentas de IA. Copie de graça, sem criar conta.",
+      "intro": "Copie estes prompts de graça, sem criar conta. Cole-os na ferramenta de IA que você já usa. Os planos gratuitos têm limites próprios, então comece com um texto curto."
     },
     "/best/prompt-templates/": {
       "type": "roundup",
       "reviewStatus": "approved",
-      "sourceFingerprint": "fa0a40fa61c6",
+      "sourceFingerprint": "67d3ba3ed0e1",
       "sourcePath": "/best/prompt-templates/",
       "sourceSlug": "prompt-templates",
       "title": "Melhores modelos de prompts de IA",
       "metaTitle": "Modelos de prompts de IA em 2026",
       "description": "Modelos reutilizáveis de prompts de IA com estruturas para preencher, para qualquer caso de uso. Copie, personalize e obtenha resultados rápido.",
-      "intro": "Modelos de prompts são a forma mais rápida de obter resultados consistentes e de qualidade em qualquer ferramenta de IA. Em vez de começar do zero, você recebe estruturas testadas com campos em branco para personalizar conforme a sua necessidade. Copie um modelo, preencha as variáveis e ajuste as instruções ao seu projeto."
+      "intro": "Modelos de prompts são a forma mais rápida de obter resultados consistentes e de qualidade em qualquer ferramenta de IA. Em vez de começar do zero, você recebe estruturas com campos em branco para personalizar conforme a sua necessidade. Copie um modelo, preencha as variáveis e ajuste as instruções ao seu projeto."
     },
     "/best/cursor-ai-prompts/": {
       "type": "roundup",

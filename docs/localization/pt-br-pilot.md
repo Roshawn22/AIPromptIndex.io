@@ -25,6 +25,8 @@ Translations live in `src/data/i18n/pt-BR/`. All eight pages were changed to `re
 
 Use `docs/localization/pt-br-review-checklist.md` for the required Brazilian Portuguese review. Each translation also stores a fingerprint of its English source; source changes invalidate the review gate until the translation and fingerprint are refreshed.
 
+**AI review, December 30, 2026 PT.** Roshawn asked AI to review the Portuguese changes on `/best/gemini-prompts/`, `/best/best-ai-prompts/`, `/best/free-ai-prompts/` and `/best/prompt-templates/`. Two AI reviewers worked separately. One edited as a Brazilian reader and the other translated the text back to English before seeing the source. No human reader has checked these changes. `reviewNote` in `pilot-pages.json` says the same. This applies to those four pages only. Other locales still need a human reviewer.
+
 For a local or preview review build:
 
 ```sh

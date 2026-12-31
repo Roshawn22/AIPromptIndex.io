@@ -1,0 +1,9 @@
+---
+// The one inbox for support and privacy requests. The email_off comments stop Cloudflare
+// from replacing the address with a script-only placeholder. set:html keeps them, because
+// Astro drops comments written inside a Fragment.
+const address = 'hello@aitoolindex.io';
+const html = `<!--email_off--><a href="mailto:${address}">${address}</a><!--/email_off-->`;
+---
+
+<Fragment set:html={html} />

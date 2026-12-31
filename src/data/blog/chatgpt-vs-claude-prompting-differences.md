@@ -21,15 +21,15 @@ This isn't a flame war over which one's "better." This guide covers differences 
 
 ### ChatGPT Strengths
 
-- **Structured outputs.** ChatGPT is exceptionally good at producing tables, JSON, numbered lists, and formatted content on command. When you need the output in a specific shape, ChatGPT tends to nail the format on the first try.
+- **Structured outputs.** ChatGPT is exceptionally good at producing tables, JSON, numbered lists, and formatted content on command.
 - **Creative brainstorming.** It generates a high volume of ideas quickly and responds well to "give me 20 variations" style prompts.
 - **Conversational follow-ups.** ChatGPT handles multi-turn conversations smoothly. You can say "now make it shorter" or "add a section about pricing" and it adjusts without losing context.
 - **Speed.** For quick tasks like drafting emails, generating outlines, or summarizing short content, ChatGPT is fast and reliable.
 
 ### Claude Strengths
 
-- **Long-form analysis.** Claude handles large documents and complex analysis tasks with remarkable coherence. It does not lose the thread in a 3,000-word response the way other models sometimes do.
-- **Nuanced writing.** Claude produces prose that reads less like AI and more like a thoughtful human writer. It is better at tone matching and avoids the cliches that plague a lot of AI-generated content.
+- **Long-form analysis.** Claude handles large documents and complex analysis tasks with remarkable coherence.
+- **Nuanced writing.** Claude produces prose that reads less like AI and more like a thoughtful human writer.
 - **Careful reasoning.** For tasks that require weighing tradeoffs, evaluating evidence, or exploring multiple sides of an argument, Claude tends to be more thorough and honest about uncertainty.
 - **Instruction following.** Claude is particularly good at respecting constraints and following detailed instructions precisely, including what not to do.
 
@@ -59,23 +59,23 @@ This is where the models diverge most sharply.
 
 **ChatGPT** performs best when you keep prompts focused. If you dump a 10-page document and a complex set of instructions, ChatGPT may lose some of the nuance in the middle. Break long tasks into steps for best results.
 
-**Claude** was built for long context. You can give it an entire report, a full codebase, or a lengthy document and ask it to analyze, summarize, or transform it. It maintains coherence across the entire input.
+**Claude** was built for long context. You can give it an entire report, a full codebase, or a lengthy document and ask it to analyze, summarize, or transform it.
 
-**Our library example:** The [Research Paper Summarizer](/prompts/research-paper-summarizer/) and [Customer Survey Analyzer](/prompts/customer-survey-analyzer/) are both Claude prompts specifically because they work with large, complex inputs where maintaining context across the entire document is critical.
+**Our library example:** The [Research Paper Summarizer](/prompts/research-paper-summarizer/) and [Customer Survey Analyzer](/prompts/customer-survey-analyzer/) are both Claude prompts.
 
 ### Difference 3: Creative vs. Analytical Tasks
 
-**ChatGPT** tends to be more generative in creative contexts. Ask it for character backstories, brainstorming sessions, or creative concepts and it produces a wider range of ideas with more variety. The [D&D Character Backstory Generator](/prompts/dnd-character-backstory/) and [Worldbuilding Culture Creator](/prompts/worldbuilding-culture-creator/) are ChatGPT prompts for this reason.
+**ChatGPT** tends to be more generative in creative contexts. Ask it for character backstories, brainstorming sessions, or creative concepts and it produces a wider range of ideas with more variety. The [D&D Character Backstory Generator](/prompts/dnd-character-backstory/) and [Worldbuilding Culture Creator](/prompts/worldbuilding-culture-creator/) are ChatGPT prompts.
 
-**Claude** tends to be more deliberate. Its creative output is often more polished on the first pass but may offer fewer wild ideas. Where Claude really shines is analytical creativity — finding non-obvious connections in data, writing analysis that tells a story, or producing content that requires both creativity and rigor. The [Business Plan Executive Summary](/prompts/business-plan-executive-summary/) and [Pricing Strategy Advisor](/prompts/pricing-strategy-advisor/) play to this strength.
+**Claude** tends to be more deliberate. Its creative output is often more polished on the first pass but may offer fewer wild ideas. Where Claude really shines is analytical creativity — finding non-obvious connections in data, writing analysis that tells a story, or producing content that requires both creativity and rigor. The [Business Plan Executive Summary](/prompts/business-plan-executive-summary/) and [Pricing Strategy Advisor](/prompts/pricing-strategy-advisor/) are Claude prompts.
 
 ### Difference 4: Format and Constraint Compliance
 
 Both models follow format instructions, but they handle edge cases differently.
 
-**ChatGPT** is very responsive to explicit format requests ("give me a markdown table," "respond in JSON") and rarely deviates from the requested structure. It is the better choice when format compliance is more important than content depth.
+**ChatGPT** is very responsive to explicit format requests ("give me a markdown table," "respond in JSON").
 
-**Claude** is better at following complex, multi-layered constraints. If your prompt says "Write 500 words, use only concrete examples, avoid the word 'innovative,' structure as problem-solution pairs, and maintain a skeptical tone," Claude will usually honor all of those constraints simultaneously. ChatGPT might drop one or two.
+**Claude** is better at following complex, multi-layered constraints.
 
 ### Difference 5: Iterative Refinement Style
 
@@ -109,7 +109,7 @@ This plays to ChatGPT's strength with structured, table-based output.
 
 This plays to Claude's strength with synthesized, analytical writing.
 
-Both prompts will give you something usable. But if you match the style to the model, the gap in quality is obvious — and it takes maybe thirty extra seconds of writing.
+Both prompts will give you something usable.
 
 ---
 

@@ -2,9 +2,11 @@
 
 December 30, 2026 PT · Found during the [Phase 6 pre-release review](12-phase-6.md)
 
-Roshawn approved the recommendations for this list on December 30, 2026 PT. **43 of the 47 rows are applied in this branch.** Four are [held for a Portuguese reader](#held-for-a-portuguese-reader). A second review found [more claims of the same kinds](#still-to-review), which are unchanged.
+**Rows 1 to 97 are done. Rows 98 to 114 [need your review](#still-to-review).** Roshawn approved rows 1 to 47 and then rows 48 to 97 on December 30, 2026 PT. Rows 1 to 47 went live with PR #60, except the four Portuguese rows. Those four and everything from row 48 are in the follow-up branch, `fix/claims-privacy-and-portuguese`.
 
-## Applied
+About 50 weaker claims remain on the site and are not listed, mostly “dramatically”, “proven” and “optimized”. Three outreach drafts in `docs/` still call the ChatGPT post “tested”. Correct those before sending any.
+
+## Rows 1 to 47
 
 “Before” quotes the old text. The wording is as approved unless the row says otherwise.
 
@@ -76,92 +78,139 @@ Roshawn approved the recommendations for this list on December 30, 2026 PT. **43
 | 45 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | The GPT-4o model is fast and capable for everyday work | Deleted the sentence, and “the most widely used AI tool” with the plugin claim beside it. |
 | 46 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | SDXL is the best general-purpose model. | “Start with the model you have installed.” |
 
-## Held for a Portuguese reader
+## Portuguese rows
 
-> **DRAFT — needs Roshawn's review.** Not applied.
+Two AI reviewers checked these at Roshawn's direction. No human reader has. The [review record](../localization/pt-br-pilot.md#review-and-publishing-gate) says how it was done.
 
-These English pages have approved Portuguese versions. A changed source marks the approval as out of date, and all eight Portuguese pages leave the sitemap until a person approves them again. Refreshing the stored fingerprints without that review would defeat the approval. Make these edits together, with someone who reads Portuguese. The Portuguese suggestions are my drafts.
+| # | Page | English change | Portuguese change |
+|---:|---|---|---|
+| 16 | [Free AI prompts](../../src/data/seo/bestof-pages.json) | The intro no longer says every prompt was tested on free plans: “These templates are free to copy without an account. Paste them into the AI tool you already use. Free plans have their own limits, so start with a short input.” The description, meta description and two FAQ answers made the same claim and changed too. | “Copie estes prompts de graça, sem criar conta. Cole-os na ferramenta de IA que você já usa. Os planos gratuitos têm limites próprios, então comece com um texto curto.” New description: “Prompts de IA para ChatGPT, Claude, Gemini e outras ferramentas de IA. Copie de graça, sem criar conta.” |
+| 17 | [Best AI prompts](../../src/data/seo/bestof-pages.json) | Deleted “reviewed by our editors before it is published” and the matching line about reader submissions. | No matching line |
+| 18 | [Best AI prompts](../../src/data/seo/bestof-pages.json) | “Try a prompt in more than one AI tool.” Deleted “highly-rated”, “proven” and “Community-curated”. | No matching line |
+| 47 | [Gemini prompts](../../src/data/seo/bestof-pages.json) | “Gemini 2.5” is now “Gemini”. Free-plan answer: “Google offers a free tier and paid plans. Check Google's current plan page for models and limits.” Two mentions of ChatGPT plugins are gone, for the reason in row 96. | “…que já está no Gmail, no Docs, no Sheets e no Drive.” |
+| New | [Prompt templates](../../src/data/seo/bestof-pages.json) | Deleted the sentence saying the templates were tested across ChatGPT, Claude and Gemini, and “proven”. | “estruturas com campos em branco” |
 
-| # | English source | Proposed English | Portuguese text to change | Portuguese draft |
-|---:|---|---|---|---|
-| 16 | [bestof-pages.json:366](../../src/data/seo/bestof-pages.json#L366) | “These templates are free to copy without an account. Paste them into the AI tool you already use. Free plans have their own limits, so start with a short input.” | [pilot-pages.json:55](../../src/data/i18n/pt-BR/pilot-pages.json#L55): “foram escolhidos para funcionar dentro dos limites” | “Copie estes modelos de graça, sem criar conta. Cole-os na ferramenta de IA que você já usa. Os planos gratuitos têm limites próprios, então comece com um texto curto.” |
-| 17 | [bestof-pages.json:331](../../src/data/seo/bestof-pages.json#L331) | Delete the sentence, or describe the review process on About and link to it. | No matching line | — |
-| 18 | [bestof-pages.json:325](../../src/data/seo/bestof-pages.json#L325) | “Try a prompt in more than one AI tool.” Also drop “highly-rated”, “proven” and “Community-curated” on the same page. | No matching line | — |
-| 47 | [bestof-pages.json:589](../../src/data/seo/bestof-pages.json#L589) | Replace “Gemini 2.5” with “Gemini” across the page. Free-plan answer: “Google offers a free tier and paid plans. Check Google’s current plan page for models and limits.” | [pilot-pages.json:33](../../src/data/i18n/pt-BR/pilot-pages.json#L33): “no Drive e no Gemini 2.5 do AI Studio” | “…que já está no Gmail, no Docs, no Sheets e no Drive.” |
-| New | [bestof-pages.json:174](../../src/data/seo/bestof-pages.json#L174) | Delete “have been tested across ChatGPT, Claude, and Gemini to deliver reliable outputs” and “proven”. | [pilot-pages.json:66](../../src/data/i18n/pt-BR/pilot-pages.json#L66): “estruturas testadas com campos” | “estruturas com campos” |
+The review also found problems that were already live in Portuguese. All are fixed:
 
-## Still to review
+- The best AI prompts page called itself the complete library. It lists 18 of 177 prompts, so it now says it is a selection.
+- The Gemini page's search title promised a guide the Portuguese page does not have. It is now “Melhores prompts para Gemini em 2026”.
+- “Ao vivo” (a live broadcast) is now “em tempo real” for web search. “Modelos”, which can read as AI models, is now “prompts” on the free prompts page.
 
-> **DRAFT — needs Roshawn's review.** Nothing below has been changed. All of it is already live on main.
+The Spanish and French drafts still carry the old claims. They are not published, and the localization check now warns that they are out of date.
 
-Most proposals delete a phrase. To approve, reply with the row numbers. “Approve all except…” works too. The review saw about 50 more, mostly “dramatically”, “proven” and “optimized”, which are weaker claims and are not listed. Three outreach drafts in `docs/` also call the ChatGPT post “tested”. Correct those before sending any.
+## Rows 48 to 97
+
+Applied as proposed unless listed under [differences](#differences-from-the-proposals).
 
 ### Descriptions that do not match the prompts
 
-| # | Where | Now | Proposed |
+| # | Where | Before | Change |
 |---:|---|---|---|
-| 48 | [best-chatgpt-prompts-2026.md:44](../../src/data/blog/best-chatgpt-prompts-2026.md#L44) | headline options | Change to “a headline”. The template asks for one. |
-| 49 | [best-chatgpt-prompts-2026.md:52](../../src/data/blog/best-chatgpt-prompts-2026.md#L52) | body sections, and call to action | Delete “call to action”. The template has none. |
-| 50 | [prompt-engineering-101.md:207](../../src/data/guides/prompt-engineering-101.md#L207) | industry, product, existing customer data, and goals | “It asks for the product name, a description and the market segment.” |
-| 51 | [prompt-engineering-101.md:223](../../src/data/guides/prompt-engineering-101.md#L223) | providing your domain, niche, and competitors | “It asks for your website, business type and audience, and tells the model to leave missing search figures blank.” |
-| 52 | [tool-category-pages.json:435](../../src/data/seo/tool-category-pages.json#L435) | cover photorealistic portraits, fantasy art | Delete the sentence. The set has no portraits. |
-| 53 | [audience-pages.json:228](../../src/data/seo/audience-pages.json#L228) | technical audits, and link building strategies | End at “covering keyword research and content optimization.” |
-| 54 | [bestof-pages.json:17](../../src/data/seo/bestof-pages.json#L17) | photorealistic images, fantasy art, product concepts | Delete “fantasy art, product concepts” here and the same pair in the meta description. |
-| 55 | [bestof-pages.json:471](../../src/data/seo/bestof-pages.json#L471) | negative prompts for portraits, anime | Delete “and negative prompts”, “portraits” and “Copy settings for 2026.” |
-| 56 | [freelance-rate-calculator.json:93](../../src/data/prompts/freelance-rate-calculator.json#L93) | Get cost analysis, market comparison, and rate negotiation scripts. | Delete the sentence. |
-| 57 | [book-cover-designer.json:17](../../src/data/prompts/book-cover-designer.json#L17) | Use the --tile flag | Delete the tip. That flag makes seamless patterns. |
+| 48 | [best-chatgpt-prompts-2026.md](../../src/data/blog/best-chatgpt-prompts-2026.md) | headline options | Change to “a headline”. The template asks for one. |
+| 49 | [best-chatgpt-prompts-2026.md](../../src/data/blog/best-chatgpt-prompts-2026.md) | body sections, and call to action | Delete “call to action”. The template has none. |
+| 50 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | industry, product, existing customer data, and goals | “It asks for the product name, a description and the market segment.” |
+| 51 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | providing your domain, niche, and competitors | “It asks for your website, business type and audience, and tells the model to leave missing search figures blank.” |
+| 52 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | cover photorealistic portraits, fantasy art | Delete the sentence. The set has no portraits. |
+| 53 | [audience-pages.json](../../src/data/seo/audience-pages.json) | technical audits, and link building strategies | End at “covering keyword research and content optimization.” |
+| 54 | [bestof-pages.json](../../src/data/seo/bestof-pages.json) | photorealistic images, fantasy art, product concepts | Delete “fantasy art, product concepts” here and the same pair in the meta description. |
+| 55 | [bestof-pages.json](../../src/data/seo/bestof-pages.json) | negative prompts for portraits, anime | Delete “and negative prompts”, “portraits” and “Copy settings for 2026.” |
+| 56 | [freelance-rate-calculator.json](../../src/data/prompts/freelance-rate-calculator.json) | Get cost analysis, market comparison, and rate negotiation scripts. | Delete the sentence. |
+| 57 | [book-cover-designer.json](../../src/data/prompts/book-cover-designer.json) | Use the --tile flag | Delete the tip. That flag makes seamless patterns. |
 
 ### Statistics, research and rankings without a source
 
-| # | Where | Now | Proposed |
+| # | Where | Before | Change |
 |---:|---|---|---|
-| 58 | [concept-explainer-for-kids.json:5](../../src/data/prompts/concept-explainer-for-kids.json#L5) | which research shows dramatically improves retention | Delete the clause. |
-| 59 | [job-description-writer.json:43](../../src/data/prompts/job-description-writer.json#L43) | the single biggest factor in application rates | Delete the clause. |
-| 60 | [user-story-writer.json:5](../../src/data/prompts/user-story-writer.json#L5) | the leading cause of sprint scope creep and rework | Delete the clause. |
-| 61 | [flashcard-generator.json:5](../../src/data/prompts/flashcard-generator.json#L5) | far more effective than what students typically create | Delete the clause. |
-| 62 | [okr-framework-generator.json:5](../../src/data/prompts/okr-framework-generator.json#L5) | most OKR implementations fail | Delete the clause. |
-| 63 | [ab-test-design-analyzer.json:5](../../src/data/prompts/ab-test-design-analyzer.json#L5) | Most A/B tests fail not because | Delete the first and last sentences. |
-| 64 | [pricing-strategy-advisor.json:5](../../src/data/prompts/pricing-strategy-advisor.json#L5) | Pricing is the most impactful lever | Delete the sentence. |
-| 65 | [linkedin-post-generator.json:5](../../src/data/prompts/linkedin-post-generator.json#L5) | LinkedIn has become the most important platform | Delete the sentence and the mention of LinkedIn’s algorithm. |
-| 66 | [linkedin-post-generator.json:47](../../src/data/prompts/linkedin-post-generator.json#L47) | Post between 8-10 AM | Delete the tip. In the next one, delete “to boost algorithm distribution”. |
-| 67 | [startup-pitch-one-pager.json:5](../../src/data/prompts/startup-pitch-one-pager.json#L5) | top accelerators like Y Combinator and Techstars recommend | Delete the clause, or link their guidance. |
-| 68 | [content-gap-analyzer.json:5](../../src/data/prompts/content-gap-analyzer.json#L5) | SEO agencies charge thousands of dollars | Delete the sentence. |
-| 69 | [midjourney-prompt-guide.md:370](../../src/data/guides/midjourney-prompt-guide.md#L370) | running 5-10 iterations | Delete the sentence. |
-| 70 | [index.astro:127](../../src/pages/index.astro#L127) | the two most-used general AI assistants | “See how prompting style changes.” |
-| 71 | [index.astro:113](../../src/pages/index.astro#L113) | 'Best ChatGPT Prompts for 2026' | Card title: “17 Free ChatGPT Prompts for 2026”, to match the post. |
+| 58 | [concept-explainer-for-kids.json](../../src/data/prompts/concept-explainer-for-kids.json) | which research shows dramatically improves retention | Delete the clause. |
+| 59 | [job-description-writer.json](../../src/data/prompts/job-description-writer.json) | the single biggest factor in application rates | Delete the clause. |
+| 60 | [user-story-writer.json](../../src/data/prompts/user-story-writer.json) | the leading cause of sprint scope creep and rework | Delete the clause. |
+| 61 | [flashcard-generator.json](../../src/data/prompts/flashcard-generator.json) | far more effective than what students typically create | Delete the clause. |
+| 62 | [okr-framework-generator.json](../../src/data/prompts/okr-framework-generator.json) | most OKR implementations fail | Delete the clause. |
+| 63 | [ab-test-design-analyzer.json](../../src/data/prompts/ab-test-design-analyzer.json) | Most A/B tests fail not because | Delete the first and last sentences. |
+| 64 | [pricing-strategy-advisor.json](../../src/data/prompts/pricing-strategy-advisor.json) | Pricing is the most impactful lever | Delete the sentence. |
+| 65 | [linkedin-post-generator.json](../../src/data/prompts/linkedin-post-generator.json) | LinkedIn has become the most important platform | Delete the sentence and the mention of LinkedIn’s algorithm. |
+| 66 | [linkedin-post-generator.json](../../src/data/prompts/linkedin-post-generator.json) | Post between 8-10 AM | Delete the tip. In the next one, delete “to boost algorithm distribution”. |
+| 67 | [startup-pitch-one-pager.json](../../src/data/prompts/startup-pitch-one-pager.json) | top accelerators like Y Combinator and Techstars recommend | Delete the clause, or link their guidance. |
+| 68 | [content-gap-analyzer.json](../../src/data/prompts/content-gap-analyzer.json) | SEO agencies charge thousands of dollars | Delete the sentence. |
+| 69 | [midjourney-prompt-guide.md](../../src/data/guides/midjourney-prompt-guide.md) | running 5-10 iterations | Delete the sentence. |
+| 70 | [index.astro](../../src/pages/index.astro) | the two most-used general AI assistants | “See how prompting style changes.” |
+| 71 | [index.astro](../../src/pages/index.astro) | 'Best ChatGPT Prompts for 2026' | Card title: “17 Free ChatGPT Prompts for 2026”, to match the post. |
 
 ### Results the site cannot promise
 
-| # | Where | Now | Proposed |
+| # | Where | Before | Change |
 |---:|---|---|---|
-| 72 | [tool-category-pages.json:154](../../src/data/seo/tool-category-pages.json#L154) | these prompts will save you hours | Delete the sentence. |
-| 73 | [audience-pages.json:18](../../src/data/seo/audience-pages.json#L18) | consistently save educators the most time | Delete the sentence, along with “save prep time” and “to save administrative time” on the same page. |
-| 74 | [dalle-infographic-designer.json:5](../../src/data/prompts/dalle-infographic-designer.json#L5) | would take a graphic designer hours | Delete the clause. |
-| 75 | [prompt-engineering-101.md:219](../../src/data/guides/prompt-engineering-101.md#L219) | to pass automated screening systems | Delete the sentence. |
-| 76 | [resume-rewriter-ats-optimized.json:63](../../src/data/prompts/resume-rewriter-ats-optimized.json#L63) | to pass ATS systems and land more interviews | Delete the phrase. |
-| 77 | [resume-achievement-rewriter.json:45](../../src/data/prompts/resume-achievement-rewriter.json#L45) | even estimates make bullets dramatically stronger | Delete the clause. It also conflicts with row 31. |
-| 78 | [prompt-engineering-101.md:3](../../src/data/guides/prompt-engineering-101.md#L3) | getting dramatically better results | Delete “dramatically”. Also delete “dramatically” where it promises better output later in the guide. |
-| 79 | [audience-pages.json:78](../../src/data/seo/audience-pages.json#L78) | comply with fair housing guidelines | Delete the clause. A prompt cannot guarantee compliance. |
-| 80 | [open-house-follow-up-email.json:78](../../src/data/prompts/open-house-follow-up-email.json#L78) | that convert visitors to buyers | Delete the phrase. |
-| 81 | [freelance-proposal-writer.json:83](../../src/data/prompts/freelance-proposal-writer.json#L83) | boost your project win rate | Delete the phrase and “winning”. |
-| 82 | [tiktok-video-script-creator.json:5](../../src/data/prompts/tiktok-video-script-creator.json#L5) | the patterns that drive viral reach | Delete the phrase, and “viral” in the meta description. |
-| 83 | [youtube-video-script-writer.json:52](../../src/data/prompts/youtube-video-script-writer.json#L52) | to grow your channel faster | Delete the phrase and “optimized for the YouTube algorithm”. |
-| 84 | [landing-page-copy-generator.json:57](../../src/data/prompts/landing-page-copy-generator.json#L57) | CTAs that drive sign-ups | Delete “that drive sign-ups” and “high-converting”. |
-| 85 | [sales-outreach-email-sequence.json:63](../../src/data/prompts/sales-outreach-email-sequence.json#L63) | high-converting B2B sales | Delete “high-converting” and “with psychological triggers”. |
-| 86 | [persuasive-email-copywriter.json:57](../../src/data/prompts/persuasive-email-copywriter.json#L57) | high-converting marketing emails | Delete “high-converting” and “that drive clicks”. |
-| 87 | [press-release-generator.json:5](../../src/data/prompts/press-release-generator.json#L5) | more likely to get picked up by media outlets | Delete the clause. |
-| 88 | [audience-pages.json:574](../../src/data/seo/audience-pages.json#L574) | cold emails that actually get replies | Delete “that actually get replies”. |
-| 89 | [tool-category-pages.json:351](../../src/data/seo/tool-category-pages.json#L351) | requires minimal revision | Delete the sentence and “publication-ready content”. |
-| 90 | [bestof-pages.json:80](../../src/data/seo/bestof-pages.json#L80) | High-converting AI marketing prompts | Delete “High-converting”. |
+| 72 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | these prompts will save you hours | Delete the sentence. |
+| 73 | [audience-pages.json](../../src/data/seo/audience-pages.json) | consistently save educators the most time | Delete the sentence, along with “save prep time” and “to save administrative time” on the same page. |
+| 74 | [dalle-infographic-designer.json](../../src/data/prompts/dalle-infographic-designer.json) | would take a graphic designer hours | Delete the clause. |
+| 75 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | to pass automated screening systems | Delete the sentence. |
+| 76 | [resume-rewriter-ats-optimized.json](../../src/data/prompts/resume-rewriter-ats-optimized.json) | to pass ATS systems and land more interviews | Delete the phrase. |
+| 77 | [resume-achievement-rewriter.json](../../src/data/prompts/resume-achievement-rewriter.json) | even estimates make bullets dramatically stronger | Delete the clause. It also conflicts with row 31. |
+| 78 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | getting dramatically better results | Delete “dramatically”. Also delete “dramatically” where it promises better output later in the guide. |
+| 79 | [audience-pages.json](../../src/data/seo/audience-pages.json) | comply with fair housing guidelines | Delete the clause. A prompt cannot guarantee compliance. |
+| 80 | [open-house-follow-up-email.json](../../src/data/prompts/open-house-follow-up-email.json) | that convert visitors to buyers | Delete the phrase. |
+| 81 | [freelance-proposal-writer.json](../../src/data/prompts/freelance-proposal-writer.json) | boost your project win rate | Delete the phrase and “winning”. |
+| 82 | [tiktok-video-script-creator.json](../../src/data/prompts/tiktok-video-script-creator.json) | the patterns that drive viral reach | Delete the phrase, and “viral” in the meta description. |
+| 83 | [youtube-video-script-writer.json](../../src/data/prompts/youtube-video-script-writer.json) | to grow your channel faster | Delete the phrase and “optimized for the YouTube algorithm”. |
+| 84 | [landing-page-copy-generator.json](../../src/data/prompts/landing-page-copy-generator.json) | CTAs that drive sign-ups | Delete “that drive sign-ups” and “high-converting”. |
+| 85 | [sales-outreach-email-sequence.json](../../src/data/prompts/sales-outreach-email-sequence.json) | high-converting B2B sales | Delete “high-converting” and “with psychological triggers”. |
+| 86 | [persuasive-email-copywriter.json](../../src/data/prompts/persuasive-email-copywriter.json) | high-converting marketing emails | Delete “high-converting” and “that drive clicks”. |
+| 87 | [press-release-generator.json](../../src/data/prompts/press-release-generator.json) | more likely to get picked up by media outlets | Delete the clause. |
+| 88 | [audience-pages.json](../../src/data/seo/audience-pages.json) | cold emails that actually get replies | Delete “that actually get replies”. |
+| 89 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | requires minimal revision | Delete the sentence and “publication-ready content”. |
+| 90 | [bestof-pages.json](../../src/data/seo/bestof-pages.json) | High-converting AI marketing prompts | Delete “High-converting”. |
 
 ### Model comparisons without a test, date or version
 
+| # | Where | Before | Change |
+|---:|---|---|---|
+| 91 | [chatgpt-vs-claude-prompting-differences.md](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md) | tends to nail the format on the first try | Delete the sentence, the 3,000-word comparison and “avoids the cliches that plague a lot of AI-generated content”. |
+| 92 | [chatgpt-vs-claude-prompting-differences.md](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md) | ChatGPT might drop one or two | Delete the sentence and the example before it. |
+| 93 | [chatgpt-vs-claude-prompting-differences.md](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md) | specifically because they work with large, complex inputs | Delete the clause. Prompts were not assigned to tools by test results. |
+| 94 | [chatgpt-vs-claude-prompting-differences.md](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md) | the gap in quality is obvious | Delete the sentence. |
+| 95 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | \| Task \| Best Tool \| | Delete the table and its heading, as in row 42. |
+| 96 | [chatgpt-for-business.md](../../src/data/guides/chatgpt-for-business.md) | Plugins, browsing, uploads. | Delete the bullet. OpenAI retired plugins. |
+| 97 | [tool-category-pages.json](../../src/data/seo/tool-category-pages.json) | integration with Google Ads, Analytics, and Search Console | Delete the sentence unless Google’s documentation confirms it. |
+
+### Differences from the proposals
+
+Each of these removes or corrects a claim you approved, in a second place or with a repair to the sentence around it.
+
+- **50, 78:** the introductory guide repeated both claims earlier on. “It asks for the product name, a description and the market segment” now appears in both places, and “The difference is dramatic” is gone.
+- **51:** the sentence before it praised the prompt's role instruction. It has none, so it now says the prompt “shows how context and constraints work together.”
+- **63, 83:** small repairs, so the remaining sentences still say “A/B test” and read correctly.
+- **65, 66:** the LinkedIn algorithm claim was also in the template itself (“for optimal algorithm performance”) and in the ChatGPT prompts post. Both are gone. The post now says “This prompt asks for a hook, short paragraphs for mobile reading and a closing question.”
+- **67:** the whole sentence went. Without the clause it said only “This prompt structures your pitch.”
+- **72:** the sentence before it went too. It promised pivot tables and Python scripts, and the page has neither.
+- **77, 84, 86:** the same claims in the description went too. The email prompt now names its framework, PAS (Problem-Agitate-Solution).
+- **88:** “when properly prompted” went, and “high-converting” from a similar question.
+- **91, 93:** three more sentences in the same post repeated these claims.
+- **97:** the page promised Google Ads copy and connected campaign data. Its three prompts are customer personas, keyword clustering and a social media calendar. The two sentences after it and one tip went. The meta description and one FAQ answer now name those three prompts.
+
+The first tip changed in two prompts (`linkedin-post-generator` and `resume-achievement-rewriter`), and so did one template, so the Chrome package version is now 1.2.2. **Uploading it to the Chrome Web Store is still yours to do.** Version 1.2.1 was never uploaded, so skip it.
+
+## Still to review
+
+> **DRAFT — needs Roshawn's review.** Nothing below has been changed. All of it is live.
+
+The review of this branch found 17 more claims that were not on the approved list. A second reviewer confirmed each one. I recommend approving all of them.
+
 | # | Where | Now | Proposed |
 |---:|---|---|---|
-| 91 | [chatgpt-vs-claude-prompting-differences.md:24](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md#L24) | tends to nail the format on the first try | Delete the sentence, the 3,000-word comparison and “avoids the cliches that plague a lot of AI-generated content”. |
-| 92 | [chatgpt-vs-claude-prompting-differences.md:78](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md#L78) | ChatGPT might drop one or two | Delete the sentence and the example before it. |
-| 93 | [chatgpt-vs-claude-prompting-differences.md:64](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md#L64) | specifically because they work with large, complex inputs | Delete the clause. Prompts were not assigned to tools by test results. |
-| 94 | [chatgpt-vs-claude-prompting-differences.md:112](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md#L112) | the gap in quality is obvious | Delete the sentence. |
-| 95 | [prompt-engineering-101.md:298](../../src/data/guides/prompt-engineering-101.md#L298) | \| Task \| Best Tool \| | Delete the table and its heading, as in row 42. |
-| 96 | [chatgpt-for-business.md:29](../../src/data/guides/chatgpt-for-business.md#L29) | Plugins, browsing, uploads. | Delete the bullet. OpenAI retired plugins. |
-| 97 | [tool-category-pages.json:407](../../src/data/seo/tool-category-pages.json#L407) | integration with Google Ads, Analytics, and Search Console | Delete the sentence unless Google’s documentation confirms it. |
+| 98 | [landing-page-copy-generator.json](../../src/data/prompts/landing-page-copy-generator.json) and its heading in [best-chatgpt-prompts-2026.md](../../src/data/blog/best-chatgpt-prompts-2026.md) | Title: “High-Converting Landing Page Copy” | “Landing Page Copy Generator” |
+| 99 | [chatgpt-vs-claude-prompting-differences.md](../../src/data/blog/chatgpt-vs-claude-prompting-differences.md) | Title: “…How Prompting Differs Between the Two Best AI Models” | “ChatGPT vs Claude: How Prompting Differs” |
+| 100 | [Gemini prompts](../../src/data/seo/bestof-pages.json), English and Portuguese | “The prompts here are written for that stack: live web research, Workspace file context…”, with matching descriptions | None of the 26 Gemini templates asks for web research or a Workspace file. Delete the sentence. Description: “Google Gemini prompts for business, education, writing, marketing and data analysis.” Portuguese: “Prompts para o Google Gemini em negócios, educação, escrita, marketing e análise de dados.” |
+| 101 | [index.astro](../../src/pages/index.astro) | “…prompts that use Gemini's web access and Workspace tie-ins.” | “Research, analysis, and productivity prompts for Gemini.” |
+| 102 | [Claude writing page](../../src/data/seo/tool-category-pages.json) | “cover blog posts, newsletters, sales copy, technical writing, and creative nonfiction” | “These Claude writing prompts cover press releases, sales copy, podcast notes, book chapter outlines, speeches and dialogue.” Meta description to match. |
+| 103 | [Claude data analysis page](../../src/data/seo/tool-category-pages.json) | Meta description promises visualization and statistical modeling | “Curated Claude prompts for A/B tests, cohort analysis, survey results, and exit interviews. Ready to copy and paste.” |
+| 104 | [ab-test-design-analyzer.json](../../src/data/prompts/ab-test-design-analyzer.json) | “rigorous A/B test design that would satisfy a statistician while remaining practical” | “This prompt walks you through A/B test design for product and marketing teams.” |
+| 105 | [ab-test-design-analyzer.json](../../src/data/prompts/ab-test-design-analyzer.json) | Example says 24,800 visitors at 2,500 a day takes 20 days | It takes 10. Change to “10 days minimum (rounded up to 14 days to complete 2 full weeks)”. |
+| 106 | [linkedin-post-generator.json](../../src/data/prompts/linkedin-post-generator.json) | A 1,300-character limit “ensures your post displays fully” | “It asks for a post under 1,300 characters.” LinkedIn shortens posts well before that. |
+| 107 | [flashcard-generator.json](../../src/data/prompts/flashcard-generator.json) | “can be easily imported into Anki, Quizlet, or any other flashcard app” | “To import the cards into Anki or Quizlet, ask for a tab-separated version.” |
+| 108 | [content-gap-analyzer.json](../../src/data/prompts/content-gap-analyzer.json) | “identifies exactly where your content strategy falls short” | “This prompt suggests topics and content formats your competitors likely cover and you may be missing.” |
+| 109 | [dalle-infographic-designer.json](../../src/data/prompts/dalle-infographic-designer.json) | “one of the most shared content types on social media” | Delete the sentence. |
+| 110 | [book-cover-designer.json](../../src/data/prompts/book-cover-designer.json) | “most book discovery happens on small screens” | Delete the clause. |
+| 111 | [structured-interview-kit.json](../../src/data/prompts/structured-interview-kit.json) | “leave far less room for bias than unstructured conversations” | Delete the sentence, or link a source. |
+| 112 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “dates, platforms, post types, copy, hashtags, and engagement hooks, all ready to execute” | “It asks for a table with the platform, content type, hook, brief description, hashtags and posting time for each day.” |
+| 113 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “By specifying a direct-response copywriter role, the output naturally includes persuasion techniques…” | “It sets the role of an email copywriter, then asks for the PAS framework, one call to action and a P.S. line.” |
+| 114 | [prompt-engineering-101.md](../../src/data/guides/prompt-engineering-101.md) | “producing copy that is ready to drop into a page builder” | Delete the clause. The template leaves placeholders. |

@@ -18,28 +18,28 @@
       "metaTitle": "Best Gemini Prompts",
       "description": "Top Google Gemini prompts that leverage its multimodal capabilities, real-time web access, and Google Workspace integration.",
       "metaDescription": "Curated Google Gemini prompts for research, analysis, writing, and productivity. Leverage web access and Google Workspace integration.",
-      "intro": "Google Gemini in 2026 is the prompt surface that already sits in Gmail, Docs, Sheets, Drive, and Gemini 2.5 in AI Studio. The prompts here are written for that stack: live web research, Workspace file context, and long-context reasoning. If you paste a ChatGPT prompt into Gemini unchanged, you are leaving Drive context and live search unused."
+      "intro": "Google Gemini in 2026 is the prompt surface that already sits in Gmail, Docs, Sheets, and Drive. The prompts here are written for that stack: live web research, Workspace file context, and long-context reasoning. If you paste a ChatGPT prompt into Gemini unchanged, you are leaving Drive context and live search unused."
     },
     "/best/best-ai-prompts/": {
       "title": "Best AI Prompts",
       "metaTitle": "Best AI Prompts",
       "description": "Every prompt in the library on one page, with our editors' picks first. Start here if you don't yet know what you need.",
-      "metaDescription": "The best AI prompts for ChatGPT, Claude, Gemini, Midjourney, and more. Community-curated and copy-paste ready for any task.",
+      "metaDescription": "The best AI prompts for ChatGPT, Claude, Gemini, Midjourney, and more. Copy-paste ready for any task.",
       "intro": "This is the full library on one page: every prompt for writing, coding, marketing, image generation, business, data analysis, education, and creative work, with our editors' picks first. Each entry states what it produces, lists the variables you fill in, and links to the full prompt with tips. Skim by tool or category, open anything that fits your task, and adapt the variables to your own context."
     },
     "/best/free-ai-prompts/": {
       "title": "Free AI Prompts",
       "metaTitle": "Free AI Prompts",
-      "description": "High-quality AI prompts that work with free tiers of ChatGPT, Claude, Gemini, and other AI tools. No subscription required.",
-      "metaDescription": "Free AI prompts that work with ChatGPT Free, Claude Free, and Gemini. Get professional results without paying for premium AI subscriptions.",
-      "intro": "You do not need a paid AI subscription to get professional-quality results. These free AI prompts are specifically optimized to work within the limitations of free-tier AI tools like ChatGPT Free, Claude Free, and Gemini. Every prompt in this collection has been tested on free plans to ensure it produces useful outputs without hitting context limits or requiring premium features. Whether you are a student, hobbyist, or budget-conscious professional, these prompts prove that effective AI usage is about prompt quality, not subscription tier."
+      "description": "AI prompts for ChatGPT, Claude, Gemini, and other AI tools. Free to copy, no account required.",
+      "metaDescription": "Free AI prompts for ChatGPT, Claude, and Gemini. Copy one without an account and paste it into the AI tool you already use.",
+      "intro": "These templates are free to copy without an account. Paste them into the AI tool you already use. Free plans have their own limits, so start with a short input."
     },
     "/best/prompt-templates/": {
       "title": "Best AI Prompt Templates",
       "metaTitle": "Best AI Prompt Templates",
       "description": "Reusable AI prompt templates with fill-in-the-blank structures for any use case. Copy, customize, and get results fast.",
       "metaDescription": "Reusable AI prompt templates for ChatGPT, Claude, and Gemini. Fill-in-the-blank structures for writing, coding, marketing, and more.",
-      "intro": "Prompt templates are the fastest way to get consistent, high-quality results from any AI tool. Instead of crafting prompts from scratch every time, these templates give you proven structures with blank fields you can customize for your specific needs. Whether you need a marketing email, code review, or data analysis, these AI prompt templates have been tested across ChatGPT, Claude, and Gemini to deliver reliable outputs. Save them to your prompt library and use them as starting points for any project."
+      "intro": "Prompt templates are the fastest way to get consistent, high-quality results from any AI tool. Instead of crafting prompts from scratch every time, these templates give you structures with blank fields you can customize for your specific needs. Save them to your prompt library and use them as starting points for any project."
     },
     "/best/cursor-ai-prompts/": {
       "title": "Best Cursor AI Prompts",

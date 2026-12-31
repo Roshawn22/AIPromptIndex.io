@@ -10,12 +10,12 @@
     "tips": [
       "Always specify grade level, subject, and learning standards when prompting AI for educational materials.",
       "Ask the AI to create tiered versions of assignments for differentiated instruction at multiple reading levels.",
-      "Use AI to draft parent communication templates, IEP progress notes, and report card comments to save administrative time."
+      "Use AI to draft parent communication templates, IEP progress notes, and report card comments."
     ],
     "faqs": [
       {
         "q": "What are the best AI prompts for teachers?",
-        "a": "The best AI prompts for teachers specify the grade level, subject, learning objectives, and desired output format. Prompts for lesson plans, quiz generation, rubric creation, and differentiated materials consistently save educators the most time."
+        "a": "The best AI prompts for teachers specify the grade level, subject, learning objectives, and desired output format."
       },
       {
         "q": "Can AI create standards-aligned lesson plans?",
@@ -23,7 +23,7 @@
       },
       {
         "q": "Is it appropriate for teachers to use AI in the classroom?",
-        "a": "AI is a powerful teacher productivity tool when used to enhance planning and instruction. Use it to generate materials, differentiate content, and save prep time while maintaining your professional judgment on pedagogy and student needs."
+        "a": "AI is a powerful teacher productivity tool when used to enhance planning and instruction. Use it to generate materials and differentiate content while maintaining your professional judgment on pedagogy and student needs."
       }
     ]
   },
@@ -75,7 +75,7 @@
       },
       {
         "q": "Can AI write MLS listing descriptions?",
-        "a": "Yes. Provide the property details, key selling points, and target buyer profile. AI can generate engaging MLS descriptions that highlight features, evoke lifestyle benefits, and comply with fair housing guidelines."
+        "a": "Yes. Provide the property details, key selling points, and target buyer profile. AI can generate engaging MLS descriptions that highlight features and evoke lifestyle benefits."
       },
       {
         "q": "How do I use AI for real estate lead generation?",
@@ -225,7 +225,7 @@
     "slug": "seo",
     "title": "AI Prompts for SEO",
     "metaTitle": "Best AI Prompts for SEO (2026)",
-    "metaDescription": "Curated AI prompts for SEO professionals covering keyword research, content optimization, technical audits, and link building strategies.",
+    "metaDescription": "Curated AI prompts for SEO professionals covering keyword research and content optimization.",
     "keyword": "ai prompts for seo",
     "intro": "These prompts help you group keywords, outline articles and draft meta descriptions. Check their suggestions against your own search data.",
     "tips": [
@@ -343,7 +343,7 @@
         "a": "The best marketing AI prompts cover campaign briefs, ad copy variations, email sequences, content calendars, and analytics interpretation. Always include your target audience, brand voice, and campaign objectives for the most actionable outputs."
       },
       {
-        "q": "Can AI write high-converting ad copy?",
+        "q": "Can AI write ad copy?",
         "a": "Yes. Provide your product, target audience, platform (Google Ads, Meta, LinkedIn), and character limits. AI can generate multiple ad variations with different hooks, benefits, and CTAs for A/B testing."
       },
       {
@@ -571,8 +571,8 @@
         "a": "The best sales prompts cover cold outreach personalization, discovery call preparation, proposal writing, objection handling scripts, and follow-up sequences. Include your product, target persona, and sales stage for the most relevant outputs."
       },
       {
-        "q": "Can AI write cold emails that actually get replies?",
-        "a": "Yes, when properly prompted. Provide the prospect's company, role, and a specific pain point. Ask AI to write short, personalized emails that lead with value rather than pitching. Include a low-friction CTA like a question rather than a meeting request."
+        "q": "Can AI write cold emails?",
+        "a": "Yes. Provide the prospect's company, role, and a specific pain point. Ask AI to write short, personalized emails that lead with value rather than pitching. Include a low-friction CTA like a question rather than a meeting request."
       },
       {
         "q": "How do I use AI for sales proposals?",
